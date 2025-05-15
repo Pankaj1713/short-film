@@ -1,0 +1,320 @@
+import React, {
+  useRef,
+  useState,
+  useEffect,
+  useImperativeHandle,
+  forwardRef,
+} from "react";
+import {
+  FaPlay,
+  FaPause,
+  FaVolumeUp,
+  FaVolumeMute,
+  FaVolumeDown,
+  FaExpand,
+  FaCompress,
+  FaCog,
+  FaLock,
+  FaUnlock,
+} from "react-icons/fa";
+import { MdReplay10, MdForward10 } from "react-icons/md";
+import Spinner from "../spinner";
+
+const resolutions = ["480p", "720p", "1080p"];
+
+const VideoPlayer = forwardRef(({ videoSrc, poster, className = "" }, ref) => {
+  const videoRef = useRef(null);
+  const resRef = useRef(null);
+  const containerRef = useRef(null);
+
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [showResOptions, setShowResOptions] = useState(false);
+  const [selectedResolution, setSelectedResolution] = useState("720p");
+  const [volume, setVolume] = useState(1);
+  const [isMuted, setIsMuted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isBuffering, setIsBuffering] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
+  const [showControls, setShowControls] = useState(true);
+
+  useEffect(() => {
+    if (!isLocked) {
+      const timer = setTimeout(() => setShowControls(false), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [currentTime, isLocked]);
+  const getVideoSource = () => {
+    switch (selectedResolution) {
+      case "480p":
+        return videoSrc.replace("720p", "480p").replace("1080p", "480p");
+      case "1080p":
+        return videoSrc.replace("720p", "1080p").replace("480p", "1080p");
+      default:
+        return videoSrc;
+    }
+  };
+
+  const togglePlay = () => {
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const forward10Seconds = () => {
+    if (videoRef.current) {
+      videoRef.current.currentTime += 10;
+      setCurrentTime(videoRef.current.currentTime);
+    }
+  };
+
+  const rewind10Seconds = () => {
+    if (videoRef.current) {
+      videoRef.current.currentTime -= 10;
+      setCurrentTime(videoRef.current.currentTime);
+    }
+  };
+
+  const handleTimeUpdate = () => {
+    setCurrentTime(videoRef.current.currentTime);
+  };
+
+  const handleResolutionSelect = (res) => {
+    setSelectedResolution(res);
+    setShowResOptions(false);
+  };
+
+  const handleVolumeChange = (e) => {
+    const newVolume = parseFloat(e.target.value);
+    setVolume(newVolume);
+    if (videoRef.current) {
+      videoRef.current.volume = newVolume;
+      videoRef.current.muted = newVolume === 0;
+      setIsMuted(newVolume === 0);
+    }
+  };
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
+
+  const toggleFullscreen = () => {
+    if (!document.fullscreenElement) {
+      containerRef.current.requestFullscreen().then(() => {
+        setIsFullscreen(true);
+        // Try to lock orientation to landscape
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock("landscape").catch((err) => {
+            console.warn("Orientation lock failed:", err);
+          });
+        }
+      });
+    } else {
+      document.exitFullscreen().then(() => {
+        setIsFullscreen(false);
+        // Unlock orientation (optional)
+        if (screen.orientation && screen.orientation.unlock) {
+          screen.orientation.unlock();
+        }
+      });
+    }
+  };
+
+  const toggleLock = () => {
+    setIsLocked((prev) => !prev);
+  };
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      const handleLoaded = () => {
+        onReady?.(); // callback to parent
+      };
+      video.addEventListener("loadeddata", handleLoaded);
+      return () => video.removeEventListener("loadeddata", handleLoaded);
+    }
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleMetadata = () => {
+      setDuration(video.duration);
+      setIsLoading(false);
+    };
+
+    const handleWaiting = () => setIsBuffering(true);
+    const handlePlaying = () => setIsBuffering(false);
+
+    video.addEventListener("loadedmetadata", handleMetadata);
+    video.addEventListener("waiting", handleWaiting);
+    video.addEventListener("playing", handlePlaying);
+    video.load();
+
+    return () => {
+      video.removeEventListener("loadedmetadata", handleMetadata);
+      video.removeEventListener("waiting", handleWaiting);
+      video.removeEventListener("playing", handlePlaying);
+    };
+  }, []);
+
+  // Expose methods to parent
+  useImperativeHandle(ref, () => ({
+    playVideo: () => {
+      if (videoRef.current) {
+        videoRef.current.play();
+        setIsPlaying(true);
+      }
+    },
+    requestFullscreen: () => {
+      if (containerRef.current && !document.fullscreenElement) {
+        containerRef.current.requestFullscreen();
+        setIsFullscreen(true);
+      }
+    },
+  }));
+
+  const remainingTime = duration - currentTime;
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative w-full max-w-3xl mx-auto rounded-lg overflow-hidden shadow-lg"
+    >
+      <video
+        ref={videoRef}
+        src={getVideoSource()}
+        poster={poster}
+        onTimeUpdate={handleTimeUpdate}
+        controls={false}
+        className="w-full h-auto"
+      />
+
+      {(isLoading || isBuffering) && (
+        <div className="absolute inset-0 flex justify-center items-center bg-black/50">
+          <Spinner stroke="#fff" />
+        </div>
+      )}
+
+      {!isLoading && !isBuffering && !isLocked && (
+        <div className="absolute inset-0 flex flex-col justify-center items-center gap-4 pointer-events-none">
+          <div className="flex gap-6 items-center p-4 rounded-full pointer-events-auto">
+            <button onClick={rewind10Seconds} className="text-white text-3xl">
+              <MdReplay10 />
+            </button>
+            <button onClick={togglePlay} className="text-white text-4xl">
+              {isPlaying ? <FaPause /> : <FaPlay />}
+            </button>
+            <button onClick={forward10Seconds} className="text-white text-3xl">
+              <MdForward10 />
+            </button>
+          </div>
+        </div>
+      )}
+
+      <button
+        onClick={toggleLock}
+        className="absolute top-2 right-2 text-white text-2xl z-50"
+      >
+        {isLocked ? <FaLock /> : <FaUnlock />}
+      </button>
+
+      <input
+        type="range"
+        min="0"
+        max={duration}
+        step="0.1"
+        value={currentTime}
+        aria-label="video progress"
+        onChange={(e) => {
+          const newTime = parseFloat(e.target.value);
+          videoRef.current.currentTime = newTime;
+          setCurrentTime(newTime);
+        }}
+        className="video-slider absolute bottom-16 left-0 right-0 w-full"
+        style={{
+          background: `linear-gradient(to right, #ef4444 ${
+            (currentTime / duration) * 100
+          }%, #4b5563 ${(currentTime / duration) * 100}%)`,
+        }}
+      />
+
+      <div className="absolute bottom-2 left-2 right-2 flex justify-between items-center text-white text-sm bg-black/50 px-4 py-2 rounded-md">
+        <span>{Math.floor(remainingTime)} sec</span>
+
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <button onClick={toggleMute} className="text-white">
+              {isMuted ? (
+                <FaVolumeMute />
+              ) : volume <= 0.5 ? (
+                <FaVolumeDown />
+              ) : (
+                <FaVolumeUp />
+              )}
+            </button>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value={volume}
+              onChange={handleVolumeChange}
+              className={`w-20 ${
+                isMuted ? "opacity-50 cursor-not-allowed" : ""
+              }`}
+              disabled={isMuted}
+            />
+          </div>
+
+          <div className="relative">
+            <button
+              className="text-white flex items-center gap-1"
+              onClick={() => setShowResOptions((prev) => !prev)}
+            >
+              <FaCog className="text-lg" />
+              {selectedResolution}
+            </button>
+
+            {showResOptions && (
+              <div
+                ref={resRef}
+                className="absolute bottom-full mb-2 right-0 w-32 bg-zinc-900 border border-zinc-700 rounded-lg shadow-xl overflow-hidden z-50"
+              >
+                {resolutions.map((res) => (
+                  <div
+                    key={res}
+                    onClick={() => handleResolutionSelect(res)}
+                    className={`px-4 py-2 text-sm text-white cursor-pointer hover:bg-zinc-700 transition-colors ${
+                      res === selectedResolution
+                        ? "bg-zinc-800 font-semibold"
+                        : ""
+                    }`}
+                  >
+                    {res}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <button onClick={toggleFullscreen} className="text-white text-lg">
+            {isFullscreen ? <FaCompress /> : <FaExpand />}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+export default VideoPlayer;

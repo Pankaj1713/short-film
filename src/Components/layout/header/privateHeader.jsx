@@ -1,0 +1,238 @@
+import React, { useState, useEffect, useRef } from "react";
+import { FaSearch, FaBell, FaBars, FaTimes } from "react-icons/fa";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { IMAGES } from "../../constants/assets";
+import { ROUTES } from "../../../router/routes";
+import LogoutModal from "../../common/modal/logoutModal";
+import { useDispatch } from "react-redux";
+import { logout } from "../../../Store/slices/authSlice";
+import {
+  Menu,
+  MenuHandler,
+  MenuList,
+  MenuItem,
+  Avatar,
+} from "@material-tailwind/react";
+
+const PrivateHeader = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [openLogoutModal, setOpenLogoutModal] = useState(false);
+
+  const toggleModal = () => setOpenLogoutModal((prev) => !prev);
+  const navigate = useNavigate();
+  const profileMenuRef = useRef();
+  const dispatch = useDispatch();
+  const location = useLocation();
+
+  const toggleMenu = () => setMenuOpen(!menuOpen);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        profileMenuRef.current &&
+        !profileMenuRef.current.contains(event.target)
+      ) {
+        setShowProfileMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleLogout = () => {
+    dispatch(logout());
+    toggleModal();
+    navigate(ROUTES.LOGIN);
+  };
+
+  const handleButtonClick = () => {
+    setShowProfileMenu(false);
+    toggleModal();
+  };
+
+  const handleNavigation = (path) => {
+    setTimeout(() => {
+      navigate(path);
+    }, 200);
+    setMenuOpen(false);
+    setShowProfileMenu(false);
+  };
+
+  return (
+    <div
+      className={`fixed top-0 left-0 w-full z-50 px-4 py-3 text-white transition-all duration-300 ${
+        isScrolled || menuOpen ? "bg-secondary shadow-md" : "bg-transparent"
+      }`}
+    >
+      <div className="flex items-center justify-between">
+        <img
+          src={IMAGES.LOGO}
+          alt="Logo"
+          onClick={() => navigate(ROUTES.PRIVATE_HOME)}
+          className="h-10 md:h-16 cursor-pointer"
+        />
+
+        {/* Desktop Nav */}
+        <div className="hidden md:flex items-center space-x-6 text-white">
+          <Link to={ROUTES.SHORT_FILMS} className="hover:text-primary">
+            Short Movies
+          </Link>
+          <Link to={ROUTES.CATEGORIES} className="hover:text-primary">
+            Categories
+          </Link>
+          <FaSearch className="cursor-pointer hover:text-primary" />
+          <FaBell
+            className="cursor-pointer hover:text-primary"
+            onClick={() => navigate(ROUTES.NOTIFICATION)}
+          />
+
+          {/* Profile Dropdown */}
+          <Menu placement="bottom-end">
+            <MenuHandler>
+              <Avatar
+                src="/images/profileImage.png"
+                alt="User"
+                size="sm"
+                className="border border-gray-300 cursor-pointer"
+              />
+            </MenuHandler>
+            <MenuList className="z-[9999]">
+              <MenuItem onClick={() => handleNavigation(ROUTES.EDIT_PROFILE)}>
+                Edit Profile
+              </MenuItem>
+              <MenuItem
+                onClick={() => handleNavigation(ROUTES.CHANGE_PASSWORD)}
+              >
+                Change Password
+              </MenuItem>
+              <MenuItem onClick={() => handleNavigation(ROUTES.SUBSCRIPTION)}>
+                Subscription
+              </MenuItem>
+              <MenuItem onClick={() => handleNavigation(ROUTES.CONTACT_US)}>
+                Contact Us
+              </MenuItem>
+              <MenuItem
+                className="text-red-500 hover:text-red-700"
+                onClick={handleButtonClick}
+              >
+                Logout
+              </MenuItem>
+            </MenuList>
+          </Menu>
+        </div>
+
+        {/* Mobile Toggle */}
+        <div className="md:hidden text-white">
+          {menuOpen ? (
+            <FaTimes
+              size={22}
+              onClick={toggleMenu}
+              className="cursor-pointer"
+            />
+          ) : (
+            <FaBars size={22} onClick={toggleMenu} className="cursor-pointer" />
+          )}
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div className="overflow-hidden md:hidden text-white mt-2">
+          <div className="flex flex-col space-y-4 py-4 bg-secondary rounded-md px-4 w-full">
+            <Link
+              to={ROUTES.SHORT_FILMS}
+              className="hover:text-primary"
+              onClick={toggleMenu}
+            >
+              Short Movies
+            </Link>
+            <Link
+              to={ROUTES.CATEGORIES}
+              className="hover:text-primary"
+              onClick={toggleMenu}
+            >
+              Categories
+            </Link>
+            <div className="flex items-center space-x-4">
+              <FaSearch className="cursor-pointer hover:text-primary" />
+              <FaBell className="cursor-pointer hover:text-primary" />
+              <img
+                src="/images/profileImage.png"
+                alt="User"
+                className="h-8 w-8 rounded-full border border-gray-300"
+              />
+            </div>
+
+            {/* Profile Options in Mobile */}
+            <div className="flex flex-col text-white space-y-2 pt-4 border-t border-gray-500">
+              <span
+                className="cursor-pointer hover:text-primary"
+                onClick={() => {
+                  navigate(ROUTES.EDIT_PROFILE);
+                  toggleMenu();
+                }}
+              >
+                Edit Profile
+              </span>
+              <span
+                className="cursor-pointer hover:text-primary"
+                onClick={() => {
+                  navigate(ROUTES.CHANGE_PASSWORD);
+                  toggleMenu();
+                }}
+              >
+                Change Password
+              </span>
+              <span
+                className="cursor-pointer hover:text-primary"
+                onClick={() => {
+                  navigate(ROUTES.SUBSCRIPTION);
+                  toggleMenu();
+                }}
+              >
+                Subscription
+              </span>
+              <span
+                className="cursor-pointer hover:text-primary"
+                onClick={() => {
+                  navigate(ROUTES.CONTACT_US);
+                  toggleMenu();
+                }}
+              >
+                Contact Us
+              </span>
+              <span
+                className="cursor-pointer text-red-500 hover:text-red-400"
+                onClick={() => {
+                  toggleMenu();
+                  handleButtonClick();
+                }}
+              >
+                Logout
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Logout Modal */}
+      <LogoutModal
+        openLogoutModal={openLogoutModal}
+        toggleModal={toggleModal}
+        handleLogout={handleLogout}
+      />
+    </div>
+  );
+};
+
+export default PrivateHeader;

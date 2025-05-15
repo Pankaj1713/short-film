@@ -1,0 +1,62 @@
+{
+  "name": "short-film",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "prepare": "husky",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.804.0",
+    "@aws-sdk/credential-provider-cognito-identity": "^3.804.0",
+    "@material-tailwind/react": "^2.1.10",
+    "@reduxjs/toolkit": "^2.6.1",
+    "@tailwindcss/vite": "^4.0.17",
+    "axios": "^1.8.4",
+    "date-fns": "^4.1.0",
+    "formik": "^2.4.6",
+    "framer-motion": "^12.6.3",
+    "i18n-iso-countries": "^7.14.0",
+    "lucide-react": "^0.487.0",
+    "react": "^19.0.0",
+    "react-datepicker": "^8.3.0",
+    "react-day-picker": "^9.6.7",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.5.0",
+    "react-otp-input": "^3.1.1",
+    "react-phone-input-2": "^2.15.1",
+    "react-player": "^2.16.0",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^6.30.0",
+    "react-select": "^5.10.1",
+    "react-toastify": "^11.0.5",
+    "redux-persist": "^6.0.0",
+    "redux-thunk": "^3.1.0",
+    "shaka-player": "^4.14.6",
+    "yup": "^1.6.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@types/react": "^18.3.20",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.21.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^15.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.1",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.3.5",
+    "vite": "^6.2.0"
+  },
+  "lint-staged": {
+    "src/**/*.{js,jsx}": "eslint --fix"
+  }
+}

@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Roboto", sans-serif;
+}
+.react-tel-input .flag-dropdown {
+  background-color: #1a1a1a !important;
+  border: none;
+}
+
+.react-tel-input .flag-dropdown.open .selected-flag {
+  background-color: #1a1a1a !important;
+}
+
+.react-tel-input .country-list {
+  background-color: #1a1a1a !important;
+}
+
+/* .react-tel-input .form-control {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+} */
+
+.react-tel-input .selected-flag:hover,
+.react-tel-input .selected-flag:focus {
+  background-color: #1a1a1a !important;
+}
+
+.react-tel-input .country-list .country.highlight {
+  background: #333333 !important;
+}
+
+.react-tel-input .country-list .country:hover {
+  background-color: #333333 !important;
+}
+
+/* Base */
+.video-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Track (WebKit) */
+.video-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  background: transparent;
+  border-radius: 9999px;
+}
+
+/* Thumb (WebKit) */
+.video-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  background: #ef4444;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: -4px;
+  border: none;
+  position: relative;
+  z-index: 10;
+}
+
+.video-slider::-moz-range-track {
+  height: 8px;
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.video-slider::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  background: #ef4444;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+}
+
+.flag-dropdown {
+  border: none !important;
+}
