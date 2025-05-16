@@ -12,8 +12,9 @@
     "test": "echo \"No tests yet\" && exit 0"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.804.0",
-    "@aws-sdk/credential-provider-cognito-identity": "^3.804.0",
+    "@aws-sdk/client-s3": "^3.810.0",
+    "@aws-sdk/credential-provider-cognito-identity": "^3.810.0",
+    "@aws-sdk/lib-storage": "^3.810.0",
     "@material-tailwind/react": "^2.1.10",
     "@reduxjs/toolkit": "^2.6.1",
     "@tailwindcss/vite": "^4.0.17",

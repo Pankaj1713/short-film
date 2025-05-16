@@ -11,5 +11,6 @@ export const APIS = {
   GET_PLANS: "/user/plans",
   CONTACT_US: "/user/contactUs",
   UPLOAD_MOVIE: "/user/upload",
-  GET_GENRES:"/home/categories"
+  GET_GENRES: "/home/categories",
+  DASHBOARD: "/user/dashboard",
 };

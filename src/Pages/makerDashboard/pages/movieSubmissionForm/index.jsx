@@ -46,62 +46,29 @@ const validationSchema = Yup.object().shape({
 });
 
 const MovieSubmissionForm = () => {
+  const navigate = useNavigate();
   const [uploadingIndex, setUploadingIndex] = useState(null);
   const [uploadProgress, setUploadProgress] = useState({});
 
-  const navigate = useNavigate();
-  const BUCKET_NAME = import.meta.env.VITE_S3_BUCKET_NAME;
-  const REGION = import.meta.env.VITE_AWS_REGION;
-
-  const handleFileUpload = async (e, name, index, setFieldValue) => {
-    const file = e.currentTarget.files[0];
-    if (!file) return;
-
-    setUploadingIndex(index);
-    setUploadProgress((prev) => ({ ...prev, [index]: 0 }));
-
-    let progress = 0;
-    const interval = setInterval(() => {
-      progress += 10;
-      setUploadProgress((prev) => ({ ...prev, [index]: progress }));
-
-      if (progress >= 100) {
-        clearInterval(interval);
-        setFieldValue(name, file);
-        setUploadingIndex(null);
-      }
-    }, 200);
-  };
-  // const handleFileUpload = async (e, fileKey, index, setFieldValue) => {
-  //   const file = e.target.files[0];
-  //   if (file) {
-  //     try {
-  //       const response = await uploadFileToS3(file); // Upload file to S3
-  //       const fileUrl = `https://${BUCKET_NAME}.s3.${REGION}.amazonaws.com/uploads/${file.name}`;
-
-  //       // Update the form field with the file URL
-  //       setFieldValue(fileKey, fileUrl); // For a single file (movieFile, thumbnail, trailer)
-  //     } catch (error) {
-  //       console.error("File upload failed:", error);
-  //     }
-  //   }
-  // };
-
-  const handleGalleryUpload = async (e, fileKey, setFieldValue) => {
+  const handleGalleryUpload = async (e, fileKey, setFieldValue, values) => {
     const files = Array.from(e.target.files || []);
     const uploadedUrls = [];
 
     for (const file of files) {
       try {
-        const response = await uploadFileToS3(file); // Upload each file to S3
-        const fileUrl = `https://${BUCKET_NAME}.s3.${REGION}.amazonaws.com/uploads/${file.name}`;
-        uploadedUrls.push(fileUrl);
+        const result = await uploadFileToS3(file, (progress) => {});
+
+        if (result.success) {
+          uploadedUrls.push(result.url);
+        } else {
+          console.error("Upload failed:", result.error);
+        }
       } catch (error) {
         console.error("File upload failed:", error);
       }
     }
 
-    setFieldValue(fileKey, uploadedUrls); // Update gallery with URLs
+    setFieldValue(fileKey, [...(values[fileKey] || []), ...uploadedUrls]);
   };
 
   const INITIAL_VALUES = {
@@ -122,6 +89,50 @@ const MovieSubmissionForm = () => {
     behindScene: null,
     galleryImages: null,
     agreeTerms: false,
+  };
+
+  const handleFileUpload = async (
+    e,
+    item,
+    index,
+    values,
+    setFieldValue,
+    setUploadingIndex,
+    setUploadProgress,
+    uploadFileToS3
+  ) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    const file = files[0];
+
+    setUploadingIndex(index);
+    setUploadProgress((prev) => ({
+      ...prev,
+      [index]: 0,
+    }));
+
+    try {
+      const fileUrl = await uploadFileToS3(file, (progress) => {
+        setUploadProgress((prev) => ({
+          ...prev,
+          [index]: progress,
+        }));
+      });
+
+      if (item.multiple) {
+        const current = values[item.name] || "";
+        // Store as comma-separated string to keep `.split()` working
+        const newValue = current ? current + "," + fileUrl : fileUrl;
+        setFieldValue(item.name, newValue);
+      } else {
+        setFieldValue(item.name, fileUrl);
+      }
+    } catch (error) {
+      console.error("Upload failed", error);
+    } finally {
+      setUploadingIndex(null);
+    }
   };
 
   const handleSubmit = async (values) => {
@@ -149,6 +160,20 @@ const MovieSubmissionForm = () => {
     } catch (error) {
       console.error(error);
     }
+  };
+
+  const getAcceptType = (format) => {
+    if (!format) return "*";
+
+    const match = format.match(/:\s*(.*)/);
+    if (!match) return "*";
+
+    const extensions = match[1]
+      .split(",")
+      .map((ext) => ext.trim().toLowerCase())
+      .filter(Boolean);
+
+    return extensions.join(",");
   };
 
   return (
@@ -417,90 +442,148 @@ const MovieSubmissionForm = () => {
                           </span>
                         )}
                       </p>
+
                       <label className="mt-4">
                         <input
                           type="file"
                           className="hidden"
-                          accept={
-                            item.isGallery
-                              ? "image/*"
-                              : item.accept || undefined
+                          accept={item.accept || getAcceptType(item.format)}
+                          multiple={item.multiple || false}
+                          onChange={(e) =>
+                            handleFileUpload(
+                              e,
+                              item,
+                              index,
+                              values,
+                              setFieldValue,
+                              setUploadingIndex,
+                              setUploadProgress,
+                              uploadFileToS3
+                            )
                           }
-                          multiple={item.multiple}
-                          onChange={(e) => {
-                            const files = Array.from(e.target.files || []);
-                            if (item.isGallery) {
-                              // Handle gallery file upload
-                              const existing = values[item.name] || [];
-                              const updated = [...existing, ...files];
-                              setFieldValue(item.name, updated);
-                            } else {
-                              // Handle non-gallery file upload
-                              setFieldValue(item.name, files);
-                            }
-                          }}
                         />
                         <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                           {item.button}
                         </div>
                       </label>
-                      {/* Display selected files for non-gallery uploads */}
-                      {!item.isGallery && values[item.name]?.length > 0 && (
+
+                      {values[item.name] && (
                         <div className="mt-4 w-full">
-                          {values[item.name].map((file, i) => (
-                            <div key={i} className="text-sm text-gray-300">
-                              <p>{file.name}</p> {/* Display the file name */}
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                      {/* Gallery Image Preview with Remove */}
-                      {item.isGallery && values[item.name]?.length > 0 && (
-                        <div className="grid grid-cols-3 gap-2 mt-4 w-full">
-                          {values[item.name].map((file, i) => (
-                            <div key={i} className="relative">
-                              <img
-                                src={URL.createObjectURL(file)}
-                                alt={`preview-${i}`}
-                                className="w-full h-24 object-cover rounded-md"
-                              />
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const newFiles = values[item.name].filter(
-                                    (_, j) => j !== i
-                                  );
-                                  setFieldValue(item.name, newFiles);
-                                }}
-                                className="absolute top-1 right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
+                          {Array.isArray(values[item.name]) ? (
+                            values[item.name].map((file, i) => (
+                              <div
+                                key={i}
+                                className="text-sm text-gray-300 truncate"
                               >
-                                ✕
-                              </button>
-                            </div>
-                          ))}
+                                <p>
+                                  {typeof file === "string"
+                                    ? file.split("/").pop()
+                                    : file.name}
+                                </p>
+                              </div>
+                            ))
+                          ) : typeof values[item.name] === "string" ? (
+                            <p className="text-sm text-gray-300 truncate">
+                              {values[item.name].split("/").pop()}
+                            </p>
+                          ) : (
+                            // fallback if it's neither array nor string
+                            <p className="text-sm text-gray-300 truncate">
+                              {JSON.stringify(values[item.name])}
+                            </p>
+                          )}
                         </div>
                       )}
-                      Upload Progress
-                      {!item.isGallery && uploadingIndex === index && (
-                        <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
-                          <div
-                            className="bg-primary h-2 rounded-full transition-all duration-300"
-                            style={{ width: `${uploadProgress[index] || 0}%` }}
-                          />
-                        </div>
+
+                      {/* Progress bar */}
+                      {uploadingIndex === index && (
+                        <>
+                          <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
+                            <div
+                              className="bg-primary h-2 rounded-full transition-all duration-300"
+                              style={{
+                                width: `${uploadProgress[index] || 0}%`,
+                              }}
+                            />
+                          </div>
+                          <p className="text-sm mt-1 text-gray-300 text-center">
+                            Uploading: {uploadProgress[index] || 0}%
+                          </p>
+                        </>
                       )}
+
                       <p className="text-sm text-gray-300 mt-2">
                         {item.format}
                       </p>
+
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
-                          name={[item.name]}
+                          name={item.name}
                           component="div"
                           className="text-red-500 pt-2 text-sm"
                         />
                       </div>
                     </div>
                   ))}
+
+                  {/* Gallery Upload Card - FULL WIDTH */}
+                  <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full md:col-span-2">
+                    <p className="text-lg font-medium text-center">
+                      Upload Movie Gallery Images{" "}
+                      <span className="text-sm text-gray-400">(optional)</span>
+                    </p>
+                    <label className="mt-4">
+                      <input
+                        type="file"
+                        className="hidden"
+                        accept="image/*"
+                        multiple
+                        onChange={(e) =>
+                          handleGalleryUpload(e, "galleryImages", setFieldValue)
+                        }
+                      />
+                      <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+                        Upload Images
+                      </div>
+                    </label>
+
+                    {values.galleryImages?.length > 0 && (
+                      <div className="grid grid-cols-3 gap-2 mt-4 w-full">
+                        {values.galleryImages.map((file, i) => (
+                          <div key={i} className="relative">
+                            <img
+                              src={URL.createObjectURL(file)}
+                              alt={`preview-${i}`}
+                              className="w-full h-24 object-cover rounded-md"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const newFiles = values.galleryImages.filter(
+                                  (_, j) => j !== i
+                                );
+                                setFieldValue("galleryImages", newFiles);
+                              }}
+                              className="absolute top-1 right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <p className="text-sm text-gray-300 mt-2">
+                      Supported format: .jpg, .png
+                    </p>
+                    <div className="h-1 mt-1 flex items-center">
+                      <ErrorMessage
+                        name="galleryImages"
+                        component="div"
+                        className="text-red-500 pt-2 text-sm"
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <div className="">

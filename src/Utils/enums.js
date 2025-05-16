@@ -74,12 +74,4 @@ export const uploadMovie = [
     name: "behindScene",
     optional: true,
   },
-  {
-    title: "Upload Movie Gallery Images",
-    button: "Upload Images",
-    format: "Supported format: .jpg, .png",
-    name: "galleryImages",
-    multiple: true,
-    isGallery: true,
-  },
 ];
