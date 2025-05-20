@@ -77,7 +77,6 @@ const Plans = ({ title, state }) => {
   const [activeTab, setActiveTab] = useState("monthly");
 
   const handlePlanSelect = (planName) => {
-    console.log({ planName });
     if (state) {
       dispatch(login(state));
       navigate(ROUTES.PRIVATE_HOME);

@@ -50,25 +50,57 @@ const MovieSubmissionForm = () => {
   const [uploadingIndex, setUploadingIndex] = useState(null);
   const [uploadProgress, setUploadProgress] = useState({});
 
-  const handleGalleryUpload = async (e, fileKey, setFieldValue, values) => {
-    const files = Array.from(e.target.files || []);
-    const uploadedUrls = [];
+  // const handleGalleryUpload = async (e, fileKey, setFieldValue, values) => {
+  //   const files = Array.from(e.target.files || []);
+  //   const uploadedUrls = [];
 
-    for (const file of files) {
-      try {
-        const result = await uploadFileToS3(file, (progress) => {});
+  //   for (const file of files) {
+  //     try {
+  //       const result = await uploadFileToS3(file, (progress) => {});
 
-        if (result.success) {
-          uploadedUrls.push(result.url);
-        } else {
-          console.error("Upload failed:", result.error);
+  //       if (result.success) {
+  //         uploadedUrls.push(result.url);
+  //       } else {
+  //         console.error("Upload failed:", result.error);
+  //       }
+  //     } catch (error) {
+  //       console.error("File upload failed:", error);
+  //     }
+  //   }
+
+  //   setFieldValue(fileKey, [...(values[fileKey] || []), ...uploadedUrls]);
+  // };
+
+  const handleGalleryUpload = async (e, field, setFieldValue, values) => {
+    const files = Array.from(e.target.files);
+    const newUploaded = [...(values[field] || [])];
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const currentIndex = newUploaded.length + i;
+
+      setUploadingIndex(currentIndex);
+
+      const res = await uploadFileToS3(
+        file,
+        (percent) => {
+          setUploadProgress((prev) => ({
+            ...prev,
+            [currentIndex]: percent,
+          }));
+        },
+        (err) => {
+          console.error("Upload error:", err);
         }
-      } catch (error) {
-        console.error("File upload failed:", error);
+      );
+
+      if (res.success) {
+        newUploaded.push(res.url);
       }
     }
 
-    setFieldValue(fileKey, [...(values[fileKey] || []), ...uploadedUrls]);
+    setUploadingIndex(null);
+    setFieldValue(field, newUploaded);
   };
 
   const INITIAL_VALUES = {
@@ -87,7 +119,7 @@ const MovieSubmissionForm = () => {
     thumbnail: null,
     trailer: null,
     behindScene: null,
-    galleryImages: null,
+    galleryImages: [],
     agreeTerms: false,
   };
 
@@ -101,37 +133,29 @@ const MovieSubmissionForm = () => {
     setUploadProgress,
     uploadFileToS3
   ) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-
-    const file = files[0];
+    const file = e.target.files[0];
+    if (!file) return;
 
     setUploadingIndex(index);
-    setUploadProgress((prev) => ({
-      ...prev,
-      [index]: 0,
-    }));
+    setUploadProgress((prev) => ({ ...prev, [index]: 0 }));
 
     try {
-      const fileUrl = await uploadFileToS3(file, (progress) => {
-        setUploadProgress((prev) => ({
-          ...prev,
-          [index]: progress,
-        }));
+      // Upload file to S3
+      const result = await uploadFileToS3(file, (progress) => {
+        setUploadProgress((prev) => ({ ...prev, [index]: progress }));
       });
 
-      if (item.multiple) {
-        const current = values[item.name] || "";
-        // Store as comma-separated string to keep `.split()` working
-        const newValue = current ? current + "," + fileUrl : fileUrl;
-        setFieldValue(item.name, newValue);
+      if (result.success) {
+        // **Store only the URL string, NOT the whole result object**
+        setFieldValue(item.name, result.url);
       } else {
-        setFieldValue(item.name, fileUrl);
+        console.error("Upload failed:", result.error);
       }
     } catch (error) {
-      console.error("Upload failed", error);
+      console.error("Upload error:", error);
     } finally {
       setUploadingIndex(null);
+      setUploadProgress((prev) => ({ ...prev, [index]: 0 }));
     }
   };
 
@@ -429,102 +453,103 @@ const MovieSubmissionForm = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {uploadMovie.map((item, index) => (
-                    <div
-                      key={index}
-                      className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full"
-                    >
-                      <p className="text-lg font-medium text-center">
-                        {item.title}{" "}
-                        {item.optional && (
-                          <span className="text-sm text-gray-400">
-                            (optional)
-                          </span>
-                        )}
-                      </p>
-
-                      <label className="mt-4">
-                        <input
-                          type="file"
-                          className="hidden"
-                          accept={item.accept || getAcceptType(item.format)}
-                          multiple={item.multiple || false}
-                          onChange={(e) =>
-                            handleFileUpload(
-                              e,
-                              item,
-                              index,
-                              values,
-                              setFieldValue,
-                              setUploadingIndex,
-                              setUploadProgress,
-                              uploadFileToS3
-                            )
-                          }
-                        />
-                        <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                          {item.button}
-                        </div>
-                      </label>
-
-                      {values[item.name] && (
-                        <div className="mt-4 w-full">
-                          {Array.isArray(values[item.name]) ? (
-                            values[item.name].map((file, i) => (
-                              <div
-                                key={i}
-                                className="text-sm text-gray-300 truncate"
-                              >
-                                <p>
-                                  {typeof file === "string"
-                                    ? file.split("/").pop()
-                                    : file.name}
-                                </p>
-                              </div>
-                            ))
-                          ) : typeof values[item.name] === "string" ? (
-                            <p className="text-sm text-gray-300 truncate">
-                              {values[item.name].split("/").pop()}
-                            </p>
-                          ) : (
-                            // fallback if it's neither array nor string
-                            <p className="text-sm text-gray-300 truncate">
-                              {JSON.stringify(values[item.name])}
-                            </p>
+                  {uploadMovie.map((item, index) => {
+                    return (
+                      <div
+                        key={index}
+                        className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full"
+                      >
+                        <p className="text-lg font-medium text-center">
+                          {item.title}{" "}
+                          {item.optional && (
+                            <span className="text-sm text-gray-400">
+                              (optional)
+                            </span>
                           )}
-                        </div>
-                      )}
+                        </p>
 
-                      {/* Progress bar */}
-                      {uploadingIndex === index && (
-                        <>
-                          <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
-                            <div
-                              className="bg-primary h-2 rounded-full transition-all duration-300"
-                              style={{
-                                width: `${uploadProgress[index] || 0}%`,
-                              }}
-                            />
+                        <label className="mt-4">
+                          <input
+                            type="file"
+                            className="hidden"
+                            accept={item.accept || getAcceptType(item.format)}
+                            multiple={item.multiple || false}
+                            onChange={(e) =>
+                              handleFileUpload(
+                                e,
+                                item,
+                                index,
+                                values,
+                                setFieldValue,
+                                setUploadingIndex,
+                                setUploadProgress,
+                                uploadFileToS3
+                              )
+                            }
+                          />
+                          <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+                            {item.button}
                           </div>
-                          <p className="text-sm mt-1 text-gray-300 text-center">
-                            Uploading: {uploadProgress[index] || 0}%
-                          </p>
-                        </>
-                      )}
+                        </label>
 
-                      <p className="text-sm text-gray-300 mt-2">
-                        {item.format}
-                      </p>
+                        {values[item.name] && (
+                          <div className="mt-4 w-full">
+                            {Array.isArray(values[item.name]) ? (
+                              values[item.name].map((file, i) => (
+                                <div
+                                  key={i}
+                                  className="text-sm text-gray-300 truncate text-center text-green-500"
+                                >
+                                  <p>
+                                    {typeof file === "string"
+                                      ? file.split("/").pop()
+                                      : file.name}
+                                  </p>
+                                </div>
+                              ))
+                            ) : typeof values[item.name] === "string" ? (
+                              <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                                {values[item.name].split("/").pop()}
+                              </p>
+                            ) : (
+                              <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                                {JSON.stringify(values[item.name])}
+                              </p>
+                            )}
+                          </div>
+                        )}
 
-                      <div className="h-1 mt-1 flex items-center">
-                        <ErrorMessage
-                          name={item.name}
-                          component="div"
-                          className="text-red-500 pt-2 text-sm"
-                        />
+                        {/* Progress bar */}
+                        {uploadingIndex === index && (
+                          <>
+                            <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
+                              <div
+                                className="bg-primary h-2 rounded-full transition-all duration-300"
+                                style={{
+                                  width: `${uploadProgress[index] || 0}%`,
+                                }}
+                              />
+                            </div>
+                            <p className="text-sm mt-1 text-gray-300 text-center">
+                              Uploading: {uploadProgress[index] || 0}%
+                            </p>
+                          </>
+                        )}
+
+                        <p className="text-sm text-gray-300 mt-2">
+                          {item.format}
+                        </p>
+
+                        <div className="h-1 mt-1 flex items-center">
+                          <ErrorMessage
+                            name={item.name}
+                            component="div"
+                            className="text-red-500 pt-2 text-sm"
+                          />
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
 
                   {/* Gallery Upload Card - FULL WIDTH */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full md:col-span-2">
@@ -539,7 +564,12 @@ const MovieSubmissionForm = () => {
                         accept="image/*"
                         multiple
                         onChange={(e) =>
-                          handleGalleryUpload(e, "galleryImages", setFieldValue)
+                          handleGalleryUpload(
+                            e,
+                            "galleryImages",
+                            setFieldValue,
+                            values
+                          )
                         }
                       />
                       <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
@@ -549,18 +579,40 @@ const MovieSubmissionForm = () => {
 
                     {values.galleryImages?.length > 0 && (
                       <div className="grid grid-cols-3 gap-2 mt-4 w-full">
-                        {values.galleryImages.map((file, i) => (
-                          <div key={i} className="relative">
+                        {values.galleryImages.map((file, index) => (
+                          <div key={index} className="relative">
                             <img
-                              src={URL.createObjectURL(file)}
-                              alt={`preview-${i}`}
+                              src={
+                                typeof file === "string"
+                                  ? file
+                                  : URL.createObjectURL(file)
+                              }
+                              alt={`preview-${index}`}
                               className="w-full h-24 object-cover rounded-md"
                             />
+
+                            {/* Show progress if uploading */}
+                            {uploadingIndex === index && (
+                              <>
+                                <div className="w-full bg-gray-800 rounded-full h-2 mt-2">
+                                  <div
+                                    className="bg-primary h-2 rounded-full transition-all duration-300"
+                                    style={{
+                                      width: `${uploadProgress[index] || 0}%`,
+                                    }}
+                                  />
+                                </div>
+                                <p className="text-sm mt-1 text-gray-300 text-center">
+                                  Uploading: {uploadProgress[index] || 0}%
+                                </p>
+                              </>
+                            )}
+
                             <button
                               type="button"
                               onClick={() => {
                                 const newFiles = values.galleryImages.filter(
-                                  (_, j) => j !== i
+                                  (_, j) => j !== index
                                 );
                                 setFieldValue("galleryImages", newFiles);
                               }}

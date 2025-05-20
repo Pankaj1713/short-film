@@ -23,11 +23,11 @@ const validationSchema = Yup.object().shape({
   countryOfOrigin: Yup.string().required("Required"),
   duration: Yup.string().required("Required"),
   language: Yup.string().required("Required"),
+  projectType: Yup.string().required("Required"),
   genres: Yup.string().required("Required"),
-  completionDate: Yup.string().required("Required"),
-  projectType: Yup.string()
-    .required("Required")
-    .oneOf(["male", "female", "other"], "Invalid gender"),
+  completionDate: Yup.date()
+    .required("Completion Date is required")
+    .typeError("Invalid date"),
 });
 
 const AdditionalInformation = () => {
@@ -51,52 +51,112 @@ const AdditionalInformation = () => {
     value: genre._id,
   }));
 
-  const handleSubmit = async (values) => {
-    console.log({ values });
+  // const handleSubmit = async (values) => {
+  //   console.log({ values });
 
+  //   const params = {
+  //     website: values.projectWebsite,
+  //     twitter: values.twitter,
+  //     facebook: values.facebook,
+  //     instagram: values.instagram,
+  //     duration: values.duration,
+  //     countryOfOrigin: values.countryOfOrigin,
+  //     lyrics: values.lyrics,
+  //     language: values.language,
+  //     trailerUrl: values.trailerUrl,
+  //     countryOfFilming: values.countryOfFilming,
+  //     projectType: values.projectType,
+  //     genres: values.genres,
+  //     completionDate: values.completionDate,
+  //     studentProject: values.studentProject,
+  //     nameOfSchool: values.nameOfSchool,
+  //     coverLetter: values.coverLetter,
+  //     productionBudget: values.productionBudget,
+  //     shootingFormat: values.shootingFormat,
+  //     aspectRatio: values.aspectRatio,
+  //     filmColor: values.filmColor,
+  //     camera: values.camera,
+  //     lens: values.lens,
+  //     focalLength: values.focalLength,
+  //     shutterSpeed: values.shutterSpeed,
+  //     aperture: values.aperture,
+  //     isoFilm: values.isoFilm,
+  //     firstTimeFilmMaker: values.firstTimeFilmMaker,
+  //     directors: values.directors,
+  //     writers: values.writers,
+  //     producers: values.producers,
+  //     keyCast: values.keyCast,
+  //     otherCredits: values.otherCredits,
+  //     rawCredits: values.rawCredits,
+  //     screeningsAwards: values.screeningsAwards,
+  //     distributorInformation: values.distributorInformation,
+  //     submitterStatement: values.submitterStatement,
+  //     submitterBiography: values.submitterBiography,
+  //   };
+
+  //   const res = await postAPI(APIS.UPLOAD_MOVIE, params);
+  //   try {
+  //     navigate(ROUTES.CREDITS_FORM);
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
+  const handleSubmit = async (values) => {
     const params = {
-      website: values.projectWebsite,
-      twitter: values.twitter,
-      facebook: values.facebook,
-      instagram: values.instagram,
-      duration: values.duration,
-      countryOfOrigin: values.countryOfOrigin,
-      lyrics: values.lyrics,
-      language: values.language,
-      trailerUrl: values.trailerUrl,
-      countryOfFilming: values.countryOfFilming,
-      projectType: values.projectType,
-      genres: values.genres,
-      completionDate: values.completionDate,
-      studentProject: values.studentProject,
-      nameOfSchool: values.nameOfSchool,
-      coverLetter: values.coverLetter,
-      productionBudget: values.productionBudget,
-      shootingFormat: values.shootingFormat,
-      aspectRatio: values.aspectRatio,
-      filmColor: values.filmColor,
-      camera: values.camera,
-      lens: values.lens,
-      focalLength: values.focalLength,
-      shutterSpeed: values.shutterSpeed,
-      aperture: values.aperture,
-      isoFilm: values.isoFilm,
-      firstTimeFilmMaker: values.firstTimeFilmMaker,
-      directors: values.directors,
-      writers: values.writers,
-      producers: values.producers,
-      keyCast: values.keyCast,
-      otherCredits: values.otherCredits,
-      rawCredits: values.rawCredits,
-      screeningsAwards: values.screeningsAwards,
-      distributorInformation: values.distributorInformation,
-      submitterStatement: values.submitterStatement,
-      submitterBiography: values.submitterBiography,
+      project: {
+        title: values.projectTitle,
+        orgTitle: values.projectOrgTitle,
+        synopsis: values.projectSynopsis,
+        synopsisOrg: values.projectSynopsisOrg,
+        website: values.projectWebsite,
+        twitter: values.twitter,
+        facebook: values.facebook,
+        instagram: values.instagram,
+        duration: values.duration,
+        counrtyOrigin: values.countryOfOrigin,
+        lyrics: values.lyrics,
+        language: values.language,
+        countryOfFilming: values.countryOfFilming,
+        projectType: values.projectType,
+        genres: values.genres,
+        completionDate: values.completionDate,
+        studentProject: values.studentProject,
+        schoolName: values.nameOfSchool,
+        coverLetter: values.coverLetter,
+        budget: values.productionBudget,
+        format: values.shootingFormat,
+        aspectRation: values.aspectRatio,
+        filmColor: values.filmColor,
+        camera: values.camera,
+        lens: values.lens,
+        focalLength: values.focalLength,
+        shutterSpeed: values.shutterSpeed,
+        aperture: values.aperture,
+        iso: values.isoFilm,
+        firstTimeFilmMaker: values.firstTimeFilmMaker,
+        directors: values.directors,
+        writers: values.writers,
+        producers: values.producers,
+        cast: values.keyCast,
+        otherCredits: values.otherCredits,
+        rawCredits: values.rawCredits,
+        awards: values.screeningsAwards.map((award) => ({
+          name: award.name,
+        })),
+
+        distributors: values.distributorInformation.map((distributor) => ({
+          type: distributor.type,
+          country: distributor.country,
+          mediaRights: distributor.mediaRights,
+        })),
+        statement: values.submitterStatement,
+        biography: values.submitterBiography,
+      },
     };
 
-    // const res = await postAPI(APIS.UPLOAD_MOVIE, params);
+    const res = await postAPI(APIS.UPLOAD_MOVIE, params);
     try {
-      // navigate(ROUTES.CREDITS_FORM);
+      navigate(ROUTES.CREDITS_FORM);
     } catch (error) {
       console.error(error);
     }
@@ -149,10 +209,10 @@ const AdditionalInformation = () => {
       <div>
         <Formik
           initialValues={INITIAL_VALUES}
-          validationSchema={validationSchema}
+          // validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
-          {({ setFieldValue, touched, errors, values }) => {
+          {({ setFieldValue, touched, errors, values, isSubmitting }) => {
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -248,15 +308,6 @@ const AdditionalInformation = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     {" "}
                     <div className="w-full">
-                      {/* <Field
-                        name="language"
-                        placeholder="* Language"
-                        className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
-                          errors.language && touched.language
-                            ? "border-red-500"
-                            : "border border-borderColor"
-                        }`}
-                      /> */}
                       <Select
                         options={languageorOptions}
                         placeholder="* Language"
@@ -706,8 +757,13 @@ const AdditionalInformation = () => {
                   >
                     Cancel
                   </Button>
-                  <Button type="submit" variant="primary" className="w-full">
-                    Submit
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    className="w-full"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? "Submitting..." : "Submit"}
                   </Button>
                 </div>
               </Form>
