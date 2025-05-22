@@ -51,111 +51,59 @@ const AdditionalInformation = () => {
     value: genre._id,
   }));
 
-  // const handleSubmit = async (values) => {
-  //   console.log({ values });
-
-  //   const params = {
-  //     website: values.projectWebsite,
-  //     twitter: values.twitter,
-  //     facebook: values.facebook,
-  //     instagram: values.instagram,
-  //     duration: values.duration,
-  //     countryOfOrigin: values.countryOfOrigin,
-  //     lyrics: values.lyrics,
-  //     language: values.language,
-  //     trailerUrl: values.trailerUrl,
-  //     countryOfFilming: values.countryOfFilming,
-  //     projectType: values.projectType,
-  //     genres: values.genres,
-  //     completionDate: values.completionDate,
-  //     studentProject: values.studentProject,
-  //     nameOfSchool: values.nameOfSchool,
-  //     coverLetter: values.coverLetter,
-  //     productionBudget: values.productionBudget,
-  //     shootingFormat: values.shootingFormat,
-  //     aspectRatio: values.aspectRatio,
-  //     filmColor: values.filmColor,
-  //     camera: values.camera,
-  //     lens: values.lens,
-  //     focalLength: values.focalLength,
-  //     shutterSpeed: values.shutterSpeed,
-  //     aperture: values.aperture,
-  //     isoFilm: values.isoFilm,
-  //     firstTimeFilmMaker: values.firstTimeFilmMaker,
-  //     directors: values.directors,
-  //     writers: values.writers,
-  //     producers: values.producers,
-  //     keyCast: values.keyCast,
-  //     otherCredits: values.otherCredits,
-  //     rawCredits: values.rawCredits,
-  //     screeningsAwards: values.screeningsAwards,
-  //     distributorInformation: values.distributorInformation,
-  //     submitterStatement: values.submitterStatement,
-  //     submitterBiography: values.submitterBiography,
-  //   };
-
-  //   const res = await postAPI(APIS.UPLOAD_MOVIE, params);
-  //   try {
-  //     navigate(ROUTES.CREDITS_FORM);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
   const handleSubmit = async (values) => {
-    const params = {
-      project: {
-        title: values.projectTitle,
-        orgTitle: values.projectOrgTitle,
-        synopsis: values.projectSynopsis,
-        synopsisOrg: values.projectSynopsisOrg,
-        website: values.projectWebsite,
-        twitter: values.twitter,
-        facebook: values.facebook,
-        instagram: values.instagram,
-        duration: values.duration,
-        counrtyOrigin: values.countryOfOrigin,
-        lyrics: values.lyrics,
-        language: values.language,
-        countryOfFilming: values.countryOfFilming,
-        projectType: values.projectType,
-        genres: values.genres,
-        completionDate: values.completionDate,
-        studentProject: values.studentProject,
-        schoolName: values.nameOfSchool,
-        coverLetter: values.coverLetter,
-        budget: values.productionBudget,
-        format: values.shootingFormat,
-        aspectRation: values.aspectRatio,
-        filmColor: values.filmColor,
-        camera: values.camera,
-        lens: values.lens,
-        focalLength: values.focalLength,
-        shutterSpeed: values.shutterSpeed,
-        aperture: values.aperture,
-        iso: values.isoFilm,
-        firstTimeFilmMaker: values.firstTimeFilmMaker,
-        directors: values.directors,
-        writers: values.writers,
-        producers: values.producers,
-        cast: values.keyCast,
-        otherCredits: values.otherCredits,
-        rawCredits: values.rawCredits,
-        awards: values.screeningsAwards.map((award) => ({
-          name: award.name,
-        })),
-
-        distributors: values.distributorInformation.map((distributor) => ({
-          type: distributor.type,
-          country: distributor.country,
-          mediaRights: distributor.mediaRights,
-        })),
-        statement: values.submitterStatement,
-        biography: values.submitterBiography,
-      },
-    };
-
-    const res = await postAPI(APIS.UPLOAD_MOVIE, params);
+    console.log({ values });
     try {
+      const params = {
+        project: {
+          website: values.projectWebsite,
+          twitter: values.twitter,
+          facebook: values.facebook,
+          instagram: values.instagram,
+          duration: values.duration,
+          counrtyOrigin: values.countryOfOrigin,
+
+          language: values.language,
+          countryOfFilming: values.countryOfFilming,
+          projectType: values.projectType,
+          genres: [values.genres],
+
+          completionDate: values.completionDate,
+          studentProject: values.studentProject,
+          schoolName: values.nameOfSchool,
+          coverLetter: values.coverLetter,
+          budget: values.productionBudget,
+          format: values.shootingFormat,
+          aspectRation: values.aspectRatio,
+          filmColor: values.filmColor,
+          camera: values.camera,
+          lens: values.lens,
+          focalLength: values.focalLength,
+          shutterSpeed: values.shutterSpeed,
+          aperture: values.aperture,
+          iso: values.isoFilm,
+          firstTimeFilmMaker: values.firstTimeFilmMaker,
+          directors: values.directors,
+          writers: values.writers,
+          producers: values.producers,
+          cast: values.keyCast,
+          otherCredits: values.otherCredits,
+          rawCredits: values.rawCredits,
+
+          awards: values.screeningsAwards,
+          distributors: values.distributorInformation,
+
+          statement: values.submitterStatement,
+          biography: values.submitterBiography,
+        },
+      };
+
+      if (values?.lyrics) {
+        params.project.lyrics = values.lyrics;
+      }
+      console.log({ params });
+      // await postAPI(APIS.UPLOAD_MOVIE, params);
+
       navigate(ROUTES.CREDITS_FORM);
     } catch (error) {
       console.error(error);
@@ -213,6 +161,7 @@ const AdditionalInformation = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">

@@ -12,60 +12,6 @@ import { useDispatch } from "react-redux";
 import { APIS } from "../../../api/endPoints";
 import { getAPI } from "../../../api/services";
 
-// const plans = [
-//   {
-//     name: "FREE",
-//     monthlyPrice: 0,
-//     priceLabel: "Ad-Supported",
-//     buttonText: "Start Free Trial",
-//     features: [
-//       { label: "Ads", value: true },
-//       { label: "90 minutes per month viewing", value: true },
-//       { label: "HD available", value: false },
-//       { label: "Offline Download", value: false },
-//     ],
-//   },
-//   {
-//     name: "BASIC",
-//     monthlyPrice: 10,
-//     buttonText: "Proceed to Payment",
-//     features: [
-//       { label: "Ads", value: true },
-//       { label: "90 minutes per month viewing", value: true },
-//       { label: "HD available", value: true },
-//       { label: "Offline Download", value: true },
-//       { label: "No Ads", value: false },
-//       { label: "Watch on 2 devices", value: false },
-//     ],
-//   },
-//   {
-//     name: "PREMIUM",
-//     monthlyPrice: 15,
-//     buttonText: "Proceed to Payment",
-//     features: [
-//       { label: "Ads", value: true },
-//       { label: "90 minutes per month viewing", value: true },
-//       { label: "HD available", value: true },
-//       { label: "Offline Download", value: true },
-//       { label: "No Ads", value: true },
-//       { label: "Watch on 2 devices", value: true },
-//     ],
-//   },
-//   {
-//     name: "PRO",
-//     monthlyPrice: 20,
-//     buttonText: "Proceed to Payment",
-//     features: [
-//       { label: "Ads", value: true },
-//       { label: "90 minutes per month viewing", value: true },
-//       { label: "HD available", value: true },
-//       { label: "Offline Download", value: true },
-//       { label: "No Ads", value: true },
-//       { label: "Watch on 4 devices", value: true },
-//     ],
-//   },
-// ];
-
 const Plans = ({ title, state }) => {
   const [openLogoutModal, setOpenLogoutModal] = useState(false);
   const [plans, setPlans] = useState([]);

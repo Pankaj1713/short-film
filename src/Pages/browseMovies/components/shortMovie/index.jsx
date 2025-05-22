@@ -24,13 +24,18 @@ const categoryImages = {
   3: "/images/movie3.jpg",
 };
 
+const videoSources = [
+  { label: "1080p", src: "videos/shortFilm.mp4" },
+  { label: "720p", src: "/videos/shortFilm.mp4" },
+  { label: "480p", src: "/videos/videoplayback.mp4" },
+];
+
 const ShortMovie = () => {
   const [activeTab, setActiveTab] = useState("0");
   const [isPlaying, setIsPlaying] = useState(false);
   const [isVideoVisible, setIsVideoVisible] = useState(false);
   const videoRef = useRef(null);
 
-  const videoSrc = "videos/shortFilm.mp4";
   const poster = "https://files.vidstack.io/sprite-fight/poster.webp";
 
   // const handleThumbnailClick = () => {
@@ -107,11 +112,7 @@ const ShortMovie = () => {
                   videoRef.current?.requestFullscreen()
                 }
               >
-                <VideoPlayer
-                  ref={videoRef}
-                  videoSrc={videoSrc}
-                  poster={poster}
-                />
+                <VideoPlayer videoSources={videoSources} ref={videoRef} />
               </motion.div>
             ) : (
               <div className="flex justify-center">

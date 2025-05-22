@@ -15,11 +15,11 @@
     "@aws-sdk/client-s3": "^3.810.0",
     "@aws-sdk/credential-provider-cognito-identity": "^3.810.0",
     "@aws-sdk/lib-storage": "^3.810.0",
-    "@aws-sdk/middleware-logger": "^3.804.0",
     "@material-tailwind/react": "^2.1.10",
     "@reduxjs/toolkit": "^2.6.1",
     "@tailwindcss/vite": "^4.0.17",
     "axios": "^1.8.4",
+    "crc-32": "^1.2.2",
     "date-fns": "^4.1.0",
     "formik": "^2.4.6",
     "framer-motion": "^12.6.3",
@@ -40,6 +40,7 @@
     "redux-persist": "^6.0.0",
     "redux-thunk": "^3.1.0",
     "shaka-player": "^4.14.6",
+    "youtube-player": "^5.6.0",
     "yup": "^1.6.1"
   },
   "devDependencies": {

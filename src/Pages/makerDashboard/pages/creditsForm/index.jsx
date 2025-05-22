@@ -1,17 +1,44 @@
 "use client";
 
-import { Formik, Form, Field } from "formik";
+import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { useState } from "react";
 import Button from "../../../../Components/common/button";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import { FaCirclePlus, FaTrash } from "react-icons/fa6";
-
-const validationSchema = Yup.object().shape({});
+import { toast } from "react-toastify";
+import { postAPI } from "../../../../api/services";
+import { APIS } from "../../../../api/endPoints";
 
 const CreditsForm = () => {
   const navigate = useNavigate();
+
+  const personSchema = Yup.object().shape({
+    firstName: Yup.string().required("First name is required"),
+    lastName: Yup.string().required("Last name is required"),
+  });
+
+  const validationSchema = Yup.object().shape({
+    directors: Yup.array()
+      .of(personSchema)
+      .min(1, "At least one director is required"),
+    writers: Yup.array()
+      .of(personSchema)
+      .min(1, "At least one writer is required"),
+    producers: Yup.array()
+      .of(personSchema)
+      .min(1, "At least one producer is required"),
+    keyCast: Yup.array()
+      .of(personSchema)
+      .min(1, "At least one cast member is required"),
+    otherCredits: Yup.array()
+      .of(personSchema)
+      .min(1, "At least one other credit is required"),
+    rawCredits: Yup.array()
+      .of(personSchema)
+      .min(1, "At least one raw credit is required"),
+  });
 
   const [formFields, setFormFields] = useState({
     directors: [{ firstName: "", lastName: "" }],
@@ -22,11 +49,48 @@ const CreditsForm = () => {
     rawCredits: [{ firstName: "", lastName: "" }],
   });
 
+  // const handleSubmit = async (values) => {
+  //   console.log({ values });
+  //   try {
+  //     const params = {
+  //       directors: values.directors,
+  //       writers: values.writers,
+  //       producers: values.producers,
+  //       cast: values.keyCast,
+  //       otherCredits: values.otherCredits,
+  //       rawCredits: values.rawCredits,
+  //     };
+  //     await postAPI(APIS.UPLOAD_MOVIE, params);
+  //     toast.success("Form submitted successfully");
+  //     navigate(ROUTES.ADMIN_DASHBOARD);
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
   const handleSubmit = async (values) => {
     try {
-      console.log({ values });
+      const convertToFullNameArray = (peopleArray) =>
+        peopleArray.map((person) =>
+          `${person.firstName.trim()} ${person.lastName.trim()}`.trim()
+        );
+
+      const params = {
+        directors: convertToFullNameArray(values.directors),
+        writers: convertToFullNameArray(values.writers),
+        producers: convertToFullNameArray(values.producers),
+        cast: convertToFullNameArray(values.keyCast),
+        otherCredits: convertToFullNameArray(values.otherCredits),
+        rawCredits: convertToFullNameArray(values.rawCredits),
+      };
+
+      console.log("Payload:", params);
+
+      await postAPI(APIS.UPLOAD_MOVIE, params);
+      toast.success("Form submitted successfully");
+      navigate(ROUTES.ADMIN_DASHBOARD);
     } catch (error) {
       console.error(error);
+      toast.error("Something went wrong. Please try again.");
     }
   };
 
@@ -75,12 +139,16 @@ const CreditsForm = () => {
                 placeholder="First Name"
                 className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
                 onChange={(e) => {
-                  const updated = [...formFields[type]];
+                  const updated = [...values[type]];
                   updated[index].firstName = e.target.value;
-                  setFormFields((prev) => ({ ...prev, [type]: updated }));
                   setFieldValue(type, updated);
                 }}
                 value={values[type][index]?.firstName || ""}
+              />
+              <ErrorMessage
+                name={`${type}[${index}].firstName`}
+                component="div"
+                className="text-red-500 text-sm mt-1"
               />
             </div>
             <div className="w-full mt-4 md:mt-0">
@@ -89,12 +157,16 @@ const CreditsForm = () => {
                 placeholder="Last Name"
                 className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
                 onChange={(e) => {
-                  const updated = [...formFields[type]];
+                  const updated = [...values[type]];
                   updated[index].lastName = e.target.value;
-                  setFormFields((prev) => ({ ...prev, [type]: updated }));
                   setFieldValue(type, updated);
                 }}
                 value={values[type][index]?.lastName || ""}
+              />
+              <ErrorMessage
+                name={`${type}[${index}].lastName`}
+                component="div"
+                className="text-red-500 text-sm mt-1"
               />
             </div>
           </div>
@@ -114,7 +186,8 @@ const CreditsForm = () => {
         validationSchema={validationSchema}
         onSubmit={handleSubmit}
       >
-        {({ values, setFieldValue }) => {
+        {({ values, setFieldValue, isSubmitting }) => {
+          console.log({ values });
           return (
             <Form className="space-y-6">
               {renderGroup("Director", "directors", values, setFieldValue)}
@@ -133,8 +206,13 @@ const CreditsForm = () => {
                 <Button type="button" variant="secondary" className="w-full">
                   Cancel
                 </Button>
-                <Button type="submit" variant="primary" className="w-full">
-                  Submit
+                <Button
+                  type="submit"
+                  variant="primary"
+                  className="w-full"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Submitting..." : "Submit"}
                 </Button>
               </div>
             </Form>

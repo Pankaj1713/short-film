@@ -15,6 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { postAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
+import { toast } from "react-toastify";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
 
@@ -47,39 +48,22 @@ const validationSchema = Yup.object().shape({
 
 const MovieSubmissionForm = () => {
   const navigate = useNavigate();
-  const [uploadingIndex, setUploadingIndex] = useState(null);
+  const [uploadingIndex, setUploadingIndex] = useState({});
+  const [uploadImageIndex, setUploadImageIndex] = useState(null);
   const [uploadProgress, setUploadProgress] = useState({});
-
-  // const handleGalleryUpload = async (e, fileKey, setFieldValue, values) => {
-  //   const files = Array.from(e.target.files || []);
-  //   const uploadedUrls = [];
-
-  //   for (const file of files) {
-  //     try {
-  //       const result = await uploadFileToS3(file, (progress) => {});
-
-  //       if (result.success) {
-  //         uploadedUrls.push(result.url);
-  //       } else {
-  //         console.error("Upload failed:", result.error);
-  //       }
-  //     } catch (error) {
-  //       console.error("File upload failed:", error);
-  //     }
-  //   }
-
-  //   setFieldValue(fileKey, [...(values[fileKey] || []), ...uploadedUrls]);
-  // };
 
   const handleGalleryUpload = async (e, field, setFieldValue, values) => {
     const files = Array.from(e.target.files);
-    const newUploaded = [...(values[field] || [])];
+    const currentGallery = [...(values[field] || [])];
 
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      const currentIndex = newUploaded.length + i;
+      const currentIndex = currentGallery.length;
 
-      setUploadingIndex(currentIndex);
+      currentGallery.push(file);
+      setFieldValue(field, [...currentGallery]);
+
+      setUploadImageIndex(currentIndex);
 
       const res = await uploadFileToS3(
         file,
@@ -95,12 +79,12 @@ const MovieSubmissionForm = () => {
       );
 
       if (res.success) {
-        newUploaded.push(res.url);
+        currentGallery[currentIndex] = res.url;
+        setFieldValue(field, [...currentGallery]);
       }
     }
 
-    setUploadingIndex(null);
-    setFieldValue(field, newUploaded);
+    setUploadImageIndex(null);
   };
 
   const INITIAL_VALUES = {
@@ -140,13 +124,11 @@ const MovieSubmissionForm = () => {
     setUploadProgress((prev) => ({ ...prev, [index]: 0 }));
 
     try {
-      // Upload file to S3
       const result = await uploadFileToS3(file, (progress) => {
         setUploadProgress((prev) => ({ ...prev, [index]: progress }));
       });
 
       if (result.success) {
-        // **Store only the URL string, NOT the whole result object**
         setFieldValue(item.name, result.url);
       } else {
         console.error("Upload failed:", result.error);
@@ -159,27 +141,64 @@ const MovieSubmissionForm = () => {
     }
   };
 
+  const getFileNameFromUrl = (url) => {
+    return url?.split("/").pop() || "";
+  };
+
   const handleSubmit = async (values) => {
     const payload = {
-      firstName: values.firstName,
-      lastName: values.lastName,
-      birthdate: values.birthdate,
-      gender: values.gender,
-      email: values.email,
-      phone: values.phone,
-      homeAddress: values.homeAddress,
-      projectTitle: values.projectTitle,
-      projectTitleOriginal: values.projectTitleOriginal,
-      synopsis: values.synopsis,
-      synopsisOriginal: values.synopsisOriginal,
-      movieFile: values.movieFile,
-      thumbnail: values.thumbnail,
-      trailer: values.trailer,
-      behindScene: values.behindScene,
-      galleryImages: values.galleryImages,
+      submitter: {
+        firstName: values.firstName,
+        lastName: values.lastName,
+        dob: values.birthdate,
+        gender: values.gender,
+        email: values.email,
+        phone: values.phone,
+        address: values.homeAddress,
+      },
+      project: {
+        title: values.projectTitle,
+        orgTitle: values.projectTitleOriginal,
+        synopsis: values.synopsis,
+        synopsisOrg: values.synopsisOriginal,
+      },
+      file: {
+        name: getFileNameFromUrl(values.movieFile),
+        url: values.movieFile,
+        type: "video",
+      },
+      trailer: {
+        name: getFileNameFromUrl(values.trailer),
+        url: values.trailer,
+        type: "video",
+      },
+
+      banner: {
+        name: getFileNameFromUrl(values.thumbnail),
+        url: values.thumbnail,
+        type: "image",
+      },
     };
+
+    if (values.behindTheScene) {
+      payload.behindTheScene = {
+        name: getFileNameFromUrl(values.behindTheScene),
+        url: values.behindTheScene,
+        type: "image",
+      };
+    }
+
+    if (values.images) {
+      payload.images = images.map((image) => ({
+        name: getFileNameFromUrl(image),
+        url: image,
+        type: "image",
+      }));
+    }
+
     try {
-      // const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
+      //  await postAPI(APIS.UPLOAD_MOVIE, payload);
+      toast.success("Movie uploaded successfully");
       navigate(ROUTES.ADDITIONAL_INFORMATION);
     } catch (error) {
       console.error(error);
@@ -208,7 +227,7 @@ const MovieSubmissionForm = () => {
           // validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
-          {({ setFieldValue, touched, errors, values }) => {
+          {({ setFieldValue, touched, errors, values, isSubmitting }) => {
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -568,7 +587,8 @@ const MovieSubmissionForm = () => {
                             e,
                             "galleryImages",
                             setFieldValue,
-                            values
+                            values,
+                            setUploadImageIndex
                           )
                         }
                       />
@@ -592,7 +612,7 @@ const MovieSubmissionForm = () => {
                             />
 
                             {/* Show progress if uploading */}
-                            {uploadingIndex === index && (
+                            {uploadImageIndex === index && (
                               <>
                                 <div className="w-full bg-gray-800 rounded-full h-2 mt-2">
                                   <div
@@ -663,8 +683,13 @@ const MovieSubmissionForm = () => {
                   <Button type="button" variant="secondary" className="w-full">
                     Cancel
                   </Button>
-                  <Button type="submit" variant="primary" className="w-full">
-                    Submit
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    className="w-full disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled={!values.agreeTerms || isSubmitting}
+                  >
+                    {isSubmitting ? "Submitting" : "Submit"}
                   </Button>
                 </div>
               </Form>
