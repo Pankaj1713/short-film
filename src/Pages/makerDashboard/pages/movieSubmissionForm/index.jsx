@@ -197,7 +197,7 @@ const MovieSubmissionForm = () => {
     }
 
     try {
-      //  await postAPI(APIS.UPLOAD_MOVIE, payload);
+      await postAPI(APIS.UPLOAD_MOVIE, payload);
       toast.success("Movie uploaded successfully");
       navigate(ROUTES.ADDITIONAL_INFORMATION);
     } catch (error) {
@@ -224,7 +224,7 @@ const MovieSubmissionForm = () => {
       <div className="pt-10">
         <Formik
           initialValues={INITIAL_VALUES}
-          // validationSchema={validationSchema}
+          validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {

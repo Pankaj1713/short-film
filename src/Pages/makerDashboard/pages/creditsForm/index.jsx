@@ -83,7 +83,6 @@ const CreditsForm = () => {
         rawCredits: convertToFullNameArray(values.rawCredits),
       };
 
-      console.log("Payload:", params);
 
       await postAPI(APIS.UPLOAD_MOVIE, params);
       toast.success("Form submitted successfully");
@@ -187,7 +186,6 @@ const CreditsForm = () => {
         onSubmit={handleSubmit}
       >
         {({ values, setFieldValue, isSubmitting }) => {
-          console.log({ values });
           return (
             <Form className="space-y-6">
               {renderGroup("Director", "directors", values, setFieldValue)}

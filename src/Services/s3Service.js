@@ -40,7 +40,6 @@ export const uploadFileToS3 = async (file, onProgress, onError) => {
     });
 
     const result = await upload.done();
-    console.log({ result });
     return {
       success: true,
       url: `https://${BUCKET_NAME}.s3.${REGION}.amazonaws.com/uploads/${file.name.replace(

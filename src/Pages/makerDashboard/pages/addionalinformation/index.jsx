@@ -52,7 +52,6 @@ const AdditionalInformation = () => {
   }));
 
   const handleSubmit = async (values) => {
-    console.log({ values });
     try {
       const params = {
         project: {
@@ -101,8 +100,7 @@ const AdditionalInformation = () => {
       if (values?.lyrics) {
         params.project.lyrics = values.lyrics;
       }
-      console.log({ params });
-      // await postAPI(APIS.UPLOAD_MOVIE, params);
+      await postAPI(APIS.UPLOAD_MOVIE, params);
 
       navigate(ROUTES.CREDITS_FORM);
     } catch (error) {
@@ -157,11 +155,10 @@ const AdditionalInformation = () => {
       <div>
         <Formik
           initialValues={INITIAL_VALUES}
-          // validationSchema={validationSchema}
+          validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
-            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
