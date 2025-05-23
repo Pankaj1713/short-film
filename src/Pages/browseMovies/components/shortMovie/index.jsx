@@ -36,16 +36,6 @@ const ShortMovie = () => {
   const [isVideoVisible, setIsVideoVisible] = useState(false);
   const videoRef = useRef(null);
 
-  const poster = "https://files.vidstack.io/sprite-fight/poster.webp";
-
-  // const handleThumbnailClick = () => {
-  //   setIsPlaying(true);
-  //   setIsVideoVisible(true);
-  //   setTimeout(() => {
-  //     videoRef.current?.playVideo();
-  //     videoRef.current?.requestFullscreen();
-  //   }, 100);
-  // };
   const handleThumbnailClick = () => {
     setIsPlaying(true);
     setIsVideoVisible(true);
@@ -67,7 +57,7 @@ const ShortMovie = () => {
     <div className="bg-black text-white px-4 py-6 md:px-10">
       <div className="mb-4">
         <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-bebas">
-          About Short Movie
+          About the Film
         </h2>
       </div>
 
@@ -86,7 +76,7 @@ const ShortMovie = () => {
               onClick={() => {
                 setActiveTab(value);
                 setIsPlaying(false);
-                setIsVideoVisible(false); // Reset visibility when tab changes
+                setIsVideoVisible(false);
               }}
               className={`pb-2 px-3 whitespace-nowrap text-base sm:text-lg font-semibold transition-colors duration-300 ${
                 activeTab === value ? "text-white" : "text-paragraphColor"

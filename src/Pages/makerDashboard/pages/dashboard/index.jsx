@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { useSelector } from "react-redux";
 import { APIS } from "../../../../api/endPoints";
 import { getAPI } from "../../../../api/services";
 import Spinner from "../../../../Components/common/spinner";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../../../../router/routes";
 
 const movies = [
   {
@@ -53,9 +54,14 @@ const movies = [
 const Dashboard = () => {
   const [data, setData] = useState();
   const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [uploadsData, setUploadsData] = useState();
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     dashboardData();
+    dashboardUploadsData();
   }, []);
 
   const dashboardData = async () => {
@@ -69,10 +75,23 @@ const Dashboard = () => {
       setLoading(false);
     }
   };
+  const dashboardUploadsData = async () => {
+    setIsLoading(true);
+    try {
+      const res = await getAPI(APIS.GET_UPLOADS);
+      setUploadsData(res?.data);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  console.log({ uploadsData });
 
   return (
     <div className="pt-10">
-      {loading ? (
+      {isLoading ? (
         <div className="min-h-screen flex justify-center items-center bg-black text-white">
           <Spinner />
         </div>
@@ -127,7 +146,8 @@ const Dashboard = () => {
                     </p>
                     <h3 className="text-lg font-semibold">{movie.title}</h3>
                     <p className="text-xs text-white">
-                      {movie.year} • {movie.duration}
+                      {/* {movie.year} • {movie.duration }  */}
+                      2008 • 2h 5min
                     </p>
                   </div>
                 </motion.div>
@@ -140,16 +160,19 @@ const Dashboard = () => {
               published movies
             </h2>
             <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-              {movies.map((movie, index) => (
+              {uploadsData?.map((movie, index) => (
                 <motion.div
                   key={index}
                   className="relative rounded-xl overflow-hidden cursor-pointer group"
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.3 }}
+                  onClick={() =>
+                    navigate(ROUTES.WATCH_MOVIES, { state: movie })
+                  }
                 >
                   <img
-                    src={movie.image}
-                    alt={movie.title}
+                    src={movie?.banner?.url}
+                    alt={movie?.banner?.name}
                     className="w-full h-64 object-cover"
                   />
                   {/* Top to bottom gradient overlay */}
@@ -157,11 +180,12 @@ const Dashboard = () => {
                   {/* Text content */}
                   <div className="absolute bottom-0 p-4 z-10">
                     <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
-                      {movie.genre}
+                      {movie.genre || "Drama"}
                     </p>
                     <h3 className="text-lg font-semibold">{movie.title}</h3>
                     <p className="text-xs text-white">
-                      {movie.year} • {movie.duration}
+                      {/* {movie.year} • {movie.duration}  */}
+                      2008 • 2h 5min
                     </p>
                   </div>
                 </motion.div>

@@ -34,13 +34,13 @@ const validationSchema = Yup.object().shape({
   synopsis: Yup.string().required("Required"),
   synopsisOriginal: Yup.string().required("Required"),
   agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
-  movieFile: Yup.mixed()
-    .required("Movie file is required")
-    .test(
-      "fileSize",
-      "The file is too large. Max size is 10GB",
-      (value) => !value || value.size <= MAX_FILE_SIZE
-    ),
+  // movieFile: Yup.string()
+  //   .required("Movie file is required")
+  //   .test(
+  //     "fileSize",
+  //     "The file is too large. Max size is 10GB",
+  //     (value) => !value || value.size <= MAX_FILE_SIZE
+  //   ),
   thumbnail: Yup.mixed().required("Thumbnail is required"),
   trailer: Yup.mixed().required("Trailer is required"),
   behindScene: Yup.mixed().notRequired(),
@@ -224,7 +224,7 @@ const MovieSubmissionForm = () => {
       <div className="pt-10">
         <Formik
           initialValues={INITIAL_VALUES}
-          validationSchema={validationSchema}
+          // validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {

@@ -52,6 +52,7 @@ const AdditionalInformation = () => {
   }));
 
   const handleSubmit = async (values) => {
+    console.log({ values });
     try {
       const params = {
         project: {
@@ -82,7 +83,7 @@ const AdditionalInformation = () => {
           aperture: values.aperture,
           iso: values.isoFilm,
           firstTimeFilmMaker: values.firstTimeFilmMaker,
-          directors: values.directors,
+          directors: [values.directors],
           writers: values.writers,
           producers: values.producers,
           cast: values.keyCast,
@@ -227,7 +228,7 @@ const AdditionalInformation = () => {
                         onChange={(selectedOption) =>
                           setFieldValue(
                             "countryOfOrigin",
-                            selectedOption ? selectedOption.value : ""
+                            selectedOption ? selectedOption.label : ""
                           )
                         }
                         className="react-select-container"
@@ -263,7 +264,7 @@ const AdditionalInformation = () => {
                         onChange={(selectedOption) =>
                           setFieldValue(
                             "language",
-                            selectedOption ? selectedOption.value : ""
+                            selectedOption ? selectedOption.label : ""
                           )
                         }
                         className="react-select-container"
@@ -298,7 +299,7 @@ const AdditionalInformation = () => {
                         onChange={(selectedOption) =>
                           setFieldValue(
                             "countryOfFilming",
-                            selectedOption ? selectedOption.value : ""
+                            selectedOption ? selectedOption.label : ""
                           )
                         }
                         className="react-select-container"
@@ -317,7 +318,7 @@ const AdditionalInformation = () => {
                         onChange={(selectedOption) => {
                           return setFieldValue(
                             "projectType",
-                            selectedOption ? selectedOption.value : ""
+                            selectedOption ? selectedOption.label : ""
                           );
                         }}
                         isSearchable={false}
@@ -347,7 +348,7 @@ const AdditionalInformation = () => {
                         onChange={(selectedOption) => {
                           return setFieldValue(
                             "genres",
-                            selectedOption ? selectedOption.value : ""
+                            selectedOption ? selectedOption.label : ""
                           );
                         }}
                         className="react-select-container"
@@ -486,7 +487,7 @@ const AdditionalInformation = () => {
                         onChange={(selectedOption) =>
                           setFieldValue(
                             "filmColor",
-                            selectedOption ? selectedOption.value : ""
+                            selectedOption ? selectedOption.label : ""
                           )
                         }
                         isSearchable={false}

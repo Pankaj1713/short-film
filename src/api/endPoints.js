@@ -13,4 +13,5 @@ export const APIS = {
   UPLOAD_MOVIE: "/user/upload",
   GET_GENRES: "/home/categories",
   DASHBOARD: "/user/dashboard",
+  GET_UPLOADS: "/user/myUploads",
 };

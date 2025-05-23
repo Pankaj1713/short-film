@@ -26,4 +26,6 @@ export const ROUTES = {
   MAKER_PROFILE: "/maker-profile",
   WATCH_MOVIE: "/watch-movie",
   NOTIFICATION: "/notification",
+  WATCH_MOVIES: "/watch",
+  WATCH_MOVIES_ID: "/watch/:id",
 };

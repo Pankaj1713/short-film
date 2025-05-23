@@ -6,9 +6,10 @@ import AuthRedirect from "./authLayout/AuthRedirect";
 import ProtctedRoute from "./authLayout/ProtctedRoute";
 import MakerLayout from "./authLayout/MakerLayout";
 import PublishedMovies from "../Pages/makerDashboard/pages/publishedMovies";
-import Earnings from "../Pages/makerDashboard/pages/Earnings";
 import WatchMovies from "../Pages/home/components/watchMovie";
 import Notification from "../Pages/privateHome/Components/notification";
+import WatchMovie from "../Pages/makerDashboard/pages/watchMovie";
+import Earnings from "../Pages/makerDashboard/pages/earnings";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -53,11 +54,11 @@ const Router = () => {
   return (
     <BrowserRouter>
       <Suspense
-        fallback={
-          <div className="min-h-screen flex justify-center items-center bg-black text-white">
-            <Spinner />
-          </div>
-        }
+      // fallback={
+      //   <div className="min-h-screen flex justify-center items-center bg-black text-white">
+      //     <Spinner />
+      //   </div>
+      // }
       >
         <Routes>
           <Route path={ROUTES.HOME} element={<PublicLayout />}>
@@ -96,6 +97,9 @@ const Router = () => {
             />
             <Route path={ROUTES.EARNINGS} element={<Earnings />} />
             <Route path={ROUTES.UPLOAD_MOVIES} element={<UploadMovie />} />
+            <Route path={ROUTES.WATCH_MOVIES} element={<WatchMovie />} />
+            <Route path={ROUTES.WATCH_MOVIES_ID} element={<WatchMovie />} />
+
             <Route
               path={ROUTES.MOVIE_SUBMISSION}
               element={<MovieSubmissionForm />}

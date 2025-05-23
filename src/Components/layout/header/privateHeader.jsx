@@ -13,12 +13,14 @@ import {
   MenuItem,
   Avatar,
 } from "@material-tailwind/react";
+import GlobalSearchModal from "../../common/modal/globalSearchModal/index.jsx";
 
 const PrivateHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [openLogoutModal, setOpenLogoutModal] = useState(false);
+  const [openSearchModal, setOpenSearchModal] = useState(false);
 
   const toggleModal = () => setOpenLogoutModal((prev) => !prev);
   const navigate = useNavigate();
@@ -85,12 +87,16 @@ const PrivateHeader = () => {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center space-x-6 text-white">
           <Link to={ROUTES.SHORT_FILMS} className="hover:text-primary">
-            Short Movies
+            Explore Films
           </Link>
           <Link to={ROUTES.CATEGORIES} className="hover:text-primary">
-            Categories
+            Browse by Theme
           </Link>
-          <FaSearch className="cursor-pointer hover:text-primary" />
+          <FaSearch
+            className="cursor-pointer hover:text-primary"
+            onClick={() => setOpenSearchModal(true)}
+          />
+
           <FaBell
             className="cursor-pointer hover:text-primary"
             onClick={() => navigate(ROUTES.NOTIFICATION)}
@@ -154,14 +160,14 @@ const PrivateHeader = () => {
               className="hover:text-primary"
               onClick={toggleMenu}
             >
-              Short Movies
+              Explore Films
             </Link>
             <Link
               to={ROUTES.CATEGORIES}
               className="hover:text-primary"
               onClick={toggleMenu}
             >
-              Categories
+              Browse by Theme
             </Link>
             <div className="flex items-center space-x-4">
               <FaSearch className="cursor-pointer hover:text-primary" />
@@ -224,6 +230,12 @@ const PrivateHeader = () => {
           </div>
         </div>
       )}
+
+      {/* Global Search Modal */}
+      <GlobalSearchModal
+        isOpen={openSearchModal}
+        onClose={() => setOpenSearchModal(false)}
+      />
 
       {/* Logout Modal */}
       <LogoutModal
