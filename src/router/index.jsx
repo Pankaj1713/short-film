@@ -54,11 +54,11 @@ const Router = () => {
   return (
     <BrowserRouter>
       <Suspense
-      // fallback={
-      //   <div className="min-h-screen flex justify-center items-center bg-black text-white">
-      //     <Spinner />
-      //   </div>
-      // }
+        fallback={
+          <div className="min-h-screen flex justify-center items-center bg-black text-white">
+            <Spinner />
+          </div>
+        }
       >
         <Routes>
           <Route path={ROUTES.HOME} element={<PublicLayout />}>
