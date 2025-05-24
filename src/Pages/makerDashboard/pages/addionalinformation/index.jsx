@@ -3,7 +3,7 @@ import * as Yup from "yup";
 import Button from "../../../../Components/common/button";
 import { Checkbox } from "@material-tailwind/react";
 import Select from "react-select";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import {
   filmColorOptions,
@@ -12,12 +12,13 @@ import {
   projectTypeOptions,
 } from "../../../../Utils/enums";
 import { customStyles } from "../../../../Utils/utils";
-import { getAPI, postAPI } from "../../../../api/services";
+import { getAPI, putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { countryOptions } from "../../../../Utils/countryOptions";
 import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object().shape({
   countryOfOrigin: Yup.string().required("Required"),
@@ -33,6 +34,9 @@ const validationSchema = Yup.object().shape({
 const AdditionalInformation = () => {
   const [genres, setGenres] = useState([]);
   const navigate = useNavigate();
+  const location = useLocation();
+  const data = location?.state;
+  console.log({ data });
 
   useEffect(() => {
     const handleGenres = async () => {
@@ -52,58 +56,102 @@ const AdditionalInformation = () => {
   }));
 
   const handleSubmit = async (values) => {
-    console.log({ values });
     try {
-      const params = {
-        project: {
-          website: values.projectWebsite,
-          twitter: values.twitter,
-          facebook: values.facebook,
-          instagram: values.instagram,
-          duration: values.duration,
-          counrtyOrigin: values.countryOfOrigin,
+      // const params = {
+      //   project: {
+      //     website: values.projectWebsite,
+      //     twitter: values.twitter,
+      //     facebook: values.facebook,
+      //     instagram: values.instagram,
+      //     duration: values.duration,
+      //     counrtyOrigin: values.countryOfOrigin,
 
-          language: values.language,
-          countryOfFilming: values.countryOfFilming,
-          projectType: values.projectType,
-          genres: [values.genres],
+      //     language: values.language,
+      //     countryOfFilming: values.countryOfFilming,
+      //     projectType: values.projectType,
+      //     genres: [values.genres],
 
-          completionDate: values.completionDate,
-          studentProject: values.studentProject,
-          schoolName: values.nameOfSchool,
-          coverLetter: values.coverLetter,
-          budget: values.productionBudget,
-          format: values.shootingFormat,
-          aspectRation: values.aspectRatio,
-          filmColor: values.filmColor,
-          camera: values.camera,
-          lens: values.lens,
-          focalLength: values.focalLength,
-          shutterSpeed: values.shutterSpeed,
-          aperture: values.aperture,
-          iso: values.isoFilm,
-          firstTimeFilmMaker: values.firstTimeFilmMaker,
-          directors: [values.directors],
-          writers: values.writers,
-          producers: values.producers,
-          cast: values.keyCast,
-          otherCredits: values.otherCredits,
-          rawCredits: values.rawCredits,
+      //     completionDate: values.completionDate,
+      //     studentProject: values.studentProject,
+      //     schoolName: values.nameOfSchool,
+      //     coverLetter: values.coverLetter,
+      //     budget: values.productionBudget,
+      //     format: values.shootingFormat,
+      //     aspectRation: values.aspectRatio,
+      //     filmColor: values.filmColor,
+      //     camera: values.camera,
+      //     lens: values.lens,
+      //     focalLength: values.focalLength,
+      //     shutterSpeed: values.shutterSpeed,
+      //     aperture: values.aperture,
+      //     iso: values.isoFilm,
+      //     firstTimeFilmMaker: values.firstTimeFilmMaker,
+      //     // directors: [values.directors],
+      //     // writers: values.writers,
+      //     // producers: values.producers,
+      //     // cast: values.keyCast,
+      //     otherCredits: values.otherCredits,
+      //     rawCredits: values.rawCredits,
 
-          awards: values.screeningsAwards,
-          distributors: values.distributorInformation,
+      //     // awards: values.screeningsAwards,
+      //     distributors: values.distributorInformation,
 
-          statement: values.submitterStatement,
-          biography: values.submitterBiography,
-        },
+      //     statement: values.submitterStatement,
+      //     biography: values.submitterBiography,
+      //   },
+      // };
+
+      // if (values?.lyrics) {
+      //   params.project.lyrics = values.lyrics;
+      // }
+      const updatedProject = {
+        ...data.project, // keep existing fields
+        website: values.projectWebsite,
+        twitter: values.twitter,
+        facebook: values.facebook,
+        instagram: values.instagram,
+        duration: values.duration,
+        counrtyOrigin: values.countryOfOrigin,
+        language: values.language,
+        countryOfFilming: values.countryOfFilming,
+        projectType: values.projectType,
+        genres: [...(data.project.genres || []), values.genres],
+        completionDate: values.completionDate,
+        studentProject: values.studentProject,
+        schoolName: values.nameOfSchool,
+        coverLetter: values.coverLetter,
+        budget: values.productionBudget,
+        format: values.shootingFormat,
+        aspectRation: values.aspectRatio,
+        filmColor: values.filmColor,
+        camera: values.camera,
+        lens: values.lens,
+        focalLength: values.focalLength,
+        shutterSpeed: values.shutterSpeed,
+        aperture: values.aperture,
+        iso: values.isoFilm,
+        firstTimeFilmmaker: values.firstTimeFilmMaker,
+        otherCredits: values.otherCredits,
+        rawCredits: values.rawCredits,
+        distributors: values.distributorInformation,
+        statement: values.submitterStatement,
+        biography: values.submitterBiography,
       };
 
-      if (values?.lyrics) {
-        params.project.lyrics = values.lyrics;
+      if (values.lyrics) {
+        updatedProject.lyrics = values.lyrics;
       }
-      await postAPI(APIS.UPLOAD_MOVIE, params);
 
-      navigate(ROUTES.CREDITS_FORM);
+      const params = {
+        ...data,
+        project: updatedProject,
+      };
+
+      const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
+      const res = await putAPI(url, params);
+      console.log({ res });
+      navigate(ROUTES.CREDITS_FORM, { state: res?.data });
+      toast.success("Form submitted successfully");
     } catch (error) {
       console.error(error);
     }
@@ -348,7 +396,7 @@ const AdditionalInformation = () => {
                         onChange={(selectedOption) => {
                           return setFieldValue(
                             "genres",
-                            selectedOption ? selectedOption.label : ""
+                            selectedOption ? selectedOption.value : ""
                           );
                         }}
                         className="react-select-container"

@@ -239,6 +239,10 @@ const VideoPlayer = forwardRef(
     };
 
     return (
+      // <div
+      //   ref={containerRef}
+      //   className="relative w-full max-w-3xl mx-auto rounded-lg overflow-hidden shadow-lg"
+      // >
       <div
         ref={containerRef}
         className="relative w-full max-w-3xl mx-auto rounded-lg overflow-hidden shadow-lg"

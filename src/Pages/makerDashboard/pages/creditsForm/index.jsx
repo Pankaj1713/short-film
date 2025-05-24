@@ -4,15 +4,17 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { useState } from "react";
 import Button from "../../../../Components/common/button";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import { FaCirclePlus, FaTrash } from "react-icons/fa6";
 import { toast } from "react-toastify";
-import { postAPI } from "../../../../api/services";
+import { putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 
 const CreditsForm = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const data = location?.state;
 
   const personSchema = Yup.object().shape({
     firstName: Yup.string().required("First name is required"),
@@ -50,17 +52,22 @@ const CreditsForm = () => {
   });
 
   // const handleSubmit = async (values) => {
-  //   console.log({ values });
   //   try {
+  //     const convertToFullNameArray = (peopleArray) =>
+  //       peopleArray.map((person) =>
+  //         `${person.firstName.trim()} ${person.lastName.trim()}`.trim()
+  //       );
+
   //     const params = {
-  //       directors: values.directors,
-  //       writers: values.writers,
-  //       producers: values.producers,
-  //       cast: values.keyCast,
-  //       otherCredits: values.otherCredits,
-  //       rawCredits: values.rawCredits,
+  //       directors: convertToFullNameArray(values.directors),
+  //       writers: convertToFullNameArray(values.writers),
+  //       producers: convertToFullNameArray(values.producers),
+  //       cast: convertToFullNameArray(values.keyCast),
+  //       otherCredits: convertToFullNameArray(values.otherCredits),
+  //       rawCredits: convertToFullNameArray(values.rawCredits),
   //     };
-  //     await postAPI(APIS.UPLOAD_MOVIE, params);
+  //     const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
+  //     await putAPI(url, params);
   //     toast.success("Form submitted successfully");
   //     navigate(ROUTES.ADMIN_DASHBOARD);
   //   } catch (error) {
@@ -74,7 +81,8 @@ const CreditsForm = () => {
           `${person.firstName.trim()} ${person.lastName.trim()}`.trim()
         );
 
-      const params = {
+      const updatedProject = {
+        ...data.project,
         directors: convertToFullNameArray(values.directors),
         writers: convertToFullNameArray(values.writers),
         producers: convertToFullNameArray(values.producers),
@@ -83,13 +91,17 @@ const CreditsForm = () => {
         rawCredits: convertToFullNameArray(values.rawCredits),
       };
 
+      const params = {
+        ...data,
+        project: updatedProject,
+      };
 
-      await postAPI(APIS.UPLOAD_MOVIE, params);
+      const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
+      await putAPI(url, params);
       toast.success("Form submitted successfully");
       navigate(ROUTES.ADMIN_DASHBOARD);
     } catch (error) {
       console.error(error);
-      toast.error("Something went wrong. Please try again.");
     }
   };
 
