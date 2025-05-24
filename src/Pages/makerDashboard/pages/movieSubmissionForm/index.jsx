@@ -198,7 +198,6 @@ const MovieSubmissionForm = () => {
 
     try {
       const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
-      console.log({ res });
       toast.success("Movie uploaded successfully");
       navigate(ROUTES.ADDITIONAL_INFORMATION, { state: res?.data });
     } catch (error) {

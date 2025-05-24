@@ -62,6 +62,7 @@ const Router = () => {
       >
         <Routes>
           <Route path={ROUTES.HOME} element={<PublicLayout />}>
+            ma
             <Route index element={<Home />} />
             <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
           </Route>

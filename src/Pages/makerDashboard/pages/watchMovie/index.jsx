@@ -22,7 +22,6 @@ const movie = {
 const WatchMovie = () => {
   const location = useLocation();
   const data = location.state;
-  console.log({ data });
 
   const [videoUrl, setVideoUrl] = useState(null);
   const [showPlayer, setShowPlayer] = useState(false);

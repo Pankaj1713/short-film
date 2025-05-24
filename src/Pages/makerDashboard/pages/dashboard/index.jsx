@@ -87,8 +87,6 @@ const Dashboard = () => {
     }
   };
 
-  console.log({ uploadsData });
-
   return (
     <div className="pt-10">
       {isLoading ? (

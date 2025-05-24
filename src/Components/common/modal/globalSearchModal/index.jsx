@@ -75,7 +75,6 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
 
   const handleSearch = (term) => {
     setSearchTerm(term);
-    console.log("Searching for:", term);
   };
 
   const removeHistoryItem = (itemToRemove) => {

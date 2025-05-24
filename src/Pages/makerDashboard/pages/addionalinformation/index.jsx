@@ -36,7 +36,6 @@ const AdditionalInformation = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const data = location?.state;
-  console.log({ data });
 
   useEffect(() => {
     const handleGenres = async () => {
@@ -149,7 +148,6 @@ const AdditionalInformation = () => {
 
       const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
       const res = await putAPI(url, params);
-      console.log({ res });
       navigate(ROUTES.CREDITS_FORM, { state: res?.data });
       toast.success("Form submitted successfully");
     } catch (error) {
