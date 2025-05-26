@@ -104,7 +104,7 @@ const AdditionalInformation = () => {
       //   params.project.lyrics = values.lyrics;
       // }
       const updatedProject = {
-        ...data.project, // keep existing fields
+        ...data.project,
         website: values.projectWebsite,
         twitter: values.twitter,
         facebook: values.facebook,
@@ -130,7 +130,7 @@ const AdditionalInformation = () => {
         aperture: values.aperture,
         iso: values.isoFilm,
         firstTimeFilmmaker: values.firstTimeFilmMaker,
-        otherCredits: values.otherCredits,
+        // otherCredits: values.otherCredits,
         rawCredits: values.rawCredits,
         distributors: values.distributorInformation,
         statement: values.submitterStatement,
@@ -183,11 +183,11 @@ const AdditionalInformation = () => {
     aperture: "",
     isoFilm: "",
     firstTimeFilmMaker: false,
-    directors: "",
+    // directors: "",
     writers: "",
-    producers: "",
-    keyCast: "",
-    otherCredits: "",
+    // producers: "",
+    // keyCast: "",
+    // otherCredits: "",
     rawCredits: "",
     screeningsAwards: "",
     distributorInformation: "",
@@ -621,7 +621,7 @@ const AdditionalInformation = () => {
                     </label>
 
                     {/* Name of School */}
-                    <div className="w-full mt-4 md:mt-0">
+                    {/* <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="directors"
                         placeholder="Directors"
@@ -632,9 +632,9 @@ const AdditionalInformation = () => {
                         }`}
                         disabled={!!values?.firstTimeFilmMaker}
                       />
-                    </div>
+                    </div> */}
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
+                  {/* <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     {" "}
                     <div className="w-full">
                       <Field
@@ -660,8 +660,8 @@ const AdditionalInformation = () => {
                         disabled={!!values?.firstTimeFilmMaker}
                       />
                     </div>
-                  </div>
-
+                  </div> */}
+{/* 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     {" "}
                     <div className="w-full">
@@ -688,7 +688,7 @@ const AdditionalInformation = () => {
                         disabled={!!values?.firstTimeFilmMaker}
                       />
                     </div>
-                  </div>
+                  </div> */}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     {" "}

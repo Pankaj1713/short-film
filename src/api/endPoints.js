@@ -6,6 +6,7 @@ export const APIS = {
   RESEND_OTP: "/user/resend",
   CHANGE_PASSWORD: "/user/changePassword",
   PROFILE: "/user/profile",
+  EDIT_PROFILE: "/user/edit",
   CHANGE_PASSWORD: "/user/changePassword",
   UPDATE_PASSWORD: "/user/updatePass",
   GET_PLANS: "/user/plans",
@@ -15,4 +16,6 @@ export const APIS = {
   GET_GENRES: "/home/categories",
   DASHBOARD: "/user/dashboard",
   GET_UPLOADS: "/user/myUploads",
+  SEARCH: "/home/search",
+  HOME_LIST: "/home/list",
 };

@@ -1,19 +1,26 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { Link } from "react-router-dom";
-import Button from "../../../../Components/common/button";
-import { getAPI } from "../../../../api/services";
+// import Spinner from "../../../Components/common/spinner";
+import { uploadFileToS3 } from "../../../../Services/s3Service";
 import { APIS } from "../../../../api/endPoints";
+import Button from "../../../../Components/common/button";
+import { getAPI, putAPI } from "../../../../api/services";
 import Spinner from "../../../../Components/common/spinner";
+import { toast } from "react-toastify";
 
-const EditMakerProfile = () => {
+const EditProfile = () => {
   const [profileData, setProfileData] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [imagePreview, setImagePreview] = useState("");
+
+  const fileRef = useRef();
 
   const initialValues = {
     name: "",
     email: "",
+    profileImage: null,
   };
 
   const validationSchema = Yup.object({
@@ -22,29 +29,56 @@ const EditMakerProfile = () => {
   });
 
   useEffect(() => {
-    const getProfleData = async () => {
-      setLoading(true);
+    const getProfileData = async () => {
+      setIsLoading(true);
       try {
         const response = await getAPI(APIS.PROFILE);
         setProfileData(response?.data);
       } catch (error) {
         console.error("Error fetching profile data:", error);
       } finally {
-        setLoading(false);
+        setIsLoading(false);
       }
     };
 
-    getProfleData();
+    getProfileData();
   }, []);
 
-  const handleSubmit = (values, { resetForm }) => {
-    resetForm();
+  const handleSubmit = async (values, { setSubmitting }) => {
+    try {
+      let imageUrl = profileData?.profileImage || "";
+      const file = values.profileImage;
+
+      if (file && typeof file === "object") {
+        const uploadRes = await uploadFileToS3(file);
+        if (uploadRes?.success) {
+          imageUrl = uploadRes.url;
+        } else {
+          console.error("Image upload failed:", uploadRes.error);
+          alert("Image upload failed. Please try again.");
+          setSubmitting(false);
+          return;
+        }
+      }
+
+      const payload = {
+        name: values.name,
+        image: imageUrl || profileData?.image,
+      };
+
+      await putAPI(APIS.EDIT_PROFILE, payload);
+      toast.success("Profile updated successfully!");
+    } catch (error) {
+      console.error("Error updating profile:", error);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-secondary">
-        {<Spinner />}
+      <div className="flex justify-center items-center h-screen bg-secondary">
+        <Spinner />
       </div>
     );
   }
@@ -58,23 +92,47 @@ const EditMakerProfile = () => {
 
         <div className="flex flex-col gap-4 mb-6 items-center">
           <img
-            src="/images/profileImage.png"
+            src={
+              imagePreview || profileData?.image || "/images/profileImage.png"
+            }
             alt="Profile"
             className="w-24 h-24 rounded-full object-cover"
           />
-          <Link to="" className="hover:underline text-primary">
+          <button
+            type="button"
+            onClick={() => fileRef.current.click()}
+            className="text-primary hover:underline"
+          >
             Update profile picture
-          </Link>
+          </button>
         </div>
 
         <Formik
-          initialValues={profileData ? profileData : initialValues}
+          enableReinitialize
+          initialValues={{
+            name: profileData?.name || "",
+            email: profileData?.email || "",
+            profileImage: null,
+          }}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
-          enableReinitialize
         >
-          {({ touched, errors }) => (
-            <Form className="w-full space-y-2">
+          {({ setFieldValue, touched, errors, isSubmitting }) => (
+            <Form className="space-y-4">
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  const file = e.currentTarget.files[0];
+                  if (file) {
+                    setFieldValue("profileImage", file);
+                    setImagePreview(URL.createObjectURL(file));
+                  }
+                }}
+                className="hidden"
+              />
+
               <div>
                 <label className="block mb-1 font-medium">Name</label>
                 <Field
@@ -88,7 +146,7 @@ const EditMakerProfile = () => {
                   <ErrorMessage
                     name="name"
                     component="div"
-                    className="text-red-500 text-sm mt-1"
+                    className="text-red-500 text-sm"
                   />
                 </div>
               </div>
@@ -98,21 +156,18 @@ const EditMakerProfile = () => {
                 <Field
                   name="email"
                   type="email"
-                  className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none ${
-                    errors.email && touched.email ? "border border-red-500" : ""
-                  }`}
+                  className="w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none cursor-not-allowed"
+                  disabled
                 />
-                <div className="h-5">
-                  <ErrorMessage
-                    name="email"
-                    component="div"
-                    className="text-red-500 text-sm mt-1"
-                  />
-                </div>
               </div>
 
-              <Button variant="primary" className="w-full">
-                Save Changes
+              <Button
+                variant="primary"
+                className="w-full"
+                type="submit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Saving..." : "Save Changes"}
               </Button>
             </Form>
           )}
@@ -122,4 +177,4 @@ const EditMakerProfile = () => {
   );
 };
 
-export default EditMakerProfile;
+export default EditProfile;

@@ -40,6 +40,8 @@ const WatchMovie = () => {
     }
   }, [showPlayer]);
 
+  console.log({ data });
+
   return (
     <div className=" bg-secondary text-white">
       <div className="relative w-full h-[90vh] overflow-hidden text-white">
@@ -95,12 +97,12 @@ const WatchMovie = () => {
           </div>
 
           <div className="mt-6 text-sm flex items-center gap-4">
-            <span>{movie.director}</span>
+            by <span>{data?.project?.directors?.map((d) => d)}</span>
             <span>|</span>
             <span>{movie.duration}</span>
           </div>
 
-          <p className="mt-4 leading-relaxed">{movie.description}</p>
+          <p className="mt-4 leading-relaxed">{data?.project?.biography}</p>
         </div>
       </div>
       <div className="py-10 px-10 md:px-20">
@@ -118,7 +120,7 @@ const WatchMovie = () => {
           <div className="flex-1">
             <Link to={ROUTES.ABOUT_AUTHOR} className="mb-2">
               <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
-                Jon Favreau
+                {data?.project?.directors?.map((d) => d)}
               </h3>
               <p className="text-sm ">Joined on 2020</p>
             </Link>

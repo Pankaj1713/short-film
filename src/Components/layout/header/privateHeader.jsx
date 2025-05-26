@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { IMAGES } from "../../constants/assets";
 import { ROUTES } from "../../../router/routes";
 import LogoutModal from "../../common/modal/logoutModal";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../../Store/slices/authSlice";
 import {
   Menu,
@@ -12,6 +12,7 @@ import {
   MenuList,
   MenuItem,
   Avatar,
+  useSelect,
 } from "@material-tailwind/react";
 import GlobalSearchModal from "../../common/modal/globalSearchModal/index.jsx";
 
@@ -26,7 +27,8 @@ const PrivateHeader = () => {
   const navigate = useNavigate();
   const profileMenuRef = useRef();
   const dispatch = useDispatch();
-  const location = useLocation();
+  const profileImage = useSelector((state) => state.auth.user?.image);
+  console.log({ profileImage });
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
@@ -170,10 +172,13 @@ const PrivateHeader = () => {
               Browse by Theme
             </Link>
             <div className="flex items-center space-x-4">
-              <FaSearch className="cursor-pointer hover:text-primary" />
+              <FaSearch
+                className="cursor-pointer hover:text-primary"
+                onClick={() => setOpenSearchModal(true)}
+              />
               <FaBell className="cursor-pointer hover:text-primary" />
               <img
-                src="/images/profileImage.png"
+                src={profileImage || "/images/profileImage.png"}
                 alt="User"
                 className="h-8 w-8 rounded-full border border-gray-300"
               />

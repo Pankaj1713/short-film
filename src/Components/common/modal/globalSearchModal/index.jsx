@@ -1,52 +1,4 @@
-// import React from "react";
-// import {
-//   Dialog,
-//   DialogHeader,
-//   DialogBody,
-//   Input,
-// } from "@material-tailwind/react";
-// import { motion } from "framer-motion";
-
-// const modalVariants = {
-//   hidden: { opacity: 0, scale: 0.9 },
-//   visible: { opacity: 1, scale: 1 },
-//   exit: { opacity: 0, scale: 0.9 },
-// };
-
-// const GlobalSearchModal = ({ isOpen, onClose }) => {
-//   return (
-//     <Dialog
-//       open={isOpen}
-//       handler={onClose}
-//       size="md"
-//       className="bg-[#121212] text-white rounded-lg"
-//     >
-//       <motion.div
-//         initial="hidden"
-//         animate="visible"
-//         exit="exit"
-//         variants={modalVariants}
-//         transition={{ duration: 0.25 }}
-//         className="relative"
-//       >
-//         <DialogHeader className="text-lg text-white pb-0">Search</DialogHeader>
-
-//         <DialogBody className="pb-6">
-//           <Input
-//             variant="outlined"
-//             label="Search movies, shows, creators..."
-//             color="white"
-//             className="text-white"
-//             crossOrigin={undefined}
-//           />
-//         </DialogBody>
-//       </motion.div>
-//     </Dialog>
-//   );
-// };
-
-// export default GlobalSearchModal;
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Dialog,
   DialogHeader,
@@ -56,6 +8,8 @@ import {
 } from "@material-tailwind/react";
 import { motion } from "framer-motion";
 import { FaClock, FaTimes } from "react-icons/fa";
+import { getAPI } from "../../../../api/services";
+import { APIS } from "../../../../api/endPoints";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -72,6 +26,7 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
     "The Matrix",
     "Oppenheimer",
   ]);
+  const [searchResults, setSearchResults] = useState([]);
 
   const handleSearch = (term) => {
     setSearchTerm(term);
@@ -80,6 +35,22 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
   const removeHistoryItem = (itemToRemove) => {
     setHistory((prev) => prev.filter((item) => item !== itemToRemove));
   };
+
+  useEffect(() => {
+    const delayDebounce = setTimeout(async () => {
+      if (searchTerm.trim() !== "") {
+        try {
+          const res = await getAPI(`${APIS.SEARCH}?search=${searchTerm}`);
+          setSearchResults(res?.data || []);
+          console.log("Debounced Result:", res);
+        } catch (error) {
+          console.error("Search API Error:", error);
+        }
+      }
+    }, 1000);
+
+    return () => clearTimeout(delayDebounce);
+  }, [searchTerm]);
 
   return (
     <Dialog

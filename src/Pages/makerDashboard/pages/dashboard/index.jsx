@@ -5,6 +5,7 @@ import { getAPI } from "../../../../api/services";
 import Spinner from "../../../../Components/common/spinner";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
+import moment from "moment";
 
 const movies = [
   {
@@ -78,13 +79,25 @@ const Dashboard = () => {
   const dashboardUploadsData = async () => {
     setIsLoading(true);
     try {
-      const res = await getAPI(APIS.GET_UPLOADS);
+      const url = `${APIS.GET_UPLOADS}?page=1&limit=10`;
+      const res = await getAPI(url);
       setUploadsData(res?.data);
     } catch (error) {
       console.error(error);
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const formatDuration = (durationStr) => {
+    if (!durationStr) return "N/A";
+
+    const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
+    if (isNaN(minutes)) return "N/A";
+
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    return `${hours}h ${remainingMinutes}min`;
   };
 
   return (
@@ -158,36 +171,45 @@ const Dashboard = () => {
               published movies
             </h2>
             <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-              {uploadsData?.map((movie, index) => (
-                <motion.div
-                  key={index}
-                  className="relative rounded-xl overflow-hidden cursor-pointer group"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.3 }}
-                  onClick={() =>
-                    navigate(ROUTES.WATCH_MOVIES, { state: movie })
-                  }
-                >
-                  <img
-                    src={movie?.banner?.url}
-                    alt={movie?.banner?.name}
-                    className="w-full h-64 object-cover"
-                  />
-                  {/* Top to bottom gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
-                  {/* Text content */}
-                  <div className="absolute bottom-0 p-4 z-10">
-                    <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
-                      {movie.genre || "Drama"}
-                    </p>
-                    <h3 className="text-lg font-semibold">{movie.title}</h3>
-                    <p className="text-xs text-white">
-                      {/* {movie.year} • {movie.duration}  */}
-                      2008 • 2h 5min
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+              {uploadsData?.map((movie, index) => {
+                console.log({ movie });
+                return (
+                  <motion.div
+                    key={index}
+                    className="relative rounded-xl overflow-hidden cursor-pointer group"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.3 }}
+                    onClick={() =>
+                      navigate(ROUTES.WATCH_MOVIES, { state: movie })
+                    }
+                  >
+                    <img
+                      src={movie?.banner?.url}
+                      alt={movie?.banner?.name}
+                      className="w-full h-64 object-cover"
+                    />
+                    {/* Top to bottom gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
+                    {/* Text content */}
+                    <div className="absolute bottom-0 p-4 z-10">
+                      <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
+                        {movie?.project?.genres?.length
+                          ? movie.project.genres
+                              .map((genre) => genre?.name)
+                              .join(", ")
+                          : "NA"}
+                      </p>
+
+                      <h3 className="text-lg font-semibold">{movie.title}</h3>
+                      <p className="text-xs text-white">
+                        {/* {movie.year} • {movie.duration}  */}
+                        {moment(movie.createdAt).format("YYYY")} •{" "}
+                        {formatDuration(movie?.project?.duration) || "2h 5min"}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
           <div className="py-10 bg-black text-white">
