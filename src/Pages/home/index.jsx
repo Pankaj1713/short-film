@@ -12,7 +12,6 @@ const Home = () => {
   useEffect(() => {
     const getData = async () => {
       const res = await getAPI(APIS.HOME_LIST);
-      console.log({ res });
     };
     getData();
   }, []);

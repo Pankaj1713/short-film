@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { IMAGES } from "../../constants/assets";
 import { ROUTES } from "../../../router/routes";
 import LogoutModal from "../../common/modal/logoutModal";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../../Store/slices/authSlice";
 import { useLocation } from "react-router-dom";
 import {
@@ -28,6 +28,8 @@ const MakerHeader = () => {
   const currentPath = location.pathname;
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
+
+  const profileImage = useSelector((state) => state.auth.user?.image);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -108,7 +110,7 @@ const MakerHeader = () => {
           <Menu placement="bottom-end">
             <MenuHandler>
               <Avatar
-                src="/images/profileImage.png"
+                src={profileImage || "/images/profileImage.png"}
                 alt="User"
                 size="sm"
                 className="border border-gray-300 cursor-pointer"
@@ -196,7 +198,8 @@ const MakerHeader = () => {
             <FaSearch className="cursor-pointer hover:text-primary" />
             <FaBell className="cursor-pointer hover:text-primary" />
             <img
-              src="/images/profileImage.png"
+              src={profileImage || "/images/profileImage.png"}
+              // src="/images/profileImage.png"
               alt="User"
               className="h-8 w-8 rounded-full border border-gray-300"
             />

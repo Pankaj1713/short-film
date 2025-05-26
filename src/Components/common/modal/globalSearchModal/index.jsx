@@ -42,7 +42,6 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
         try {
           const res = await getAPI(`${APIS.SEARCH}?search=${searchTerm}`);
           setSearchResults(res?.data || []);
-          console.log("Debounced Result:", res);
         } catch (error) {
           console.error("Search API Error:", error);
         }

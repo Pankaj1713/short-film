@@ -9,11 +9,14 @@ import Button from "../../../../Components/common/button";
 import { getAPI, putAPI } from "../../../../api/services";
 import Spinner from "../../../../Components/common/spinner";
 import { toast } from "react-toastify";
+import { updateUser } from "../../../../Store/slices/authSlice";
+import { useDispatch } from "react-redux";
 
 const EditProfile = () => {
   const [profileData, setProfileData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [imagePreview, setImagePreview] = useState("");
+  const dispatch = useDispatch();
 
   const fileRef = useRef();
 
@@ -68,6 +71,13 @@ const EditProfile = () => {
 
       await putAPI(APIS.EDIT_PROFILE, payload);
       toast.success("Profile updated successfully!");
+
+      dispatch(
+        updateUser({
+          name: values.name,
+          image: imageUrl,
+        })
+      );
     } catch (error) {
       console.error("Error updating profile:", error);
     } finally {

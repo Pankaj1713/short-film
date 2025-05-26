@@ -28,7 +28,6 @@ const PrivateHeader = () => {
   const profileMenuRef = useRef();
   const dispatch = useDispatch();
   const profileImage = useSelector((state) => state.auth.user?.image);
-  console.log({ profileImage });
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
@@ -108,7 +107,7 @@ const PrivateHeader = () => {
           <Menu placement="bottom-end">
             <MenuHandler>
               <Avatar
-                src="/images/profileImage.png"
+                src={profileImage || "/images/profileImage.png"}
                 alt="User"
                 size="sm"
                 className="border border-gray-300 cursor-pointer"
@@ -178,7 +177,7 @@ const PrivateHeader = () => {
               />
               <FaBell className="cursor-pointer hover:text-primary" />
               <img
-                src={profileImage || "/images/profileImage.png"}
+                src={profileImage}
                 alt="User"
                 className="h-8 w-8 rounded-full border border-gray-300"
               />

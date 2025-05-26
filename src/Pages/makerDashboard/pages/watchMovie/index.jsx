@@ -40,7 +40,6 @@ const WatchMovie = () => {
     }
   }, [showPlayer]);
 
-  console.log({ data });
 
   return (
     <div className=" bg-secondary text-white">
