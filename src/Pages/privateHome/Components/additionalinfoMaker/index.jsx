@@ -148,7 +148,7 @@ const AdditionalInformationMaker = () => {
 
       const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
       const res = await putAPI(url, params);
-      navigate(ROUTES.CREDITS_FORM, { state: res?.data });
+      navigate(ROUTES.CREDITS_FORM_MAKER, { state: res?.data });
       toast.success("Form submitted successfully");
     } catch (error) {
       console.error(error);
@@ -202,7 +202,7 @@ const AdditionalInformationMaker = () => {
       <div>
         <Formik
           initialValues={INITIAL_VALUES}
-            validationSchema={validationSchema}
+          validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
