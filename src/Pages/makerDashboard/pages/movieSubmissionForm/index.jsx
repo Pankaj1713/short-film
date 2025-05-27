@@ -224,7 +224,7 @@ const MovieSubmissionForm = () => {
       <div className="pt-10">
         <Formik
           initialValues={INITIAL_VALUES}
-          // validationSchema={validationSchema}
+          validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {

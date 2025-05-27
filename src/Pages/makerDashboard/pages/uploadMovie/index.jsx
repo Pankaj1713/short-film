@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 const cardsdata = [
   { title: "Upload Movie from System", path: ROUTES.MOVIE_SUBMISSION },
-  { title: "Upload Movie from Film Freeway", path: "" },
+  // { title: "Upload Movie from Film Freeway", path: "" },
 ];
 
 const UploadMovie = () => {

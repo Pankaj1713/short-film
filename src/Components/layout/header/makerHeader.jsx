@@ -14,11 +14,13 @@ import {
   MenuItem,
   Avatar,
 } from "@material-tailwind/react";
+import GlobalSearchModal from "../../common/modal/globalSearchModal";
 
 const MakerHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [openLogoutModal, setOpenLogoutModal] = useState(false);
+  const [openSearchModal, setOpenSearchModal] = useState(false);
 
   const toggleModal = () => setOpenLogoutModal((prev) => !prev);
 
@@ -104,8 +106,14 @@ const MakerHeader = () => {
             </span>
           </Link>
 
-          <FaSearch className="cursor-pointer hover:text-primary" />
-          <FaBell className="cursor-pointer hover:text-primary" />
+          <FaSearch
+            className="cursor-pointer hover:text-primary"
+            onClick={() => setOpenSearchModal(true)}
+          />
+          <FaBell
+            className="cursor-pointer hover:text-primary"
+            onClick={() => navigate(ROUTES.MAKER_NOTIFICATION)}
+          />
 
           <Menu placement="bottom-end">
             <MenuHandler>
@@ -195,7 +203,10 @@ const MakerHeader = () => {
             Earnings
           </Link>
           <div className="flex items-center space-x-4">
-            <FaSearch className="cursor-pointer hover:text-primary" />
+            <FaSearch
+              className="cursor-pointer hover:text-primary"
+              onClick={() => setOpenSearchModal(true)}
+            />
             <FaBell className="cursor-pointer hover:text-primary" />
             <img
               src={profileImage || "/images/profileImage.png"}
@@ -236,6 +247,11 @@ const MakerHeader = () => {
           </div>
         </div>
       </div>
+
+      <GlobalSearchModal
+        isOpen={openSearchModal}
+        onClose={() => setOpenSearchModal(false)}
+      />
 
       <LogoutModal
         openLogoutModal={openLogoutModal}

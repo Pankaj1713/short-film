@@ -10,6 +10,10 @@ import WatchMovies from "../Pages/home/components/watchMovie";
 import Notification from "../Pages/privateHome/Components/notification";
 import WatchMovie from "../Pages/makerDashboard/pages/watchMovie";
 import Earnings from "../Pages/makerDashboard/pages/earnings";
+import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
+import MovieSubmissionFormMaker from "../Pages/privateHome/Components/movieSubmissionFormMaker";
+import AdditionalInformationMaker from "../Pages/privateHome/Components/additionalinfoMaker";
+import CreditsFormMaker from "../Pages/privateHome/Components/creditsFormMaker";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -88,6 +92,18 @@ const Router = () => {
             <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />
             <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
             <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
+            <Route
+              path={ROUTES.MOVIE_SUBMISSION_MAKER}
+              element={<MovieSubmissionFormMaker />}
+            />
+            <Route
+              path={ROUTES.ADDITIONAL_INFORMATION_MAKER}
+              element={<AdditionalInformationMaker />}
+            />
+            <Route
+              path={ROUTES.CREDITS_FORM_MAKER}
+              element={<CreditsFormMaker />}
+            />
           </Route>
 
           <Route element={<MakerLayout />}>
@@ -112,6 +128,10 @@ const Router = () => {
             <Route path={ROUTES.CREDITS_FORM} element={<CreditsForm />} />
             <Route path={ROUTES.MAKER_PASSWORD} element={<MakerPassword />} />
             <Route path={ROUTES.MAKER_PROFILE} element={<EditMakerProfile />} />
+            <Route
+              path={ROUTES.MAKER_NOTIFICATION}
+              element={<MakerNotification />}
+            />
           </Route>
 
           <Route path="*" element={<AuthRedirect />} replace />

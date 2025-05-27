@@ -12,7 +12,6 @@ import {
   MenuList,
   MenuItem,
   Avatar,
-  useSelect,
 } from "@material-tailwind/react";
 import GlobalSearchModal from "../../common/modal/globalSearchModal/index.jsx";
 
@@ -87,6 +86,12 @@ const PrivateHeader = () => {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center space-x-6 text-white">
+          <Link
+            to={ROUTES.MOVIE_SUBMISSION_MAKER}
+            className="hover:text-primary"
+          >
+            Upload Films
+          </Link>
           <Link to={ROUTES.SHORT_FILMS} className="hover:text-primary">
             Explore Films
           </Link>
