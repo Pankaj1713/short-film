@@ -186,6 +186,9 @@ const PrivateHeader = () => {
             >
               Browse by Theme
             </Link>
+            <Button variant="primary" onClick={handleSwitch}>
+              Switch to User
+            </Button>
             <div className="flex items-center space-x-4">
               <FaSearch
                 className="cursor-pointer hover:text-primary"
@@ -193,7 +196,7 @@ const PrivateHeader = () => {
               />
               <FaBell className="cursor-pointer hover:text-primary" />
               <img
-                src={profileImage}
+                src={profileImage || "/images/profileImage.png"}
                 alt="User"
                 className="h-8 w-8 rounded-full border border-gray-300"
               />

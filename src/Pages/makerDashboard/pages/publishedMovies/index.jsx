@@ -230,40 +230,48 @@ const PublishedMovies = () => {
             Upload Movie
           </Button>
         </div>
-        <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-          {uploadsData?.map((movie, index) => {
-            return (
-              <motion.div
-                key={index}
-                className="relative rounded-xl overflow-hidden cursor-pointer group"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.3 }}
-                onClick={() => navigate(ROUTES.WATCH_MOVIES, { state: movie })}
-              >
-                <img
-                  src={movie?.banner?.url}
-                  alt={movie?.banner?.name}
-                  className="w-full h-64 object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
-                <div className="absolute bottom-0 p-4 z-10">
-                  <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
-                    {movie?.project?.genres?.length
-                      ? movie.project.genres
-                          .map((genre) => genre?.name)
-                          .join(", ")
-                      : "NA"}
-                  </p>
+        <div>
+          {uploadsData && uploadsData.length > 0 ? (
+            <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
+              {uploadsData.map((movie, index) => (
+                <motion.div
+                  key={index}
+                  className="relative rounded-xl overflow-hidden cursor-pointer group"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
+                  onClick={() =>
+                    navigate(ROUTES.WATCH_MOVIES, { state: movie })
+                  }
+                >
+                  <img
+                    src={movie?.banner?.url}
+                    alt={movie?.banner?.name}
+                    className="w-full h-64 object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
+                  <div className="absolute bottom-0 p-4 z-10">
+                    <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
+                      {movie?.project?.genres?.length
+                        ? movie.project.genres
+                            .map((genre) => genre?.name)
+                            .join(", ")
+                        : "NA"}
+                    </p>
 
-                  <h3 className="text-lg font-semibold">{movie.title}</h3>
-                  <p className="text-xs text-white">
-                    {moment(movie.createdAt).format("YYYY")} •{" "}
-                    {formatDuration(movie?.project?.duration) || "2h 5min"}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
+                    <h3 className="text-lg font-semibold">{movie.title}</h3>
+                    <p className="text-xs text-white">
+                      {moment(movie.createdAt).format("YYYY")} •{" "}
+                      {formatDuration(movie?.project?.duration) || "2h 5min"}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center text-gray-500 text-lg py-10">
+              No movies found.
+            </div>
+          )}
         </div>
       </div>
     </div>

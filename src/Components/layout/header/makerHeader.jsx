@@ -94,7 +94,7 @@ const MakerHeader = () => {
           <Link to={ROUTES.PUBLISHED_MOVIES}>
             <span
               className={`font-medium transition-colors duration-200 border-b ${
-                currentPath === ROUTES.PUBLISHED_MOVIES
+                currentPath === ROUTES.MOVIE_SUBMISSION
                   ? "border-white text-primary"
                   : "border-transparent hover:text-primary"
               }`}
@@ -211,6 +211,9 @@ const MakerHeader = () => {
           >
             Earnings
           </Link>
+          <Button variant="primary" onClick={handleSwitch}>
+            Switch to User
+          </Button>
           <div className="flex items-center space-x-4">
             <FaSearch
               className="cursor-pointer hover:text-primary"
