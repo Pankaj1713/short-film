@@ -11,9 +11,7 @@ import Notification from "../Pages/privateHome/Components/notification";
 import WatchMovie from "../Pages/makerDashboard/pages/watchMovie";
 import Earnings from "../Pages/makerDashboard/pages/earnings";
 import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
-import MovieSubmissionFormMaker from "../Pages/privateHome/Components/movieSubmissionFormMaker";
-import AdditionalInformationMaker from "../Pages/privateHome/Components/additionalinfoMaker";
-import CreditsFormMaker from "../Pages/privateHome/Components/creditsFormMaker";
+import { useSelector } from "react-redux";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -55,6 +53,7 @@ const UploadMovie = lazy(() =>
 );
 
 const Router = () => {
+  const viewMode = useSelector((state) => state.auth.viewMode);
   return (
     <BrowserRouter>
       <Suspense
@@ -64,13 +63,12 @@ const Router = () => {
           </div>
         }
       >
-        <Routes>
+        <Routes key={viewMode}>
           <Route path={ROUTES.HOME} element={<PublicLayout />}>
             ma
             <Route index element={<Home />} />
             <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
           </Route>
-
           <Route path={ROUTES.HOME} element={<ProtctedRoute />}>
             <Route path={ROUTES.LOGIN} element={<Login />} />
 
@@ -80,32 +78,7 @@ const Router = () => {
             <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
             <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
           </Route>
-
-          <Route path={ROUTES.HOME} element={<PrivateLayout />}>
-            <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
-            <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
-            <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
-            <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
-            <Route path={ROUTES.CATEGORIES} element={<Categories />} />
-            <Route path={ROUTES.CHANGE_PASSWORD} element={<ChangePassword />} />
-            <Route path={ROUTES.EDIT_PROFILE} element={<EditProfile />} />
-            <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />
-            <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
-            <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
-            <Route
-              path={ROUTES.MOVIE_SUBMISSION_MAKER}
-              element={<MovieSubmissionFormMaker />}
-            />
-            <Route
-              path={ROUTES.ADDITIONAL_INFORMATION_MAKER}
-              element={<AdditionalInformationMaker />}
-            />
-            <Route
-              path={ROUTES.CREDITS_FORM_MAKER}
-              element={<CreditsFormMaker />}
-            />
-          </Route>
-
+          {/* {viewMode === "filmmaker" ? ( */}
           <Route element={<MakerLayout />}>
             <Route path={ROUTES.ADMIN_DASHBOARD} element={<MakerDashboard />} />
             <Route
@@ -133,7 +106,20 @@ const Router = () => {
               element={<MakerNotification />}
             />
           </Route>
-
+          {/* ) : ( */}
+          <Route path={ROUTES.HOME} element={<PrivateLayout />}>
+            <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
+            <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
+            <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
+            <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
+            <Route path={ROUTES.CATEGORIES} element={<Categories />} />
+            <Route path={ROUTES.CHANGE_PASSWORD} element={<ChangePassword />} />
+            <Route path={ROUTES.EDIT_PROFILE} element={<EditProfile />} />
+            <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />
+            <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
+            <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
+          </Route>
+          {/* )} */}
           <Route path="*" element={<AuthRedirect />} replace />
         </Routes>
       </Suspense>

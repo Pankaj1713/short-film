@@ -5,7 +5,7 @@ import { IMAGES } from "../../constants/assets";
 import { ROUTES } from "../../../router/routes";
 import LogoutModal from "../../common/modal/logoutModal";
 import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../../../Store/slices/authSlice";
+import { logout, switchViewMode } from "../../../Store/slices/authSlice";
 import {
   Menu,
   MenuHandler,
@@ -14,6 +14,7 @@ import {
   Avatar,
 } from "@material-tailwind/react";
 import GlobalSearchModal from "../../common/modal/globalSearchModal/index.jsx";
+import Button from "../../common/button/index.jsx";
 
 const PrivateHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -29,6 +30,19 @@ const PrivateHeader = () => {
   const profileImage = useSelector((state) => state.auth.user?.image);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
+  const viewMode = useSelector((state) => state.auth.viewMode);
+  // const handleSwitch = () => {
+  //   dispatch(switchViewMode(viewMode === "user" ? "filmmaker" : "user"));
+  // };
+  const handleSwitch = () => {
+    const newMode = viewMode === "user" ? "filmmaker" : "user";
+    dispatch(switchViewMode(newMode));
+    setTimeout(() => {
+      navigate(
+        newMode === "filmmaker" ? ROUTES.ADMIN_DASHBOARD : ROUTES.PRIVATE_HOME
+      );
+    }, 100);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -86,12 +100,9 @@ const PrivateHeader = () => {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center space-x-6 text-white">
-          <Link
-            to={ROUTES.MOVIE_SUBMISSION_MAKER}
-            className="hover:text-primary"
-          >
-            Upload Films
-          </Link>
+          <Button variant="primary" onClick={handleSwitch}>
+            Switch to Filmmaker
+          </Button>
           <Link to={ROUTES.SHORT_FILMS} className="hover:text-primary">
             Explore Films
           </Link>

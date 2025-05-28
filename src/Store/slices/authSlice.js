@@ -4,6 +4,7 @@ const initialState = {
   user: null,
   token: null,
   isAuthenticated: false,
+  viewMode: "user",
 };
 
 const authSlice = createSlice({
@@ -23,8 +24,12 @@ const authSlice = createSlice({
     updateUser: (state, action) => {
       state.user = { ...state.user, ...action.payload };
     },
+    switchViewMode: (state, action) => {
+      // state.viewMode = action.payload;
+      state.viewMode = state.viewMode === "user" ? "filmmaker" : "user";
+    },
   },
 });
 
-export const { login, logout, updateUser } = authSlice.actions;
+export const { login, logout, updateUser, switchViewMode } = authSlice.actions;
 export default authSlice.reducer;

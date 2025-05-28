@@ -23,7 +23,7 @@ const Home = () => {
       <LatestHits />
       <ReasonsToJoin />
       <PricingPlans title="Affordable Plans" />
-      <ApplyFilm />
+      {/* <ApplyFilm /> */}
     </div>
   );
 };

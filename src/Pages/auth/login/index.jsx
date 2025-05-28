@@ -11,7 +11,7 @@ import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { postAPI } from "../../../api/services";
 import { APIS } from "../../../api/endPoints";
 import { useDispatch } from "react-redux";
-import { login } from "../../../Store/slices/authSlice";
+import { login, switchViewMode } from "../../../Store/slices/authSlice";
 import Spinner from "../../../Components/common/spinner";
 
 const validationSchema = Yup.object({
@@ -38,11 +38,12 @@ const Login = () => {
     const userData = res.data;
     dispatch(login(userData));
 
-    if (userData.userType === "maker") {
-      navigate(ROUTES.ADMIN_DASHBOARD);
-    } else {
-      navigate(ROUTES.PRIVATE_HOME);
-    }
+    // if (userData.userType === "maker") {
+    //   navigate(ROUTES.ADMIN_DASHBOARD);
+    // } else {
+    navigate(ROUTES.PRIVATE_HOME);
+    dispatch(switchViewMode("user"));
+    // }
   };
 
   return (

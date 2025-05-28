@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { FaSearch, FaBell, FaBars, FaTimes } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { IMAGES } from "../../constants/assets";
 import { ROUTES } from "../../../router/routes";
 import LogoutModal from "../../common/modal/logoutModal";
 import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../../../Store/slices/authSlice";
+import { logout, switchViewMode } from "../../../Store/slices/authSlice";
 import { useLocation } from "react-router-dom";
 import {
   Menu,
@@ -15,6 +15,7 @@ import {
   Avatar,
 } from "@material-tailwind/react";
 import GlobalSearchModal from "../../common/modal/globalSearchModal";
+import Button from "../../common/button";
 
 const MakerHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -30,6 +31,7 @@ const MakerHeader = () => {
   const currentPath = location.pathname;
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
+  const viewMode = useSelector((state) => state.auth.viewMode);
 
   const profileImage = useSelector((state) => state.auth.user?.image);
 
@@ -55,6 +57,10 @@ const MakerHeader = () => {
     setMenuOpen(false);
   };
 
+  const handleSwitch = () => {
+    dispatch(switchViewMode(viewMode === "user" ? "filmmaker" : "user"));
+  };
+
   return (
     <div
       className={`fixed top-0 left-0 w-full z-50 px-4 py-3 text-white transition-all duration-300 ${
@@ -70,6 +76,9 @@ const MakerHeader = () => {
         />
 
         <div className="hidden md:flex items-center space-x-6 text-white">
+          <Button variant="primary" onClick={handleSwitch}>
+            Switch to User
+          </Button>
           <Link to={ROUTES.ADMIN_DASHBOARD}>
             <span
               className={`font-medium transition-colors duration-200 border-b ${

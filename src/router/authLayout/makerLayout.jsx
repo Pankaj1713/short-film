@@ -6,10 +6,9 @@ import Footer from "../../Components/layout/footer/footer";
 import MakerHeader from "../../Components/layout/header/makerHeader";
 
 const MakerLayout = () => {
-  const userType = useSelector((state) => state?.auth?.user?.userType);
+  const userType = useSelector((state) => state.auth.viewMode);
 
-
-  if (userType === "maker") {
+  if (userType === "filmmaker") {
     return (
       <>
         <MakerHeader />
