@@ -221,10 +221,10 @@ const PublishedMovies = () => {
       <div className="py-10 bg-black text-white">
         <div className="flex items-center justify-between mb-6">
           <div className="text-3xl md:text-5xl font-bold font-bebas">
-            published movies
+            published movies published movies
           </div>
           <Button
-            onClick={() => navigate(ROUTES.UPLOAD_MOVIES)}
+            onClick={() => navigate(ROUTES.MOVIE_SUBMISSION)}
             variant="primary"
           >
             Upload Movie
