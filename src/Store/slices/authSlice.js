@@ -24,8 +24,7 @@ const authSlice = createSlice({
     updateUser: (state, action) => {
       state.user = { ...state.user, ...action.payload };
     },
-    switchViewMode: (state, action) => {
-      // state.viewMode = action.payload;
+    switchViewMode: (state) => {
       state.viewMode = state.viewMode === "user" ? "filmmaker" : "user";
     },
   },

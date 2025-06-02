@@ -310,7 +310,7 @@ const VideoPlayer = forwardRef(
         )}
 
         {!isLocked && showControls && (
-          <div className="absolute bottom-2 left-2 right-2 flex justify-between items-center text-white text-sm bg-black/50 px-4 py-2 rounded-md">
+          <div className="absolute bottom-2 left-2 right-2 flex justify-between items-center text-white text-sm px-4 py-2 rounded-md">
             <span>
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { FaSearch, FaBell, FaBars, FaTimes } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { IMAGES } from "../../constants/assets";
 import { ROUTES } from "../../../router/routes";
 import LogoutModal from "../../common/modal/logoutModal";
@@ -28,6 +28,8 @@ const PrivateHeader = () => {
   const profileMenuRef = useRef();
   const dispatch = useDispatch();
   const profileImage = useSelector((state) => state.auth.user?.image);
+  const location = useLocation();
+  const currentPath = location.pathname;
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const viewMode = useSelector((state) => state.auth.viewMode);
@@ -104,10 +106,26 @@ const PrivateHeader = () => {
             Switch to Filmmaker
           </Button>
           <Link to={ROUTES.SHORT_FILMS} className="hover:text-primary">
-            Explore Films
+            <span
+              className={`font-medium transition-colors duration-200 border-b ${
+                currentPath === ROUTES.SHORT_FILMS
+                  ? "border-white"
+                  : "border-transparent hover:text-primary"
+              }`}
+            >
+              Explore Films
+            </span>
           </Link>
           <Link to={ROUTES.CATEGORIES} className="hover:text-primary">
-            Browse by Theme
+            <span
+              className={`font-medium transition-colors duration-200 border-b ${
+                currentPath === ROUTES.CATEGORIES
+                  ? "border-white"
+                  : "border-transparent hover:text-primary"
+              }`}
+            >
+              Browse by Theme
+            </span>
           </Link>
           <FaSearch
             className="cursor-pointer hover:text-primary"

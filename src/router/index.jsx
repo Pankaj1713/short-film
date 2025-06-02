@@ -12,6 +12,7 @@ import WatchMovie from "../Pages/makerDashboard/pages/watchMovie";
 import Earnings from "../Pages/makerDashboard/pages/earnings";
 import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
 import { useSelector } from "react-redux";
+import VideoPlayer from "../Components/common/videoPlayer";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -77,7 +78,6 @@ const Router = () => {
             <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
             <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
           </Route>
-          {/* {viewMode === "filmmaker" ? ( */}
           <Route element={<MakerLayout />}>
             <Route path={ROUTES.ADMIN_DASHBOARD} element={<MakerDashboard />} />
             <Route
@@ -105,7 +105,6 @@ const Router = () => {
               element={<MakerNotification />}
             />
           </Route>
-          {/* ) : ( */}
           <Route path={ROUTES.HOME} element={<PrivateLayout />}>
             <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
             <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
@@ -118,7 +117,7 @@ const Router = () => {
             <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
             <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
           </Route>
-          {/* )} */}
+
           <Route path="*" element={<AuthRedirect />} replace />
         </Routes>
       </Suspense>

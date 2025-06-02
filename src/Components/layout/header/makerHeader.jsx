@@ -57,8 +57,14 @@ const MakerHeader = () => {
     setMenuOpen(false);
   };
 
+  // const handleSwitch = () => {
+  //   dispatch(switchViewMode(viewMode === "user" ? "filmmaker" : "user"));
+  // };
   const handleSwitch = () => {
-    dispatch(switchViewMode(viewMode === "user" ? "filmmaker" : "user"));
+    const newMode = viewMode;
+    // const newMode = viewMode === "user" ? "filmmaker" : "user";
+    dispatch(switchViewMode(newMode));
+    navigate(newMode === "user" ? ROUTES.PRIVATE_HOME : ROUTES.ADMIN_DASHBOARD);
   };
 
   return (
@@ -83,7 +89,7 @@ const MakerHeader = () => {
             <span
               className={`font-medium transition-colors duration-200 border-b ${
                 currentPath === ROUTES.ADMIN_DASHBOARD
-                  ? "border-white text-primary"
+                  ? "border-white"
                   : "border-transparent hover:text-primary"
               }`}
             >
@@ -94,8 +100,8 @@ const MakerHeader = () => {
           <Link to={ROUTES.PUBLISHED_MOVIES}>
             <span
               className={`font-medium transition-colors duration-200 border-b ${
-                currentPath === ROUTES.MOVIE_SUBMISSION
-                  ? "border-white text-primary"
+                currentPath === ROUTES.PUBLISHED_MOVIES
+                  ? "border-white"
                   : "border-transparent hover:text-primary"
               }`}
             >
@@ -107,7 +113,7 @@ const MakerHeader = () => {
             <span
               className={`font-medium transition-colors duration-200 border-b ${
                 currentPath === ROUTES.EARNINGS
-                  ? "border-white text-primary"
+                  ? "border-white"
                   : "border-transparent hover:text-primary"
               }`}
             >
