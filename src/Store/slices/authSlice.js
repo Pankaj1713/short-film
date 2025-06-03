@@ -20,6 +20,7 @@ const authSlice = createSlice({
       state.user = null;
       state.token = null;
       state.isAuthenticated = false;
+      state.viewMode = "user";
     },
     updateUser: (state, action) => {
       state.user = { ...state.user, ...action.payload };

@@ -39,11 +39,9 @@ const PrivateHeader = () => {
   const handleSwitch = () => {
     const newMode = viewMode === "user" ? "filmmaker" : "user";
     dispatch(switchViewMode(newMode));
-    setTimeout(() => {
-      navigate(
-        newMode === "filmmaker" ? ROUTES.ADMIN_DASHBOARD : ROUTES.PRIVATE_HOME
-      );
-    }, 100);
+    navigate(
+      newMode === "filmmaker" ? ROUTES.ADMIN_DASHBOARD : ROUTES.PRIVATE_HOME
+    );
   };
 
   useEffect(() => {

@@ -115,19 +115,21 @@ const Dashboard = () => {
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
                 <div className="text-2xl">Total Movies</div>
-                <div className="text-3xl md:">{data?.totalMovies}</div>
+                <div className="text-3xl md:">{data?.totalMovies || "N/A"}</div>
               </div>
             </div>
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
                 <div className="text-2xl">Total Views</div>
-                <div className="text-3xl md:">{data?.totalViews}</div>
+                <div className="text-3xl md:">{data?.totalViews || "N/A"}</div>
               </div>
             </div>
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
                 <div className="text-2xl">Total Earning</div>
-                <div className="text-3xl md:">{data?.totalEarning}</div>
+                <div className="text-3xl md:">
+                  {data?.totalEarning || "N/A"}
+                </div>
               </div>
             </div>
           </div>
@@ -168,7 +170,7 @@ const Dashboard = () => {
 
           <div className="py-10 bg-black text-white">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-              published movies 
+              published movies
             </h2>
             <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
               {uploadsData?.map((movie, index) => {

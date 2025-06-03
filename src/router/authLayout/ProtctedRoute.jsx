@@ -6,8 +6,6 @@ import { ROUTES } from "../routes";
 const ProtctedRoute = () => {
   const token = useSelector((state) => state.auth.token);
 
-  const user = useSelector((state) => state.auth);
-
   return token ? <Navigate to={ROUTES.PRIVATE_HOME} replace /> : <Outlet />;
 };
 
