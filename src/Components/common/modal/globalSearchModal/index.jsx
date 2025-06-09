@@ -10,6 +10,12 @@ import { motion } from "framer-motion";
 import { FaClock, FaTimes } from "react-icons/fa";
 import { getAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addSearchHistory,
+  removeSearchHistory,
+} from "../../../../Store/slices/authSlice";
+import { useNavigate } from "react-router-dom";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -19,22 +25,39 @@ const modalVariants = {
 
 const GlobalSearchModal = ({ isOpen, onClose }) => {
   const [searchTerm, setSearchTerm] = useState("");
-  const [history, setHistory] = useState([
-    "Interstellar",
-    "Breaking Bad",
-    "Christopher Nolan",
-    "The Matrix",
-    "Oppenheimer",
-  ]);
   const [searchResults, setSearchResults] = useState([]);
 
-  const handleSearch = (term) => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleSearchResultClick = (term) => {
+    console.log({ term });
+    navigate(`/search?q=${encodeURIComponent(term)}`);
+    onClose();
+  };
+
+  const handleInputChange = (e) => {
+    const term = e.target.value;
     setSearchTerm(term);
+
+    // Update URL with search query
+    navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
+
+    if (term.trim()) {
+      dispatch(addSearchHistory(term));
+    }
   };
 
   const removeHistoryItem = (itemToRemove) => {
-    setHistory((prev) => prev.filter((item) => item !== itemToRemove));
+    dispatch(removeSearchHistory(itemToRemove));
   };
+
+  useEffect(() => {
+    if (!isOpen) {
+      setSearchTerm("");
+      setSearchResults([]);
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     const delayDebounce = setTimeout(async () => {
@@ -50,6 +73,7 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
 
     return () => clearTimeout(delayDebounce);
   }, [searchTerm]);
+
 
   return (
     <Dialog
@@ -75,38 +99,9 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
             color="white"
             className="text-white"
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={handleInputChange}
             crossOrigin={undefined}
           />
-
-          {/* Search History */}
-          <div>
-            <Typography className="text-sm text-gray-400 mb-2">
-              Recent Searches
-            </Typography>
-            <ul className="space-y-2">
-              {history.map((item, index) => (
-                <li
-                  key={index}
-                  className="flex items-center justify-between group text-white"
-                >
-                  <div
-                    onClick={() => handleSearch(item)}
-                    className="flex items-center gap-2 cursor-pointer hover:text-primary transition"
-                  >
-                    <FaClock className="text-gray-400" size={14} />
-                    <span>{item}</span>
-                  </div>
-                  <button
-                    onClick={() => removeHistoryItem(item)}
-                    className="text-gray-500 hover:text-red-500"
-                  >
-                    <FaTimes size={12} />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
         </DialogBody>
       </motion.div>
     </Dialog>

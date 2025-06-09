@@ -13,6 +13,7 @@ import Earnings from "../Pages/makerDashboard/pages/earnings";
 import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
 import { useSelector } from "react-redux";
 import VideoPlayer from "../Components/common/videoPlayer";
+import SearchFilms from "../Pages/privateHome/Components/searchFilms";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -117,6 +118,7 @@ const Router = () => {
             <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
             <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
             <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
+            <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
           </Route>
 
           <Route path="*" element={<AuthRedirect />} replace />

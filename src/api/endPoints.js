@@ -18,4 +18,6 @@ export const APIS = {
   GET_UPLOADS: "/user/myUploads",
   SEARCH: "/home/search",
   HOME_LIST: "/home/list",
+  GET_CATEGORIES: "/home/categories",
+  GET_MOVIES: "/home/getMovie",
 };

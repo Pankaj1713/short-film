@@ -431,10 +431,8 @@ const plyrOptions = {
 
 export default function VideoPlayer() {
   const ref = useRef(null);
-  // const { videoId } = useParams();
+  const { videoId } = useParams();
   const navigate = useNavigate();
-  // const url = decodeURIComponent(videoId);
-  const videoId = "/videos/videoplayback.mp4";
   const url = decodeURIComponent(videoId);
 
   useEffect(() => {

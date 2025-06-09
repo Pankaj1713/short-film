@@ -15,6 +15,7 @@ import {
 } from "@material-tailwind/react";
 import GlobalSearchModal from "../../common/modal/globalSearchModal/index.jsx";
 import Button from "../../common/button/index.jsx";
+import { motion, AnimatePresence } from "framer-motion";
 
 const PrivateHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -22,10 +23,15 @@ const PrivateHeader = () => {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [openLogoutModal, setOpenLogoutModal] = useState(false);
   const [openSearchModal, setOpenSearchModal] = useState(false);
+  const [showSearchInput, setShowSearchInput] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const searchContainerRef = useRef(null);
 
   const toggleModal = () => setOpenLogoutModal((prev) => !prev);
   const navigate = useNavigate();
   const profileMenuRef = useRef();
+  const inputRef = useRef();
+
   const dispatch = useDispatch();
   const profileImage = useSelector((state) => state.auth.user?.image);
   const location = useLocation();
@@ -33,9 +39,7 @@ const PrivateHeader = () => {
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const viewMode = useSelector((state) => state.auth.viewMode);
-  // const handleSwitch = () => {
-  //   dispatch(switchViewMode(viewMode === "user" ? "filmmaker" : "user"));
-  // };
+
   const handleSwitch = () => {
     const newMode = viewMode === "user" ? "filmmaker" : "user";
     dispatch(switchViewMode(newMode));
@@ -55,15 +59,18 @@ const PrivateHeader = () => {
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
-        profileMenuRef.current &&
-        !profileMenuRef.current.contains(event.target)
+        showSearchInput &&
+        searchContainerRef.current &&
+        !searchContainerRef.current.contains(event.target)
       ) {
-        setShowProfileMenu(false);
+        setShowSearchInput(false);
+        setSearchTerm("");
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [showSearchInput]);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -84,11 +91,32 @@ const PrivateHeader = () => {
     setShowProfileMenu(false);
   };
 
+  const handleSearchClick = () => {
+    setShowSearchInput(true);
+  };
+
+  const handleCloseSearch = () => {
+    setSearchTerm("");
+  };
+
+  const handleInputChange = (e) => {
+    const term = e.target.value;
+    setSearchTerm(term);
+    navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
+  };
+
+  useEffect(() => {
+    if (showSearchInput) {
+      inputRef.current?.focus();
+    }
+  }, [showSearchInput]);
+
   return (
     <div
-      className={`fixed top-0 left-0 w-full z-50 px-4 py-3 text-white transition-all duration-300 ${
+      className={`fixed top-0 left-0 w-full z-50 px-4 py-4 text-white transition-all duration-300 ${
         isScrolled || menuOpen ? "bg-secondary shadow-md" : "bg-transparent"
       }`}
+      onClick={() => setShowProfileMenu(false)}
     >
       <div className="flex items-center justify-between">
         <img
@@ -125,10 +153,53 @@ const PrivateHeader = () => {
               Browse by Theme
             </span>
           </Link>
-          <FaSearch
-            className="cursor-pointer hover:text-primary"
-            onClick={() => setOpenSearchModal(true)}
-          />
+
+          {/* DESKTOP SEARCH */}
+          <div
+            className="hidden md:flex items-center h-10"
+            ref={searchContainerRef}
+          >
+            <AnimatePresence mode="wait">
+              {showSearchInput ? (
+                <motion.div
+                  key="desktop-search"
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: 300, opacity: 1 }}
+                  exit={{ width: 0, opacity: 0 }}
+                  transition={{ duration: 0.4, ease: "easeInOut" }}
+                  className="relative overflow-hidden"
+                >
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    placeholder="Search movies, shows, creators..."
+                    value={searchTerm}
+                    onChange={handleInputChange}
+                    className="w-full text-white bg-transparent border border-gray-500 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary placeholder-gray-400"
+                  />
+                  <FaTimes
+                    onClick={handleCloseSearch}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-white hover:text-red-500"
+                    size={16}
+                  />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="search-icon"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="flex items-center"
+                >
+                  <FaSearch
+                    onClick={handleSearchClick}
+                    className="cursor-pointer hover:text-primary"
+                    size={18}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           <FaBell
             className="cursor-pointer hover:text-primary"

@@ -5,6 +5,8 @@ const initialState = {
   token: null,
   isAuthenticated: false,
   viewMode: "user",
+  searchHistory: [],
+  searchResults: [],
 };
 
 const authSlice = createSlice({
@@ -21,6 +23,7 @@ const authSlice = createSlice({
       state.token = null;
       state.isAuthenticated = false;
       state.viewMode = "user";
+      state.searchHistory = [];
     },
     updateUser: (state, action) => {
       state.user = { ...state.user, ...action.payload };
@@ -28,8 +31,30 @@ const authSlice = createSlice({
     switchViewMode: (state) => {
       state.viewMode = state.viewMode === "user" ? "filmmaker" : "user";
     },
+
+    addSearchHistory: (state, action) => {
+      const newItem = action.payload;
+      // Avoid duplicates, limit to last 10 items
+      state.searchHistory = [
+        newItem,
+        ...state.searchHistory.filter((item) => item !== newItem),
+      ].slice(0, 10);
+    },
+    removeSearchHistory: (state, action) => {
+      state.searchHistory = state.searchHistory.filter(
+        (item) => item !== action.payload
+      );
+    },
   },
 });
 
-export const { login, logout, updateUser, switchViewMode } = authSlice.actions;
+export const {
+  login,
+  logout,
+  updateUser,
+  switchViewMode,
+  addSearchHistory,
+  removeSearchHistory,
+} = authSlice.actions;
+
 export default authSlice.reducer;
