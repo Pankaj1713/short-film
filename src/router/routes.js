@@ -29,4 +29,5 @@ export const ROUTES = {
   MAKER_NOTIFICATION: "/notifications",
   WATCH_MOVIES: "/watch",
   WATCH_MOVIES_ID: "/watch/:id",
+  VIDEO_PLAYER: "/player/:videoId",
 };

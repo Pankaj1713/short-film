@@ -1,5 +1,5 @@
 import React from "react";
-import { Outlet, Navigate } from "react-router-dom";
+import { Outlet, Navigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { ROUTES } from "../routes";
 import PrivateHeader from "../../Components/layout/header/privateHeader";
@@ -7,18 +7,21 @@ import Footer from "../../Components/layout/footer/footer";
 
 const PrivateLayout = () => {
   const userType = useSelector((state) => state?.auth?.user?.userType);
+  const location = useLocation();
 
-  if (userType === "user") {
-    return (
-      <>
-        <PrivateHeader />
-        <Outlet />
-        <Footer />
-      </>
-    );
+  const hideLayout = location.pathname.startsWith("/player/");
+
+  if (userType !== "user") {
+    return <Navigate to={ROUTES.LOGIN} replace />;
   }
 
-  return <Navigate to={ROUTES.LOGIN} replace />;
+  return (
+    <>
+      {!hideLayout && <PrivateHeader />}
+      <Outlet />
+      {!hideLayout && <Footer />}
+    </>
+  );
 };
 
 export default PrivateLayout;

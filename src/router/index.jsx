@@ -116,6 +116,7 @@ const Router = () => {
             <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />
             <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
             <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
+            <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
           </Route>
 
           <Route path="*" element={<AuthRedirect />} replace />

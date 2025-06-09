@@ -9,6 +9,8 @@ import { useRef, useState } from "react";
 import { FaPlay } from "react-icons/fa";
 import { motion } from "framer-motion";
 import VideoPlayer from "../../../../Components/common/videoPlayer";
+import { ROUTES } from "../../../../router/routes";
+import { useNavigate } from "react-router-dom";
 
 const categories = [
   { label: "Behind The Scene", value: "0" },
@@ -35,22 +37,28 @@ const ShortMovie = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isVideoVisible, setIsVideoVisible] = useState(false);
   const videoRef = useRef(null);
+  const navigate = useNavigate();
 
+  // const handleThumbnailClick = () => {
+  //   setIsPlaying(true);
+  //   setIsVideoVisible(true);
+
+  //   setTimeout(() => {
+  //     videoRef.current?.playVideo();
+
+  //     videoRef.current?.requestFullscreen();
+
+  //     if (window.innerWidth <= 768 && screen.orientation?.lock) {
+  //       screen.orientation.lock("landscape").catch((err) => {
+  //         console.warn("Orientation lock failed:", err);
+  //       });
+  //     }
+  //   }, 100);
+  // };
   const handleThumbnailClick = () => {
-    setIsPlaying(true);
-    setIsVideoVisible(true);
+    const selectedVideo = videoSources[0].src;
 
-    setTimeout(() => {
-      videoRef.current?.playVideo();
-
-      videoRef.current?.requestFullscreen();
-
-      if (window.innerWidth <= 768 && screen.orientation?.lock) {
-        screen.orientation.lock("landscape").catch((err) => {
-          console.warn("Orientation lock failed:", err);
-        });
-      }
-    }, 100);
+    navigate(`/player/${encodeURIComponent(selectedVideo)}`);
   };
 
   return (

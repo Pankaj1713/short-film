@@ -20,10 +20,11 @@ body {
   background-color: #1a1a1a !important;
 }
 
-/* .react-tel-input .form-control {
-  padding-top: 8px !important;
-  padding-bottom: 8px !important;
-} */
+.plyr--video .plyr__control:focus-visible,
+.plyr--video .plyr__control:hover,
+.plyr--video .plyr__control[aria-expanded="true"] {
+  background-color: #272727 !important;
+}
 
 .react-tel-input .selected-flag:hover,
 .react-tel-input .selected-flag:focus {
