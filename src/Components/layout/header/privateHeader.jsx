@@ -281,7 +281,10 @@ const PrivateHeader = () => {
                 className="cursor-pointer hover:text-primary"
                 onClick={() => setOpenSearchModal(true)}
               />
-              <FaBell className="cursor-pointer hover:text-primary" />
+              <FaBell
+                className="cursor-pointer hover:text-primary"
+                onClick={() => navigate(ROUTES.NOTIFICATION)}
+              />
               <img
                 src={profileImage || "/images/profileImage.png"}
                 alt="User"

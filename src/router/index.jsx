@@ -14,6 +14,7 @@ import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
 import { useSelector } from "react-redux";
 import VideoPlayer from "../Components/common/videoPlayer";
 import SearchFilms from "../Pages/privateHome/Components/searchFilms";
+import Movies from "../Pages/makerDashboard/pages/movies";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -81,10 +82,7 @@ const Router = () => {
           </Route>
           <Route element={<MakerLayout />}>
             <Route path={ROUTES.ADMIN_DASHBOARD} element={<MakerDashboard />} />
-            <Route
-              path={ROUTES.PUBLISHED_MOVIES}
-              element={<PublishedMovies />}
-            />
+            <Route path={ROUTES.PUBLISHED_MOVIES} element={<Movies />} />
             <Route path={ROUTES.EARNINGS} element={<Earnings />} />
             <Route path={ROUTES.UPLOAD_MOVIES} element={<UploadMovie />} />
             <Route path={ROUTES.WATCH_MOVIES} element={<WatchMovie />} />

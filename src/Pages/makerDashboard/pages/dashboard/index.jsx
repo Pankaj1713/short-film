@@ -6,6 +6,7 @@ import Spinner from "../../../../Components/common/spinner";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import moment from "moment";
+import PublishedMovies from "../publishedMovies";
 
 const movies = [
   {
@@ -168,51 +169,8 @@ const Dashboard = () => {
             </div>
           </div>
 
-          <div className="py-10 bg-black text-white">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-              published movies
-            </h2>
-            <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-              {uploadsData?.map((movie, index) => {
-                return (
-                  <motion.div
-                    key={index}
-                    className="relative rounded-xl overflow-hidden cursor-pointer group"
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ duration: 0.3 }}
-                    onClick={() =>
-                      navigate(ROUTES.WATCH_MOVIES, { state: movie })
-                    }
-                  >
-                    <img
-                      src={movie?.banner?.url}
-                      alt={movie?.banner?.name}
-                      className="w-full h-64 object-cover"
-                    />
-                    {/* Top to bottom gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
-                    {/* Text content */}
-                    <div className="absolute bottom-0 p-4 z-10">
-                      <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
-                        {movie?.project?.genres?.length
-                          ? movie.project.genres
-                              .map((genre) => genre?.name)
-                              .join(", ")
-                          : "NA"}
-                      </p>
+          <PublishedMovies showbtn={false} />
 
-                      <h3 className="text-lg font-semibold">{movie.title}</h3>
-                      <p className="text-xs text-white">
-                        {/* {movie.year} • {movie.duration}  */}
-                        {moment(movie.createdAt).format("YYYY")} •{" "}
-                        {formatDuration(movie?.project?.duration) || "2h 5min"}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </div>
           <div className="py-10 bg-black text-white">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
               Least viewed movies

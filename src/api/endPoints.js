@@ -17,7 +17,7 @@ export const APIS = {
   DASHBOARD: "/user/dashboard",
   GET_UPLOADS: "/user/myUploads",
   SEARCH: "/home/search",
-  HOME_LIST: "/home/list",
+  HOME_LIST: "/home/get",
   GET_CATEGORIES: "/home/categories",
   GET_MOVIES: "/home/getMovie",
 };

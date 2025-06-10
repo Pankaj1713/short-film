@@ -1,45 +1,30 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa";
-import { IMAGES } from "../../../../Components/constants/assets";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
-import VideoPlayer from "../../../../Components/common/videoPlayer";
-
-const movie = {
-  image: IMAGES.GODILLA_IMAGE,
-  title: "GODZILLA vs KONG",
-  year: "2020",
-  genre: "Action",
-  director: "By Jon Favreau",
-  duration: "2h 5min",
-  rating: 4.5,
-  description:
-    "In 1954, Godzilla, a prehistoric alpha predator, is lured to Bikini Atoll in an attempt to kill him with a nuclear bomb. In 1999, Monarch scientists Ishiro Serizawa and Vivienne Graham investigate the skeleton of a monster similar to Godzilla in a cavern unearthed by a collapsed uranium mine in the Philippines.",
-};
+import moment from "moment";
 
 const WatchMovie = () => {
   const location = useLocation();
   const data = location.state;
+  const navigate = useNavigate();
 
-  const [videoUrl, setVideoUrl] = useState(null);
-  const [showPlayer, setShowPlayer] = useState(false);
-  const videoPlayerRef = useRef(null);
+  const formatDuration = (durationStr) => {
+    if (!durationStr) return "N/A";
 
-  useEffect(() => {
-    if (showPlayer && videoPlayerRef.current) {
-      const timer = setTimeout(() => {
-        if (videoPlayerRef.current) {
-          videoPlayerRef.current.playVideo();
-          videoPlayerRef.current.requestFullscreen();
-        }
-      }, 100);
+    const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
+    if (isNaN(minutes)) return "N/A";
 
-      return () => clearTimeout(timer);
-    }
-  }, [showPlayer]);
-
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    return `${hours}h ${remainingMinutes}min`;
+  };
+  const handleThumbnailClick = (data) => {
+    const selectedVideo = data;
+    navigate(`/player/${encodeURIComponent(selectedVideo)}`);
+  };
 
   return (
     <div className=" bg-secondary text-white">
@@ -60,32 +45,26 @@ const WatchMovie = () => {
 
         <div className="relative z-10 h-full flex flex-col justify-center px-10 md:px-20">
           <h1 className="text-4xl md:text-6xl font-extrabold font-bebas leading-tight drop-shadow-lg">
-            {movie.title}
+            {data?.project?.title}
           </h1>
 
           <div className="flex gap-4 text-sm mt-4 opacity-80">
-            <span>{movie.genre}</span>
+            <span>{data?.project?.genres.map((g) => g.name)}</span>
             <span>•</span>
-            <span>{movie.year}</span>
+            <span>{moment(data.updatedAt).format("YYYY")}</span>
           </div>
 
           {/* Buttons */}
           <div className="mt-6 flex gap-4 items-center ">
             <button
               className="flex items-center gap-2 px-6 py-2 bg-primary text-white font-semibold rounded-md hover:bg-secondary transition"
-              onClick={() => {
-                setVideoUrl([{ label: "720p", src: data?.file?.url }]);
-                setShowPlayer(true);
-              }}
+              onClick={() => handleThumbnailClick(data?.file?.url)}
             >
               <FaCirclePlay /> Watch
             </button>
             <button
               className="px-6 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md"
-              onClick={() => {
-                setVideoUrl([{ label: "720p", src: data?.file?.url }]);
-                setShowPlayer(true);
-              }}
+              onClick={() => handleThumbnailClick(data?.trailer?.url)}
             >
               Trailer
             </button>
@@ -98,7 +77,7 @@ const WatchMovie = () => {
           <div className="mt-6 text-sm flex items-center gap-4">
             by <span>{data?.project?.directors?.map((d) => d)}</span>
             <span>|</span>
-            <span>{movie.duration}</span>
+            <span>{formatDuration(data?.project?.duration)}</span>
           </div>
 
           <p className="mt-4 leading-relaxed">{data?.project?.biography}</p>
@@ -141,18 +120,6 @@ const WatchMovie = () => {
           </div>
         </div>
       </div>
-      {showPlayer && (
-        <div className="fixed inset-0 bg-black bg-opacity-90 flex justify-center items-center z-50 p-0">
-          <div className="relative w-full h-full max-w-full max-h-full">
-            {" "}
-            <VideoPlayer
-              ref={videoPlayerRef}
-              videoSources={videoUrl}
-              poster={data?.banner?.url}
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 };

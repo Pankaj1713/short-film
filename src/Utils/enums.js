@@ -75,3 +75,16 @@ export const uploadMovie = [
     optional: true,
   },
 ];
+
+export const trendingMovies = [
+  { count: "images/count/1.svg" },
+  { count: "images/count/2.svg" },
+  { count: "images/count/3.svg" },
+  { count: "images/count/4.svg" },
+  { count: "images/count/5.svg" },
+  { count: "images/count/6.svg" },
+  { count: "images/count/7.svg" },
+  { count: "images/count/8.svg" },
+  { count: "images/count/9.svg" },
+  { count: "images/count/10.svg" },
+];

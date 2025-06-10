@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import PrivateHeroSection from "./Components/privateHeroSection";
 import TrendingSection from "../home/components/trendingSection";
 import NewReleases from "./Components/trendingSection";
@@ -10,25 +10,50 @@ import FestivalSpotlights from "./Components/festivalSpotlights";
 import ExploreFilms from "./Components/exploreFilms";
 import { getAPI } from "../../api/services";
 import { APIS } from "../../api/endPoints";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  setHomeData,
+  setHomeError,
+  setHomeLoading,
+} from "../../Store/slices/homeSlice";
+import Spinner from "../../Components/common/spinner";
 
 const PrivateHome = () => {
+  const dispatch = useDispatch();
+  const loading = useSelector((state) => state.home.loading);
+
   useEffect(() => {
     const getData = async () => {
-      const res = await getAPI(APIS.HOME_LIST);
+      dispatch(setHomeLoading());
+      try {
+        const res = await getAPI(APIS.HOME_LIST);
+        dispatch(setHomeData(res?.data));
+      } catch (error) {
+        dispatch(setHomeError(error.message || "Something went wrong"));
+      }
     };
+
     getData();
   }, []);
   return (
     <div className="bg-secondary">
-      <PrivateHeroSection />
-      <TrendingSection />
-      <NewReleases />
-      <EditorsChoice />
-      <SponsoredFilms />
-      <FestivalSpotlights />
-      <BehindTheScenes />
-      <BrowseByGenre />
-      <ExploreFilms />
+      {loading ? (
+        <div className="min-h-screen flex justify-center items-center bg-black text-white">
+          <Spinner />
+        </div>
+      ) : (
+        <>
+          <PrivateHeroSection />
+          <TrendingSection />
+          <NewReleases />
+          <EditorsChoice />
+          <SponsoredFilms />
+          <FestivalSpotlights />
+          <BehindTheScenes />
+          <BrowseByGenre />
+          <ExploreFilms />
+        </>
+      )}
     </div>
   );
 };

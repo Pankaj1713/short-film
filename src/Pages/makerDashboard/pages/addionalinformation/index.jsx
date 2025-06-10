@@ -63,7 +63,7 @@ const AdditionalInformation = () => {
       //     facebook: values.facebook,
       //     instagram: values.instagram,
       //     duration: values.duration,
-      //     counrtyOrigin: values.countryOfOrigin,
+      //     countryOrigin: values.countryOfOrigin,
 
       //     language: values.language,
       //     countryOfFilming: values.countryOfFilming,
@@ -110,7 +110,7 @@ const AdditionalInformation = () => {
         facebook: values.facebook,
         instagram: values.instagram,
         duration: values.duration,
-        counrtyOrigin: values.countryOfOrigin,
+        countryOrigin: values.countryOfOrigin,
         language: values.language,
         countryOfFilming: values.countryOfFilming,
         projectType: values.projectType,

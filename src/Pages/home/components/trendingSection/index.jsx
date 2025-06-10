@@ -1,72 +1,23 @@
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
-
-const trendingMovies = [
-  {
-    id: 1,
-    title: "Blade Runner 2049",
-    image: "/images/trendingImages/image.png",
-    count: "images/count/1.svg",
-  },
-  {
-    id: 2,
-    title: "Thor: The Dark World",
-    image: "/images/trendingImages/image1.png",
-    count: "images/count/2.svg",
-  },
-  {
-    id: 3,
-    title: "Joker",
-    image: "/images/trendingImages/image2.png",
-    count: "images/count/3.svg",
-  },
-  {
-    id: 4,
-    title: "Doom",
-    image: "/images/trendingImages/image.png",
-    count: "images/count/4.svg",
-  },
-  {
-    id: 5,
-    title: "Doom",
-    image: "/images/trendingImages/image1.png",
-    count: "images/count/1.svg",
-  },
-  {
-    id: 6,
-    title: "Doom",
-    image: "/images/trendingImages/image2.png",
-    count: "images/count/2.svg",
-  },
-  {
-    id: 7,
-    title: "Doom",
-    image: "/images/trendingImages/image.png",
-    count: "images/count/3.svg",
-  },
-  {
-    id: 8,
-    title: "Doom",
-    image: "/images/trendingImages/image.png",
-    count: "images/count/4.svg",
-  },
-  {
-    id: 9,
-    title: "Doom",
-    image: "/images/trendingImages/image1.png",
-    count: "images/count/1.svg",
-  },
-  {
-    id: 10,
-    title: "Doom",
-    image: "/images/trendingImages/image2.png",
-    count: "images/count/2.svg",
-  },
-];
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { trendingMovies } from "../../../../Utils/enums";
 
 const TrendingSection = () => {
+  const navigate = useNavigate();
   const carouselRef = useRef(null);
+  const trending = useSelector((state) => state?.home?.homeData?.trending);
+
+  const trendingWithCount =
+    trending?.map((movie, index) => ({
+      ...movie,
+      banner: {
+        ...movie.banner,
+        count: trendingMovies[index % trendingMovies.length]?.count,
+      },
+    })) || [];
 
   const scrollLeft = () => {
     if (carouselRef.current) {
@@ -80,33 +31,41 @@ const TrendingSection = () => {
     }
   };
 
+  const handleThumbnailClick = (data) => {
+    const selectedVideo = data;
+    navigate(`/player/${encodeURIComponent(selectedVideo)}`);
+  };
+
   return (
     <div className="px-10 py-10 md:py-20 text-white">
       <h2 className="text-3xl md:text-5xl mb-6 font-bebas">Trending Now</h2>
       <div className="relative">
         <div
           ref={carouselRef}
-          className="flex gap-14 overflow-x-auto scrollbar-hide scroll-smooth"
+          className="flex gap-14 overflow-x-auto scrollbar-hide scroll-smooth "
         >
-          {trendingMovies.map((movie) => (
-            <div key={movie.id} className="flex items-center">
-              <img
-                src={movie.count}
-                alt={movie.title}
-                className="w-16 h-16 object-contain mt-20 pr-5"
-              />
-              <motion.div
-                className="overflow-hidden flex-shrink-0 w-40 md:w-48 relative"
-                whileHover={{ scale: 1.1 }}
-              >
+          {trendingWithCount?.map((movie, index) => {
+            return (
+              <div key={index} className="flex items-center ">
                 <img
-                  src={movie.image}
-                  alt={movie.title}
-                  className="w-full h-full object-cover rounded-lg"
+                  src={movie?.banner?.count}
+                  alt={movie?.project?.title}
+                  className="w-16 h-16 object-contain mt-20 pr-5"
                 />
-              </motion.div>
-            </div>
-          ))}
+                <motion.div
+                  className="overflow-hidden flex-shrink-0 w-40 md:w-48 relative"
+                  whileHover={{ scale: 1.1 }}
+                >
+                  <img
+                    src={movie?.banner?.url}
+                    alt={movie?.project?.title}
+                    className="w-full h-full object-cover rounded-lg cursor-pointer"
+                    onClick={() => handleThumbnailClick(movie?.file?.url)}
+                  />
+                </motion.div>
+              </div>
+            );
+          })}
         </div>
 
         <div className="flex justify-between gap-6 mt-6">

@@ -39,22 +39,6 @@ const ShortMovie = () => {
   const videoRef = useRef(null);
   const navigate = useNavigate();
 
-  // const handleThumbnailClick = () => {
-  //   setIsPlaying(true);
-  //   setIsVideoVisible(true);
-
-  //   setTimeout(() => {
-  //     videoRef.current?.playVideo();
-
-  //     videoRef.current?.requestFullscreen();
-
-  //     if (window.innerWidth <= 768 && screen.orientation?.lock) {
-  //       screen.orientation.lock("landscape").catch((err) => {
-  //         console.warn("Orientation lock failed:", err);
-  //       });
-  //     }
-  //   }, 100);
-  // };
   const handleThumbnailClick = () => {
     const selectedVideo = videoSources[0].src;
 

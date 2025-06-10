@@ -28,7 +28,7 @@ export const uploadFileToS3 = async (file, onProgress, onError) => {
         ContentLength: file.size,
       },
       queueSize: 1,
-      partSize: 1000 * 1024 * 1024,
+      partSize: 100 * 1024 * 1024,
       leavePartsOnError: true,
     });
 
@@ -39,7 +39,7 @@ export const uploadFileToS3 = async (file, onProgress, onError) => {
       }
     });
 
-    const result = await upload.done();
+    await upload.done();
     return {
       success: true,
       url: `https://${BUCKET_NAME}.s3.${REGION}.amazonaws.com/uploads/${file.name.replace(

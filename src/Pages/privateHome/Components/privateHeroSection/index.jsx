@@ -6,6 +6,7 @@ import { IMAGES } from "../../../../Components/constants/assets";
 import { FaCirclePlay } from "react-icons/fa6";
 import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const movies = [
   {
@@ -101,6 +102,7 @@ const PrivateHeroSection = () => {
   const [direction, setDirection] = useState(0);
 
   const navigete = useNavigate();
+  const homeData = useSelector((state) => state.home.homeData);
 
   const handleNext = () => {
     setDirection(1);
