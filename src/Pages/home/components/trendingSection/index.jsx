@@ -59,7 +59,7 @@ const TrendingSection = () => {
                   <img
                     src={movie?.banner?.url}
                     alt={movie?.project?.title}
-                    className="w-full h-full object-cover rounded-lg cursor-pointer"
+                    className="w-full h-40 object-cover rounded-lg cursor-pointer"
                     onClick={() => handleThumbnailClick(movie?.file?.url)}
                   />
                 </motion.div>

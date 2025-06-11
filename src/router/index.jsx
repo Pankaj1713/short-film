@@ -5,7 +5,6 @@ import Spinner from "../Components/common/spinner";
 import AuthRedirect from "./authLayout/AuthRedirect";
 import ProtctedRoute from "./authLayout/ProtctedRoute";
 import MakerLayout from "./authLayout/MakerLayout";
-import PublishedMovies from "../Pages/makerDashboard/pages/publishedMovies";
 import WatchMovies from "../Pages/home/components/watchMovie";
 import Notification from "../Pages/privateHome/Components/notification";
 import WatchMovie from "../Pages/makerDashboard/pages/watchMovie";

@@ -34,13 +34,13 @@ const validationSchema = Yup.object().shape({
   synopsis: Yup.string().required("Required"),
   synopsisOriginal: Yup.string().required("Required"),
   agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
-  // movieFile: Yup.string()
-  //   .required("Movie file is required")
-  //   .test(
-  //     "fileSize",
-  //     "The file is too large. Max size is 10GB",
-  //     (value) => !value || value.size <= MAX_FILE_SIZE
-  //   ),
+  movieFile: Yup.mixed()
+    .required("Movie file is required")
+    .test("fileSize", "The file is too large. Max size is 10GB", (value) => {
+      if (typeof value === "string") return true;
+      if (!value) return true;
+      return value.size <= MAX_FILE_SIZE;
+    }),
   thumbnail: Yup.mixed().required("Thumbnail is required"),
   trailer: Yup.mixed().required("Trailer is required"),
   behindScene: Yup.mixed().notRequired(),
@@ -120,12 +120,15 @@ const MovieSubmissionForm = () => {
     const file = e.target.files[0];
     if (!file) return;
 
-    setUploadingIndex(index);
-    setUploadProgress((prev) => ({ ...prev, [index]: 0 }));
+    setUploadingIndex((prev) => ({ ...prev, [item.name]: true }));
+    setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
 
     try {
       const result = await uploadFileToS3(file, (progress) => {
-        setUploadProgress((prev) => ({ ...prev, [index]: progress }));
+        setUploadProgress((prev) => ({
+          ...prev,
+          [item.name]: progress,
+        }));
       });
 
       if (result.success) {
@@ -136,8 +139,8 @@ const MovieSubmissionForm = () => {
     } catch (error) {
       console.error("Upload error:", error);
     } finally {
-      setUploadingIndex(null);
-      setUploadProgress((prev) => ({ ...prev, [index]: 0 }));
+      setUploadingIndex((prev) => ({ ...prev, [item.name]: false }));
+      setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
     }
   };
 
@@ -539,18 +542,18 @@ const MovieSubmissionForm = () => {
                         )}
 
                         {/* Progress bar */}
-                        {uploadingIndex === index && (
+                        {uploadingIndex[item.name] && (
                           <>
                             <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
                               <div
                                 className="bg-primary h-2 rounded-full transition-all duration-300"
                                 style={{
-                                  width: `${uploadProgress[index] || 0}%`,
+                                  width: `${uploadProgress[item.name] || 0}%`,
                                 }}
                               />
                             </div>
                             <p className="text-sm mt-1 text-gray-300 text-center">
-                              Uploading: {uploadProgress[index] || 0}%
+                              Uploading: {uploadProgress[item.name] || 0}%
                             </p>
                           </>
                         )}

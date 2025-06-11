@@ -102,7 +102,8 @@ const PrivateHeroSection = () => {
   const [direction, setDirection] = useState(0);
 
   const navigete = useNavigate();
-  const homeData = useSelector((state) => state.home.homeData);
+  const homeData = useSelector((state) => state?.home?.homeData?.banner);
+  console.log({ homeData });
 
   const handleNext = () => {
     setDirection(1);
@@ -163,7 +164,7 @@ const PrivateHeroSection = () => {
           <span>|</span>
           <span>{currentMovie.duration}</span>
           <span className="flex items-center gap-1">
-            {[...Array(5)].map((_, i) => {
+            {[...Array(5)]?.map((_, i) => {
               if (i + 1 <= Math.floor(currentMovie.rating)) {
                 return <FaStar key={i} className="text-primary" />;
               } else if (

@@ -91,3 +91,16 @@ body {
 .flag-dropdown {
   border: none !important;
 }
+
+/* .plyr {
+  height: 100% !important;
+  width: 100% !important;
+}
+.plyr__video-wrapper {
+  height: 100% !important;
+}
+video {
+  height: 100% !important;
+  width: 100% !important;
+  background: black;
+} */

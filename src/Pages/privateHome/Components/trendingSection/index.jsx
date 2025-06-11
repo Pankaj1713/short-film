@@ -48,6 +48,7 @@ const movies = [
 
 export default function NewReleases() {
   const newReleases = useSelector((state) => state?.home?.homeData);
+
   return (
     <div className="px-4 md:px-12 py-8 bg-black text-white">
       <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">

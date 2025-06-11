@@ -31,7 +31,6 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
 
   const handleSearchResultClick = (term) => {
-    console.log({ term });
     navigate(`/search?q=${encodeURIComponent(term)}`);
     onClose();
   };

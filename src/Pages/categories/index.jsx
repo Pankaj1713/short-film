@@ -7,27 +7,28 @@ import Spinner from "../../Components/common/spinner";
 const Categories = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
+
   useEffect(() => {
+    const getGenre = async () => {
+      try {
+        setLoading(true);
+        const res = await getAPI(APIS.GET_CATEGORIES);
+        if (res.statusCode === 200) {
+          let arr = res?.data?.map((item, index) => ({
+            ...item,
+            color: CATEGORY_OPTIONS[index]?.color,
+          }));
+
+          setCategories(arr);
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
     getGenre();
   }, []);
-  const getGenre = async () => {
-    try {
-      setLoading(true);
-      const res = await getAPI(APIS.GET_CATEGORIES);
-      if (res.statusCode === 200) {
-        let arr = res?.data?.map((item, index) => ({
-          ...item,
-          color: CATEGORY_OPTIONS[index]?.color,
-        }));
-
-        setCategories(arr);
-      }
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   if (loading) {
     return (
