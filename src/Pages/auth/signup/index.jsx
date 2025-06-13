@@ -146,9 +146,9 @@ const Signup = () => {
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
-                    <IoEyeOffOutline className="text-borderColor" />
+                    <IoEyeOffOutline />
                   ) : (
-                    <MdOutlineRemoveRedEye className="text-borderColor" />
+                    <MdOutlineRemoveRedEye />
                   )}
                 </button>
                 <div className="h-5 mt-2">
@@ -177,9 +177,9 @@ const Signup = () => {
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 >
                   {showConfirmPassword ? (
-                    <IoEyeOffOutline className="text-borderColo " />
+                    <IoEyeOffOutline />
                   ) : (
-                    <MdOutlineRemoveRedEye className="text-borderColor" />
+                    <MdOutlineRemoveRedEye />
                   )}
                 </button>
                 <div className="h-5 mt-1">
