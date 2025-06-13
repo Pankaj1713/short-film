@@ -21,4 +21,5 @@ export const APIS = {
   GET_CATEGORIES: "/home/categories",
   GET_MOVIES: "/home/getMovie",
   GENRES_LIST: "/home/list",
+  UPDATE_MOVIE_TIME: "/home/view",
 };

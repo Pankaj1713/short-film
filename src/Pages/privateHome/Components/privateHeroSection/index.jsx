@@ -2,74 +2,10 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
-import { IMAGES } from "../../../../Components/constants/assets";
 import { FaCirclePlay } from "react-icons/fa6";
 import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-
-const movies = [
-  {
-    image: IMAGES.BANNER_IMAGE,
-    title: "PACIFIC RIM UPRISING",
-    year: "2008",
-    director: "By Jon Favreau",
-    duration: "2h 5min",
-    rating: 2,
-    description:
-      "From film studios to streaming services to online publishers, our solutions enable companies to implement more efficient digital content strategies.",
-    totalDuration: 125,
-    watchedTime: 45,
-  },
-  {
-    image: IMAGES.BANNER_IMAGE1,
-    title: "INCEPTION",
-    year: "2010",
-    director: "By Christopher Nolan",
-    duration: "2h 28min",
-    rating: 4.5,
-    description:
-      "A skilled thief, the absolute best in the dangerous art of extraction, stealing valuable secrets from deep within the subconscious during the dream state.",
-    totalDuration: 148,
-    watchedTime: 60,
-  },
-  {
-    image: IMAGES.BANNER_IMAGE2,
-    title: "INTERSTELLAR",
-    year: "2014",
-    director: "By Christopher Nolan",
-    duration: "2h 49min",
-    rating: 5,
-    description:
-      "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
-    totalDuration: 169,
-    watchedTime: 80,
-  },
-  {
-    image: IMAGES.BANNER_IMAGE3,
-    title: "AVENGERS: ENDGAME",
-    year: "2019",
-    director: "By Anthony Russo, Joe Russo",
-    duration: "3h 2min",
-    rating: 4.8,
-    description:
-      "After the devastating events of Avengers: Infinity War, the universe is in ruins. With the help of remaining allies, the Avengers assemble once more.",
-    totalDuration: 182,
-    watchedTime: 95,
-  },
-  {
-    image: IMAGES.BANNER_IMAGE4,
-    title: "THE DARK KNIGHT",
-    year: "2008",
-    director: "By Christopher Nolan",
-    duration: "2h 32min",
-    rating: 5,
-    description:
-      "When the menace known as The Joker emerges from his mysterious past, he wreaks havoc and chaos on Gotham. Batman must accept one of the greatest tests.",
-    totalDuration: 152,
-    watchedTime: 50,
-  },
-];
 
 const sliderVariants = {
   incoming: (direction) => ({
@@ -98,12 +34,12 @@ const sliderTransition = {
 };
 
 const PrivateHeroSection = () => {
+  const movies = useSelector((state) => state?.home?.homeData?.banner) || [];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
+  const navigate = useNavigate();
 
-  const navigete = useNavigate();
-  const homeData = useSelector((state) => state?.home?.homeData?.banner);
-  console.log({ homeData });
+  if (!Array.isArray(movies) || movies.length === 0) return null;
 
   const handleNext = () => {
     setDirection(1);
@@ -119,14 +55,27 @@ const PrivateHeroSection = () => {
     );
   };
 
-  const currentMovie = movies[currentIndex];
-  const progress =
-    (currentMovie.watchedTime / currentMovie.totalDuration) * 100;
-  const remainingTime = currentMovie.totalDuration - currentMovie.watchedTime;
+  const item = movies[currentIndex];
+
+  const formatDuration = (durationStr) => {
+    if (!durationStr) return "N/A";
+
+    const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
+    if (isNaN(minutes)) return "N/A";
+
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+    return `${hours}h ${remainingMinutes}min`;
+  };
+
+  // const progress = (200 / 10) * 100;
+  // const remainingTime = 300 - 38;
+  //   const progress =
+  //   (currentMovie.watchedTime / currentMovie.totalDuration) * 100;
+  // const remainingTime = currentMovie.totalDuration - currentMovie.watchedTime;
 
   return (
     <div className="relative w-full h-[90vh] overflow-hidden">
-      {/* AnimatePresence wrapper */}
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={currentIndex}
@@ -139,7 +88,7 @@ const PrivateHeroSection = () => {
           className="absolute inset-0"
         >
           <img
-            src={currentMovie.image}
+            src={item.banner?.url || ""}
             alt="Movie Banner"
             className="w-full h-full object-cover"
           />
@@ -147,7 +96,6 @@ const PrivateHeroSection = () => {
         </motion.div>
       </AnimatePresence>
 
-      {/* Overlay Content */}
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
@@ -155,22 +103,34 @@ const PrivateHeroSection = () => {
         className="absolute inset-0 flex flex-col justify-center text-white px-10 z-10"
       >
         <h1 className="md:text-[56px] text-3xl font-bold font-bebas">
-          {currentMovie.title}
+          {item.project?.title || ""}
         </h1>
         <div className="flex items-center gap-4 mt-2 text-sm">
-          <span>{currentMovie.year}</span>
-          <span>|</span>
-          <span>{currentMovie.director}</span>
-          <span>|</span>
-          <span>{currentMovie.duration}</span>
+          {/* Year */}
+          {item.project?.completionDate && (
+            <>
+              <span>{new Date(item.project.completionDate).getFullYear()}</span>
+              <span>|</span>
+            </>
+          )}
+          {/* Directors */}
+          {item.project?.directors && item.project.directors.length > 0 && (
+            <>
+              <span>{item.project.directors.join(", ")}</span>
+              <span>|</span>
+            </>
+          )}
+          {/* Duration */}
+          {item.project?.duration && (
+            <span>{formatDuration(item.project.duration)}</span>
+          )}
+          {/* Stars */}
           <span className="flex items-center gap-1">
-            {[...Array(5)]?.map((_, i) => {
-              if (i + 1 <= Math.floor(currentMovie.rating)) {
+            {[...Array(5)].map((_, i) => {
+              const rating = typeof item.rating === "number" ? item.rating : 0;
+              if (i + 1 <= Math.floor(rating)) {
                 return <FaStar key={i} className="text-primary" />;
-              } else if (
-                i + 1 === Math.floor(currentMovie.rating) + 1 &&
-                currentMovie.rating % 1 !== 0
-              ) {
+              } else if (i + 1 === Math.floor(rating) + 1 && rating % 1 !== 0) {
                 return <FaStarHalfAlt key={i} className="text-primary" />;
               } else {
                 return <FaStar key={i} className="text-gray-500" />;
@@ -178,10 +138,9 @@ const PrivateHeroSection = () => {
             })}
           </span>
         </div>
-        <p className="mt-4 max-w-lg">{currentMovie.description}</p>
+        <p className="mt-4 max-w-lg">{item.project?.synopsis || ""}</p>
 
-        {/* Progress Bar */}
-        <div className="mt-4 w-full max-w-md flex items-center gap-2">
+        {/* <div className="mt-4 w-full max-w-md flex items-center gap-2">
           <div className="w-full h-2 bg-gray-700 rounded-full relative min-w-0">
             <div
               className="h-full bg-white rounded-full transition-all duration-500"
@@ -190,37 +149,40 @@ const PrivateHeroSection = () => {
           </div>
           <div className="text-sm flex-shrink-0">
             {remainingTime}m remaining
+            {remainingTime}m remaining
           </div>
-        </div>
+        </div> */}
 
         <motion.button
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           className="mt-6 px-6 py-3 bg-primary text-white font-semibold rounded-lg w-1/2 flex items-center justify-center gap-2"
-          onClick={() => navigete(ROUTES.BROWSE_MOVIES)}
+          onClick={() =>
+            navigate(ROUTES.BROWSE_MOVIES, { state: { movie: item } })
+          }
         >
           <FaCirclePlay /> Watch
         </motion.button>
       </motion.div>
 
-      {/* Dark Overlay */}
       <div className="absolute inset-0 bg-black/50 pointer-events-none"></div>
 
-      {/* Navigation Buttons */}
-      <div className="absolute inset-x-0 bottom-10 flex justify-between items-center px-10 text-white z-20">
-        <button
-          className="p-3 bg-white rounded-full text-secondary cursor-pointer hover:scale-110 transition duration-300 shadow-lg"
-          onClick={handlePrev}
-        >
-          <MdKeyboardArrowLeft size={24} />
-        </button>
-        <button
-          className="p-3 bg-white rounded-full text-secondary cursor-pointer hover:scale-110 transition duration-300 shadow-lg"
-          onClick={handleNext}
-        >
-          <MdKeyboardArrowRight size={24} />
-        </button>
-      </div>
+      {movies.length > 1 && (
+        <div className="absolute inset-x-0 bottom-10 flex justify-between items-center px-10 text-white z-20">
+          <button
+            className="p-3 bg-white rounded-full text-secondary cursor-pointer hover:scale-110 transition duration-300 shadow-lg"
+            onClick={handlePrev}
+          >
+            <MdKeyboardArrowLeft size={24} />
+          </button>
+          <button
+            className="p-3 bg-white rounded-full text-secondary cursor-pointer hover:scale-110 transition duration-300 shadow-lg"
+            onClick={handleNext}
+          >
+            <MdKeyboardArrowRight size={24} />
+          </button>
+        </div>
+      )}
     </div>
   );
 };

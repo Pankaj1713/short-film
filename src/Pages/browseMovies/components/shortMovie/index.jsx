@@ -9,7 +9,6 @@ import { useRef, useState } from "react";
 import { FaPlay } from "react-icons/fa";
 import { motion } from "framer-motion";
 import VideoPlayer from "../../../../Components/common/videoPlayer";
-import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
 
 const categories = [

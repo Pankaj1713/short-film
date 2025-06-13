@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
+import Spinner from "../../../../Components/common/spinner";
 
 const BrowseByGenre = () => {
   const [genre, setGenre] = useState([]);
@@ -16,6 +17,7 @@ const BrowseByGenre = () => {
   const [activeTab, setActiveTab] = useState(genre);
   const [genreMovies, setGenreMovies] = useState({});
   const [categoryId, setCategoryId] = useState("");
+  const [isFetching, setIsFetching] = useState(false);
 
   useEffect(() => {
     const getGenre = async () => {
@@ -29,7 +31,7 @@ const BrowseByGenre = () => {
       } catch (error) {
         console.error(error);
       } finally {
-        setLoading(false);
+        setLoading(true);
       }
     };
     getGenre();
@@ -38,18 +40,21 @@ const BrowseByGenre = () => {
   useEffect(() => {
     const fetchMoviesByCategory = async () => {
       try {
-        setLoading(true);
+        setIsFetching(true);
         const url = `${APIS.GENRES_LIST}?category=${categoryId}&page=0&limit=4`;
         const res = await getAPI(url);
         setGenreMovies(res?.data?.data || []);
       } catch (error) {
         console.error(error);
       } finally {
-        setLoading(false);
+        setIsFetching(false);
       }
     };
-    fetchMoviesByCategory();
-  }, [activeTab]);
+
+    if (categoryId) fetchMoviesByCategory();
+  }, [categoryId]);
+
+  console.log({ genreMovies });
 
   return (
     <div className="bg-black text-white p-6">
@@ -90,28 +95,36 @@ const BrowseByGenre = () => {
         </TabsHeader>
 
         <TabsBody>
-          <TabPanel className="p-0 mt-6">
-            <div className="flex gap-4 overflow-x-auto scrollbar-hide">
-              {genreMovies?.length >= 0 ? (
-                genreMovies?.map((movie, i) => {
-                  return (
-                    <div
-                      key={i}
-                      className="min-w-[180px] h-[270px] rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300"
-                    >
-                      <img
-                        src={movie.banner.url || "/fallback.png"}
-                        alt={`movie-${i}`}
-                        className="w-full h-full object-cover"
-                      />
+          {genre?.map((g, index) => (
+            <TabPanel key={index} value={g.name} className="p-0 mt-6">
+              <div className="flex gap-4 overflow-x-auto scrollbar-hide">
+                {activeTab === g.name ? (
+                  isFetching ? (
+                    <div className="w-full h-[270px] flex items-center justify-center">
+                      <Spinner />
                     </div>
-                  );
-                })
-              ) : (
-                <p className="text-paragraphColor">No movies found.</p>
-              )}
-            </div>
-          </TabPanel>
+                  ) : genreMovies?.length > 0 ? (
+                    genreMovies.map((movie, i) => (
+                      <div
+                        key={i}
+                        className="min-w-[180px] h-[270px] rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300"
+                      >
+                        <img
+                          src={movie.banner.url || "/fallback.png"}
+                          alt={`movie-${i}`}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-paragraphColor w-full h-[270px] flex items-center justify-center">
+                      No movies found.
+                    </p>
+                  )
+                ) : null}
+              </div>
+            </TabPanel>
+          ))}
         </TabsBody>
       </Tabs>
     </div>

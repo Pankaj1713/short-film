@@ -1,5 +1,5 @@
 import { ThemeProvider } from "@material-tailwind/react";
-import React, { useState } from "react";
+import React from "react";
 import Router from "./router";
 
 function App() {

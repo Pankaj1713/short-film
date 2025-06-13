@@ -11,6 +11,8 @@ const WatchMovie = () => {
   const data = location.state;
   const navigate = useNavigate();
 
+  console.log({ data });
+
   const formatDuration = (durationStr) => {
     if (!durationStr) return "N/A";
 
@@ -80,7 +82,7 @@ const WatchMovie = () => {
             <span>{formatDuration(data?.project?.duration)}</span>
           </div>
 
-          <p className="mt-4 leading-relaxed">{data?.project?.biography}</p>
+          <p className="mt-4 leading-relaxed">{data?.project?.synopsis}</p>
         </div>
       </div>
       <div className="py-10 px-10 md:px-20">
@@ -100,7 +102,9 @@ const WatchMovie = () => {
               <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
                 {data?.project?.directors?.map((d) => d)}
               </h3>
-              <p className="text-sm ">Joined on 2020</p>
+              <p className="text-sm ">
+                Joined on {moment(data?.userId?.createdAt).format("YYYY")}
+              </p>
             </Link>
 
             <p className="text-sm leading-relaxed text-paragraphColor mb-4">

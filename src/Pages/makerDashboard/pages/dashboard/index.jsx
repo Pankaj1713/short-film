@@ -56,14 +56,11 @@ const movies = [
 const Dashboard = () => {
   const [data, setData] = useState();
   const [loading, setLoading] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [uploadsData, setUploadsData] = useState();
 
   const navigate = useNavigate();
 
   useEffect(() => {
     dashboardData();
-    dashboardUploadsData();
   }, []);
 
   const dashboardData = async () => {
@@ -77,33 +74,10 @@ const Dashboard = () => {
       setLoading(false);
     }
   };
-  const dashboardUploadsData = async () => {
-    setIsLoading(true);
-    try {
-      const url = `${APIS.GET_UPLOADS}?page=1&limit=10`;
-      const res = await getAPI(url);
-      setUploadsData(res?.data);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const formatDuration = (durationStr) => {
-    if (!durationStr) return "N/A";
-
-    const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
-    if (isNaN(minutes)) return "N/A";
-
-    const hours = Math.floor(minutes / 60);
-    const remainingMinutes = minutes % 60;
-    return `${hours}h ${remainingMinutes}min`;
-  };
 
   return (
     <div className="pt-10">
-      {isLoading ? (
+      {loading ? (
         <div className="min-h-screen flex justify-center items-center bg-black text-white">
           <Spinner />
         </div>
