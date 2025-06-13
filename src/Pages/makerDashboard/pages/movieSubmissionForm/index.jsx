@@ -683,7 +683,7 @@ const MovieSubmissionForm = () => {
                 </div>
 
                 <div className="flex justify-between gap-4">
-                  <Button type="button" variant="secondary" className="w-full">
+                  <Button type="button" variant="secondary" className="w-full" onClick={() => navigate(-1)}>
                     Cancel
                   </Button>
                   <Button

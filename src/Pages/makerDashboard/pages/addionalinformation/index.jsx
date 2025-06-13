@@ -661,7 +661,7 @@ const AdditionalInformation = () => {
                       />
                     </div>
                   </div> */}
-{/* 
+                  {/* 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     {" "}
                     <div className="w-full">
@@ -746,7 +746,7 @@ const AdditionalInformation = () => {
                     type="button"
                     variant="secondary"
                     className="w-full"
-                    onClick={() => navigate(ROUTES.MOVIE_SUBMISSION)}
+                    onClick={() => navigate(-1)}
                   >
                     Cancel
                   </Button>
