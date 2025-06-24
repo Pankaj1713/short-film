@@ -107,6 +107,7 @@ const PrivateHeader = () => {
 
   const handleCloseSearch = () => {
     setSearchTerm("");
+    navigate("/home", { replace: true });
   };
 
   // const handleInputChange = (e) => {
@@ -125,12 +126,6 @@ const PrivateHeader = () => {
       navigate("/home", { replace: true });
     }
   };
-
-  useEffect(() => {
-    if (showSearchInput) {
-      inputRef.current?.focus();
-    }
-  }, [showSearchInput]);
 
   return (
     <div
