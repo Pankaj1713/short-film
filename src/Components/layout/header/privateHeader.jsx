@@ -114,6 +114,7 @@ const PrivateHeader = () => {
   //   setSearchTerm(term);
   //   navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
   // };
+
   const handleInputChange = (e) => {
     const term = e.target.value;
     setSearchTerm(term);
