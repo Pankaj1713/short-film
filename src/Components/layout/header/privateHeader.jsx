@@ -49,6 +49,16 @@ const PrivateHeader = () => {
   };
 
   useEffect(() => {
+    if (showSearchInput) {
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+      }, 100);
+
+      return () => clearTimeout(timer);
+    }
+  }, [showSearchInput]);
+
+  useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
@@ -99,10 +109,20 @@ const PrivateHeader = () => {
     setSearchTerm("");
   };
 
+  // const handleInputChange = (e) => {
+  //   const term = e.target.value;
+  //   setSearchTerm(term);
+  //   navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
+  // };
   const handleInputChange = (e) => {
     const term = e.target.value;
     setSearchTerm(term);
-    navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
+
+    if (term.trim()) {
+      navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
+    } else {
+      navigate("/home", { replace: true });
+    }
   };
 
   useEffect(() => {
