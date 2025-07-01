@@ -24,10 +24,10 @@ const BrowseByGenre = () => {
       try {
         setLoading(true);
         const res = await getAPI(APIS.GET_CATEGORIES);
-        const fetchedGenres = res?.data || [];
+        const fetchedGenres = res?.data?.data || [];
         setGenre(fetchedGenres);
-        setActiveTab(fetchedGenres[0]?.name);
-        setCategoryId(fetchedGenres[0]._id);
+        setActiveTab(fetchedGenres?.[0]?.name);
+        setCategoryId(fetchedGenres?.[0]._id);
       } catch (error) {
         console.error(error);
       } finally {
@@ -36,6 +36,7 @@ const BrowseByGenre = () => {
     };
     getGenre();
   }, []);
+
 
   useEffect(() => {
     const fetchMoviesByCategory = async () => {
@@ -111,7 +112,7 @@ const BrowseByGenre = () => {
                       <Spinner />
                     </div>
                   ) : genreMovies?.length > 0 ? (
-                    genreMovies.map((movie, i) => (
+                    genreMovies?.map((movie, i) => (
                       <div
                         key={i}
                         className="min-w-[180px] h-[270px] rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300"
