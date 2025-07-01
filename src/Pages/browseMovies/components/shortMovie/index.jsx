@@ -90,7 +90,7 @@ const ShortMovie = () => {
               "bg-transparent border-b-2 border-primary rounded-none shadow-none",
           }}
         >
-          {categories.map(({ label, value }) => (
+          {categories?.map(({ label, value }) => (
             <Tab
               key={value}
               value={value}
