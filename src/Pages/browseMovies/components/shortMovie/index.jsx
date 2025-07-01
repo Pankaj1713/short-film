@@ -5,16 +5,46 @@ import {
   Tab,
   TabPanel,
 } from "@material-tailwind/react";
-import { useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { FaPlay } from "react-icons/fa";
 import { motion } from "framer-motion";
 import VideoPlayer from "../../../../Components/common/videoPlayer";
 import { useNavigate } from "react-router-dom";
+import CreditsGrid from "./creditsGrid";
+import { ROUTES } from "../../../../router/routes";
+
+const creditsData = [
+  { title: "Director", name: "Christopher Nolan" },
+  { title: "Writer", name: "Emma Thomas" },
+  { title: "Producer", name: "Jonathan Nolan" },
+  { title: "Producer", name: "Sarah Finn" },
+  { title: "Casting", name: "Roger Deakins" },
+  { title: "DOP", name: "Roger Deakins" },
+  { title: "Actor", name: "Leonardo DiCaprio" },
+  { title: "Actor", name: "Leonardo DiCaprio" },
+  { title: "Supporting Actors", name: "Joseph Gordon-Levitt, Anne Hathaway" },
+  { title: "Actress", name: "Scarlett Johansson" },
+  { title: "Supporting Actors", name: "Anne Hathaway" },
+  { title: "Graphics and Artwork", name: "Pablo Ferro" },
+];
+
+const overviewData = [
+  { title: "Genre", name: "Sci-Fi, Action" },
+  { title: "Language", name: "English" },
+  { title: "Duration", name: "2h 28min" },
+  { title: "Release Date", name: "July 16, 2010" },
+];
+
+const awardsData = [
+  { title: "Oscar", name: "Best Cinematography (2011)" },
+  { title: "BAFTA", name: "Best Production Design (2011)" },
+  { title: "Cannes", name: "Official Selection (2010)" },
+];
 
 const categories = [
   { label: "Behind The Scene", value: "0" },
   { label: "Credits", value: "1" },
-  { label: "Specification", value: "2" },
+  { label: "Project Overview", value: "2" },
   { label: "Screenings/Awards", value: "3" },
 ];
 
@@ -54,7 +84,7 @@ const ShortMovie = () => {
 
       <Tabs value={activeTab}>
         <TabsHeader
-          className="bg-transparent border-b border-gray-700 p-0 rounded-none overflow-x-auto no-scrollbar"
+          className="bg-transparent border-b border-borderColor p-0 rounded-none overflow-x-auto no-scrollbar"
           indicatorProps={{
             className:
               "bg-transparent border-b-2 border-primary rounded-none shadow-none",
@@ -79,8 +109,14 @@ const ShortMovie = () => {
         </TabsHeader>
 
         <TabsBody>
-          <TabPanel value={activeTab} className="p-0 mt-4 sm:mt-6">
-            {isVideoVisible ? (
+          <TabPanel value={activeTab} className="p-0 mt-4 sm:mt-10">
+            {activeTab === "1" ? (
+              <CreditsGrid credits={creditsData} />
+            ) : activeTab === "2" ? (
+              <CreditsGrid credits={overviewData} />
+            ) : activeTab === "3" ? (
+              <CreditsGrid credits={awardsData} />
+            ) : isVideoVisible ? (
               <motion.div
                 key="video-player"
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -96,11 +132,14 @@ const ShortMovie = () => {
                 <VideoPlayer videoSources={videoSources} ref={videoRef} />
               </motion.div>
             ) : (
-              <div className="flex justify-center">
-                <div className="relative w-full max-w-4xl aspect-video rounded-xl overflow-hidden">
+              <div className="flex">
+                <div className="relative w-full aspect-video rounded-xl overflow-hidden">
                   <div
                     className="w-full h-full grayscale bg-black/80 cursor-pointer relative"
                     onClick={handleThumbnailClick}
+                    // onClick={() =>
+                    //   navigate(ROUTES.BROWSE_MOVIES, { state: { movie: item } })
+                    // }
                   >
                     <img
                       src={categoryImages[activeTab]}

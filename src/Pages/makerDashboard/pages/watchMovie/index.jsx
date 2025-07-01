@@ -11,8 +11,6 @@ const WatchMovie = () => {
   const data = location.state;
   const navigate = useNavigate();
 
-  console.log({ data });
-
   const formatDuration = (durationStr) => {
     if (!durationStr) return "N/A";
 

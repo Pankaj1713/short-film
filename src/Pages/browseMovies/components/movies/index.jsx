@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa";
@@ -10,6 +10,10 @@ const Movies = () => {
   const location = useLocation();
   const movie = location?.state?.movie;
   const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const formatDuration = (durationStr) => {
     if (!durationStr) return "N/A";
@@ -23,7 +27,6 @@ const Movies = () => {
   };
   const handleThumbnailClick = (data) => {
     const selectedVideo = data;
-    console.log({ data });
     navigate(`/player/${encodeURIComponent(selectedVideo)}`);
   };
   return (

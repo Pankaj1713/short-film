@@ -1,6 +1,7 @@
 import React from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../../../../router/routes";
 
 const movieData = [
   { title: "Joker", image: "/images/movies/frame1.png" },
@@ -24,10 +25,10 @@ const EditorsChoice = () => {
 
   const navigate = useNavigate();
 
-  const handleThumbnailClick = (data) => {
-    const selectedVideo = data;
-    navigate(`/player/${encodeURIComponent(selectedVideo)}`);
-  };
+  // const handleThumbnailClick = (data) => {
+  //   const selectedVideo = data;
+  //   navigate(`/player/${encodeURIComponent(selectedVideo)}`);
+  // };
 
   return (
     <div className="bg-black text-white p-6">
@@ -49,7 +50,12 @@ const EditorsChoice = () => {
               src={movie.banner.url}
               alt={movie.project.title}
               className="w-full h-36 object-cover rounded-md cursor-pointer"
-              onClick={() => handleThumbnailClick(movie?.file?.url)}
+              // onClick={() => handleThumbnailClick(movie?.file?.url)}
+              onClick={() =>
+                navigate(ROUTES.BROWSE_MOVIES, {
+                  state: { movie: movie },
+                })
+              }
             />
             <p className="mt-1 text-sm">{movie.project.title}</p>
           </div>

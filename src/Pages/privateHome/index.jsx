@@ -21,6 +21,7 @@ import Spinner from "../../Components/common/spinner";
 const PrivateHome = () => {
   const dispatch = useDispatch();
   const loading = useSelector((state) => state.home.loading);
+  const homeData = useSelector((state) => state.home);
 
   useEffect(() => {
     const getData = async () => {

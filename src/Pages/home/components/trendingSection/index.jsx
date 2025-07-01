@@ -4,6 +4,7 @@ import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { trendingMovies } from "../../../../Utils/enums";
+import { ROUTES } from "../../../../router/routes";
 
 const TrendingSection = () => {
   const navigate = useNavigate();
@@ -31,10 +32,10 @@ const TrendingSection = () => {
     }
   };
 
-  const handleThumbnailClick = (data) => {
-    const selectedVideo = data;
-    navigate(`/player/${encodeURIComponent(selectedVideo)}`);
-  };
+  // const handleThumbnailClick = (data) => {
+  //   const selectedVideo = data;
+  //   navigate(`/player/${encodeURIComponent(selectedVideo)}`);
+  // };
 
   return (
     <div className="px-10 py-10 md:py-20 text-white">
@@ -60,7 +61,12 @@ const TrendingSection = () => {
                     src={movie?.banner?.url}
                     alt={movie?.project?.title}
                     className="w-full h-40 object-cover rounded-lg cursor-pointer"
-                    onClick={() => handleThumbnailClick(movie?.file?.url)}
+                    // onClick={() => handleThumbnailClick(movie?.file?.url)}
+                    onClick={() =>
+                      navigate(ROUTES.BROWSE_MOVIES, {
+                        state: { movie: movie },
+                      })
+                    }
                   />
                 </motion.div>
               </div>

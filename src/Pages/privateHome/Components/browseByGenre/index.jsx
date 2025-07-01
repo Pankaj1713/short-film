@@ -54,20 +54,27 @@ const BrowseByGenre = () => {
     if (categoryId) fetchMoviesByCategory();
   }, [categoryId]);
 
-  console.log({ genreMovies });
-
   return (
     <div className="bg-black text-white p-6">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-3xl md:text-5xl font-bold font-bebas">
           BROWSE BY GENRE
         </h2>
-        <Link to="#" className="text-primary font-semibold hover:underline">
+        <Link
+          to="/categories"
+          className="text-primary font-semibold hover:underline"
+        >
           Show all
         </Link>
       </div>
 
-      <Tabs value={activeTab} onChange={(val) => setActiveTab(val)}>
+      <Tabs
+        value={activeTab}
+        onChange={(val) => {
+          setActiveTab(val);
+        }}
+        key={activeTab}
+      >
         <TabsHeader
           className="bg-transparent border-b border-gray-700 p-0 overflow-x-auto no-scrollbar rounded-none"
           indicatorProps={{
@@ -84,7 +91,7 @@ const BrowseByGenre = () => {
                   setActiveTab(g.name);
                   setCategoryId(g._id);
                 }}
-                className={`pb-2 px-2 text-lg font-semibold transition-colors duration-300 ${
+                className={`pb-2 px-2 capitalize whitespace-nowrap text-xl font-semibold transition-colors duration-300  ${
                   activeTab === g.name ? "text-white" : "text-paragraphColor"
                 }`}
               >

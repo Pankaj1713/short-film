@@ -94,7 +94,6 @@ export default function VideoPlayer() {
         const newTime = Math.floor(player.currentTime);
         if (currentTimeRef.current !== newTime) {
           currentTimeRef.current = newTime;
-          console.log({ newTime });
         }
       }
     }, 2000);

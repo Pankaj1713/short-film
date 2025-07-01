@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../../../../router/routes";
 
 export default function BehindTheScenes() {
   const navigate = useNavigate();
@@ -18,10 +19,10 @@ export default function BehindTheScenes() {
     return `${hours}h ${remainingMinutes}min`;
   };
 
-  const handleThumbnailClick = (data) => {
-    const selectedVideo = data;
-    navigate(`/player/${encodeURIComponent(selectedVideo)}`);
-  };
+  // const handleThumbnailClick = (data) => {
+  //   const selectedVideo = data;
+  //   navigate(`/player/${encodeURIComponent(selectedVideo)}`);
+  // };
 
   return (
     <div className="px-4 md:px-12 py-8 bg-black text-white">
@@ -35,7 +36,12 @@ export default function BehindTheScenes() {
             className="relative rounded-xl overflow-hidden cursor-pointer group"
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
-            onClick={() => handleThumbnailClick(movie?.file?.url)}
+            // onClick={() => handleThumbnailClick(movie?.file?.url)}
+            onClick={() =>
+              navigate(ROUTES.BROWSE_MOVIES, {
+                state: { movie: movie },
+              })
+            }
           >
             <img
               src={movie?.banner?.url}
