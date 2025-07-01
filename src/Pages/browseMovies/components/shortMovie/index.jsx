@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 import CreditsGrid from "./creditsGrid";
 import { ROUTES } from "../../../../router/routes";
 
+//Credits Data
 const creditsData = [
   { title: "Director", name: "Christopher Nolan" },
   { title: "Writer", name: "Emma Thomas" },
