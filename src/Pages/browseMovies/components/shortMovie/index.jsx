@@ -10,8 +10,9 @@ import { FaPlay } from "react-icons/fa";
 import { motion } from "framer-motion";
 import VideoPlayer from "../../../../Components/common/videoPlayer";
 import { useNavigate } from "react-router-dom";
-import CreditsGrid from "./creditsGrid";
+import CreditsGrid from "./creditsSection";
 import { ROUTES } from "../../../../router/routes";
+import ProjectOverview from "./projectOverview";
 
 const creditsData = [
   { title: "Director", name: "Christopher Nolan" },
@@ -61,18 +62,20 @@ const videoSources = [
   { label: "480p", src: "/videos/videoplayback.mp4" },
 ];
 
-const ShortMovie = () => {
+const ShortMovie = ({ selectedMovie }) => {
   const [activeTab, setActiveTab] = useState("0");
   const [isPlaying, setIsPlaying] = useState(false);
   const [isVideoVisible, setIsVideoVisible] = useState(false);
   const videoRef = useRef(null);
   const navigate = useNavigate();
+  console.log({ activeTab });
 
   const handleThumbnailClick = () => {
     const selectedVideo = videoSources[0].src;
-
     navigate(`/player/${encodeURIComponent(selectedVideo)}`);
   };
+
+  console.log({ selectedMovie });
 
   return (
     <div className="bg-black text-white px-4 py-6 md:px-10">
@@ -111,9 +114,9 @@ const ShortMovie = () => {
         <TabsBody>
           <TabPanel value={activeTab} className="p-0 mt-4 sm:mt-10">
             {activeTab === "1" ? (
-              <CreditsGrid credits={creditsData} />
+              <CreditsGrid credits={selectedMovie} />
             ) : activeTab === "2" ? (
-              <CreditsGrid credits={overviewData} />
+              <ProjectOverview credits={selectedMovie} />
             ) : activeTab === "3" ? (
               <CreditsGrid credits={awardsData} />
             ) : isVideoVisible ? (

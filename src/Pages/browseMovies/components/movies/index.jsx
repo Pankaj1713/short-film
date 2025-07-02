@@ -6,10 +6,16 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import moment from "moment";
 
-const Movies = () => {
+const Movies = ({ onMovieSelect }) => {
   const location = useLocation();
   const movie = location?.state?.movie;
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (movie && onMovieSelect) {
+      onMovieSelect(movie);
+    }
+  }, [movie, onMovieSelect]);
 
   useEffect(() => {
     window.scrollTo(0, 0);

@@ -41,7 +41,7 @@ const AdditionalInformation = () => {
     const handleGenres = async () => {
       try {
         const res = await getAPI(APIS.GET_GENRES);
-        setGenres(res?.data);
+        setGenres(res?.data?.data);
       } catch (error) {
         console.error(error);
       }
@@ -56,53 +56,6 @@ const AdditionalInformation = () => {
 
   const handleSubmit = async (values) => {
     try {
-      // const params = {
-      //   project: {
-      //     website: values.projectWebsite,
-      //     twitter: values.twitter,
-      //     facebook: values.facebook,
-      //     instagram: values.instagram,
-      //     duration: values.duration,
-      //     countryOrigin: values.countryOfOrigin,
-
-      //     language: values.language,
-      //     countryOfFilming: values.countryOfFilming,
-      //     projectType: values.projectType,
-      //     genres: [values.genres],
-
-      //     completionDate: values.completionDate,
-      //     studentProject: values.studentProject,
-      //     schoolName: values.nameOfSchool,
-      //     coverLetter: values.coverLetter,
-      //     budget: values.productionBudget,
-      //     format: values.shootingFormat,
-      //     aspectRation: values.aspectRatio,
-      //     filmColor: values.filmColor,
-      //     camera: values.camera,
-      //     lens: values.lens,
-      //     focalLength: values.focalLength,
-      //     shutterSpeed: values.shutterSpeed,
-      //     aperture: values.aperture,
-      //     iso: values.isoFilm,
-      //     firstTimeFilmMaker: values.firstTimeFilmMaker,
-      //     // directors: [values.directors],
-      //     // writers: values.writers,
-      //     // producers: values.producers,
-      //     // cast: values.keyCast,
-      //     otherCredits: values.otherCredits,
-      //     rawCredits: values.rawCredits,
-
-      //     // awards: values.screeningsAwards,
-      //     distributors: values.distributorInformation,
-
-      //     statement: values.submitterStatement,
-      //     biography: values.submitterBiography,
-      //   },
-      // };
-
-      // if (values?.lyrics) {
-      //   params.project.lyrics = values.lyrics;
-      // }
       const updatedProject = {
         ...data.project,
         website: values.projectWebsite,
