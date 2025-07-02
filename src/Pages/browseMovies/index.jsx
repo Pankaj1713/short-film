@@ -13,7 +13,7 @@ const BrowseMovies = () => {
     <div className="bg-secondary text-white">
       <Movies onMovieSelect={onMovieSelect} />
       <ShortMovie selectedMovie={selectedMovie} />
-      <RelatedFilms />
+      <RelatedFilms selectedMovie={selectedMovie} />
     </div>
   );
 };

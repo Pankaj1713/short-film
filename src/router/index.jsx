@@ -30,6 +30,7 @@ const BrowseMovies = lazy(() => import("../Pages/browseMovies"));
 const AboutAuthor = lazy(() => import("../Pages/aboutAuthor"));
 const ShortFilms = lazy(() => import("../Pages/shortMovies"));
 const Categories = lazy(() => import("../Pages/categories"));
+const CategorySlug = lazy(() => import("../Pages/categories/categorySlug"));
 const ChangePassword = lazy(() => import("../Pages/auth/changePassword"));
 const EditProfile = lazy(() => import("../Pages/auth/editProfile"));
 const Subscription = lazy(() => import("../Pages/auth/subscription"));
@@ -109,6 +110,7 @@ const Router = () => {
             <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
             <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
             <Route path={ROUTES.CATEGORIES} element={<Categories />} />
+            <Route path={ROUTES.CATEGORY_SLUG} element={<CategorySlug />} />
             <Route path={ROUTES.CHANGE_PASSWORD} element={<ChangePassword />} />
             <Route path={ROUTES.EDIT_PROFILE} element={<EditProfile />} />
             <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />

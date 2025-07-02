@@ -11,6 +11,7 @@ export const ROUTES = {
   ABOUT_AUTHOR: "/about-author",
   SHORT_FILMS: "/short-films",
   CATEGORIES: "/categories",
+  CATEGORY_SLUG: "/categories/:slug",
   EDIT_PROFILE: "/edit-profile",
   CHANGE_PASSWORD: "/change-password",
   SUBSCRIPTION: "/subscription",

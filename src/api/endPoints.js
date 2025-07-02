@@ -20,6 +20,6 @@ export const APIS = {
   HOME_LIST: "/home/get",
   GET_CATEGORIES: "/home/categories",
   GET_MOVIES: "/home/getMovie",
-  GENRES_LIST: "/home/list",
+  MOVIES_LIST_DATA: "/home/list",
   UPDATE_MOVIE_TIME: "/home/view",
 };

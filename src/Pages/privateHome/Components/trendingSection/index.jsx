@@ -16,7 +16,7 @@ export default function NewReleases() {
     const fetchTrendingMovies = async () => {
       try {
         setIsFetching(true);
-        const url = `${APIS.GENRES_LIST}?page=0&limit=4`;
+        const url = `${APIS.MOVIES_LIST_DATA}?page=0&limit=4`;
         const res = await getAPI(url);
         setMovies(res?.data?.data || []);
       } catch (error) {

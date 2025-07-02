@@ -4,6 +4,7 @@ import { getAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { motion } from "framer-motion";
 import Spinner from "../../../../Components/common/spinner";
+import { ROUTES } from "../../../../router/routes";
 
 const SearchFilms = () => {
   const location = useLocation();
@@ -31,11 +32,6 @@ const SearchFilms = () => {
     if (query) fetchData();
   }, [query]);
 
-  const handleThumbnailClick = (data) => {
-    const selectedVideo = data;
-    navigate(`/player/${encodeURIComponent(selectedVideo)}`);
-  };
-
   if (loading)
     return (
       <div className="min-h-screen flex justify-center items-center bg-black text-white">
@@ -53,7 +49,9 @@ const SearchFilms = () => {
               className="relative rounded-xl overflow-hidden cursor-pointer group"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
-              onClick={() => handleThumbnailClick(movie?.file?.url)}
+              onClick={() =>
+                navigate(ROUTES.BROWSE_MOVIES, { state: { movie: movie } })
+              }
             >
               <img
                 src={movie.banner?.url}

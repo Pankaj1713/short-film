@@ -45,13 +45,13 @@ const Movies = ({ onMovieSelect }) => {
 
         <div className="relative z-10 h-full flex flex-col justify-center px-10 md:px-20">
           <h1 className="text-4xl md:text-6xl font-extrabold font-bebas leading-tight drop-shadow-lg">
-            {movie.project.title}
+            {movie?.project?.title}
           </h1>
 
           <div className="flex gap-4 text-sm mt-4 opacity-80">
-            <span>{movie.project.genres.map((genre) => genre.name)}</span>
+            <span>{movie?.project?.genres?.map((genre) => genre.name)}</span>
             <span>•</span>
-            <span>{moment(movie.updatedAt).format("YYYY")}</span>
+            <span>{moment(movie?.updatedAt).format("YYYY")}</span>
           </div>
 
           {/* Buttons */}

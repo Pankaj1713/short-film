@@ -1,42 +1,73 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { APIS } from "../../api/endPoints";
 import { getAPI } from "../../api/services";
 import { CATEGORY_OPTIONS } from "../../Utils/utils";
 import Spinner from "../../Components/common/spinner";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../../router/routes";
+
+const LIMIT = 20;
 
 const Categories = () => {
   const [categories, setCategories] = useState([]);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
+  const observerRef = useRef();
+  const navigate = useNavigate();
+
+  const fetchCategories = useCallback(async () => {
+    if (!hasMore || loading) return;
+
+    setLoading(true);
+    try {
+      const res = await getAPI(
+        `${APIS.GET_CATEGORIES}?page=${page}&limit=${LIMIT}`
+      );
+
+      if (res?.statusCode === 200) {
+        const newItems = res?.data?.data || [];
+        const arr = newItems.map((item, index) => ({
+          ...item,
+          color:
+            CATEGORY_OPTIONS[
+              (categories.length + index) % CATEGORY_OPTIONS.length
+            ]?.color,
+        }));
+
+        setCategories((prev) => [...prev, ...arr]);
+
+        if (newItems.length < LIMIT) {
+          setHasMore(false);
+        }
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  }, [page, hasMore, loading, categories]);
 
   useEffect(() => {
-    const getGenre = async () => {
-      try {
-        setLoading(true);
-        const res = await getAPI(APIS.GET_CATEGORIES);
-        if (res.statusCode === 200) {
-          let arr = res?.data?.data?.map((item, index) => ({
-            ...item,
-            color: CATEGORY_OPTIONS[index]?.color,
-          }));
+    fetchCategories();
+  }, [page]);
 
-          setCategories(arr);
+  // Observer for infinite scroll
+  const lastItemRef = useCallback(
+    (node) => {
+      if (loading) return;
+      if (observerRef.current) observerRef.current.disconnect();
+
+      observerRef.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && hasMore) {
+          setPage((prevPage) => prevPage + 1);
         }
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    getGenre();
-  }, []);
+      });
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex justify-center items-center bg-black text-white">
-        <Spinner />
-      </div>
-    );
-  }
+      if (node) observerRef.current.observe(node);
+    },
+    [loading, hasMore]
+  );
 
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
@@ -45,15 +76,28 @@ const Categories = () => {
       </h1>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-4">
-        {categories.map((cat, index) => (
-          <div
-            key={index}
-            className={`${cat.color} hover:bg-[#333] text-center py-8 px-2 rounded-lg text-sm font-semibold transition duration-300 cursor-pointer`}
-          >
-            {cat.name}
-          </div>
-        ))}
+        {categories.map((cat, index) => {
+          const isLastItem = index === categories.length - 1;
+          return (
+            <div
+              key={cat._id || index}
+              ref={isLastItem ? lastItemRef : null}
+              className={`${cat.color} hover:bg-[#333] capitalize text-center py-8 px-2 rounded-lg text-sm font-semibold transition duration-300 cursor-pointer`}
+              onClick={() =>
+                navigate(ROUTES.CATEGORY_SLUG.replace(":slug", cat._id))
+              }
+            >
+              {cat.name}
+            </div>
+          );
+        })}
       </div>
+
+      {loading && (
+        <div className="flex justify-center items-center mt-6">
+          <Spinner />
+        </div>
+      )}
     </div>
   );
 };

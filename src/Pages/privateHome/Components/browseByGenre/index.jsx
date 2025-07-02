@@ -37,12 +37,11 @@ const BrowseByGenre = () => {
     getGenre();
   }, []);
 
-
   useEffect(() => {
     const fetchMoviesByCategory = async () => {
       try {
         setIsFetching(true);
-        const url = `${APIS.GENRES_LIST}?category=${categoryId}&page=0&limit=4`;
+        const url = `${APIS.MOVIES_LIST_DATA}?category=${categoryId}&page=0&limit=4`;
         const res = await getAPI(url);
         setGenreMovies(res?.data?.data || []);
       } catch (error) {

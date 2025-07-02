@@ -7,7 +7,7 @@ import { IoIosArrowForward } from "react-icons/io";
 const ExploreFilms = () => {
   const navigate = useNavigate();
   return (
-    <div className="px-4 md:px-12 pb-12">
+    <div className="text-white p-6">
       <div className="bg-primary rounded-xl flex flex-col items-center py-10 px-5">
         <div className="text-white space-y-3">
           <div className="text-center text-3xl md:text-5xl uppercase font-bebas">

@@ -76,7 +76,7 @@ const WatchMovie = () => {
       </div>
       <div className="py-10 px-10 md:px-20">
         <h2 className="uppercase text-3xl md:text-5xl font-bebas mb-6">
-          Meet the Filmmaker
+          Meet the Filmmaker 
         </h2>
 
         <div className="bg-bgGray rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-start gap-6">

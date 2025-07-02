@@ -181,6 +181,22 @@ const PrivateHeroSection = () => {
           </button>
         </div>
       )}
+      {movies.length > 1 && (
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30 flex gap-2">
+          {movies.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => {
+                setDirection(idx > currentIndex ? 1 : -1);
+                setCurrentIndex(idx);
+              }}
+              className={`w-3 h-3 rounded-full ${
+                currentIndex === idx ? "bg-white" : "bg-gray-400"
+              } transition-all duration-300`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };
