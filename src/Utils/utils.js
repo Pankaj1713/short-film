@@ -1,4 +1,4 @@
-export const customStyles =  {
+export const customStyles = {
   control: (provided, state) => ({
     ...provided,
     backgroundColor: "#1A1A1A",
@@ -50,7 +50,6 @@ export const customStyles =  {
   }),
 };
 
-
 export const CATEGORY_OPTIONS = [
   { name: "Action", color: "bg-[#1A2930]" },
   { name: "Adventure", color: "bg-[#2C2039]" },
@@ -97,3 +96,14 @@ export const CATEGORY_OPTIONS = [
   { name: "War", color: "bg-[#1a1d26]" },
   { name: "Western", color: "bg-[#26272c]" },
 ];
+
+export const formatDuration = (durationStr) => {
+  if (!durationStr) return "N/A";
+
+  const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
+  if (isNaN(minutes)) return "N/A";
+
+  const hours = Math.floor(minutes / 60);
+  const remainingMinutes = minutes % 60;
+  return `${hours}h ${remainingMinutes}min`;
+};

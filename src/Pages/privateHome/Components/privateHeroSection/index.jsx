@@ -6,6 +6,7 @@ import { FaCirclePlay } from "react-icons/fa6";
 import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { formatDuration } from "../../../../Utils/utils";
 
 const sliderVariants = {
   incoming: (direction) => ({
@@ -64,17 +65,6 @@ const PrivateHeroSection = () => {
   };
 
   const item = movies[currentIndex];
-
-  const formatDuration = (durationStr) => {
-    if (!durationStr) return "N/A";
-
-    const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
-    if (isNaN(minutes)) return "N/A";
-
-    const hours = Math.floor(minutes / 60);
-    const remainingMinutes = minutes % 60;
-    return `${hours}h ${remainingMinutes}min`;
-  };
 
   // const progress = (200 / 10) * 100;
   // const remainingTime = 300 - 38;

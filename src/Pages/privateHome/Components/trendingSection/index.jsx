@@ -1,53 +1,33 @@
 import { motion } from "framer-motion";
-import { useSelector } from "react-redux";
-
-const movies = [
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie1.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie2.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie3.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie4.jpg",
-  },
-  {
-    title: "Jurassic World Dominion",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie5.jpg",
-  },
-  {
-    title: "Tenet",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie6.jpg",
-  },
-];
+import { useEffect, useState } from "react";
+import { APIS } from "../../../../api/endPoints";
+import { getAPI } from "../../../../api/services";
+import { formatDuration } from "../../../../Utils/utils";
+import moment from "moment";
+import { ROUTES } from "../../../../router/routes";
+import { useNavigate } from "react-router-dom";
 
 export default function NewReleases() {
-  const newReleases = useSelector((state) => state?.home?.homeData);
+  const [movies, setMovies] = useState([]);
+  const [isFetching, setIsFetching] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchTrendingMovies = async () => {
+      try {
+        setIsFetching(true);
+        const url = `${APIS.GENRES_LIST}?page=0&limit=4`;
+        const res = await getAPI(url);
+        setMovies(res?.data?.data || []);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setIsFetching(false);
+      }
+    };
+
+    fetchTrendingMovies();
+  }, []);
 
   return (
     <div className="px-4 md:px-12 py-8 bg-black text-white">
@@ -61,10 +41,13 @@ export default function NewReleases() {
             className="relative rounded-xl overflow-hidden cursor-pointer group"
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
+            onClick={() =>
+              navigate(ROUTES.BROWSE_MOVIES, { state: { movie: movie } })
+            }
           >
             <img
-              src={movie.image}
-              alt={movie.title}
+              src={movie?.banner?.url}
+              alt={movie?.project?.title}
               className="w-full h-64 object-cover"
             />
             {/* Top to bottom gradient overlay */}
@@ -72,11 +55,13 @@ export default function NewReleases() {
             {/* Text content */}
             <div className="absolute bottom-0 p-4 z-10">
               <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
-                {movie.genre}
+                {movie?.project?.genres.map((genre) => genre).join(", ") ||
+                  "N/A"}
               </p>
-              <h3 className="text-lg font-semibold">{movie.title}</h3>
+              <h3 className="text-lg font-semibold">{movie?.project?.title}</h3>
               <p className="text-xs text-white">
-                {movie.year} • {movie.duration}
+                {moment(movie?.project?.releaseDate).format("MMM YYYY")} •{" "}
+                {formatDuration(movie?.project?.duration)}
               </p>
             </div>
           </motion.div>

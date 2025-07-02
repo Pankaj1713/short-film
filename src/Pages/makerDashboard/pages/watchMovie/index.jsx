@@ -5,22 +5,13 @@ import { FaPlus } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import moment from "moment";
+import { formatDuration } from "../../../../Utils/utils";
 
 const WatchMovie = () => {
   const location = useLocation();
   const data = location.state;
   const navigate = useNavigate();
 
-  const formatDuration = (durationStr) => {
-    if (!durationStr) return "N/A";
-
-    const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
-    if (isNaN(minutes)) return "N/A";
-
-    const hours = Math.floor(minutes / 60);
-    const remainingMinutes = minutes % 60;
-    return `${hours}h ${remainingMinutes}min`;
-  };
   const handleThumbnailClick = (data) => {
     const selectedVideo = data;
     navigate(`/player/${encodeURIComponent(selectedVideo)}`);
@@ -75,7 +66,7 @@ const WatchMovie = () => {
           </div>
 
           <div className="mt-6 text-sm flex items-center gap-4">
-            by <span>{data?.project?.directors?.map((d) => d)}</span>
+            By <span>{data?.project?.directors?.map((d) => d)}</span>
             <span>|</span>
             <span>{formatDuration(data?.project?.duration)}</span>
           </div>

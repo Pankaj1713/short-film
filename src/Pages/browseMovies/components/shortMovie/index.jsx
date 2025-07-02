@@ -10,37 +10,10 @@ import { FaPlay } from "react-icons/fa";
 import { motion } from "framer-motion";
 import VideoPlayer from "../../../../Components/common/videoPlayer";
 import { useNavigate } from "react-router-dom";
-import CreditsGrid from "./creditsSection";
+import CreditsGrid from "./components/creditsSection";
 import { ROUTES } from "../../../../router/routes";
-import ProjectOverview from "./projectOverview";
-
-const creditsData = [
-  { title: "Director", name: "Christopher Nolan" },
-  { title: "Writer", name: "Emma Thomas" },
-  { title: "Producer", name: "Jonathan Nolan" },
-  { title: "Producer", name: "Sarah Finn" },
-  { title: "Casting", name: "Roger Deakins" },
-  { title: "DOP", name: "Roger Deakins" },
-  { title: "Actor", name: "Leonardo DiCaprio" },
-  { title: "Actor", name: "Leonardo DiCaprio" },
-  { title: "Supporting Actors", name: "Joseph Gordon-Levitt, Anne Hathaway" },
-  { title: "Actress", name: "Scarlett Johansson" },
-  { title: "Supporting Actors", name: "Anne Hathaway" },
-  { title: "Graphics and Artwork", name: "Pablo Ferro" },
-];
-
-const overviewData = [
-  { title: "Genre", name: "Sci-Fi, Action" },
-  { title: "Language", name: "English" },
-  { title: "Duration", name: "2h 28min" },
-  { title: "Release Date", name: "July 16, 2010" },
-];
-
-const awardsData = [
-  { title: "Oscar", name: "Best Cinematography (2011)" },
-  { title: "BAFTA", name: "Best Production Design (2011)" },
-  { title: "Cannes", name: "Official Selection (2010)" },
-];
+import ProjectOverview from "./components/projectOverview";
+import Screenings from "./components/screeningSection";
 
 const categories = [
   { label: "Behind The Scene", value: "0" },
@@ -68,14 +41,11 @@ const ShortMovie = ({ selectedMovie }) => {
   const [isVideoVisible, setIsVideoVisible] = useState(false);
   const videoRef = useRef(null);
   const navigate = useNavigate();
-  console.log({ activeTab });
 
   const handleThumbnailClick = () => {
     const selectedVideo = videoSources[0].src;
     navigate(`/player/${encodeURIComponent(selectedVideo)}`);
   };
-
-  console.log({ selectedMovie });
 
   return (
     <div className="bg-black text-white px-4 py-6 md:px-10">
@@ -118,7 +88,7 @@ const ShortMovie = ({ selectedMovie }) => {
             ) : activeTab === "2" ? (
               <ProjectOverview credits={selectedMovie} />
             ) : activeTab === "3" ? (
-              <CreditsGrid credits={awardsData} />
+              <Screenings credits={selectedMovie} />
             ) : isVideoVisible ? (
               <motion.div
                 key="video-player"

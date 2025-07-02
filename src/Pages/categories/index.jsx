@@ -14,7 +14,7 @@ const Categories = () => {
         setLoading(true);
         const res = await getAPI(APIS.GET_CATEGORIES);
         if (res.statusCode === 200) {
-          let arr = res?.data?.map((item, index) => ({
+          let arr = res?.data?.data?.map((item, index) => ({
             ...item,
             color: CATEGORY_OPTIONS[index]?.color,
           }));

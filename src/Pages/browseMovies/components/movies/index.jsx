@@ -5,6 +5,7 @@ import { FaPlus } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import moment from "moment";
+import { formatDuration } from "../../../../Utils/utils";
 
 const Movies = ({ onMovieSelect }) => {
   const location = useLocation();
@@ -21,16 +22,6 @@ const Movies = ({ onMovieSelect }) => {
     window.scrollTo(0, 0);
   }, []);
 
-  const formatDuration = (durationStr) => {
-    if (!durationStr) return "N/A";
-
-    const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
-    if (isNaN(minutes)) return "N/A";
-
-    const hours = Math.floor(minutes / 60);
-    const remainingMinutes = minutes % 60;
-    return `${hours}h ${remainingMinutes}min`;
-  };
   const handleThumbnailClick = (data) => {
     const selectedVideo = data;
     navigate(`/player/${encodeURIComponent(selectedVideo)}`);

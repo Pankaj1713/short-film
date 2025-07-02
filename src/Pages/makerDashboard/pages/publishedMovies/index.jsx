@@ -7,6 +7,7 @@ import { getAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import moment from "moment";
 import Spinner from "../../../../Components/common/spinner";
+import { formatDuration } from "../../../../Utils/utils";
 
 const PublishedMovies = ({ showbtn }) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -28,17 +29,6 @@ const PublishedMovies = ({ showbtn }) => {
     };
     dashboardUploadsData();
   }, []);
-
-  const formatDuration = (durationStr) => {
-    if (!durationStr) return "N/A";
-
-    const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
-    if (isNaN(minutes)) return "N/A";
-
-    const hours = Math.floor(minutes / 60);
-    const remainingMinutes = minutes % 60;
-    return `${hours}h ${remainingMinutes}min`;
-  };
 
   if (isLoading) {
     return (
