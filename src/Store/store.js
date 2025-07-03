@@ -4,6 +4,7 @@ import { persistStore, persistReducer, createTransform } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 import { thunk } from "redux-thunk";
 import homeReducer from "./slices/homeSlice";
+import profileReducer from "./slices/profileSlice";
 
 // const authTransform = createTransform(
 //   (inboundState) => ({
@@ -21,12 +22,14 @@ const persistConfig = {
   // transforms: [authTransform],
 };
 
-const persistedAuthReducer = persistReducer(persistConfig, authReducer);
+// const persistedAuthReducer = persistReducer(persistConfig, authReducer);
+const persistedProfileReducer = persistReducer(persistConfig, profileReducer);
 
 const store = configureStore({
   reducer: {
-    auth: persistedAuthReducer,
+    auth: persistedProfileReducer,
     home: homeReducer,
+    profile: persistedProfileReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

@@ -1,180 +1,68 @@
 import { IoArrowBackOutline } from "react-icons/io5";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../router/routes";
 import { motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { APIS } from "../../api/endPoints";
+import { getAPI } from "../../api/services";
+import moment from "moment";
+import { formatDuration } from "../../Utils/utils";
 
-const movies = [
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie1.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie2.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie3.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie4.jpg",
-  },
-  {
-    title: "Jurassic World Dominion",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie5.jpg",
-  },
-  {
-    title: "Tenet",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie6.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie1.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie2.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie3.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie4.jpg",
-  },
-  {
-    title: "Jurassic World Dominion",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie5.jpg",
-  },
-  {
-    title: "Tenet",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie6.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie1.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie2.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie3.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie4.jpg",
-  },
-  {
-    title: "Jurassic World Dominion",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie5.jpg",
-  },
-  {
-    title: "Tenet",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie6.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie1.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie2.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie3.jpg",
-  },
-  {
-    title: "Pacific Rim Uprising",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie4.jpg",
-  },
-  {
-    title: "Jurassic World Dominion",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie5.jpg",
-  },
-  {
-    title: "Tenet",
-    genre: "Drama",
-    year: 2008,
-    duration: "2h 5min",
-    image: "/images/movies/movie6.jpg",
-  },
-];
+const LIMIT = 10;
 const AboutAuthor = () => {
+  const [movies, setMovies] = useState([]);
+  const [page, setPage] = useState(0);
+  const [hasMore, setHasMore] = useState(true);
+  const [isFetching, setIsFetching] = useState(false);
+  const observer = useRef();
+  const location = useLocation();
+  const movie = location?.state?.movie;
   const navigate = useNavigate();
+
+  const userId = movie?.userId?._id;
+
+  const fetchMovies = useCallback(async () => {
+    if (!userId || isFetching || !hasMore) return;
+
+    setIsFetching(true);
+    try {
+      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=${LIMIT}&userId=${userId}`;
+      const res = await getAPI(url);
+      const newMovies = res?.data?.data || [];
+
+      setMovies((prev) => [...prev, ...newMovies]);
+
+      if (newMovies.length < LIMIT) setHasMore(false);
+    } catch (error) {
+      console.error("Error fetching movies:", error);
+    } finally {
+      setIsFetching(false);
+    }
+  }, [page, userId, isFetching, hasMore]);
+
+  useEffect(() => {
+    if (userId) {
+      fetchMovies();
+    }
+  }, [userId]);
+
+  const lastMovieRef = useCallback(
+    (node) => {
+      if (isFetching) return;
+      if (observer.current) observer.current.disconnect();
+
+      observer.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && hasMore) {
+          setPage((prev) => prev + 1);
+        }
+      });
+
+      if (node) observer.current.observe(node);
+    },
+    [isFetching, hasMore]
+  );
+
+
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">
       <button
@@ -193,13 +81,15 @@ const AboutAuthor = () => {
               className="w-full h-full rounded-full object-cover"
             />
           </div>
-          <h3 className="text-xl font-bold">Jon Favreau</h3>
+          <h3 className="text-xl font-bold">
+            {movie?.project?.directors?.map((director) => director)}
+          </h3>
           <p className="text-sm text-gray-400">Joined on 2020</p>
         </div>
 
         <div className="flex-1 text-center md:text-left">
           <h2 className="text-2xl md:text-3xl font-bold font-bebas mb-4">
-            ABOUT JON FAVREAU
+            ABOUT {movie?.project?.directors?.map((director) => director)}
           </h2>
           <p className="text-paragraphColor text-sm mb-4 leading-relaxed">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
@@ -219,7 +109,7 @@ const AboutAuthor = () => {
       </div>
       <div className="px-4 py-20 bg-black text-white">
         <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-          Movies by JOn favreau
+          Movies by {movie?.project?.directors?.map((director) => director)}
         </h2>
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
           {movies.map((movie, index) => (
@@ -228,10 +118,13 @@ const AboutAuthor = () => {
               className="relative rounded-xl overflow-hidden cursor-pointer group"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
+              onClick={() =>
+                navigate(ROUTES.BROWSE_MOVIES, { state: { movie: movie } })
+              }
             >
               <img
-                src={movie.image}
-                alt={movie.title}
+                src={movie?.banner?.url}
+                alt={movie?.banner?.name}
                 className="w-full h-64 object-cover"
               />
               {/* Top to bottom gradient overlay */}
@@ -239,11 +132,17 @@ const AboutAuthor = () => {
               {/* Text content */}
               <div className="absolute bottom-0 p-4 z-10">
                 <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
-                  {movie.genre}
+                  {movie?.project?.genres?.length > 0
+                    ? movie.project.genres.join(", ")
+                    : "N/A"}
                 </p>
-                <h3 className="text-lg font-semibold">{movie.title}</h3>
+                <h3 className="text-lg font-semibold">
+                  {" "}
+                  {movie?.project?.title}
+                </h3>
                 <p className="text-xs text-white">
-                  {movie.year} • {movie.duration}
+                  {moment(movie?.project?.releaseDate).format("MMM YYYY")} •{" "}
+                  {formatDuration(movie?.project?.duration)}
                 </p>
               </div>
             </motion.div>

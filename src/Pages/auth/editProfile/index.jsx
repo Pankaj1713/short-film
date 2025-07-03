@@ -9,9 +9,12 @@ import { getAPI, putAPI } from "../../../api/services";
 import Spinner from "../../../Components/common/spinner";
 import { updateUser } from "../../../Store/slices/authSlice";
 import { useDispatch } from "react-redux";
+import { setProfileData } from "../../../Store/slices/profileSlice";
 
 const EditProfile = () => {
-  const [profileData, setProfileData] = useState(null);
+  // const [profileData, setProfileData] = useState(null);
+  const [localProfileData, setLocalProfileData] = useState(null);
+
   const [isLoading, setIsLoading] = useState(false);
   const [imagePreview, setImagePreview] = useState("");
 
@@ -28,7 +31,8 @@ const EditProfile = () => {
       setIsLoading(true);
       try {
         const response = await getAPI(APIS.PROFILE);
-        setProfileData(response?.data);
+        setLocalProfileData(response?.data);
+        dispatch(setProfileData(response?.data));
       } catch (error) {
         console.error("Error fetching profile data:", error);
       } finally {
@@ -41,7 +45,7 @@ const EditProfile = () => {
 
   const handleSubmit = async (values, { setSubmitting }) => {
     try {
-      let imageUrl = profileData?.profileImage || "";
+      let imageUrl = localProfileData?.profileImage || "";
       const file = values.profileImage;
 
       if (file && typeof file === "object") {
@@ -58,7 +62,7 @@ const EditProfile = () => {
 
       const payload = {
         name: values.name,
-        image: imageUrl || profileData?.image,
+        image: imageUrl || localProfileData?.image,
       };
 
       await putAPI(APIS.EDIT_PROFILE, payload);
@@ -95,7 +99,7 @@ const EditProfile = () => {
         <div className="flex flex-col gap-4 mb-6 items-center">
           <img
             src={
-              imagePreview || profileData?.image || "/images/profileImage.png"
+              imagePreview || localProfileData?.image || "/images/profileImage.png"
             }
             alt="Profile"
             className="w-24 h-24 rounded-full object-cover"
@@ -112,8 +116,8 @@ const EditProfile = () => {
         <Formik
           enableReinitialize
           initialValues={{
-            name: profileData?.name || "",
-            email: profileData?.email || "",
+            name: localProfileData?.name || "",
+            email: localProfileData?.email || "",
             profileImage: null,
           }}
           validationSchema={validationSchema}
@@ -158,7 +162,7 @@ const EditProfile = () => {
                 <Field
                   name="email"
                   type="email"
-                  className="w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none cursor-not-allowed"
+                  className="w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none disabled:cursor-not-allowed"
                   disabled
                 />
               </div>

@@ -2,9 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import Plyr from "plyr-react";
 import "plyr-react/plyr.css";
 import Hls from "hls.js";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { IoMdArrowBack } from "react-icons/io";
+import { putAPI } from "../../../api/services";
+import { APIS } from "../../../api/endPoints";
+import { useSelector } from "react-redux";
 
 const defaultPoster = "https://cdn.plyr.io/static/blank.jpg";
 const defaultCaptions = [
@@ -45,12 +48,17 @@ const plyrOptions = {
 };
 
 export default function VideoPlayer() {
-  const [currentTime, setCurrentTime] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
   const ref = useRef(null);
   const currentTimeRef = useRef(0);
   const { videoId } = useParams();
+  const location = useLocation();
+  const movie = location.state?.movie;
   const navigate = useNavigate();
   const url = decodeURIComponent(videoId);
+  const profileData = useSelector(
+    (state) => state?.profile?.profileData?.subscription?.subscriptionId
+  );
 
   useEffect(() => {
     const video = ref?.current?.plyr?.media;
@@ -88,15 +96,27 @@ export default function VideoPlayer() {
   }, [url]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const player = ref.current?.plyr;
-      if (player) {
+    const interval = setInterval(async () => {
+      try {
+        const player = ref.current?.plyr;
+        if (!player) return;
+
         const newTime = Math.floor(player.currentTime);
+        const totalTime = Math.floor(player.duration);
+
         if (currentTimeRef.current !== newTime) {
           currentTimeRef.current = newTime;
+
+          await putAPI(APIS.UPDATE_MOVIE_TIME, {
+            uploadId: movie._id,
+            timeStampInMin: Math.floor(newTime / 60),
+            isComplete: totalTime === newTime,
+          });
         }
+      } catch (error) {
+        console.error("Error updating movie time:", error);
       }
-    }, 2000);
+    }, 5000);
 
     return () => clearInterval(interval);
   }, []);

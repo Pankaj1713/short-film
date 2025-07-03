@@ -22,9 +22,12 @@ const Movies = ({ onMovieSelect }) => {
     window.scrollTo(0, 0);
   }, []);
 
-  const handleThumbnailClick = (data) => {
+  const handleThumbnailClick = (data, movie) => {
+    console.log({ movie });
     const selectedVideo = data;
-    navigate(`/player/${encodeURIComponent(selectedVideo)}`);
+    navigate(`/player/${encodeURIComponent(selectedVideo)}`, {
+      state: { movie },
+    });
   };
   return (
     <div className=" bg-secondary text-white">
@@ -58,7 +61,7 @@ const Movies = ({ onMovieSelect }) => {
           <div className="mt-6 flex gap-4 items-center ">
             <button
               className="flex items-center gap-2 px-6 py-2 bg-primary text-white font-semibold rounded-md hover:bg-secondary transition"
-              onClick={() => handleThumbnailClick(movie?.file?.url)}
+              onClick={() => handleThumbnailClick(movie?.file?.url, movie)}
             >
               <FaCirclePlay /> Watch
             </button>
@@ -97,12 +100,18 @@ const Movies = ({ onMovieSelect }) => {
           />
 
           <div className="flex-1">
-            <Link to={ROUTES.ABOUT_AUTHOR} className="mb-2">
+            <div
+              onClick={() =>
+                navigate(ROUTES.ABOUT_AUTHOR, { state: { movie } })
+              }
+              // to={ROUTES.ABOUT_AUTHOR}
+              className="mb-2"
+            >
               <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
-                Jon Favreau
+                {movie?.project?.directors?.map((d) => d)}
               </h3>
               <p className="text-sm ">Joined on 2020</p>
-            </Link>
+            </div>
 
             <p className="text-sm leading-relaxed text-paragraphColor mb-4">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
