@@ -43,7 +43,7 @@ const ShortMovie = ({ selectedMovie }) => {
   const navigate = useNavigate();
 
   const handleThumbnailClick = () => {
-    const selectedVideo = videoSources[0].src;
+    const selectedVideo = selectedMovie?.behindTheScene?.url;
     navigate(`/player/${encodeURIComponent(selectedVideo)}`);
   };
 
@@ -115,7 +115,7 @@ const ShortMovie = ({ selectedMovie }) => {
                     // }
                   >
                     <img
-                      src={categoryImages[activeTab]}
+                      src={selectedMovie?.banner?.url}
                       alt="Thumbnail"
                       className="w-full h-full object-cover"
                     />

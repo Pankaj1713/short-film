@@ -16,7 +16,7 @@ export default function SponsoredFilms() {
     const fetchTrendingMovies = async () => {
       try {
         setIsFetching(true);
-        const url = `${APIS.MOVIES_LIST_DATA}?page=0&limit=4&type=sponsored`;
+        const url = `${APIS.MOVIES_LIST_DATA}?page=0&limit=10&type=sponsored`;
         const res = await getAPI(url);
         setMovies(res?.data?.data || []);
       } catch (error) {

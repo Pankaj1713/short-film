@@ -1,3 +1,4 @@
+// profileSlice.js
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
@@ -12,20 +13,9 @@ const profileSlice = createSlice({
   reducers: {
     setProfileData: (state, action) => {
       state.profileData = action.payload;
-      state.loading = false;
-      state.error = null;
-    },
-    setProfileLoading: (state) => {
-      state.loading = true;
-      state.error = null;
-    },
-    setProfileError: (state, action) => {
-      state.loading = false;
-      state.error = action.payload;
     },
   },
 });
 
-export const { setProfileData, setProfileLoading, setProfileError } =
-  profileSlice.actions;
+export const { setProfileData } = profileSlice.actions;
 export default profileSlice.reducer;

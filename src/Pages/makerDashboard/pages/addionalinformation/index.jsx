@@ -198,7 +198,7 @@ const AdditionalInformation = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="duration"
-                        placeholder="* Duration"
+                        placeholder="* Duration in Minutes"
                         className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md border focus:outline-none ${
                           errors.duration && touched.duration
                             ? "border-red-500"

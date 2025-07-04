@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Plyr from "plyr-react";
 import "plyr-react/plyr.css";
 import Hls from "hls.js";
@@ -20,35 +20,7 @@ const defaultCaptions = [
   },
 ];
 
-const plyrOptions = {
-  controls: [
-    "play-large",
-    "play",
-    "rewind",
-    "fast-forward",
-    "progress",
-    "current-time",
-    "duration",
-    "mute",
-    "volume",
-    "captions",
-    "settings",
-    "pip",
-    "airplay",
-    "fullscreen",
-  ],
-  settings: ["captions", "quality", "speed", "loop"],
-  speed: { selected: 1, options: [0.5, 1, 1.25, 1.5, 2] },
-  quality: {
-    default: 720,
-    options: [1080, 720, 480, 360],
-    forced: false,
-  },
-  autoplay: false,
-};
-
 export default function VideoPlayer() {
-  const [isLoading, setIsLoading] = useState(false);
   const ref = useRef(null);
   const currentTimeRef = useRef(0);
   const { videoId } = useParams();
@@ -56,9 +28,52 @@ export default function VideoPlayer() {
   const movie = location.state?.movie;
   const navigate = useNavigate();
   const url = decodeURIComponent(videoId);
-  const profileData = useSelector(
-    (state) => state?.profile?.profileData?.subscription?.subscriptionId
+  const profileData = useSelector((state) =>
+    parseInt(
+      state?.profile?.profileData?.subscription?.subscriptionId?.quality,
+      10
+    )
   );
+
+  const getAvailableQualities = (maxQuality) => {
+    const all = [1080, 720, 480, 360];
+    return all.filter((q) => q <= maxQuality);
+  };
+
+  const plyrOptions = useMemo(() => {
+    const allowed = getAvailableQualities(profileData || 480);
+
+    return {
+      controls: [
+        "play-large",
+        "play",
+        "rewind",
+        "fast-forward",
+        "progress",
+        "current-time",
+        "duration",
+        "mute",
+        "volume",
+        "captions",
+        "settings",
+        "pip",
+        "airplay",
+        "fullscreen",
+        "quality",
+      ],
+      settings: ["captions", "quality", "speed", "loop"],
+      speed: { selected: 1, options: [0.5, 1, 1.25, 1.5, 2] },
+      quality: {
+        default: allowed[0],
+        options: allowed,
+        forced: true,
+        onChange: (quality) => {
+          console.log("Selected quality:", quality);
+        },
+      },
+      autoplay: false,
+    };
+  }, [profileData]);
 
   useEffect(() => {
     const video = ref?.current?.plyr?.media;
@@ -69,18 +84,50 @@ export default function VideoPlayer() {
       hls.loadSource(url);
       hls.attachMedia(video);
 
-      hls.on(Hls.Events.MANIFEST_PARSED, function () {
-        if (hls.levels.length > 1) {
-          window.plyr = ref.current.plyr;
-          ref.current.plyr.options.quality = {
-            default: hls.levels[0].height,
-            options: hls.levels.map((l) => l.height),
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        const allQualities = hls.levels.map((l) => l.height);
+        let filteredQualities = [];
+
+        if (profileData === 720) {
+          filteredQualities = allQualities.filter((q) => q <= 720);
+        } else if (profileData === 1080) {
+          filteredQualities = allQualities;
+        } else {
+          filteredQualities = allQualities.filter((q) => q <= 480);
+        }
+
+        const availableQualities = [...new Set(filteredQualities)].sort(
+          (a, b) => b - a
+        );
+
+        const player = ref.current?.plyr;
+
+        if (player) {
+          player.quality = {
+            default: availableQualities[0],
+            options: availableQualities,
             forced: true,
-            onChange: (quality) => {
-              const level = hls.levels.findIndex((l) => l.height === quality);
+            onChange: (newQuality) => {
+              const level = hls.levels.findIndex(
+                (l) => l.height === newQuality
+              );
               hls.currentLevel = level;
             },
           };
+
+          player.config.quality = {
+            default: availableQualities[0],
+            options: availableQualities,
+            forced: true,
+            onChange: (newQuality) => {
+              const level = hls.levels.findIndex(
+                (l) => l.height === newQuality
+              );
+              hls.currentLevel = level;
+            },
+          };
+
+          player.elements.settings.buttons.quality?.click?.();
         }
       });
 
@@ -93,7 +140,7 @@ export default function VideoPlayer() {
     ) {
       video.src = url;
     }
-  }, [url]);
+  }, [url, profileData]);
 
   useEffect(() => {
     const interval = setInterval(async () => {
@@ -116,7 +163,7 @@ export default function VideoPlayer() {
       } catch (error) {
         console.error("Error updating movie time:", error);
       }
-    }, 5000);
+    }, 10000);
 
     return () => clearInterval(interval);
   }, []);

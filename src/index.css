@@ -104,3 +104,37 @@ video {
   width: 100% !important;
   background: black;
 } */
+
+/* .plyr__control[data-plyr="play"] svg,
+.plyr__control[data-plyr="pause"] svg,
+.plyr__control[data-plyr="settings"] svg {
+  display: none !important;
+}
+.plyr__control[data-plyr="play"] {
+  background-image: url("/play.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 60%;
+}
+.plyr__control[data-plyr="pause"] {
+  background-image: url("/pause.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 60%;
+}
+.plyr__control[data-plyr="settings"] {
+  background-image: url("/settings.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 60%;
+} */
+
+/* Apply in your global CSS */
+.plyr svg {
+  fill: #e69e0e !important;
+}
+
+/* Set Plyr theme color to mustard yellow */
+.plyr {
+  --plyr-color-main: #e69e0e !important;
+}

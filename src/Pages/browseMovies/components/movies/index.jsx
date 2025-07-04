@@ -23,7 +23,6 @@ const Movies = ({ onMovieSelect }) => {
   }, []);
 
   const handleThumbnailClick = (data, movie) => {
-    console.log({ movie });
     const selectedVideo = data;
     navigate(`/player/${encodeURIComponent(selectedVideo)}`, {
       state: { movie },
@@ -52,7 +51,11 @@ const Movies = ({ onMovieSelect }) => {
           </h1>
 
           <div className="flex gap-4 text-sm mt-4 opacity-80">
-            <span>{movie?.project?.genres?.map((genre) => genre.name)}</span>
+            <span>
+              {movie?.project?.genres?.length > 0
+                ? movie.project.genres.map((genre) => genre?.name).join(", ")
+                : "N/A"}
+            </span>
             <span>•</span>
             <span>{moment(movie?.updatedAt).format("YYYY")}</span>
           </div>
@@ -105,7 +108,7 @@ const Movies = ({ onMovieSelect }) => {
                 navigate(ROUTES.ABOUT_AUTHOR, { state: { movie } })
               }
               // to={ROUTES.ABOUT_AUTHOR}
-              className="mb-2"
+              className="mb-2 cursor-pointer"
             >
               <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
                 {movie?.project?.directors?.map((d) => d)}
