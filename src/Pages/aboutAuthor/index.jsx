@@ -8,7 +8,6 @@ import { getAPI } from "../../api/services";
 import moment from "moment";
 import { formatDuration } from "../../Utils/utils";
 
-const LIMIT = 10;
 const AboutAuthor = () => {
   const [movies, setMovies] = useState([]);
   const [page, setPage] = useState(0);
@@ -26,7 +25,7 @@ const AboutAuthor = () => {
 
     setIsFetching(true);
     try {
-      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=${LIMIT}&userId=${userId}`;
+      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=10&userId=${userId}`;
       const res = await getAPI(url);
       const newMovies = res?.data?.data || [];
 
@@ -61,7 +60,6 @@ const AboutAuthor = () => {
     },
     [isFetching, hasMore]
   );
-
 
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">

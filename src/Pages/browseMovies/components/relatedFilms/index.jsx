@@ -6,8 +6,6 @@ import moment from "moment";
 import { formatDuration } from "../../../../Utils/utils";
 import { useNavigate } from "react-router-dom";
 
-const LIMIT = 8;
-
 export default function RelatedFilms({ selectedMovie }) {
   const [movies, setMovies] = useState([]);
   const [page, setPage] = useState(0);
@@ -23,7 +21,7 @@ export default function RelatedFilms({ selectedMovie }) {
 
     setIsFetching(true);
     try {
-      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=${LIMIT}&userId=${userId}`;
+      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=10&userId=${userId}`;
       const res = await getAPI(url);
       const newMovies = res?.data?.data || [];
 

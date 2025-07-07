@@ -6,7 +6,6 @@ import moment from "moment";
 import { formatDuration } from "../../../Utils/utils";
 import { ROUTES } from "../../../router/routes";
 
-const LIMIT = 8;
 
 const CategorySlug = () => {
   const { slug } = useParams();
@@ -23,7 +22,7 @@ const CategorySlug = () => {
 
     setIsFetching(true);
     try {
-      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=${LIMIT}&category=${slug}`;
+      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=10&category=${slug}`;
       const res = await getAPI(url);
       const newMovies = res?.data?.data || [];
 

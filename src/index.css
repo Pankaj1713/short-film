@@ -129,12 +129,10 @@ video {
   background-size: 60%;
 } */
 
-/* Apply in your global CSS */
 .plyr svg {
   fill: #e69e0e !important;
 }
 
-/* Set Plyr theme color to mustard yellow */
 .plyr {
   --plyr-color-main: #e69e0e !important;
 }

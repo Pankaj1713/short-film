@@ -22,6 +22,7 @@ const defaultCaptions = [
 
 export default function VideoPlayer() {
   const ref = useRef(null);
+  const playerRef = useRef(null);
   const currentTimeRef = useRef(0);
   const { videoId } = useParams();
   const location = useLocation();
@@ -77,6 +78,7 @@ export default function VideoPlayer() {
 
   useEffect(() => {
     const video = ref?.current?.plyr?.media;
+    console.log({ video });
     if (!video || !url) return;
 
     if (Hls.isSupported() && url.endsWith(".m3u8")) {
@@ -168,6 +170,8 @@ export default function VideoPlayer() {
     return () => clearInterval(interval);
   }, []);
 
+  console.log({ playerRef: playerRef?.current });
+
   return (
     <motion.div
       className="relative h-screen bg-black"
@@ -185,7 +189,7 @@ export default function VideoPlayer() {
 
       <div className="absolute inset-0 bg-black">
         <Plyr
-          ref={ref}
+          ref={playerRef}
           source={{
             type: "video",
             sources: [
