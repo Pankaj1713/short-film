@@ -24,8 +24,6 @@ export default function BehindTheScenes() {
   //   navigate(`/player/${encodeURIComponent(selectedVideo)}`);
   // };
 
-  console.log({ editorsChoice });
-
   return (
     <div className="bg-black text-white p-6">
       <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">

@@ -10,7 +10,7 @@ export const filmColorOptions = [
   { value: "blackAndWhite", label: "Black & White" },
 ];
 
-export const languageorOptions = [
+export const languageOptions = [
   { value: "english", label: "English" },
   { value: "mandarin", label: "Mandarin Chinese" },
   { value: "hindi", label: "Hindi" },

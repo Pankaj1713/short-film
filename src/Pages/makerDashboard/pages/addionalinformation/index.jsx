@@ -8,7 +8,7 @@ import { ROUTES } from "../../../../router/routes";
 import {
   filmColorOptions,
   genderOptions,
-  languageorOptions,
+  languageOptions,
   projectTypeOptions,
 } from "../../../../Utils/enums";
 import { customStyles } from "../../../../Utils/utils";
@@ -255,7 +255,7 @@ const AdditionalInformation = () => {
                     {" "}
                     <div className="w-full">
                       <Select
-                        options={languageorOptions}
+                        options={languageOptions}
                         placeholder="* Language"
                         value={genderOptions.find(
                           (option) => option.value === values.gender

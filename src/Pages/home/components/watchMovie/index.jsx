@@ -3,28 +3,27 @@ import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa";
 import { IMAGES } from "../../../../Components/constants/assets";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import { toast } from "react-toastify";
-
-const movie = {
-  image: IMAGES.GODILLA_IMAGE,
-  title: "GODZILLA vs KONG",
-  year: "2020",
-  genre: "Action",
-  director: "By Jon Favreau",
-  duration: "2h 5min",
-  rating: 4.5,
-  description:
-    "In 1954, Godzilla, a prehistoric alpha predator, is lured to Bikini Atoll in an attempt to kill him with a nuclear bomb. In 1999, Monarch scientists Ishiro Serizawa and Vivienne Graham investigate the skeleton of a monster similar to Godzilla in a cavern unearthed by a collapsed uranium mine in the Philippines.",
-};
+import moment from "moment";
+import { formatDuration } from "../../../../Utils/utils";
 
 const WatchMovies = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const movie = location?.state?.movie;
 
   const handleWatch = () => {
     toast.info("Login first to watch the movie");
     navigate(ROUTES.LOGIN);
+  };
+
+  const handleThumbnailClick = (data, movie) => {
+    const selectedVideo = data;
+    navigate(`/player/${encodeURIComponent(selectedVideo)}`, {
+      state: { movie },
+    });
   };
   return (
     <div className=" bg-secondary text-white">
@@ -37,7 +36,7 @@ const WatchMovies = () => {
           className="absolute inset-0 z-0"
         >
           <img
-            src={movie.image}
+            src={movie?.banner?.url}
             alt="Movie Background"
             className="w-full h-full object-cover"
           />
@@ -48,14 +47,18 @@ const WatchMovies = () => {
         <div className="relative z-10 h-full flex flex-col justify-center px-10 md:px-20">
           {/* Movie Title Logo or Text */}
           <h1 className="text-4xl md:text-6xl font-extrabold font-bebas leading-tight drop-shadow-lg">
-            {movie.title}
+            {movie?.project?.title}
           </h1>
 
           {/* Meta */}
           <div className="flex gap-4 text-sm mt-4 opacity-80">
-            <span>{movie.genre}</span>
+            <span>
+              {movie?.project?.genres?.length > 0
+                ? movie.project.genres.map((genre) => genre?.name).join(", ")
+                : "N/A"}
+            </span>
             <span>•</span>
-            <span>{movie.year}</span>
+            <span>{moment(movie?.updatedAt).format("YYYY")}</span>
           </div>
 
           {/* Buttons */}
@@ -66,7 +69,10 @@ const WatchMovies = () => {
             >
               <FaCirclePlay /> Watch
             </button>
-            <button className="px-6 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md">
+            <button
+              className="px-6 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md"
+              onClick={() => handleThumbnailClick(movie?.trailer?.url)}
+            >
               Trailer
             </button>
 
@@ -77,13 +83,13 @@ const WatchMovies = () => {
 
           {/* Director + Duration */}
           <div className="mt-6 text-sm flex items-center gap-4">
-            <span>{movie.director}</span>
+            <span>By {movie?.project?.directors?.map((d) => d)}</span>
             <span>|</span>
-            <span>{movie.duration}</span>
+            <span>{formatDuration(movie?.project?.duration)}</span>
           </div>
 
           {/* Description */}
-          <p className="mt-4 leading-relaxed">{movie.description}</p>
+          <p className="mt-4 leading-relaxed">{movie?.project?.synopsis}</p>
         </div>
       </div>
       {/* Filmmaker BIO Section */}

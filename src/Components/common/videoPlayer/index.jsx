@@ -78,7 +78,6 @@ export default function VideoPlayer() {
 
   useEffect(() => {
     const video = ref?.current?.plyr?.media;
-    console.log({ video });
     if (!video || !url) return;
 
     if (Hls.isSupported() && url.endsWith(".m3u8")) {
