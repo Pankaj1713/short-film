@@ -92,42 +92,17 @@ body {
   border: none !important;
 }
 
-/* .plyr {
-  height: 100% !important;
-  width: 100% !important;
+/* Hide number input arrows for Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
-.plyr__video-wrapper {
-  height: 100% !important;
-}
-video {
-  height: 100% !important;
-  width: 100% !important;
-  background: black;
-} */
 
-/* .plyr__control[data-plyr="play"] svg,
-.plyr__control[data-plyr="pause"] svg,
-.plyr__control[data-plyr="settings"] svg {
-  display: none !important;
+/* Hide number input arrows for Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
 }
-.plyr__control[data-plyr="play"] {
-  background-image: url("/play.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 60%;
-}
-.plyr__control[data-plyr="pause"] {
-  background-image: url("/pause.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 60%;
-}
-.plyr__control[data-plyr="settings"] {
-  background-image: url("/settings.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 60%;
-} */
 
 .plyr svg {
   fill: #e69e0e !important;

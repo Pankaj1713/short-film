@@ -14,6 +14,7 @@ import { useSelector } from "react-redux";
 import VideoPlayer from "../Components/common/videoPlayer";
 import SearchFilms from "../Pages/privateHome/Components/searchFilms";
 import Movies from "../Pages/makerDashboard/pages/movies";
+import BankDetails from "../Pages/makerDashboard/makersAuth/bankDetails";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -103,6 +104,7 @@ const Router = () => {
               path={ROUTES.MAKER_NOTIFICATION}
               element={<MakerNotification />}
             />
+            <Route path={ROUTES.BANK_DETAILS} element={<BankDetails />} />
           </Route>
           <Route path={ROUTES.HOME} element={<PrivateLayout />}>
             <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />

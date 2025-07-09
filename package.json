@@ -17,6 +17,8 @@
     "@aws-sdk/lib-storage": "^3.810.0",
     "@material-tailwind/react": "^2.1.10",
     "@reduxjs/toolkit": "^2.6.1",
+    "@stripe/react-stripe-js": "^3.7.0",
+    "@stripe/stripe-js": "^7.4.0",
     "@tailwindcss/vite": "^4.0.17",
     "axios": "^1.8.4",
     "crc-32": "^1.2.2",

@@ -146,6 +146,9 @@ const MakerHeader = () => {
               <MenuItem onClick={() => navigate(ROUTES.MAKER_PASSWORD)}>
                 Change Password
               </MenuItem>
+              <MenuItem onClick={() => navigate(ROUTES.BANK_DETAILS)}>
+                Account Details
+              </MenuItem>
               <MenuItem
                 className="text-red-500 hover:text-red-700"
                 onClick={handleLogout}

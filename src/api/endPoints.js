@@ -22,4 +22,5 @@ export const APIS = {
   GET_MOVIES: "/home/getMovie",
   MOVIES_LIST_DATA: "/home/list",
   UPDATE_MOVIE_TIME: "/home/view",
+  BANK_DETAILS: "/user/addBankAccount",
 };
