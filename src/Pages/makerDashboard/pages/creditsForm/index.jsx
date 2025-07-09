@@ -49,29 +49,6 @@ const CreditsForm = () => {
     rawCredits: [{ firstName: "", lastName: "" }],
   });
 
-  // const handleSubmit = async (values) => {
-  //   try {
-  //     const convertToFullNameArray = (peopleArray) =>
-  //       peopleArray.map((person) =>
-  //         `${person.firstName.trim()} ${person.lastName.trim()}`.trim()
-  //       );
-
-  //     const params = {
-  //       directors: convertToFullNameArray(values.directors),
-  //       writers: convertToFullNameArray(values.writers),
-  //       producers: convertToFullNameArray(values.producers),
-  //       cast: convertToFullNameArray(values.keyCast),
-  //       otherCredits: convertToFullNameArray(values.otherCredits),
-  //       rawCredits: convertToFullNameArray(values.rawCredits),
-  //     };
-  //     const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
-  //     await putAPI(url, params);
-  //     toast.success("Form submitted successfully");
-  //     navigate(ROUTES.ADMIN_DASHBOARD);
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
   const handleSubmit = async (values) => {
     try {
       const convertToFullNameArray = (peopleArray) =>

@@ -136,11 +136,7 @@ const AdditionalInformation = () => {
     aperture: "",
     isoFilm: "",
     firstTimeFilmMaker: false,
-    // directors: "",
     writers: "",
-    // producers: "",
-    // keyCast: "",
-    // otherCredits: "",
     rawCredits: "",
     screeningsAwards: "",
     distributorInformation: "",
@@ -574,7 +570,7 @@ const AdditionalInformation = () => {
                     </label>
 
                     {/* Name of School */}
-                    {/* <div className="w-full mt-4 md:mt-0">
+                    <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="directors"
                         placeholder="Directors"
@@ -585,7 +581,7 @@ const AdditionalInformation = () => {
                         }`}
                         disabled={!!values?.firstTimeFilmMaker}
                       />
-                    </div> */}
+                    </div>
                   </div>
                   {/* <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     {" "}
