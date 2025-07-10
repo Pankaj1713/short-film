@@ -12,7 +12,7 @@ import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
-import { postAPI } from "../../../../api/services";
+import { postAPI, putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
 import { toast } from "react-toastify";
@@ -124,12 +124,24 @@ const MovieSubmissionForm = () => {
     setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
 
     try {
-      const result = await uploadFileToS3(file, (progress) => {
-        setUploadProgress((prev) => ({
-          ...prev,
-          [item.name]: progress,
-        }));
-      });
+      const isVideo = file.type === "video/mp4";
+
+      if (!isVideo) {
+        const result = await uploadFileToS3(file, (progress) => {
+          setUploadProgress((prev) => ({
+            ...prev,
+            [item.name]: progress,
+          }));
+        });
+
+        if (result.success) {
+          setFieldValue(item.name, result.url);
+        } else {
+          console.error("Upload failed:", result.error);
+        }
+      } else {
+        setFieldValue(item.name, file);
+      }
 
       if (result.success) {
         setFieldValue(item.name, result.url);
@@ -148,6 +160,66 @@ const MovieSubmissionForm = () => {
     return url?.split("/").pop() || "";
   };
 
+  // const handleSubmit = async (values) => {
+  //   const payload = {
+  //     submitter: {
+  //       firstName: values.firstName,
+  //       lastName: values.lastName,
+  //       dob: values.birthdate,
+  //       gender: values.gender,
+  //       email: values.email,
+  //       phone: values.phone,
+  //       address: values.homeAddress,
+  //     },
+  //     project: {
+  //       title: values.projectTitle,
+  //       orgTitle: values.projectTitleOriginal,
+  //       synopsis: values.synopsis,
+  //       synopsisOrg: values.synopsisOriginal,
+  //     },
+  //     file: {
+  //       name: getFileNameFromUrl(values.movieFile),
+  //       url: values.movieFile,
+  //       type: "video",
+  //     },
+  //     trailer: {
+  //       name: getFileNameFromUrl(values.trailer),
+  //       url: values.trailer,
+  //       type: "video",
+  //     },
+
+  //     banner: {
+  //       name: getFileNameFromUrl(values.thumbnail),
+  //       url: values.thumbnail,
+  //       type: "image",
+  //     },
+  //   };
+
+  //   if (values.behindTheScene) {
+  //     payload.behindTheScene = {
+  //       name: getFileNameFromUrl(values.behindTheScene),
+  //       url: values.behindTheScene,
+  //       type: "image",
+  //     };
+  //   }
+
+  //   if (values.images) {
+  //     payload.images = images.map((image) => ({
+  //       name: getFileNameFromUrl(image),
+  //       url: image,
+  //       type: "image",
+  //     }));
+  //   }
+
+  //   try {
+  //     const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
+  //     toast.success("Movie uploaded successfully");
+  //     navigate(ROUTES.ADDITIONAL_INFORMATION, { state: res?.data });
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // };
+
   const handleSubmit = async (values) => {
     const payload = {
       submitter: {
@@ -165,34 +237,10 @@ const MovieSubmissionForm = () => {
         synopsis: values.synopsis,
         synopsisOrg: values.synopsisOriginal,
       },
-      file: {
-        name: getFileNameFromUrl(values.movieFile),
-        url: values.movieFile,
-        type: "video",
-      },
-      trailer: {
-        name: getFileNameFromUrl(values.trailer),
-        url: values.trailer,
-        type: "video",
-      },
-
-      banner: {
-        name: getFileNameFromUrl(values.thumbnail),
-        url: values.thumbnail,
-        type: "image",
-      },
     };
 
-    if (values.behindTheScene) {
-      payload.behindTheScene = {
-        name: getFileNameFromUrl(values.behindTheScene),
-        url: values.behindTheScene,
-        type: "image",
-      };
-    }
-
-    if (values.images) {
-      payload.images = images.map((image) => ({
+    if (values.galleryImages?.length) {
+      payload.images = values.galleryImages.map((image) => ({
         name: getFileNameFromUrl(image),
         url: image,
         type: "image",
@@ -200,7 +248,24 @@ const MovieSubmissionForm = () => {
     }
 
     try {
+      // Step 1: Hit UPLOAD_MOVIE to get uploadId
       const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
+      const uploadId = res?.data?._id;
+      if (!uploadId) throw new Error("Upload ID missing");
+
+      // Step 2: Upload all .mp4 files via API
+      const videoFields = ["movieFile", "thumbnail", "trailer", "behindScene"];
+
+      for (const field of videoFields) {
+        const file = values[field];
+        if (!file) continue;
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        await putAPI(`/user/uploadVideo/${uploadId}`, formData);
+      }
+
       toast.success("Movie uploaded successfully");
       navigate(ROUTES.ADDITIONAL_INFORMATION, { state: res?.data });
     } catch (error) {
@@ -231,6 +296,7 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -534,8 +600,18 @@ const MovieSubmissionForm = () => {
                                 {values[item.name].split("/").pop()}
                               </p>
                             ) : (
+                              // <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                              //   {JSON.stringify(values[item.name])}
+                              // </p>
                               <p className="text-sm text-gray-300 truncate text-center text-green-500">
-                                {JSON.stringify(values[item.name])}
+                                {values[item.name] && (
+                                  <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                                    {typeof values[item.name] === "string"
+                                      ? values[item.name]?.split("/")?.pop()
+                                      : values[item.name]?.name ||
+                                        "Unknown file"}
+                                  </p>
+                                )}
                               </p>
                             )}
                           </div>
@@ -697,7 +773,7 @@ const MovieSubmissionForm = () => {
                     className="w-full disabled:opacity-50 disabled:cursor-not-allowed"
                     disabled={!values.agreeTerms || isSubmitting}
                   >
-                    {isSubmitting ? "Submitting" : "Submit"}
+                    {isSubmitting ? "Submitting..." : "Submit"}
                   </Button>
                 </div>
               </Form>

@@ -6,10 +6,11 @@ import {
   TabPanel,
 } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { getAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import Spinner from "../../../../Components/common/spinner";
+import { ROUTES } from "../../../../router/routes";
 
 const BrowseByGenre = () => {
   const [genre, setGenre] = useState([]);
@@ -18,6 +19,8 @@ const BrowseByGenre = () => {
   const [genreMovies, setGenreMovies] = useState({});
   const [categoryId, setCategoryId] = useState("");
   const [isFetching, setIsFetching] = useState(false);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const getGenre = async () => {
@@ -114,7 +117,12 @@ const BrowseByGenre = () => {
                     genreMovies?.map((movie, i) => (
                       <div
                         key={i}
-                        className="min-w-[180px] h-[270px] rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300"
+                        className="min-w-[180px] h-[270px] rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        onClick={() =>
+                          navigate(ROUTES.BROWSE_MOVIES, {
+                            state: { movie: movie },
+                          })
+                        }
                       >
                         <img
                           src={movie.banner.url || "/fallback.png"}
