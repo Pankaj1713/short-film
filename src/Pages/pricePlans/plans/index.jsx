@@ -10,11 +10,16 @@ import LogoutModal from "../../../Components/common/modal/logoutModal";
 import { login, logout } from "../../../Store/slices/authSlice";
 import { useDispatch } from "react-redux";
 import { APIS } from "../../../api/endPoints";
-import { getAPI } from "../../../api/services";
+import { getAPI, postAPI } from "../../../api/services";
+import ApiService from "../../../api/planServices";
+import { toast } from "react-toastify";
 
 const Plans = ({ title, state }) => {
   const [openLogoutModal, setOpenLogoutModal] = useState(false);
   const [plans, setPlans] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [loadingPlanId, setLoadingPlanId] = useState(null);
+
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -22,10 +27,32 @@ const Plans = ({ title, state }) => {
 
   const [activeTab, setActiveTab] = useState("monthly");
 
-  const handlePlanSelect = (planName) => {
-    if (state) {
+  const handlePlanSelect = async (plan) => {
+    if (!state?.token) {
+      console.error("User not logged in");
+      return;
+    }
+
+    setLoadingPlanId(plan._id); // Set the loading ID
+
+    try {
+      const response = await ApiService.fetchData({
+        url: APIS.BUY_SUBSCRIPTION,
+        method: "post",
+        data: {
+          subscriptionId: plan._id,
+        },
+        headers: {
+          token: `${state.token}`,
+        },
+      });
+
       dispatch(login(state));
       navigate(ROUTES.PRIVATE_HOME);
+    } catch (error) {
+      toast.error(error.response.data.message);
+    } finally {
+      setLoadingPlanId(null);
     }
   };
 
@@ -166,9 +193,15 @@ const Plans = ({ title, state }) => {
 
                 <Button
                   variant="secondary"
-                  onClick={() => handlePlanSelect(plan.name)}
+                  onClick={() => handlePlanSelect(plan)}
+                  disabled={loadingPlanId === plan._id}
                 >
-                  {plan.name === "free"
+                  {/* {plan.name === "free"
+                    ? "Start Free Trial"
+                    : "Proceed to Payment"} */}
+                  {loadingPlanId === plan._id
+                    ? "Processing..."
+                    : plan.name === "free"
                     ? "Start Free Trial"
                     : "Proceed to Payment"}
                 </Button>

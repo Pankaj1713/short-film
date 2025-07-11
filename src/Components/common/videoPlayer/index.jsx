@@ -169,7 +169,6 @@ export default function VideoPlayer() {
     return () => clearInterval(interval);
   }, []);
 
-  console.log({ playerRef: playerRef?.current });
 
   return (
     <motion.div

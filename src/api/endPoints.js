@@ -12,6 +12,7 @@ export const APIS = {
   GET_PLANS: "/user/plans",
   CONTACT_US: "/user/contactUs",
   UPLOAD_MOVIE: "/user/upload",
+  UPLOAD_VIDEO: "/user/uploadVideo",
   UPDATE_MOVIE: "/user/updateUploads",
   GET_GENRES: "/home/categories",
   DASHBOARD: "/user/dashboard",
@@ -23,4 +24,5 @@ export const APIS = {
   MOVIES_LIST_DATA: "/home/list",
   UPDATE_MOVIE_TIME: "/home/view",
   BANK_DETAILS: "/user/addBankAccount",
+  BUY_SUBSCRIPTION: "/user/buy",
 };
