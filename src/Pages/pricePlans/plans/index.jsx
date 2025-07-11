@@ -47,10 +47,15 @@ const Plans = ({ title, state }) => {
         },
       });
 
-      dispatch(login(state));
-      navigate(ROUTES.PRIVATE_HOME);
+      const redirectLink = response?.data?.redirectionLink;
+
+      if (redirectLink) {
+        window.location.href = redirectLink; // 🔁 Redirect to Stripe Checkout
+      } else {
+        toast.error("Redirection link not found");
+      }
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error?.response?.data?.message || "Something went wrong");
     } finally {
       setLoadingPlanId(null);
     }
