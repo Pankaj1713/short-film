@@ -25,6 +25,7 @@ const ForgotPassword = lazy(() => import("../Pages/auth/forgotPassword"));
 const Otp = lazy(() => import("../Pages/auth/otp"));
 const ResetPassword = lazy(() => import("../Pages/auth/resetPassword"));
 const PricePlans = lazy(() => import("../Pages/pricePlans"));
+const UpgradePlans = lazy(() => import("../Pages/auth/upgradePlan"));
 
 const PrivateHome = lazy(() => import("../Pages/privateHome"));
 const BrowseMovies = lazy(() => import("../Pages/browseMovies"));
@@ -120,6 +121,7 @@ const Router = () => {
             <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
             <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
             <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
+            <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
           </Route>
 
           <Route path="*" element={<AuthRedirect />} replace />

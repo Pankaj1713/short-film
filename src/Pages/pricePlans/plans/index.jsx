@@ -33,7 +33,7 @@ const Plans = ({ title, state }) => {
       return;
     }
 
-    setLoadingPlanId(plan._id); // Set the loading ID
+    setLoadingPlanId(plan._id);
 
     try {
       const response = await ApiService.fetchData({
@@ -50,7 +50,7 @@ const Plans = ({ title, state }) => {
       const redirectLink = response?.data?.redirectionLink;
 
       if (redirectLink) {
-        window.location.href = redirectLink; // 🔁 Redirect to Stripe Checkout
+        window.location.href = redirectLink; 
       } else {
         toast.error("Redirection link not found");
       }

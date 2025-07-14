@@ -33,4 +33,5 @@ export const ROUTES = {
   VIDEO_PLAYER: "/player/:videoId",
   SEARCH: "/search",
   BANK_DETAILS: "/bank-details",
+  UPGRADE_PLAN: "/upgrade-plan",
 };
