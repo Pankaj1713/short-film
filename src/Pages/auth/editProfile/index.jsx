@@ -10,9 +10,7 @@ import Spinner from "../../../Components/common/spinner";
 import { updateUser } from "../../../Store/slices/authSlice";
 import { useDispatch } from "react-redux";
 import { setProfileData } from "../../../Store/slices/profileSlice";
-
 const EditProfile = () => {
-  // const [profileData, setProfileData] = useState(null);
   const [localProfileData, setLocalProfileData] = useState(null);
 
   const [isLoading, setIsLoading] = useState(false);
@@ -99,7 +97,9 @@ const EditProfile = () => {
         <div className="flex flex-col gap-4 mb-6 items-center">
           <img
             src={
-              imagePreview || localProfileData?.image || "/images/profileImage.png"
+              imagePreview ||
+              localProfileData?.image ||
+              "/images/profileImage.png"
             }
             alt="Profile"
             className="w-24 h-24 rounded-full object-cover"

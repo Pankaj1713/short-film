@@ -4,32 +4,49 @@ import { FaCheck } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import Button from "../../../Components/common/button";
 import { APIS } from "../../../api/endPoints";
-import { getAPI, putAPI } from "../../../api/services";
-import ApiService from "../../../api/planServices";
+import { getAPI, postAPI, putAPI } from "../../../api/services";
 import { toast } from "react-toastify";
+import { useLocation } from "react-router-dom";
 
-const UpgradePlans = ({ title, state }) => {
+const UpgradePlans = ({ title }) => {
   const [plans, setPlans] = useState([]);
   const [loadingPlanId, setLoadingPlanId] = useState(null);
+
+  const location = useLocation();
+  const buyPlan = location?.state?.subscription;
 
   const [activeTab, setActiveTab] = useState("monthly");
 
   const handlePlanSelect = async (plan) => {
     setLoadingPlanId(plan._id);
-    try {
-      const response = await putAPI(`${APIS.UPGRADE_SUBSCRIPTION}`, {
-        subscriptionId: plan._id,
-      });
-      console.log({ response });
-      // const redirectLink = response?.data?.redirectionLink;
 
-      // if (redirectLink) {
-      //   window.location.href = redirectLink;
-      // } else {
-      //   toast.error("Redirection link not found");
-      // }
+    try {
+      if (buyPlan?.trial === true) {
+        const response = await postAPI(`${APIS.BUY_SUBSCRIPTION}`, {
+          subscriptionId: plan._id,
+        });
+
+        const redirectLink = response?.data?.redirectionLink;
+
+        if (redirectLink) {
+          window.location.href = redirectLink;
+        } else {
+          toast.error("Stripe redirection link not found");
+        }
+      } else {
+        const response = await putAPI(`${APIS.UPGRADE_SUBSCRIPTION}`, {
+          subscriptionId: plan._id,
+        });
+
+        if (response?.success) {
+          toast.success("Subscription upgraded successfully");
+          // Optionally navigate or update state
+        } else {
+          toast.error("Upgrade failed");
+        }
+      }
     } catch (error) {
-      toast.error(error?.response?.data?.message || "Something went wrong");
+      console.error(error?.response?.data?.message || "Something went wrong");
     } finally {
       setLoadingPlanId(null);
     }
@@ -83,11 +100,15 @@ const UpgradePlans = ({ title, state }) => {
         <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 gap-6 mt-10">
           {plans.map((plan, index) => {
             const isFree = plan.amount === 0;
+            const currentPlanId = buyPlan?.subscriptionId?._id;
+            const isCurrentPlan = currentPlanId === plan._id;
 
             return (
               <motion.div
                 key={index}
-                className="bg-[#181818] p-6 rounded-2xl text-center shadow-lg flex flex-col justify-between"
+                className={`bg-[#181818] p-6 rounded-2xl text-center shadow-lg flex flex-col justify-between ${
+                  isCurrentPlan ? "opacity-50 cursor-not-allowed" : ""
+                }`}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.2 }}
@@ -100,7 +121,6 @@ const UpgradePlans = ({ title, state }) => {
                   <p className="text-3xl font-extrabold mt-1">${plan.amount}</p>
 
                   <ul className="mt-6 space-y-3 text-base text-left">
-                    {/* Static description */}
                     {plan.description.map((desc, i) => (
                       <li
                         key={`desc-${i}`}
@@ -115,7 +135,6 @@ const UpgradePlans = ({ title, state }) => {
                       </li>
                     ))}
 
-                    {/* Boolean-based features */}
                     <li className="flex justify-between items-center px-1">
                       <span className="w-3/4">Ads Included</span>
                       {plan.addsIncluded ? (
@@ -132,8 +151,6 @@ const UpgradePlans = ({ title, state }) => {
                         <RxCross2 className="text-red-500 text-lg" />
                       )}
                     </li>
-
-                    {/* Always true data shown with check icon */}
                     <li className="flex justify-between items-center px-1">
                       <span className="w-3/4">Devices</span>
                       <span className="flex items-center gap-1">
@@ -151,10 +168,12 @@ const UpgradePlans = ({ title, state }) => {
 
                 <Button
                   variant="secondary"
-                  onClick={() => handlePlanSelect(plan)}
-                  disabled={loadingPlanId === plan._id}
+                  disabled={loadingPlanId === plan._id || isCurrentPlan}
+                  onClick={() => !isCurrentPlan && handlePlanSelect(plan)}
                 >
-                  {loadingPlanId === plan._id
+                  {isCurrentPlan
+                    ? "Current Plan"
+                    : loadingPlanId === plan._id
                     ? "Processing..."
                     : "Proceed to Payment"}
                 </Button>

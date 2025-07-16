@@ -50,7 +50,7 @@ const Plans = ({ title, state }) => {
       const redirectLink = response?.data?.redirectionLink;
 
       if (redirectLink) {
-        window.location.href = redirectLink; 
+        window.location.href = redirectLink;
       } else {
         toast.error("Redirection link not found");
       }

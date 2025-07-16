@@ -10,7 +10,7 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 // Create Axios Instance
 const AxiosInstance = axios.create({
   baseURL: BASE_URL,
-  timeout: 60000,
+  timeout: 0,
   headers: {
     "ngrok-skip-browser-warning": "skip-browser-warning",
   },

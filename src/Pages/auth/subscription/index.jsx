@@ -6,6 +6,7 @@ import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../router/routes";
 import Spinner from "../../../Components/common/spinner";
+import CardForm from "../../../Components/common/stripeCard";
 
 const SubscriptionPlan = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -66,38 +67,61 @@ const SubscriptionPlan = () => {
           {subscription ? (
             <div className="bg-bgGray p-5 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
               <div>
-                {/* Plan Name and Type */}
-                <div className="text-2xl text-paragraphColor capitalize">
-                  {subscription?.subscriptionId?.name || "—"} (
-                  {subscription?.subscriptionId?.type || "—"})
-                </div>
+                {/* If the user has a subscription */}
+                {subscription?.subscriptionId ? (
+                  <>
+                    {/* Plan Name and Type */}
+                    <div className="text-2xl text-paragraphColor capitalize">
+                      {subscription.subscriptionId.name} (
+                      {subscription.subscriptionId.type})
+                    </div>
 
-                {/* Plan Amount */}
-                <div className="text-3xl md:text-5xl font-bold">
-                  € {subscription?.subscriptionId?.amount ?? "—"}{" "}
-                  {subscription?.subscriptionId?.type === "yearly"
-                    ? "/ year"
-                    : subscription?.subscriptionId?.type === "monthly"
-                    ? "/ month"
-                    : ""}
-                </div>
+                    {/* Plan Amount */}
+                    <div className="text-3xl md:text-5xl font-bold">
+                      € {subscription.subscriptionId.amount}{" "}
+                      {subscription.subscriptionId.type === "yearly"
+                        ? "/ year"
+                        : subscription.subscriptionId.type === "monthly"
+                        ? "/ month"
+                        : ""}
+                    </div>
 
-                <div className="mt-2 font-medium">
-                  {!!isExpired ? (
-                    <span className="text-red-500">Your plan has expired</span>
-                  ) : (
-                    <span className="text-paragraphColor">
-                      Next due date: {getNextDueDate() || "—"}
-                    </span>
-                  )}
-                </div>
+                    <div className="mt-2 font-medium">
+                      {!!isExpired ? (
+                        <span className="text-red-500">
+                          Your plan has expired
+                        </span>
+                      ) : (
+                        <span className="text-paragraphColor">
+                          Next due date: {getNextDueDate() || "—"}
+                        </span>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {/* Fallback content for no subscription */}
+                    <div className="text-2xl text-paragraphColor">
+                      No active subscription
+                    </div>
+                    <div className="text-lg text-white mt-1">
+                      Subscribe now to access premium features.
+                    </div>
+                  </>
+                )}
               </div>
 
               <Button
                 variant="primary"
-                onClick={() => navigate(ROUTES.UPGRADE_PLAN)}
+                onClick={() =>
+                  navigate(ROUTES.UPGRADE_PLAN, { state: { subscription } })
+                }
               >
-                {isExpired ? "Renew Subscription" : "Upgrade Subscription"}
+                {!subscription?.subscriptionId
+                  ? "Buy Plan"
+                  : isExpired
+                  ? "Renew Subscription"
+                  : "Upgrade Subscription"}
               </Button>
             </div>
           ) : (
@@ -122,7 +146,6 @@ const SubscriptionPlan = () => {
 
           <div className="bg-bgGray p-5 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
-              {/* Plan Name and Type */}
               <div className="text-2xl text-paragraphColor capitalize">
                 Payment details
               </div>
@@ -139,6 +162,13 @@ const SubscriptionPlan = () => {
               Update Payment Method
             </Button>
           </div>
+
+          {/* <div className="bg-secondary min-h-screen text-white px-4 pt-20">
+            <h2 className="text-3xl mb-6 font-bold text-center">
+              Add Payment Method
+            </h2>
+            <CardForm />
+          </div> */}
         </div>
       )}
     </div>

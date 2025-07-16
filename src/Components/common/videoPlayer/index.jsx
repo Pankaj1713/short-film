@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import Plyr from "plyr-react";
 import "plyr-react/plyr.css";
 import Hls from "hls.js";
@@ -29,21 +29,21 @@ export default function VideoPlayer() {
   const movie = location.state?.movie;
   const navigate = useNavigate();
   const url = decodeURIComponent(videoId);
-  const profileData = useSelector((state) =>
-    parseInt(
-      state?.profile?.profileData?.subscription?.subscriptionId?.quality,
-      10
-    )
+
+  const profileData = useSelector(
+    (state) => state.profile.profileData.subscription.subscriptionId.resolution
   );
 
-  const getAvailableQualities = (maxQuality) => {
-    const all = [1080, 720, 480, 360];
-    return all.filter((q) => q <= maxQuality);
+  const parseQualities = (qualities = []) => {
+    return qualities
+      .map((q) => parseInt(q.replace("p", "")))
+      .filter((q) => !isNaN(q))
+      .sort((a, b) => b - a);
   };
 
-  const plyrOptions = useMemo(() => {
-    const allowed = getAvailableQualities(profileData || 480);
+  const allowedQualities = parseQualities(profileData);
 
+  const plyrOptions = useMemo(() => {
     return {
       controls: [
         "play-large",
@@ -65,8 +65,8 @@ export default function VideoPlayer() {
       settings: ["captions", "quality", "speed", "loop"],
       speed: { selected: 1, options: [0.5, 1, 1.25, 1.5, 2] },
       quality: {
-        default: allowed[0],
-        options: allowed,
+        default: allowedQualities[0],
+        options: allowedQualities,
         forced: true,
         onChange: (quality) => {
           console.log("Selected quality:", quality);
@@ -87,46 +87,27 @@ export default function VideoPlayer() {
 
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         const allQualities = hls.levels.map((l) => l.height);
-        let filteredQualities = [];
-
-        if (profileData === 720) {
-          filteredQualities = allQualities.filter((q) => q <= 720);
-        } else if (profileData === 1080) {
-          filteredQualities = allQualities;
-        } else {
-          filteredQualities = allQualities.filter((q) => q <= 480);
-        }
-
-        const availableQualities = [...new Set(filteredQualities)].sort(
-          (a, b) => b - a
+        const filtered = allQualities.filter((q) =>
+          allowedQualities.includes(q)
         );
 
-        const player = ref.current?.plyr;
+        const availableQualities = [...new Set(filtered)].sort((a, b) => b - a);
 
+        const player = ref.current?.plyr;
         if (player) {
+          const updateQuality = (newQuality) => {
+            const level = hls.levels.findIndex((l) => l.height === newQuality);
+            hls.currentLevel = level;
+          };
+
           player.quality = {
             default: availableQualities[0],
             options: availableQualities,
             forced: true,
-            onChange: (newQuality) => {
-              const level = hls.levels.findIndex(
-                (l) => l.height === newQuality
-              );
-              hls.currentLevel = level;
-            },
+            onChange: updateQuality,
           };
 
-          player.config.quality = {
-            default: availableQualities[0],
-            options: availableQualities,
-            forced: true,
-            onChange: (newQuality) => {
-              const level = hls.levels.findIndex(
-                (l) => l.height === newQuality
-              );
-              hls.currentLevel = level;
-            },
-          };
+          player.config.quality = player.quality;
 
           player.elements.settings.buttons.quality?.click?.();
         }
@@ -141,7 +122,7 @@ export default function VideoPlayer() {
     ) {
       video.src = url;
     }
-  }, [url, profileData]);
+  }, [url, allowedQualities]);
 
   useEffect(() => {
     const interval = setInterval(async () => {
@@ -169,7 +150,6 @@ export default function VideoPlayer() {
     return () => clearInterval(interval);
   }, []);
 
-
   return (
     <motion.div
       className="relative h-screen bg-black"
@@ -180,14 +160,14 @@ export default function VideoPlayer() {
     >
       <button
         onClick={() => navigate(-1)}
-        className="absolute top-4 left-4 z-50  text-white hover:bg-opacity-80 transition"
+        className="absolute top-4 left-4 z-50 text-white hover:bg-opacity-80 transition"
       >
         <IoMdArrowBack size={24} />
       </button>
 
       <div className="absolute inset-0 bg-black">
         <Plyr
-          ref={playerRef}
+          ref={ref}
           source={{
             type: "video",
             sources: [
