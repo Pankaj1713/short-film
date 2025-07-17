@@ -1,13 +1,11 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Plyr from "plyr-react";
 import "plyr-react/plyr.css";
-import Hls from "hls.js";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { IoMdArrowBack } from "react-icons/io";
-import { putAPI } from "../../../api/services";
+import { getAPI, putAPI } from "../../../api/services";
 import { APIS } from "../../../api/endPoints";
-import { useSelector } from "react-redux";
 
 const defaultPoster = "https://cdn.plyr.io/static/blank.jpg";
 const defaultCaptions = [
@@ -22,7 +20,6 @@ const defaultCaptions = [
 
 export default function VideoPlayer() {
   const ref = useRef(null);
-  const playerRef = useRef(null);
   const currentTimeRef = useRef(0);
   const { videoId } = useParams();
   const location = useLocation();
@@ -30,13 +27,51 @@ export default function VideoPlayer() {
   const navigate = useNavigate();
   const url = decodeURIComponent(videoId);
 
-  const profileData = useSelector(
-    (state) => state.profile.profileData.subscription.subscriptionId.resolution
-  );
+  const [isLoading, setIsLoading] = useState(false);
+  const [profileData, setProfileData] = useState(null);
+  const [movieData, setMovieData] = useState(null);
+
+  useEffect(() => {
+    const getProfileData = async () => {
+      try {
+        const response = await getAPI(APIS.PROFILE);
+        setProfileData(
+          response?.data?.subscription?.subscriptionId?.resolution
+        );
+      } catch (error) {
+        console.error("Error fetching profile data:", error);
+      }
+    };
+
+    getProfileData();
+  }, []);
+
+  useEffect(() => {
+    const getMovie = async () => {
+      setIsLoading(true);
+      try {
+        const movieId = movie?._id;
+        if (!movieId) return;
+
+        const response = await getAPI(
+          `${APIS.GET_MOVIE_BASED_ON_ID}/${movieId}`
+        );
+        setMovieData(response?.data);
+      } catch (error) {
+        console.error("Error fetching profile data:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    getMovie();
+  }, []);
+
+  console.log({ movieData, profileData, url });
 
   const parseQualities = (qualities = []) => {
     return qualities
-      .map((q) => parseInt(q.replace("p", "")))
+      ?.map((q) => parseInt(q.replace("p", "")))
       .filter((q) => !isNaN(q))
       .sort((a, b) => b - a);
   };
@@ -65,7 +100,7 @@ export default function VideoPlayer() {
       settings: ["captions", "quality", "speed", "loop"],
       speed: { selected: 1, options: [0.5, 1, 1.25, 1.5, 2] },
       quality: {
-        default: allowedQualities[0],
+        default: allowedQualities?.[allowedQualities.length - 1],
         options: allowedQualities,
         forced: true,
         onChange: (quality) => {
@@ -75,54 +110,6 @@ export default function VideoPlayer() {
       autoplay: false,
     };
   }, [profileData]);
-
-  useEffect(() => {
-    const video = ref?.current?.plyr?.media;
-    if (!video || !url) return;
-
-    if (Hls.isSupported() && url.endsWith(".m3u8")) {
-      const hls = new Hls();
-      hls.loadSource(url);
-      hls.attachMedia(video);
-
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        const allQualities = hls.levels.map((l) => l.height);
-        const filtered = allQualities.filter((q) =>
-          allowedQualities.includes(q)
-        );
-
-        const availableQualities = [...new Set(filtered)].sort((a, b) => b - a);
-
-        const player = ref.current?.plyr;
-        if (player) {
-          const updateQuality = (newQuality) => {
-            const level = hls.levels.findIndex((l) => l.height === newQuality);
-            hls.currentLevel = level;
-          };
-
-          player.quality = {
-            default: availableQualities[0],
-            options: availableQualities,
-            forced: true,
-            onChange: updateQuality,
-          };
-
-          player.config.quality = player.quality;
-
-          player.elements.settings.buttons.quality?.click?.();
-        }
-      });
-
-      return () => {
-        hls.destroy();
-      };
-    } else if (
-      video.canPlayType("application/vnd.apple.mpegurl") &&
-      url.endsWith(".m3u8")
-    ) {
-      video.src = url;
-    }
-  }, [url, allowedQualities]);
 
   useEffect(() => {
     const interval = setInterval(async () => {

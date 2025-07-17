@@ -121,7 +121,7 @@ const SubscriptionPlan = () => {
                   ? "Buy Plan"
                   : isExpired
                   ? "Renew Subscription"
-                  : "Upgrade Subscription"}
+                  : "Manage Subscription"}
               </Button>
             </div>
           ) : (
@@ -144,7 +144,7 @@ const SubscriptionPlan = () => {
             </div>
           )}
 
-          <div className="bg-bgGray p-5 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
+          {/* <div className="bg-bgGray p-5 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
             <div>
               <div className="text-2xl text-paragraphColor capitalize">
                 Payment details
@@ -161,7 +161,7 @@ const SubscriptionPlan = () => {
             >
               Update Payment Method
             </Button>
-          </div>
+          </div> */}
 
           {/* <div className="bg-secondary min-h-screen text-white px-4 pt-20">
             <h2 className="text-3xl mb-6 font-bold text-center">

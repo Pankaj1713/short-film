@@ -7,6 +7,7 @@ import { APIS } from "../../../api/endPoints";
 import { getAPI, postAPI, putAPI } from "../../../api/services";
 import { toast } from "react-toastify";
 import { useLocation } from "react-router-dom";
+import Spinner from "../../../Components/common/spinner";
 
 const UpgradePlans = ({ title }) => {
   const [plans, setPlans] = useState([]);
@@ -60,6 +61,11 @@ const UpgradePlans = ({ title }) => {
     getPlans();
   }, [activeTab]);
 
+  if (loadingPlanId) {
+    <div className="flex justify-center items-center mt-6">
+      <Spinner />
+    </div>;
+  }
   return (
     <>
       <section className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24 flex flex-col gap-y-5">
@@ -121,19 +127,14 @@ const UpgradePlans = ({ title }) => {
                   <p className="text-3xl font-extrabold mt-1">${plan.amount}</p>
 
                   <ul className="mt-6 space-y-3 text-base text-left">
-                    {plan.description.map((desc, i) => (
-                      <li
-                        key={`desc-${i}`}
-                        className="flex justify-between items-center px-1"
-                      >
-                        <span className="w-3/4">{desc}</span>
-                        {isFree && desc === "FREE" ? (
-                          <FaCheck className="text-green-500 text-lg" />
-                        ) : (
-                          <RxCross2 className="text-red-500 text-lg" />
-                        )}
-                      </li>
-                    ))}
+                    <li className="flex justify-between items-center px-1">
+                      <span className="w-3/4">{plan?.description}</span>
+                      {isFree && plan?.description === "FREE" ? (
+                        <FaCheck className="text-green-500 text-lg" />
+                      ) : (
+                        <RxCross2 className="text-red-500 text-lg" />
+                      )}
+                    </li>
 
                     <li className="flex justify-between items-center px-1">
                       <span className="w-3/4">Ads Included</span>

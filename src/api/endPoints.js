@@ -13,7 +13,7 @@ export const APIS = {
   CONTACT_US: "/user/contactUs",
   UPLOAD_MOVIE: "/user/upload",
   UPLOAD_VIDEO: "/user/uploadVideo",
-  UPLOAD_FILE:"/user/uploadFile",
+  UPLOAD_FILE: "/user/uploadFile",
   UPDATE_MOVIE: "/user/updateUploads",
   GET_GENRES: "/home/categories",
   DASHBOARD: "/user/dashboard",
@@ -28,4 +28,5 @@ export const APIS = {
   BUY_SUBSCRIPTION: "/user/buy",
   GET_SUBSCRIPTION: "/user/manageSubscription",
   UPGRADE_SUBSCRIPTION: "/user/updatePlan",
+  GET_MOVIE_BASED_ON_ID: "/home/getLinks",
 };

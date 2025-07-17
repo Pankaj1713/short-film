@@ -9,7 +9,6 @@ import { getAPI, putAPI } from "../../../api/services";
 import Spinner from "../../../Components/common/spinner";
 import { updateUser } from "../../../Store/slices/authSlice";
 import { useDispatch } from "react-redux";
-import { setProfileData } from "../../../Store/slices/profileSlice";
 const EditProfile = () => {
   const [localProfileData, setLocalProfileData] = useState(null);
 
@@ -30,7 +29,6 @@ const EditProfile = () => {
       try {
         const response = await getAPI(APIS.PROFILE);
         setLocalProfileData(response?.data);
-        dispatch(setProfileData(response?.data));
       } catch (error) {
         console.error("Error fetching profile data:", error);
       } finally {
