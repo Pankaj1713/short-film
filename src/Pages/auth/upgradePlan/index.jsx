@@ -15,14 +15,13 @@ const UpgradePlans = ({ title }) => {
 
   const location = useLocation();
   const buyPlan = location?.state?.subscription;
-
   const [activeTab, setActiveTab] = useState("monthly");
 
   const handlePlanSelect = async (plan) => {
     setLoadingPlanId(plan._id);
 
     try {
-      if (buyPlan?.trial === true) {
+      if (!buyPlan || buyPlan?.trial === true) {
         const response = await postAPI(`${APIS.BUY_SUBSCRIPTION}`, {
           subscriptionId: plan._id,
         });

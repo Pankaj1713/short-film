@@ -139,36 +139,10 @@ const SubscriptionPlan = () => {
                 variant="primary"
                 onClick={() => navigate(ROUTES.UPGRADE_PLAN)}
               >
-                Choose a Plan
+                Buy Plan
               </Button>
             </div>
           )}
-
-          {/* <div className="bg-bgGray p-5 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
-            <div>
-              <div className="text-2xl text-paragraphColor capitalize">
-                Payment details
-              </div>
-
-              <div className="text-3xl md:text-5xl font-bold">
-                ***********6003
-              </div>
-            </div>
-
-            <Button
-              variant="primary"
-              onClick={() => navigate(ROUTES.UPGRADE_PLAN)}
-            >
-              Update Payment Method
-            </Button>
-          </div> */}
-
-          {/* <div className="bg-secondary min-h-screen text-white px-4 pt-20">
-            <h2 className="text-3xl mb-6 font-bold text-center">
-              Add Payment Method
-            </h2>
-            <CardForm />
-          </div> */}
         </div>
       )}
     </div>
