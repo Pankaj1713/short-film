@@ -290,14 +290,16 @@ const MovieSubmissionForm = () => {
 
   return (
     <div className="bg-secondary px-4 py-10 md:py-20 text-white">
-      <div className="pt-10">
+      <h2 className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
+        SUbmitter Information
+      </h2>
+      <div>
         <Formik
           initialValues={INITIAL_VALUES}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
-            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -461,12 +463,15 @@ const MovieSubmissionForm = () => {
                 <h2 className="text-3xl md:text-5xl font-bold uppercase font-bebas">
                   About Your Film
                 </h2>
+                <div className="text-paragraphColor">
+                  Tell us a little about the film you're submitting.
+                </div>
                 <div>
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 mb-4 gap-x-4">
                     <div className="mt-4 md:mt-0">
                       <Field
                         name="projectTitle"
-                        placeholder="* Project Title"
+                        placeholder="* Film Title"
                         className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.projectTitle && touched.projectTitle
                             ? "border-red-500"
@@ -485,7 +490,7 @@ const MovieSubmissionForm = () => {
                     <div className="mt-4 md:mt-0">
                       <Field
                         name="projectTitleOriginal"
-                        placeholder="* Project Title (Original Language)"
+                        placeholder="* Original Language Title (Only if different from English)"
                         className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.projectTitleOriginal &&
                           touched.projectTitleOriginal
@@ -507,7 +512,7 @@ const MovieSubmissionForm = () => {
                       <Field
                         name="synopsis"
                         placeholder="* Synopsis"
-                        className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
+                        className={`w-full px-4 py-2  bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.synopsis && touched.synopsis
                             ? "border-red-500"
                             : "border border-borderColor"
@@ -525,7 +530,7 @@ const MovieSubmissionForm = () => {
                     <div className="mt-4 md:mt-0">
                       <Field
                         name="synopsisOriginal"
-                        placeholder="* Synopsis (Original Language)"
+                        placeholder="* Original Language Synopsis (Only if different from English)"
                         className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.synopsisOriginal && touched.synopsisOriginal
                             ? "border-red-500"
@@ -553,7 +558,7 @@ const MovieSubmissionForm = () => {
                       <input
                         type="file"
                         className="hidden"
-                        accept=".mp4"
+                        accept=".mp4 .mkv"
                         onChange={(e) => {
                           const file = e.target.files?.[0];
                           if (file) {
@@ -822,8 +827,7 @@ const MovieSubmissionForm = () => {
                       />
                     </div>
                   </div>
-
-                  {/* <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
+                  <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
                       Upload Movie Poster{" "}
                     </p>
@@ -901,7 +905,7 @@ const MovieSubmissionForm = () => {
                         className="text-red-500 pt-2 text-sm"
                       />
                     </div>
-                  </div> */}
+                  </div>
                 </div>
 
                 <div className="">

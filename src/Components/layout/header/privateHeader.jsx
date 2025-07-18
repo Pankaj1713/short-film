@@ -242,7 +242,7 @@ const PrivateHeader = () => {
                 Change Password
               </MenuItem>
               <MenuItem onClick={() => handleNavigation(ROUTES.SUBSCRIPTION)}>
-                Subscription
+                Subscription Payments
               </MenuItem>
               <MenuItem onClick={() => handleNavigation(ROUTES.CONTACT_US)}>
                 Contact Us

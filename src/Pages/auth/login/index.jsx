@@ -29,21 +29,40 @@ const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const handleSubmit = async (values) => {
-    const payload = {
-      email: values.email,
-      password: values.password,
-    };
-    const res = await postAPI(APIS.LOGIN, payload);
-    const userData = res.data;
-    dispatch(login(userData));
+  // const handleSubmit = async (values) => {
+  //   const payload = {
+  //     email: values.email,
+  //     password: values.password,
+  //   };
+  //   const res = await postAPI(APIS.LOGIN, payload);
+  //   const userData = res.data;
+  //   dispatch(login(userData));
 
-    // if (userData.userType === "maker") {
-    //   navigate(ROUTES.ADMIN_DASHBOARD);
-    // } else {
-    navigate(ROUTES.PRIVATE_HOME);
+  //   // if (userData.userType === "maker") {
+  //   //   navigate(ROUTES.ADMIN_DASHBOARD);
+  //   // } else {
+  //   navigate(ROUTES.PRIVATE_HOME);
+  //   dispatch(switchViewMode("user"));
+  //   // }
+  // };
+  const handleSubmit = async (values) => {
+    // Mocked user data (simulate successful login)
+    const mockUserData = {
+      _id: "123456",
+      email: values.email,
+      name: "Test User",
+      userType: "user", // or "maker" if needed
+      token: "mocked-jwt-token",
+    };
+
+    // Skip actual API call
+    dispatch(login(mockUserData));
+
+    // Optional: Switch view mode (adjust as per your app logic)
     dispatch(switchViewMode("user"));
-    // }
+
+    // Navigate
+    navigate(ROUTES.PRIVATE_HOME);
   };
 
   return (

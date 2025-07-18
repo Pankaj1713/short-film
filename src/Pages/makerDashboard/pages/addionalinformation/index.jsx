@@ -17,7 +17,7 @@ import { APIS } from "../../../../api/endPoints";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { countryOptions } from "../../../../Utils/countryOptions";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 
 const validationSchema = Yup.object().shape({
@@ -109,6 +109,19 @@ const AdditionalInformation = () => {
     }
   };
 
+  const fileInputRef = useRef(null);
+
+  const handleButtonClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setFieldValue("subtitleFile", file);
+    }
+  };
+
   const INITIAL_VALUES = {
     projectWebsite: "",
     twitter: "",
@@ -137,6 +150,7 @@ const AdditionalInformation = () => {
     aperture: "",
     isoFilm: "",
     firstTimeFilmMaker: false,
+    subtitleFile: "",
     writers: "",
     rawCredits: "",
     screeningsAwards: "",
@@ -245,6 +259,30 @@ const AdditionalInformation = () => {
                         placeholder="Lyrics (Optional)"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none "
                       />
+                    </div>
+                  </div>
+
+                  <div className="col-span-2 w-full mt-4">
+                    <div className="w-full pl-4 bg-bgGray border border-borderColor text-paragraphColor rounded-md flex items-center justify-between focus:outline-none">
+                      <span className="text-sm">Subtitles</span>
+
+                      <div className="flex items-center">
+                        <input
+                          ref={fileInputRef}
+                          type="file"
+                          accept=".srt"
+                          className="hidden"
+                          onChange={handleFileChange}
+                        />
+                        <Button
+                          type="button"
+                          variant="primary"
+                          className="w-full"
+                          onClick={handleButtonClick}
+                        >
+                          Upload Subtitle (.SRT)
+                        </Button>
+                      </div>
                     </div>
                   </div>
 
@@ -389,7 +427,7 @@ const AdditionalInformation = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     <label
                       htmlFor="studentProject"
-                      className="w-full px-4 bg-bgGray border border-borderColor text-paragraphColor rounded-md flex items-center focus:outline-none"
+                      className="w-full bg-bgGray border border-borderColor text-paragraphColor rounded-md flex items-center focus:outline-none"
                     >
                       <Checkbox
                         id="studentProject"
@@ -551,7 +589,7 @@ const AdditionalInformation = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     <label
                       htmlFor="firstTimeFilmMaker"
-                      className="w-full px-4 bg-bgGray border border-borderColor text-paragraphColor rounded-md flex items-center focus:outline-none"
+                      className="w-full bg-bgGray border border-borderColor text-paragraphColor rounded-md flex items-center focus:outline-none"
                     >
                       <Checkbox
                         id="firstTimeFilmMaker"
@@ -570,7 +608,6 @@ const AdditionalInformation = () => {
                       <span className="text-sm">First-time Filmmaker</span>
                     </label>
 
-                    {/* Name of School */}
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="directors"
@@ -584,61 +621,6 @@ const AdditionalInformation = () => {
                       />
                     </div>
                   </div>
-                  {/* <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
-                    {" "}
-                    <div className="w-full">
-                      <Field
-                        name="writers"
-                        placeholder="Writers"
-                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !!values?.firstTimeFilmMaker
-                            ? "opacity-50 cursor-not-allowed"
-                            : "border border-borderColor"
-                        }`}
-                        disabled={!!values?.firstTimeFilmMaker}
-                      />
-                    </div>
-                    <div className="w-full mt-4 md:mt-0">
-                      <Field
-                        name="producers"
-                        placeholder="Producers"
-                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !!values?.firstTimeFilmMaker
-                            ? "opacity-50 cursor-not-allowed"
-                            : "border border-borderColor"
-                        }`}
-                        disabled={!!values?.firstTimeFilmMaker}
-                      />
-                    </div>
-                  </div> */}
-                  {/* 
-                  <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
-                    {" "}
-                    <div className="w-full">
-                      <Field
-                        name="keyCast"
-                        placeholder="Key Cast"
-                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !!values?.firstTimeFilmMaker
-                            ? "opacity-50 cursor-not-allowed"
-                            : "border border-borderColor"
-                        }`}
-                        disabled={!!values?.firstTimeFilmMaker}
-                      />
-                    </div>
-                    <div className="w-full mt-4 md:mt-0">
-                      <Field
-                        name="otherCredits"
-                        placeholder="Other Credits"
-                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !!values?.firstTimeFilmMaker
-                            ? "opacity-50 cursor-not-allowed"
-                            : "border border-borderColor"
-                        }`}
-                        disabled={!!values?.firstTimeFilmMaker}
-                      />
-                    </div>
-                  </div> */}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     {" "}
