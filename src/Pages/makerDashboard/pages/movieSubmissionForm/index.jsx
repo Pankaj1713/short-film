@@ -25,9 +25,9 @@ const validationSchema = Yup.object().shape({
   email: Yup.string().email("Invalid").required("Required"),
   phone: Yup.string().required("Required"),
   birthdate: Yup.string().required("Required"),
-  gender: Yup.string()
-    .required("Gender is required")
-    .oneOf(["male", "female", "other"], "Invalid gender"),
+  // gender: Yup.string()
+  //   .required("Gender is required")
+  //   .oneOf(["male", "female", "other"], "Invalid gender"),
   homeAddress: Yup.string().required("Required"),
   projectTitle: Yup.string().required("Required"),
   projectTitleOriginal: Yup.string().required("Required"),
@@ -103,7 +103,8 @@ const MovieSubmissionForm = () => {
     thumbnail: null,
     trailer: null,
     behindScene: null,
-    galleryImages: [],
+    banner: null,
+    poster: null,
     agreeTerms: false,
   };
 
@@ -160,126 +161,6 @@ const MovieSubmissionForm = () => {
     return url?.split("/").pop() || "";
   };
 
-  // const handleSubmit = async (values) => {
-  //   const payload = {
-  //     submitter: {
-  //       firstName: values.firstName,
-  //       lastName: values.lastName,
-  //       dob: values.birthdate,
-  //       gender: values.gender,
-  //       email: values.email,
-  //       phone: values.phone,
-  //       address: values.homeAddress,
-  //     },
-  //     project: {
-  //       title: values.projectTitle,
-  //       orgTitle: values.projectTitleOriginal,
-  //       synopsis: values.synopsis,
-  //       synopsisOrg: values.synopsisOriginal,
-  //     },
-  //     file: {
-  //       name: getFileNameFromUrl(values.movieFile),
-  //       url: values.movieFile,
-  //       type: "video",
-  //     },
-  //     trailer: {
-  //       name: getFileNameFromUrl(values.trailer),
-  //       url: values.trailer,
-  //       type: "video",
-  //     },
-
-  //     banner: {
-  //       name: getFileNameFromUrl(values.thumbnail),
-  //       url: values.thumbnail,
-  //       type: "image",
-  //     },
-  //   };
-
-  //   if (values.behindTheScene) {
-  //     payload.behindTheScene = {
-  //       name: getFileNameFromUrl(values.behindTheScene),
-  //       url: values.behindTheScene,
-  //       type: "image",
-  //     };
-  //   }
-
-  //   if (values.images) {
-  //     payload.images = images.map((image) => ({
-  //       name: getFileNameFromUrl(image),
-  //       url: image,
-  //       type: "image",
-  //     }));
-  //   }
-
-  //   try {
-  //     const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
-  //     toast.success("Movie uploaded successfully");
-  //     navigate(ROUTES.ADDITIONAL_INFORMATION, { state: res?.data });
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
-  // const handleSubmit = async (values) => {
-  //   const payload = {
-  //     submitter: {
-  //       firstName: values.firstName,
-  //       lastName: values.lastName,
-  //       dob: values.birthdate,
-  //       gender: values.gender,
-  //       email: values.email,
-  //       phone: values.phone,
-  //       address: values.homeAddress,
-  //     },
-  //     project: {
-  //       title: values.projectTitle,
-  //       orgTitle: values.projectTitleOriginal,
-  //       synopsis: values.synopsis,
-  //       synopsisOrg: values.synopsisOriginal,
-  //     },
-  //   };
-
-  //   if (values.galleryImages?.length) {
-  //     payload.images = values.galleryImages.map((image) => ({
-  //       name: getFileNameFromUrl(image),
-  //       url: image,
-  //       type: "image",
-  //     }));
-  //   }
-
-  //   try {
-  //     const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
-  //     const uploadId = res?.data?._id;
-  //     if (!uploadId) throw new Error("Upload ID missing");
-
-  //     const videoFields = ["movieFile", "thumbnail", "trailer", "behindScene"];
-
-  //     for (const field of videoFields) {
-  //       let file = values[field];
-  //       if (!file) continue;
-
-  //       const formData = new FormData();
-
-  //       if (field === "thumbnail") {
-  //         try {
-  //           file = await resizeImageToSquare(file);
-  //         } catch (err) {
-  //           console.error("Thumbnail resizing failed:", err);
-  //         }
-  //       }
-
-  //       formData.append("file", file);
-
-  //       await putAPI(`${APIS.UPLOAD_VIDEO}/${uploadId}`, formData);
-  //     }
-
-  //     toast.success("Movie uploaded successfully");
-  //     navigate(ROUTES.ADDITIONAL_INFORMATION, { state: res?.data });
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
-
   const resizeImageToSquare = (file, size = 500) => {
     return new Promise((resolve, reject) => {
       const img = new Image();
@@ -315,65 +196,6 @@ const MovieSubmissionForm = () => {
     });
   };
 
-  // const handleSubmit = async (values) => {
-  //   const payload = {
-  //     submitter: {
-  //       firstName: values.firstName,
-  //       lastName: values.lastName,
-  //       dob: values.birthdate,
-  //       gender: values.gender,
-  //       email: values.email,
-  //       phone: values.phone,
-  //       address: values.homeAddress,
-  //     },
-  //     project: {
-  //       title: values.projectTitle,
-  //       orgTitle: values.projectTitleOriginal,
-  //       synopsis: values.synopsis,
-  //       synopsisOrg: values.synopsisOriginal,
-  //     },
-  //   };
-
-  //   if (values.galleryImages?.length) {
-  //     payload.images = values.galleryImages.map((image) => ({
-  //       name: getFileNameFromUrl(image),
-  //       url: image,
-  //       type: "image",
-  //     }));
-  //   }
-
-  //   try {
-  //     const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
-  //     const uploadId = res?.data?._id;
-  //     if (!uploadId) throw new Error("Upload ID missing");
-
-  //     if (values.movieFile) {
-  //       const formData = new FormData();
-  //       formData.append("file", values.movieFile);
-  //       await putAPI(`${APIS.UPLOAD_VIDEO}/${uploadId}`, formData);
-  //     }
-
-  //     if (values.trailer) {
-  //       const formData = new FormData();
-  //       formData.append("file", values.trailer);
-  //       formData.append("type", "trailer");
-  //       await putAPI(`/user/uploadFile/${uploadId}`, formData);
-  //     }
-
-  //     if (values.behindScene) {
-  //       const formData = new FormData();
-  //       formData.append("file", values.behindScene);
-  //       formData.append("type", "bts");
-  //       await putAPI(`${APIS.UPLOAD_FILE}/${uploadId}`, formData);
-  //     }
-
-  //     toast.success("Movie uploaded successfully");
-  //     navigate(ROUTES.ADDITIONAL_INFORMATION, { state: res?.data });
-  //   } catch (error) {
-  //     console.error("Upload error:", error);
-  //   }
-  // };
-
   const handleSubmit = async (values) => {
     const payload = {
       submitter: {
@@ -399,15 +221,14 @@ const MovieSubmissionForm = () => {
     };
 
     try {
-      // 🖼️ Resize and upload galleryImages
-      if (values.galleryImages?.length) {
+      if (values.banner?.length) {
         const resizedFiles = await Promise.all(
-          values.galleryImages.map(async (image) => {
+          values.banner.map(async (image) => {
             if (image instanceof File) {
               const resized = await resizeImageToSquare(image);
               const formData = new FormData();
               formData.append("file", resized);
-              const res = await putAPI(APIS.UPLOAD_IMAGE, formData); // Replace with your real endpoint
+              const res = await putAPI(APIS.UPLOAD_IMAGE, formData);
               return {
                 name: resized.name,
                 url: res?.data?.url,
@@ -427,7 +248,7 @@ const MovieSubmissionForm = () => {
           })
         );
 
-        payload.images = resizedFiles.filter(Boolean); // remove nulls
+        payload.images = resizedFiles.filter(Boolean);
       }
 
       const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
@@ -476,6 +297,7 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -545,7 +367,7 @@ const MovieSubmissionForm = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Select
                         options={genderOptions}
-                        placeholder="* Gender"
+                        placeholder="Gender (optional)"
                         value={genderOptions.find(
                           (option) => option.value === values.gender
                         )}
@@ -636,7 +458,9 @@ const MovieSubmissionForm = () => {
                   </div>
                 </div>
 
-                <h2 className="text-lg font-bold">Project Information</h2>
+                <h2 className="text-3xl md:text-5xl font-bold uppercase font-bebas">
+                  About Your Film
+                </h2>
                 <div>
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 mb-4 gap-x-4">
                     <div className="mt-4 md:mt-0">
@@ -722,8 +546,8 @@ const MovieSubmissionForm = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Upload Movie */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
-                    <p className="text-lg font-medium text-center">
-                      Upload Movie (max 10GB)
+                    <p className="text-xl font-normal text-center">
+                      Our main short film file (max 10GB)
                     </p>
                     <label className="mt-4">
                       <input
@@ -737,7 +561,7 @@ const MovieSubmissionForm = () => {
                           }
                         }}
                       />
-                      <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+                      <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                         Upload Movie
                       </div>
                     </label>
@@ -764,7 +588,7 @@ const MovieSubmissionForm = () => {
 
                   {/* Upload Thumbnail */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
-                    <p className="text-lg font-medium text-center">
+                    <p className="text-xl font-normal text-center">
                       Upload Movie Thumbnail
                     </p>
                     <label className="mt-4">
@@ -785,7 +609,7 @@ const MovieSubmissionForm = () => {
                           )
                         }
                       />
-                      <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+                      <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                         Upload Thumbnail
                       </div>
                     </label>
@@ -827,7 +651,7 @@ const MovieSubmissionForm = () => {
 
                   {/* Upload Trailer */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
-                    <p className="text-lg font-medium text-center">
+                    <p className="text-xl font-normal text-center">
                       Upload Movie Trailer
                     </p>
                     <label className="mt-4">
@@ -842,7 +666,7 @@ const MovieSubmissionForm = () => {
                           }
                         }}
                       />
-                      <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+                      <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                         Upload Trailer
                       </div>
                     </label>
@@ -869,7 +693,7 @@ const MovieSubmissionForm = () => {
 
                   {/* Upload Behind The Scene */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
-                    <p className="text-lg font-medium text-center">
+                    <p className="text-xl font-normal text-center">
                       Upload Behind The Scene of Movie{" "}
                       <span className="text-sm text-gray-400">(optional)</span>
                     </p>
@@ -885,7 +709,7 @@ const MovieSubmissionForm = () => {
                           }
                         }}
                       />
-                      <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+                      <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                         Upload Behind The Scene
                       </div>
                     </label>
@@ -911,34 +735,41 @@ const MovieSubmissionForm = () => {
                   </div>
 
                   {/* Gallery Upload */}
-                  <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full md:col-span-2">
-                    <p className="text-lg font-medium text-center">
-                      Upload Movie Gallery Images{" "}
-                      <span className="text-sm text-gray-400">(optional)</span>
+                  <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
+                    <p className="text-xl font-normal text-center">
+                      Upload Movie Banner{" "}
                     </p>
                     <label className="mt-4">
                       <input
                         type="file"
                         className="hidden"
                         accept="image/*"
-                        multiple
                         onChange={(e) =>
                           handleGalleryUpload(
                             e,
-                            "galleryImages",
+                            "banner",
                             setFieldValue,
                             values,
                             setUploadImageIndex
                           )
                         }
                       />
-                      <div className="bg-primary text-white font-semibold py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                        Upload Images
+                      <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+                        Upload Movie Banner
                       </div>
                     </label>
-                    {values.galleryImages?.length > 0 && (
-                      <div className="grid grid-cols-3 gap-2 mt-4 w-full">
-                        {values.galleryImages.map((file, index) => (
+                    {values.banner && (
+                      <div className="mt-4 w-full">
+                        <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                          {typeof values.banner === "string"
+                            ? values.banner.split("/").pop()
+                            : values.banner.name}
+                        </p>
+                      </div>
+                    )}
+                    {values.banner?.length > 0 && (
+                      <div className="mt-4 w-full">
+                        {values.banner.map((file, index) => (
                           <div key={index} className="relative">
                             <img
                               src={
@@ -947,7 +778,7 @@ const MovieSubmissionForm = () => {
                                   : URL.createObjectURL(file)
                               }
                               alt={`preview-${index}`}
-                              className="w-full h-24 object-cover rounded-md"
+                              className="w-full h-40 object-cover rounded-md"
                             />
                             {uploadImageIndex === index && (
                               <>
@@ -967,10 +798,10 @@ const MovieSubmissionForm = () => {
                             <button
                               type="button"
                               onClick={() => {
-                                const newFiles = values.galleryImages.filter(
+                                const newFiles = values.banner.filter(
                                   (_, j) => j !== index
                                 );
-                                setFieldValue("galleryImages", newFiles);
+                                setFieldValue("banner", newFiles);
                               }}
                               className="absolute top-1 right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
                             >
@@ -985,12 +816,92 @@ const MovieSubmissionForm = () => {
                     </p>
                     <div className="h-1 mt-1 flex items-center">
                       <ErrorMessage
-                        name="galleryImages"
+                        name="banner"
                         component="div"
                         className="text-red-500 pt-2 text-sm"
                       />
                     </div>
                   </div>
+
+                  {/* <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
+                    <p className="text-xl font-normal text-center">
+                      Upload Movie Poster{" "}
+                    </p>
+                    <label className="mt-4">
+                      <input
+                        type="file"
+                        className="hidden"
+                        accept="image/*"
+                        onChange={(e) =>
+                          handleGalleryUpload(
+                            e,
+                            "poster",
+                            setFieldValue,
+                            values,
+                            setUploadImageIndex
+                          )
+                        }
+                      />
+                      <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+                        Upload Movie Poster
+                      </div>
+                    </label>
+
+                    {values.poster?.length > 0 && (
+                      <div className="mt-4 w-full">
+                        {values.poster.map((file, index) => (
+                          <div key={index} className="relative">
+                            <img
+                              src={
+                                typeof file === "string"
+                                  ? file
+                                  : URL.createObjectURL(file)
+                              }
+                              alt={`preview-${index}`}
+                              className="w-full h-40 object-cover rounded-md"
+                            />
+                            {uploadImageIndex === index && (
+                              <>
+                                <div className="w-full bg-gray-800 rounded-full h-2 mt-2">
+                                  <div
+                                    className="bg-primary h-2 rounded-full transition-all duration-300"
+                                    style={{
+                                      width: `${uploadProgress[index] || 0}%`,
+                                    }}
+                                  />
+                                </div>
+                                <p className="text-sm mt-1 text-gray-300 text-center">
+                                  Uploading: {uploadProgress[index] || 0}%
+                                </p>
+                              </>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const newFiles = values.poster.filter(
+                                  (_, j) => j !== index
+                                );
+                                setFieldValue("poster", newFiles);
+                              }}
+                              className="absolute top-1 right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    <p className="text-sm text-gray-300 mt-2">
+                      Supported format: .jpg, .png
+                    </p>
+                    <div className="h-1 mt-1 flex items-center">
+                      <ErrorMessage
+                        name="poster"
+                        component="div"
+                        className="text-red-500 pt-2 text-sm"
+                      />
+                    </div>
+                  </div> */}
                 </div>
 
                 <div className="">
