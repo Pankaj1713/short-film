@@ -87,6 +87,7 @@ const Login = () => {
           dispatch(login(loginRes.data));
           dispatch(switchViewMode("user"));
           navigate(ROUTES.PRIVATE_HOME);
+          return;
         }
       }
     } catch (error) {
@@ -190,15 +191,15 @@ const Login = () => {
           </Link>
         </div>
 
-        {step === "device-list" && (
-          <div className="mt-6 bg-white text-black rounded-md p-4 space-y-4">
+        {step === "device-list" && devices.length > 0 && (
+          <div className="mt-6 bg-black text-white rounded-md p-4 space-y-4">
             <h3 className="text-xl font-semibold text-center">
               Active Devices
             </h3>
             {devices.map((device) => (
               <div
                 key={device._id}
-                className="flex justify-between items-center border p-3 rounded-md bg-gray-50"
+                className="flex justify-between items-center border p-3 rounded-md"
               >
                 <div className="text-sm">
                   <p>
