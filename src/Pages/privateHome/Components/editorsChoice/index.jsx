@@ -47,7 +47,7 @@ const EditorsChoice = () => {
         {editorsChoice?.map((movie, index) => (
           <div key={index}>
             <img
-              src={movie.banner.url}
+              src={movie.poster.url}
               alt={movie.project.title}
               className="w-full h-36 object-cover rounded-md cursor-pointer"
               // onClick={() => handleThumbnailClick(movie?.file?.url)}

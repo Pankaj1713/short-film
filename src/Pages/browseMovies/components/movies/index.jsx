@@ -28,6 +28,7 @@ const Movies = ({ onMovieSelect }) => {
       state: { movie },
     });
   };
+
   return (
     <div className=" bg-secondary text-white">
       <div className="relative w-full h-[90vh] overflow-hidden text-white">

@@ -22,7 +22,6 @@ const CardForm = () => {
       console.error("Stripe error:", error);
       toast.error(error.message);
     } else {
-      console.log({ token });
       toast.success("Token created successfully!");
     }
   };

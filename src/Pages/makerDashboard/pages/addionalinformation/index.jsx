@@ -36,7 +36,6 @@ const AdditionalInformation = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const data = location?.state;
-  console.log({ data });
 
   useEffect(() => {
     const handleGenres = async () => {

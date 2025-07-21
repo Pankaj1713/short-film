@@ -61,10 +61,13 @@ const Plans = ({ title, state }) => {
     }
   };
 
-  const handleLogout = () => {
-    dispatch(logout());
-    toggleModal();
-    navigate(ROUTES.LOGIN);
+  const handleLogout = async () => {
+    const res = await getAPI(APIS.LOGOUT);
+    if (res?.statusCode === 200) {
+      dispatch(logout());
+      toggleModal();
+      navigate(ROUTES.LOGIN);
+    }
   };
 
   const handleButtonClick = () => {

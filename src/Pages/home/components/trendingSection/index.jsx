@@ -20,17 +20,6 @@ const TrendingSection = () => {
       },
     })) || [];
 
-  const scrollLeft = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: -300, behavior: "smooth" });
-    }
-  };
-
-  const scrollRight = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: 300, behavior: "smooth" });
-    }
-  };
 
   return (
     <div className="px-10 py-10 md:py-20 text-white">
@@ -53,7 +42,7 @@ const TrendingSection = () => {
                   whileHover={{ scale: 1.1 }}
                 >
                   <img
-                    src={movie?.banner?.url}
+                    src={movie?.poster?.url}
                     alt={movie?.project?.title}
                     className="w-full h-64 object-fill rounded-lg cursor-pointer"
                     onClick={() =>
@@ -66,21 +55,6 @@ const TrendingSection = () => {
               </div>
             );
           })}
-        </div>
-
-        <div className="flex justify-between gap-6 mt-6">
-          <button
-            className="p-3 bg-white rounded-full text-secondary cursor-pointer hover:scale-110 transition duration-300 shadow-lg"
-            onClick={scrollLeft}
-          >
-            <MdKeyboardArrowLeft />
-          </button>
-          <button
-            className="p-3 bg-white rounded-full text-secondary cursor-pointer hover:scale-110 transition duration-300 shadow-lg"
-            onClick={scrollRight}
-          >
-            <MdKeyboardArrowRight />
-          </button>
         </div>
       </div>
     </div>

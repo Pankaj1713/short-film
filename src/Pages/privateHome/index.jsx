@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import PrivateHeroSection from "./Components/privateHeroSection";
 import TrendingSection from "../home/components/trendingSection";
-import NewReleases from "./Components/trendingSection";
+import NewReleases from "./Components/newReleases";
 import EditorsChoice from "./Components/editorsChoice";
 import SponsoredFilms from "./Components/sponsoredFilms";
 import BehindTheScenes from "./Components/behindTheScenes";
@@ -21,7 +21,6 @@ import Spinner from "../../Components/common/spinner";
 const PrivateHome = () => {
   const dispatch = useDispatch();
   const loading = useSelector((state) => state.home.loading);
-  const homeData = useSelector((state) => state.home);
 
   useEffect(() => {
     const getData = async () => {

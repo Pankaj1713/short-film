@@ -74,7 +74,7 @@ const PublishedMovies = ({ showbtn }) => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
                   <div className="absolute bottom-0 p-4 z-10">
-                    <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
+                    <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center capitalize">
                       {movie?.project?.genres?.length
                         ? movie.project.genres
                             .map((genre) => genre?.name)

@@ -25,9 +25,6 @@ const validationSchema = Yup.object().shape({
   email: Yup.string().email("Invalid").required("Required"),
   phone: Yup.string().required("Required"),
   birthdate: Yup.string().required("Required"),
-  // gender: Yup.string()
-  //   .required("Gender is required")
-  //   .oneOf(["male", "female", "other"], "Invalid gender"),
   homeAddress: Yup.string().required("Required"),
   projectTitle: Yup.string().required("Required"),
   projectTitleOriginal: Yup.string().required("Required"),
@@ -44,33 +41,30 @@ const validationSchema = Yup.object().shape({
   thumbnail: Yup.mixed().required("Thumbnail is required"),
   trailer: Yup.mixed().required("Trailer is required"),
   behindScene: Yup.mixed().notRequired(),
+  banner: Yup.mixed().required("Banner is required"),
+  poster: Yup.mixed().required("Poster is required"),
 });
 
 const MovieSubmissionForm = () => {
   const navigate = useNavigate();
   const [uploadingIndex, setUploadingIndex] = useState({});
-  const [uploadImageIndex, setUploadImageIndex] = useState(null);
   const [uploadProgress, setUploadProgress] = useState({});
 
-  const handleGalleryUpload = async (e, field, setFieldValue, values) => {
-    const files = Array.from(e.target.files);
-    const currentGallery = [...(values[field] || [])];
+  // Modified function for single image upload
+  const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
+    const file = e.target.files[0];
+    if (!file) return;
 
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-      const currentIndex = currentGallery.length;
+    setUploadingIndex((prev) => ({ ...prev, [fieldName]: true }));
+    setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
 
-      currentGallery.push(file);
-      setFieldValue(field, [...currentGallery]);
-
-      setUploadImageIndex(currentIndex);
-
-      const res = await uploadFileToS3(
+    try {
+      const result = await uploadFileToS3(
         file,
-        (percent) => {
+        (progress) => {
           setUploadProgress((prev) => ({
             ...prev,
-            [currentIndex]: percent,
+            [fieldName]: progress,
           }));
         },
         (err) => {
@@ -78,13 +72,17 @@ const MovieSubmissionForm = () => {
         }
       );
 
-      if (res.success) {
-        currentGallery[currentIndex] = res.url;
-        setFieldValue(field, [...currentGallery]);
+      if (result?.success && result?.url) {
+        setFieldValue(fieldName, result.url);
+      } else {
+        console.error("Upload failed:", result?.error || "Unknown error");
       }
+    } catch (error) {
+      console.error("Upload error:", error);
+    } finally {
+      setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
+      setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
     }
-
-    setUploadImageIndex(null);
   };
 
   const INITIAL_VALUES = {
@@ -103,8 +101,8 @@ const MovieSubmissionForm = () => {
     thumbnail: null,
     trailer: null,
     behindScene: null,
-    banner: null,
-    poster: null,
+    banner: null, // Changed to single value
+    poster: null, // Changed to single value
     agreeTerms: false,
   };
 
@@ -124,30 +122,28 @@ const MovieSubmissionForm = () => {
     setUploadingIndex((prev) => ({ ...prev, [item.name]: true }));
     setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
 
+    let result = null;
+
     try {
       const isVideo = file.type === "video/mp4";
-
       if (!isVideo) {
-        const result = await uploadFileToS3(file, (progress) => {
+        result = await uploadFileToS3(file, (progress) => {
           setUploadProgress((prev) => ({
             ...prev,
             [item.name]: progress,
           }));
         });
-
-        if (result.success) {
+        if (result?.url) {
           setFieldValue(item.name, result.url);
         } else {
-          console.error("Upload failed:", result.error);
+          console.error("Upload failed:", result?.error || "Unknown error");
         }
       } else {
         setFieldValue(item.name, file);
       }
 
-      if (result.success) {
+      if (result?.success) {
         setFieldValue(item.name, result.url);
-      } else {
-        console.error("Upload failed:", result.error);
       }
     } catch (error) {
       console.error("Upload error:", error);
@@ -182,6 +178,7 @@ const MovieSubmissionForm = () => {
         const sy = (img.height - minSize) / 2;
 
         ctx.drawImage(img, sx, sy, minSize, minSize, 0, 0, size, size);
+
         canvas.toBlob((blob) => {
           const newFile = new File([blob], file.name, {
             type: file.type,
@@ -214,45 +211,21 @@ const MovieSubmissionForm = () => {
         synopsisOrg: values.synopsisOriginal,
       },
       banner: {
-        name: getFileNameFromUrl(values.thumbnail),
-        url: values.thumbnail,
+        name: getFileNameFromUrl(values.banner),
+        url: values.banner,
+        type: "image",
+      },
+      poster: {
+        name: getFileNameFromUrl(values.poster),
+        url: values.poster,
         type: "image",
       },
     };
 
     try {
-      if (values.banner?.length) {
-        const resizedFiles = await Promise.all(
-          values.banner.map(async (image) => {
-            if (image instanceof File) {
-              const resized = await resizeImageToSquare(image);
-              const formData = new FormData();
-              formData.append("file", resized);
-              const res = await putAPI(APIS.UPLOAD_IMAGE, formData);
-              return {
-                name: resized.name,
-                url: res?.data?.url,
-                type: "image",
-              };
-            } else if (typeof image === "string" || image?.startsWith("http")) {
-              // Already uploaded image URL
-              return {
-                name: getFileNameFromUrl(image),
-                url: image,
-                type: "image",
-              };
-            } else {
-              console.warn("Unsupported gallery image:", image);
-              return null;
-            }
-          })
-        );
-
-        payload.images = resizedFiles.filter(Boolean);
-      }
-
       const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
       const uploadId = res?.data?._id;
+
       if (!uploadId) throw new Error("Upload ID missing");
 
       // 🎬 Upload movie file (optional)
@@ -291,7 +264,7 @@ const MovieSubmissionForm = () => {
   return (
     <div className="bg-secondary px-4 py-10 md:py-20 text-white">
       <h2 className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
-        SUbmitter Information
+        Submitter Information
       </h2>
       <div>
         <Formik
@@ -343,7 +316,6 @@ const MovieSubmissionForm = () => {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 mb-4 gap-x-4">
-                    {" "}
                     <div className="w-full">
                       <DatePicker
                         selected={values.birthdate}
@@ -384,7 +356,6 @@ const MovieSubmissionForm = () => {
                         classNamePrefix="react-select"
                         styles={customStyles}
                       />
-
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
                           name="gender"
@@ -396,7 +367,6 @@ const MovieSubmissionForm = () => {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 mb-4 gap-x-4">
-                    {" "}
                     <div className="w-full">
                       <Field
                         name="email"
@@ -466,6 +436,7 @@ const MovieSubmissionForm = () => {
                 <div className="text-paragraphColor">
                   Tell us a little about the film you're submitting.
                 </div>
+
                 <div>
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 mb-4 gap-x-4">
                     <div className="mt-4 md:mt-0">
@@ -486,7 +457,6 @@ const MovieSubmissionForm = () => {
                         />
                       </div>
                     </div>
-
                     <div className="mt-4 md:mt-0">
                       <Field
                         name="projectTitleOriginal"
@@ -507,6 +477,7 @@ const MovieSubmissionForm = () => {
                       </div>
                     </div>
                   </div>
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
                     <div className=" md:mt-0">
                       <Field
@@ -526,7 +497,6 @@ const MovieSubmissionForm = () => {
                         />
                       </div>
                     </div>
-
                     <div className="mt-4 md:mt-0">
                       <Field
                         name="synopsisOriginal"
@@ -558,7 +528,7 @@ const MovieSubmissionForm = () => {
                       <input
                         type="file"
                         className="hidden"
-                        accept=".mp4 .mkv"
+                        accept=".mp4"
                         onChange={(e) => {
                           const file = e.target.files?.[0];
                           if (file) {
@@ -610,7 +580,7 @@ const MovieSubmissionForm = () => {
                             setFieldValue,
                             setUploadingIndex,
                             setUploadProgress,
-                            uploadFileToS3 // upload image to S3
+                            uploadFileToS3
                           )
                         }
                       />
@@ -739,10 +709,10 @@ const MovieSubmissionForm = () => {
                     </div>
                   </div>
 
-                  {/* Gallery Upload */}
+                  {/* Upload Movie Banner - Single Image */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
-                      Upload Movie Banner{" "}
+                      Upload Movie Banner
                     </p>
                     <label className="mt-4">
                       <input
@@ -750,72 +720,53 @@ const MovieSubmissionForm = () => {
                         className="hidden"
                         accept="image/*"
                         onChange={(e) =>
-                          handleGalleryUpload(
-                            e,
-                            "banner",
-                            setFieldValue,
-                            values,
-                            setUploadImageIndex
-                          )
+                          handleSingleImageUpload(e, "banner", setFieldValue)
                         }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                         Upload Movie Banner
                       </div>
                     </label>
+
                     {values.banner && (
                       <div className="mt-4 w-full">
-                        <p className="text-sm text-gray-300 truncate text-center text-green-500">
-                          {typeof values.banner === "string"
-                            ? values.banner.split("/").pop()
-                            : values.banner.name}
+                        <div className="relative">
+                          <img
+                            src={
+                              typeof values.banner === "string"
+                                ? values.banner
+                                : URL.createObjectURL(values.banner)
+                            }
+                            alt="banner-preview"
+                            className="w-full h-40 object-cover rounded-md"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setFieldValue("banner", null)}
+                            className="absolute top-1 right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {uploadingIndex.banner && (
+                      <>
+                        <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
+                          <div
+                            className="bg-primary h-2 rounded-full transition-all duration-300"
+                            style={{
+                              width: `${uploadProgress.banner || 0}%`,
+                            }}
+                          />
+                        </div>
+                        <p className="text-sm mt-1 text-gray-300 text-center">
+                          Uploading: {uploadProgress.banner || 0}%
                         </p>
-                      </div>
+                      </>
                     )}
-                    {values.banner?.length > 0 && (
-                      <div className="mt-4 w-full">
-                        {values.banner.map((file, index) => (
-                          <div key={index} className="relative">
-                            <img
-                              src={
-                                typeof file === "string"
-                                  ? file
-                                  : URL.createObjectURL(file)
-                              }
-                              alt={`preview-${index}`}
-                              className="w-full h-40 object-cover rounded-md"
-                            />
-                            {uploadImageIndex === index && (
-                              <>
-                                <div className="w-full bg-gray-800 rounded-full h-2 mt-2">
-                                  <div
-                                    className="bg-primary h-2 rounded-full transition-all duration-300"
-                                    style={{
-                                      width: `${uploadProgress[index] || 0}%`,
-                                    }}
-                                  />
-                                </div>
-                                <p className="text-sm mt-1 text-gray-300 text-center">
-                                  Uploading: {uploadProgress[index] || 0}%
-                                </p>
-                              </>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const newFiles = values.banner.filter(
-                                  (_, j) => j !== index
-                                );
-                                setFieldValue("banner", newFiles);
-                              }}
-                              className="absolute top-1 right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+
                     <p className="text-sm text-gray-300 mt-2">
                       Supported format: .jpg, .png
                     </p>
@@ -827,9 +778,11 @@ const MovieSubmissionForm = () => {
                       />
                     </div>
                   </div>
+
+                  {/* Upload Movie Poster - Single Image */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
-                      Upload Movie Poster{" "}
+                      Upload Movie Poster
                     </p>
                     <label className="mt-4">
                       <input
@@ -837,13 +790,7 @@ const MovieSubmissionForm = () => {
                         className="hidden"
                         accept="image/*"
                         onChange={(e) =>
-                          handleGalleryUpload(
-                            e,
-                            "poster",
-                            setFieldValue,
-                            values,
-                            setUploadImageIndex
-                          )
+                          handleSingleImageUpload(e, "poster", setFieldValue)
                         }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
@@ -851,50 +798,45 @@ const MovieSubmissionForm = () => {
                       </div>
                     </label>
 
-                    {values.poster?.length > 0 && (
+                    {values.poster && (
                       <div className="mt-4 w-full">
-                        {values.poster.map((file, index) => (
-                          <div key={index} className="relative">
-                            <img
-                              src={
-                                typeof file === "string"
-                                  ? file
-                                  : URL.createObjectURL(file)
-                              }
-                              alt={`preview-${index}`}
-                              className="w-full h-40 object-cover rounded-md"
-                            />
-                            {uploadImageIndex === index && (
-                              <>
-                                <div className="w-full bg-gray-800 rounded-full h-2 mt-2">
-                                  <div
-                                    className="bg-primary h-2 rounded-full transition-all duration-300"
-                                    style={{
-                                      width: `${uploadProgress[index] || 0}%`,
-                                    }}
-                                  />
-                                </div>
-                                <p className="text-sm mt-1 text-gray-300 text-center">
-                                  Uploading: {uploadProgress[index] || 0}%
-                                </p>
-                              </>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const newFiles = values.poster.filter(
-                                  (_, j) => j !== index
-                                );
-                                setFieldValue("poster", newFiles);
-                              }}
-                              className="absolute top-1 right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        ))}
+                        <div className="relative">
+                          <img
+                            src={
+                              typeof values.poster === "string"
+                                ? values.poster
+                                : URL.createObjectURL(values.poster)
+                            }
+                            alt="poster-preview"
+                            className="w-full h-40 object-cover rounded-md"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setFieldValue("poster", null)}
+                            className="absolute top-1 right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
+                          >
+                            ✕
+                          </button>
+                        </div>
                       </div>
                     )}
+
+                    {uploadingIndex.poster && (
+                      <>
+                        <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
+                          <div
+                            className="bg-primary h-2 rounded-full transition-all duration-300"
+                            style={{
+                              width: `${uploadProgress.poster || 0}%`,
+                            }}
+                          />
+                        </div>
+                        <p className="text-sm mt-1 text-gray-300 text-center">
+                          Uploading: {uploadProgress.poster || 0}%
+                        </p>
+                      </>
+                    )}
+
                     <p className="text-sm text-gray-300 mt-2">
                       Supported format: .jpg, .png
                     </p>

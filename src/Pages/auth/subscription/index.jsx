@@ -67,9 +67,6 @@ const SubscriptionPlan = () => {
 
     if (error) {
       console.error("Stripe Error:", error.message);
-    } else {
-      console.log("Received Stripe Token:", token);
-      // Optional: Send token.id to your backend to save or create a charge
     }
   };
 

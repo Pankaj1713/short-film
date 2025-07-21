@@ -125,7 +125,7 @@ const BrowseByGenre = () => {
                         }
                       >
                         <img
-                          src={movie.banner.url || "/fallback.png"}
+                          src={movie.poster.url || "/fallback.png"}
                           alt={`movie-${i}`}
                           className="w-full h-full object-cover"
                         />

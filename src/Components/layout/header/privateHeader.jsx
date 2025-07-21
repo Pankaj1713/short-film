@@ -85,10 +85,12 @@ const PrivateHeader = () => {
   }, [showSearchInput]);
 
   const handleLogout = async () => {
-    await getAPI(APIS.LOGOUT);
-    // dispatch(logout());
-    toggleModal();
-    navigate(ROUTES.LOGIN);
+    const res = await getAPI(APIS.LOGOUT);
+    if (res?.statusCode === 200) {
+      dispatch(logout());
+      toggleModal();
+      navigate(ROUTES.LOGIN);
+    }
   };
 
   const handleButtonClick = () => {

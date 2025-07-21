@@ -37,12 +37,9 @@ const UpgradePlans = ({ title }) => {
         const response = await putAPI(`${APIS.UPGRADE_SUBSCRIPTION}`, {
           subscriptionId: plan._id,
         });
-
-        if (response?.success) {
+        if (response?.statusCode === 200) {
           toast.success("Subscription upgraded successfully");
-          // Optionally navigate or update state
-        } else {
-          toast.error("Upgrade failed");
+          getPlans();
         }
       }
     } catch (error) {

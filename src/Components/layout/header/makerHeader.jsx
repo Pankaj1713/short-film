@@ -16,6 +16,8 @@ import {
 } from "@material-tailwind/react";
 import GlobalSearchModal from "../../common/modal/globalSearchModal";
 import Button from "../../common/button";
+import { getAPI } from "../../../api/services";
+import { APIS } from "../../../api/endPoints";
 
 const MakerHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -47,10 +49,13 @@ const MakerHeader = () => {
     toggleModal();
   };
 
-  const confirmLogout = () => {
-    dispatch(logout());
-    toggleModal();
-    navigate(ROUTES.LOGIN);
+  const confirmLogout = async () => {
+    const res = await getAPI(APIS.LOGOUT);
+    if (res?.statusCode === 200) {
+      dispatch(logout());
+      toggleModal();
+      navigate(ROUTES.LOGIN);
+    }
   };
 
   const handleMenuClick = () => {
