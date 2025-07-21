@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import Plyr from "plyr";
 import Hls from "hls.js";
 import "plyr/dist/plyr.css";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { getAPI, putAPI } from "../../../api/services";
 import { APIS } from "../../../api/endPoints";
+import { motion } from "framer-motion";
+import { FaArrowLeft } from "react-icons/fa6";
 
 export default function VideoPlayer() {
   const videoRef = useRef(null);
@@ -16,6 +18,7 @@ export default function VideoPlayer() {
   const location = useLocation();
   const movie = location.state?.movie;
   const poster = movie?.banner?.url;
+  const navigate = useNavigate();
 
   useEffect(() => {
     const getProfileData = async () => {
@@ -159,17 +162,31 @@ export default function VideoPlayer() {
   }, [videoId, profileData]);
 
   return (
-    <div className="absolute inset-0 bg-black">
-      <video
-        ref={videoRef}
-        controls
-        crossOrigin="anonymous"
-        preload="metadata"
-        playsInline
-        className="w-full"
-        autoPlay={true}
-        poster={poster}
-      />
-    </div>
+    <motion.div
+      className="relative h-screen bg-black"
+      initial={{ opacity: 0, y: 30, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 30, scale: 0.95 }}
+      transition={{ duration: 0.5, ease: "easeInOut" }}
+    >
+      <button
+        onClick={() => navigate(-1)}
+        className="absolute top-4 left-4 z-50  text-white hover:bg-opacity-80 transition"
+      >
+        <FaArrowLeft size={24} />
+      </button>
+      <div className="absolute inset-0 bg-black">
+        <video
+          ref={videoRef}
+          controls
+          crossOrigin="anonymous"
+          preload="metadata"
+          playsInline
+          className="w-full"
+          autoPlay={true}
+          poster={poster}
+        />
+      </div>
+    </motion.div>
   );
 }

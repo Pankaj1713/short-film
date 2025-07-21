@@ -20,7 +20,6 @@ const TrendingSection = () => {
       },
     })) || [];
 
-
   return (
     <div className="px-10 py-10 md:py-20 text-white">
       <h2 className="text-3xl md:text-5xl mb-6 font-bebas">Trending Now</h2>
@@ -44,7 +43,7 @@ const TrendingSection = () => {
                   <img
                     src={movie?.poster?.url}
                     alt={movie?.project?.title}
-                    className="w-full h-64 object-fill rounded-lg cursor-pointer"
+                    className="w-full object-fill rounded-lg cursor-pointer"
                     onClick={() =>
                       navigate(ROUTES.BROWSE_MOVIES, {
                         state: { movie: movie },
