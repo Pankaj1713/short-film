@@ -19,7 +19,6 @@ const AxiosInstance = axios.create({
 AxiosInstance.interceptors.request.use(
   (config) => {
     const accessToken = store.getState()?.auth?.token;
-
     if (accessToken) {
       config.headers["token"] = ` ${accessToken}`;
     }

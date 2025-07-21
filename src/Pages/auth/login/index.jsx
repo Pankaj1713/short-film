@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import axios from "axios";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import AuthHeader from "../../../Components/layout/header/authHeader";
@@ -14,6 +15,8 @@ import { useDispatch } from "react-redux";
 import { login, switchViewMode } from "../../../Store/slices/authSlice";
 import Spinner from "../../../Components/common/spinner";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 const validationSchema = Yup.object({
   email: Yup.string()
     .email("Invalid email format")
@@ -25,44 +28,70 @@ const validationSchema = Yup.object({
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [loadingDevices, setLoadingDevices] = useState(false);
+  const [devices, setDevices] = useState([]);
+  const [token, setToken] = useState("");
+  const [step, setStep] = useState("login");
+  const [loginValues, setLoginValues] = useState(null); // <-- for reuse later
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  // const handleSubmit = async (values) => {
-  //   const payload = {
-  //     email: values.email,
-  //     password: values.password,
-  //   };
-  //   const res = await postAPI(APIS.LOGIN, payload);
-  //   const userData = res.data;
-  //   dispatch(login(userData));
-
-  //   // if (userData.userType === "maker") {
-  //   //   navigate(ROUTES.ADMIN_DASHBOARD);
-  //   // } else {
-  //   navigate(ROUTES.PRIVATE_HOME);
-  //   dispatch(switchViewMode("user"));
-  //   // }
-  // };
   const handleSubmit = async (values) => {
-    // Mocked user data (simulate successful login)
-    const mockUserData = {
-      _id: "123456",
-      email: values.email,
-      name: "Test User",
-      userType: "user", // or "maker" if needed
-      token: "mocked-jwt-token",
-    };
+    const payload = { email: values.email, password: values.password };
+    setLoginValues(payload);
+    try {
+      const res = await postAPI(APIS.LOGIN, payload);
+      const userToken = res?.data?.token;
+      const userData = res?.data;
+      setToken(userToken);
 
-    // Skip actual API call
-    dispatch(login(mockUserData));
+      const response = await axios.get(`${BASE_URL}${APIS.GET_DEVICES}`, {
+        headers: { token: userToken },
+      });
 
-    // Optional: Switch view mode (adjust as per your app logic)
-    dispatch(switchViewMode("user"));
+      const { devicesLimitExceed, devices } = response?.data?.data;
 
-    // Navigate
-    navigate(ROUTES.PRIVATE_HOME);
+      if (devicesLimitExceed) {
+        setDevices(devices);
+        setStep("device-list");
+      } else {
+        dispatch(login(userData));
+        dispatch(switchViewMode("user"));
+        navigate(ROUTES.PRIVATE_HOME);
+      }
+    } catch (error) {
+      console.error("Login or Get Devices failed", error);
+    }
+  };
+
+  const handleLogoutDevice = async (deviceToken) => {
+    try {
+      await axios.delete(`${BASE_URL}${APIS.DEVICE_LOGOUT}`, {
+        headers: { token: deviceToken },
+        data: { token: deviceToken },
+      });
+
+      const updatedDevices = devices.filter((d) => d.token !== deviceToken);
+      setDevices(updatedDevices);
+
+      if (token) {
+        const res = await axios.get(`${BASE_URL}${APIS.GET_DEVICES}`, {
+          headers: { token },
+        });
+
+        const { devicesLimitExceed } = res?.data?.data;
+
+        if (!devicesLimitExceed && loginValues) {
+          const loginRes = await postAPI(APIS.LOGIN, loginValues);
+          dispatch(login(loginRes.data));
+          dispatch(switchViewMode("user"));
+          navigate(ROUTES.PRIVATE_HOME);
+        }
+      }
+    } catch (error) {
+      console.error("Device logout failed", error);
+    }
   };
 
   return (
@@ -113,7 +142,7 @@ const Login = () => {
                   placeholder="Password"
                   className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                     errors.password && touched.password
-                      ? "border-red-500 "
+                      ? "border-red-500"
                       : "border-gray-600"
                   }`}
                 />
@@ -160,6 +189,39 @@ const Login = () => {
             Forgot password?
           </Link>
         </div>
+
+        {step === "device-list" && (
+          <div className="mt-6 bg-white text-black rounded-md p-4 space-y-4">
+            <h3 className="text-xl font-semibold text-center">
+              Active Devices
+            </h3>
+            {devices.map((device) => (
+              <div
+                key={device._id}
+                className="flex justify-between items-center border p-3 rounded-md bg-gray-50"
+              >
+                <div className="text-sm">
+                  <p>
+                    <strong>Platform:</strong> {device.platform}
+                  </p>
+                  <p>
+                    <strong>Browser:</strong> {device.browser}
+                  </p>
+                  <p>
+                    <strong>Last Active:</strong>{" "}
+                    {new Date(device.lastActive).toLocaleString()}
+                  </p>
+                </div>
+                <Button
+                  className="bg-red-500 text-white"
+                  onClick={() => handleLogoutDevice(device.token)}
+                >
+                  Logout
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -16,6 +16,8 @@ import {
 import GlobalSearchModal from "../../common/modal/globalSearchModal/index.jsx";
 import Button from "../../common/button/index.jsx";
 import { motion, AnimatePresence } from "framer-motion";
+import { getAPI } from "../../../api/services.js";
+import { APIS } from "../../../api/endPoints.js";
 
 const PrivateHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -82,8 +84,9 @@ const PrivateHeader = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showSearchInput]);
 
-  const handleLogout = () => {
-    dispatch(logout());
+  const handleLogout = async () => {
+    await getAPI(APIS.LOGOUT);
+    // dispatch(logout());
     toggleModal();
     navigate(ROUTES.LOGIN);
   };

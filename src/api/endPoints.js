@@ -29,4 +29,7 @@ export const APIS = {
   GET_SUBSCRIPTION: "/user/manageSubscription",
   UPGRADE_SUBSCRIPTION: "/user/updatePlan",
   GET_MOVIE_BASED_ON_ID: "/home/getLinks",
+  GET_DEVICES: "/user/getDevices",
+  LOGOUT: "/user/logout",
+  DEVICE_LOGOUT: "/user/logoutDevice",
 };

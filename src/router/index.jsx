@@ -62,11 +62,12 @@ const Router = () => {
   return (
     <BrowserRouter>
       <Suspense
-        fallback={
-          <div className="min-h-screen flex justify-center items-center bg-black text-white">
-            <Spinner />
-          </div>
-        }
+        fallback={null}
+        // fallback={
+        //   <div className="min-h-screen flex justify-center items-center bg-black text-white">
+        //     <Spinner />
+        //   </div>
+        // }
       >
         <Routes key={viewMode}>
           <Route path={ROUTES.HOME} element={<PublicLayout />}>
