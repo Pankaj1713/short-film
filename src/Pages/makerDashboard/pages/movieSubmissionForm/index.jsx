@@ -157,42 +157,6 @@ const MovieSubmissionForm = () => {
     return url?.split("/").pop() || "";
   };
 
-  const resizeImageToSquare = (file, size = 500) => {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      const reader = new FileReader();
-
-      reader.onload = (e) => {
-        img.src = e.target.result;
-      };
-
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext("2d");
-
-        // Calculate crop (center-crop to square)
-        const minSize = Math.min(img.width, img.height);
-        const sx = (img.width - minSize) / 2;
-        const sy = (img.height - minSize) / 2;
-
-        ctx.drawImage(img, sx, sy, minSize, minSize, 0, 0, size, size);
-
-        canvas.toBlob((blob) => {
-          const newFile = new File([blob], file.name, {
-            type: file.type,
-            lastModified: Date.now(),
-          });
-          resolve(newFile);
-        }, file.type);
-      };
-
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  };
-
   const handleSubmit = async (values) => {
     const payload = {
       submitter: {
@@ -273,6 +237,7 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">

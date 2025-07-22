@@ -8,6 +8,12 @@ import { ROUTES } from "../../router/routes";
 
 const LIMIT = 20;
 
+const CategorySkeleton = () => {
+  return (
+    <div className="animate-pulse bg-gray-700 rounded-lg h-24 w-full"></div>
+  );
+};
+
 const Categories = () => {
   const [categories, setCategories] = useState([]);
   const [page, setPage] = useState(1);
@@ -52,21 +58,19 @@ const Categories = () => {
     fetchCategories();
   }, [page]);
 
-  // Observer for infinite scroll
   const lastItemRef = useCallback(
     (node) => {
-      if (loading) return;
       if (observerRef.current) observerRef.current.disconnect();
 
       observerRef.current = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && hasMore) {
+        if (entries[0].isIntersecting && hasMore && !loading) {
           setPage((prevPage) => prevPage + 1);
         }
       });
 
-      if (node) observerRef.current.observe(node);
+      if (node && !loading) observerRef.current.observe(node);
     },
-    [loading, hasMore]
+    [hasMore, loading]
   );
 
   return (
@@ -94,8 +98,10 @@ const Categories = () => {
       </div>
 
       {loading && (
-        <div className="flex justify-center items-center mt-6">
-          <Spinner />
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-4 mt-4">
+          {Array.from({ length: 10 }).map((_, idx) => (
+            <CategorySkeleton key={idx} />
+          ))}
         </div>
       )}
     </div>

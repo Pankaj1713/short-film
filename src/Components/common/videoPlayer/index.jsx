@@ -108,9 +108,17 @@ export default function VideoPlayer() {
 
         playerRef.current = new Plyr(video, defaultOptions);
 
-        // Attempt autoplay after Plyr init
-        playerRef.current.play().catch((err) => {
-          console.warn("Autoplay failed:", err);
+        // Seek to saved time if available
+        const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
+
+        // Wait until metadata is loaded
+        video.addEventListener("loadedmetadata", () => {
+          if (startTimeInSeconds > 0 && startTimeInSeconds < video.duration) {
+            video.currentTime = startTimeInSeconds;
+          }
+          playerRef.current.play().catch((err) => {
+            console.warn("Autoplay failed:", err);
+          });
         });
 
         hlsRef.current.on(Hls.Events.LEVEL_SWITCHED, (_, data) => {

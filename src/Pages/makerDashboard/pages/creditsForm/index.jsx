@@ -83,10 +83,20 @@ const CreditsForm = () => {
 
   const handleSubmit = async (values) => {
     try {
-      const convertToFullNameArray = (peopleArray) =>
-        peopleArray.map((person) =>
-          `${person.firstName.trim()} ${person.lastName.trim()}`.trim()
-        );
+      // const convertToFullNameArray = (peopleArray) =>
+      //   peopleArray.map((person) =>
+      //     `${person.firstName.trim()} ${person.lastName.trim()}`.trim()
+      //   );
+      function convertToFullNameArray(arr) {
+        return (arr || []).map((person) => ({
+          name: [person.firstName, person.lastName]
+            .filter(Boolean)
+            .join(" ")
+            .trim(),
+          bio: person.bio || "",
+          image: person.image || "",
+        }));
+      }
 
       const updatedProject = {
         ...data.project,
@@ -604,6 +614,7 @@ const CreditsForm = () => {
         onSubmit={handleSubmit}
       >
         {({ values, setFieldValue, isSubmitting }) => {
+          console.log({ values });
           return (
             <Form className="space-y-6">
               {renderDirectorGroup(values, setFieldValue)}

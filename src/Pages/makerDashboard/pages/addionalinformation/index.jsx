@@ -1,5 +1,6 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
+import "react-datepicker/dist/react-datepicker.css";
 import Button from "../../../../Components/common/button";
 import { Checkbox } from "@material-tailwind/react";
 import Select from "react-select";
@@ -15,10 +16,10 @@ import { customStyles } from "../../../../Utils/utils";
 import { getAPI, putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
 import { countryOptions } from "../../../../Utils/countryOptions";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import { uploadFileToS3 } from "../../../../Services/s3Service";
 
 const validationSchema = Yup.object().shape({
   countryOfOrigin: Yup.string().required("Required"),
@@ -33,9 +34,13 @@ const validationSchema = Yup.object().shape({
 
 const AdditionalInformation = () => {
   const [genres, setGenres] = useState([]);
+  const [uploadingIndex, setUploadingIndex] = useState({});
+  const [uploadProgress, setUploadProgress] = useState({});
   const navigate = useNavigate();
   const location = useLocation();
   const data = location?.state;
+  const fileInputRef = useRef(null);
+  const [selectedFile, setSelectedFile] = useState(null);
 
   useEffect(() => {
     const handleGenres = async () => {
@@ -54,6 +59,40 @@ const AdditionalInformation = () => {
     value: genre._id,
   }));
 
+  const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploadingIndex((prev) => ({ ...prev, [fieldName]: true }));
+    setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
+
+    try {
+      const result = await uploadFileToS3(
+        file,
+        (progress) => {
+          setUploadProgress((prev) => ({
+            ...prev,
+            [fieldName]: progress,
+          }));
+        },
+        (err) => {
+          console.error("Upload error:", err);
+        }
+      );
+
+      if (result?.success && result?.url) {
+        setFieldValue(fieldName, result.url);
+      } else {
+        console.error("Upload failed:", result?.error || "Unknown error");
+      }
+    } catch (error) {
+      console.error("Upload error:", error);
+    } finally {
+      setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
+      setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
+    }
+  };
+
   const handleSubmit = async (values) => {
     try {
       const updatedProject = {
@@ -68,6 +107,10 @@ const AdditionalInformation = () => {
         countryOfFilming: values.countryOfFilming,
         projectType: values.projectType,
         genres: [...(data.project.genres || []), values.genres],
+        subtitlesFiles: values.subtitlesFiles.map((file) => ({
+          url: file.url,
+          language: file.language,
+        })),
         completionDate: values.completionDate,
         studentProject: values.studentProject,
         schoolName: values.nameOfSchool,
@@ -108,17 +151,8 @@ const AdditionalInformation = () => {
     }
   };
 
-  const fileInputRef = useRef(null);
-
   const handleButtonClick = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setFieldValue("subtitleFile", file);
-    }
+    fileInputRef.current.click();
   };
 
   const INITIAL_VALUES = {
@@ -152,7 +186,7 @@ const AdditionalInformation = () => {
     subtitleFile: "",
     writers: "",
     rawCredits: "",
-    screeningsAwards: "",
+    // screeningsAwards: "",
     distributorInformation: "",
     submitterStatement: "",
     submitterBiography: "",
@@ -169,6 +203,14 @@ const AdditionalInformation = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            const handleFileChange = (e) => {
+              const file = e.target.files?.[0];
+              if (file) {
+                setSelectedFile(file);
+                setFieldValue("subtitleFile", file);
+              }
+            };
+
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -261,26 +303,93 @@ const AdditionalInformation = () => {
                     </div>
                   </div>
 
-                  <div className="col-span-2 w-full mt-4">
+                  {/* <div className="col-span-2 w-full mt-4">
                     <div className="w-full pl-4 bg-bgGray border border-borderColor text-paragraphColor rounded-md flex items-center justify-between focus:outline-none">
                       <span className="text-sm">Subtitles</span>
 
-                      <div className="flex items-center">
+                      <div className="flex flex-col items-start gap-2">
+                        <div className="flex items-center gap-2">
+                          <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept=".srt"
+                            className="hidden"
+                            onChange={handleFileChange}
+                          />
+
+                          <Button
+                            type="button"
+                            variant="primary"
+                            className="w-full"
+                            onClick={handleButtonClick}
+                          >
+                            Upload Subtitle (.SRT)
+                          </Button>
+                        </div>
+                        {selectedFile && (
+                          <div className="text-xs text-green-400 mt-1">
+                            Selected file: {selectedFile.name}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div> */}
+                  <div className="col-span-2 w-full mt-4">
+                    <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
+                      <p className="text-xl font-normal text-center">
+                        Subtitle file (optional)
+                      </p>
+                      <label className="mt-4">
                         <input
                           ref={fileInputRef}
                           type="file"
                           accept=".srt"
                           className="hidden"
-                          onChange={handleFileChange}
+                          // onChange={(e) => {
+                          //   const file = e.target.files?.[0];
+                          //   if (file) setFieldValue("subtitleFile", file);
+                          // }}
+                          onChange={(e) =>
+                            handleSingleImageUpload(
+                              e,
+                              "subtitleFile",
+                              setFieldValue
+                            )
+                          }
                         />
-                        <Button
-                          type="button"
-                          variant="primary"
-                          className="w-full"
-                          onClick={handleButtonClick}
-                        >
+                        <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                           Upload Subtitle (.SRT)
-                        </Button>
+                        </div>
+                      </label>
+                      {values.subtitleFile && (
+                        <div className="mt-4 w-full">
+                          <p className="text-sm text-green-500 truncate text-center">
+                            {typeof values.subtitleFile === "string"
+                              ? values.subtitleFile.split("/").pop()
+                              : values.subtitleFile.name}
+                          </p>
+                          <button
+                            type="button"
+                            className="block mx-auto mt-2 text-xs text-red-400 underline hover:text-red-600 transition cursor-pointer"
+                            onClick={() => {
+                              setFieldValue("subtitleFile", null);
+                              if (fileInputRef.current)
+                                fileInputRef.current.value = null;
+                            }}
+                          >
+                            Remove file
+                          </button>
+                        </div>
+                      )}
+                      <p className="text-sm text-gray-300 mt-2">
+                        Supported format: .srt
+                      </p>
+                      <div className="h-1 mt-1 flex items-center">
+                        <ErrorMessage
+                          name="subtitleFile"
+                          component="div"
+                          className="text-red-500 pt-2 text-sm"
+                        />
                       </div>
                     </div>
                   </div>
@@ -607,38 +716,10 @@ const AdditionalInformation = () => {
                       <span className="text-sm">First-time Filmmaker</span>
                     </label>
 
-                    <div className="w-full mt-4 md:mt-0">
-                      <Field
-                        name="directors"
-                        placeholder="Directors"
-                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !!values?.firstTimeFilmMaker
-                            ? "opacity-50 cursor-not-allowed"
-                            : "border border-borderColor"
-                        }`}
-                        disabled={!!values?.firstTimeFilmMaker}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
-                    {" "}
                     <div className="w-full">
                       <Field
                         name="rawCredits"
                         placeholder="Raw Credits"
-                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !!values?.firstTimeFilmMaker
-                            ? "opacity-50 cursor-not-allowed"
-                            : "border border-borderColor"
-                        }`}
-                        disabled={!!values?.firstTimeFilmMaker}
-                      />
-                    </div>
-                    <div className="w-full mt-4 md:mt-0">
-                      <Field
-                        name="screeningsAwards"
-                        placeholder="Screenings / Awards"
                         className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
                           !!values?.firstTimeFilmMaker
                             ? "opacity-50 cursor-not-allowed"

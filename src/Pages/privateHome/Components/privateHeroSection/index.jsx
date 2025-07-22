@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
-import { FaCirclePlay } from "react-icons/fa6";
+import { FaCirclePause, FaCirclePlay } from "react-icons/fa6";
 import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -66,11 +66,18 @@ const PrivateHeroSection = () => {
 
   const item = movies[currentIndex];
 
-  // const progress = (200 / 10) * 100;
-  // const remainingTime = 300 - 38;
-  //   const progress =
-  //   (currentMovie.watchedTime / currentMovie.totalDuration) * 100;
-  // const remainingTime = currentMovie.totalDuration - currentMovie.watchedTime;
+  console.log({ movies });
+
+  const totalDuration = Number(movies[0]?.project.duration || 0);
+  const minutesCovered = Number(movies[0]?.minutesCovered || 0);
+  const remainingTime = totalDuration - minutesCovered;
+
+  const formattedTotalDuration = formatDuration(movies[0]?.project.duration);
+  const formattedRemainingTime = formatDuration(String(remainingTime));
+
+  const progress =
+    totalDuration > 0 ? (minutesCovered / totalDuration) * 100 : 0;
+  console.log({ minutesCovered });
 
   return (
     <div className="relative w-full h-[90vh] overflow-hidden">
@@ -138,18 +145,19 @@ const PrivateHeroSection = () => {
         </div>
         <p className="mt-4 max-w-lg">{item.project?.synopsis || ""}</p>
 
-        {/* <div className="mt-4 w-full max-w-md flex items-center gap-2">
-          <div className="w-full h-2 bg-gray-700 rounded-full relative min-w-0">
-            <div
-              className="h-full bg-white rounded-full transition-all duration-500"
-              style={{ width: `${progress}%` }}
-            ></div>
+        {minutesCovered > 0 && (
+          <div className="mt-4 w-full max-w-md flex items-center gap-2">
+            <div className="w-full h-2 bg-gray-700 rounded-full relative min-w-0">
+              <div
+                className="h-full bg-white rounded-full transition-all duration-500"
+                style={{ width: `${progress}%` }}
+              ></div>
+            </div>
+            <div className="text-sm flex-shrink-0">
+              {formattedRemainingTime} remaining
+            </div>
           </div>
-          <div className="text-sm flex-shrink-0">
-            {remainingTime}m remaining
-            {remainingTime}m remaining
-          </div>
-        </div> */}
+        )}
 
         <motion.button
           whileHover={{ scale: 1.1 }}
@@ -159,7 +167,8 @@ const PrivateHeroSection = () => {
             navigate(ROUTES.BROWSE_MOVIES, { state: { movie: item } })
           }
         >
-          <FaCirclePlay /> Watch
+          {minutesCovered > 0 ? <FaCirclePause /> : <FaCirclePlay />}
+          {minutesCovered ? "Resume" : "Watch"}
         </motion.button>
       </motion.div>
 
