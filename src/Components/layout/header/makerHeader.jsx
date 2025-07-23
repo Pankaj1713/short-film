@@ -88,7 +88,7 @@ const MakerHeader = () => {
 
         <div className="hidden md:flex items-center space-x-6 text-white">
           <Button variant="primary" onClick={handleSwitch}>
-            Switch to User
+            Explore Films
           </Button>
           <Link to={ROUTES.ADMIN_DASHBOARD}>
             <span

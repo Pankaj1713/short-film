@@ -613,7 +613,7 @@ const CreditsForm = () => {
             </div>
             <Select
               options={yesNoOptions}
-              placeholder="Selection"
+              placeholder="Awards/Selection"
               value={yesNoOptions.find(
                 (option) => option.value === values.screenings[index]?.selection
               )}

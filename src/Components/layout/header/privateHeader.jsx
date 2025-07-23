@@ -46,7 +46,7 @@ const PrivateHeader = () => {
     const newMode = viewMode === "user" ? "filmmaker" : "user";
     dispatch(switchViewMode(newMode));
     navigate(
-      newMode === "filmmaker" ? ROUTES.ADMIN_DASHBOARD : ROUTES.PRIVATE_HOME
+      newMode === "filmmaker" ? ROUTES.MOVIE_SUBMISSION : ROUTES.PRIVATE_HOME
     );
   };
 
@@ -150,7 +150,7 @@ const PrivateHeader = () => {
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center space-x-6 text-white">
           <Button variant="primary" onClick={handleSwitch}>
-            Switch to Filmmaker
+            Upload a Short Film
           </Button>
           <Link to={ROUTES.SHORT_FILMS} className="hover:text-primary">
             <span
