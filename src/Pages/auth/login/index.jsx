@@ -206,15 +206,13 @@ const Login = () => {
                     <strong>Platform:</strong> {device.platform}
                   </p>
                   <p>
-                    <strong>Browser:</strong> {device.browser}
-                  </p>
-                  <p>
                     <strong>Last Active:</strong>{" "}
                     {new Date(device.lastActive).toLocaleString()}
                   </p>
                 </div>
                 <Button
-                  className="bg-red-500 text-white"
+                  // className="bg-red-500 text-white"
+                  variant="primary"
                   onClick={() => handleLogoutDevice(device.token)}
                 >
                   Logout

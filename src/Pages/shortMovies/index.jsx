@@ -6,8 +6,21 @@ import countries from "i18n-iso-countries";
 import enLocale from "i18n-iso-countries/langs/en.json";
 import { languageOptions } from "../../Utils/enums";
 import { AiOutlineClose } from "react-icons/ai";
+import moment from "moment";
+import { formatDuration } from "../../Utils/utils";
+import { Checkbox } from "@material-tailwind/react";
 
 const durations = ["Short", "Medium", "Micro"];
+const MovieCardSkeleton = () => (
+  <div className="relative rounded-xl overflow-hidden bg-[#202020] animate-pulse shadow-lg">
+    <div className="w-full h-60 bg-gray-700" />
+    <div className="absolute bottom-4 left-4 right-4 z-10 flex flex-col gap-2">
+      <div className="h-6 w-24 bg-gray-600 rounded-md" />
+      <div className="h-4 w-1/2 bg-gray-700 rounded-md" />
+      <div className="h-3 w-20 bg-gray-800 rounded-md" />
+    </div>
+  </div>
+);
 
 const ShortFilms = () => {
   const [genres, setGenres] = useState([]);
@@ -16,177 +29,57 @@ const ShortFilms = () => {
   const [selectedCountries, setSelectedCountries] = useState([]);
   const [selectedDurations, setSelectedDurations] = useState([]);
   const [countryList, setCountryList] = useState([]);
+  const [movies, setMovies] = useState([]);
+  const [isFetching, setIsFetching] = useState(false);
+  const [isEditorChoice, setIsEditorChoice] = useState(false);
+  const [isSponsored, setIsSponsored] = useState(false);
 
-  const movies = [
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie1.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie2.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie3.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie4.jpg",
-    },
-    {
-      title: "Jurassic World Dominion",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie5.jpg",
-    },
-    {
-      title: "Tenet",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie6.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie1.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie2.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie3.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie4.jpg",
-    },
-    {
-      title: "Jurassic World Dominion",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie5.jpg",
-    },
-    {
-      title: "Tenet",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie6.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie1.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie2.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie3.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie4.jpg",
-    },
-    {
-      title: "Jurassic World Dominion",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie5.jpg",
-    },
-    {
-      title: "Tenet",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie6.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie1.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie2.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie3.jpg",
-    },
-    {
-      title: "Pacific Rim Uprising",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie4.jpg",
-    },
-    {
-      title: "Jurassic World Dominion",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie5.jpg",
-    },
-    {
-      title: "Tenet",
-      genre: "Drama",
-      year: 2008,
-      duration: "2h 5min",
-      image: "/images/movies/movie6.jpg",
-    },
-  ];
+  useEffect(() => {
+    const fetchMovies = async () => {
+      try {
+        setIsFetching(true);
+
+        let url = `${APIS.MOVIES_LIST_DATA}?page=0&limit=10`;
+        if (selectedCountries.length) {
+          url += `&country=${selectedCountries.join(",")}`;
+        }
+        if (selectedLanguages.length) {
+          url += `&language=${selectedLanguages.join(",")}`;
+        }
+        if (selectedGenres.length) {
+          url += `&category=${selectedGenres.join(",")}`;
+        }
+
+        // if (isEditorChoice) {
+        //   url += `&type="editorChoice"`;
+        // }
+        // if (isSponsored) {
+        //   url += `&type="sponsored"`;
+        // }
+
+        if (isSponsored) {
+          url += `&type="sponsored"`;
+        } else if (isEditorChoice) {
+          url += `&type="editorChoice"`;
+        }
+
+        const res = await getAPI(url);
+        setMovies(res?.data?.data || []);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setIsFetching(false);
+      }
+    };
+
+    fetchMovies();
+  }, [
+    selectedCountries,
+    selectedLanguages,
+    selectedGenres,
+    isEditorChoice,
+    isSponsored,
+  ]);
 
   useEffect(() => {
     const fetchGenres = async () => {
@@ -206,6 +99,7 @@ const ShortFilms = () => {
     fetchGenres();
   }, []);
 
+
   const handleToggle = (value, setValue, current) => {
     if (current.includes(value)) {
       setValue(current.filter((v) => v !== value));
@@ -221,21 +115,25 @@ const ShortFilms = () => {
     setSelectedDurations([]);
   };
 
+
   const renderTags = (items, selectedItems, setItems) => (
     <div className="flex gap-2 overflow-x-auto whitespace-nowrap pb-1">
       {items.map((item) => {
-        const isSelected = selectedItems.includes(item);
+        // Use _id for ID, name for label
+        const id = item._id || item;
+        const label = item.name || item;
+        const isSelected = selectedItems.includes(id);
         return (
           <button
-            key={item}
-            onClick={() => handleToggle(item, setItems, selectedItems)}
+            key={id}
+            onClick={() => handleToggle(id, setItems, selectedItems)}
             className={`px-3 py-2 rounded-lg border text-sm capitalize transition-all duration-200 flex-shrink-0 inline-flex items-center ${
               isSelected
                 ? "bg-transparent border-primary text-primary"
                 : "border-borderColor text-paragraphColor hover:border-primary hover:text-primary"
             }`}
           >
-            {item}
+            {label}
             <span
               className={`ml-1 text-lg font-semibold transition-opacity ${
                 isSelected ? "opacity-100" : "opacity-0"
@@ -277,8 +175,8 @@ const ShortFilms = () => {
             </summary>
             <div className="flex flex-wrap gap-2">
               {renderTags(
-                genres.map((g) => g.name),
-                selectedGenres,
+                genres, // ✅ Pass the whole genre objects!
+                selectedGenres, // array of selected IDs
                 setSelectedGenres
               )}
             </div>
@@ -322,42 +220,78 @@ const ShortFilms = () => {
               Collection
             </summary>
           </details>
-          <details className="px-2 py-2 border-b border-borderColor">
-            <summary className="cursor-pointer text-base font-medium text-white mb-2">
-              Editors choice
-            </summary>
-          </details>
-          <details className="px-2 py-2">
-            <summary className="cursor-pointer text-base font-medium text-white mb-2">
+          {/* Editor's Choice Checkbox */}
+          <div className="px-2 py-2 border-b border-borderColor flex items-center gap-3">
+            <Checkbox
+              id="editorChoice"
+              color="amber"
+              crossOrigin={undefined}
+              className="h-4 w-4"
+              ripple={false}
+              checked={isEditorChoice}
+              onChange={() => setIsEditorChoice((v) => !v)}
+            />
+            <label
+              htmlFor="editorChoice"
+              className="cursor-pointer text-base font-medium text-white mb-0 select-none"
+            >
+              Editor's Choice
+            </label>
+          </div>
+
+          {/* Sponsored Checkbox */}
+          <div className="px-2 py-2 flex items-center gap-3">
+            <Checkbox
+              id="sponsored"
+              color="amber"
+              crossOrigin={undefined}
+              className="h-4 w-4"
+              ripple={false}
+              checked={isSponsored}
+              onChange={() => setIsSponsored((v) => !v)}
+            />
+            <label
+              htmlFor="sponsored"
+              className="cursor-pointer text-base font-medium text-white mb-0 select-none"
+            >
               Sponsored
-            </summary>
-          </details>
+            </label>
+          </div>
         </div>
 
         {/* Movie Grid */}
         <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
-          {movies.map((movie, index) => (
-            <div
-              key={index}
-              className="relative rounded-xl overflow-hidden group shadow-lg"
-            >
-              <img
-                src={movie.image}
-                alt={movie.title}
-                className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition duration-300"></div>
-              <div className="absolute bottom-4 left-4 right-4 z-10">
-                <p className="text-sm text-gray-300 mb-1">{movie.genre}</p>
-                <h3 className="text-lg font-bold leading-tight">
-                  {movie.title}
-                </h3>
-                <p className="text-sm text-gray-400">
-                  {movie.year} | {movie.duration}
-                </p>
-              </div>
-            </div>
-          ))}
+          {isFetching
+            ? Array.from({ length: 8 }).map((_, i) => (
+                <MovieCardSkeleton key={i} />
+              ))
+            : movies.map((movie, index) => (
+                <div
+                  key={index}
+                  className="relative rounded-xl overflow-hidden group shadow-lg"
+                >
+                  <img
+                    src={movie?.poster?.url}
+                    alt={movie?.project?.title}
+                    className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition duration-300"></div>
+                  <div className="absolute bottom-4 left-4 right-4 z-10">
+                    <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center mb-1">
+                      {movie?.project?.genres
+                        .map((genre) => genre?.name)
+                        .join(", ") || "N/A"}
+                    </p>
+                    <h3 className="text-lg font-bold leading-tight">
+                      {movie?.project?.title}
+                    </h3>
+                    <p className="text-xs text-white">
+                      {moment(movie?.project?.releaseDate).format("MMM YYYY")} •{" "}
+                      {formatDuration(movie?.project?.duration)}
+                    </p>
+                  </div>
+                </div>
+              ))}
         </div>
       </div>
     </div>

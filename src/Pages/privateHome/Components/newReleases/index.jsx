@@ -55,7 +55,6 @@ export default function NewReleases() {
             {/* Text content */}
             <div className="absolute bottom-0 p-4 z-10">
               <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
-                {/* {movie?.project?.genres.map((genre) => genre?.name) || "N/A"} */}
                 {movie?.project?.genres?.length > 0
                   ? movie.project.genres.map((genre) => genre?.name).join(", ")
                   : "N/A"}

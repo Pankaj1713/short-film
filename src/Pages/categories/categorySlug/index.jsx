@@ -6,7 +6,13 @@ import moment from "moment";
 import { formatDuration } from "../../../Utils/utils";
 import { ROUTES } from "../../../router/routes";
 
+const CategorySkeleton = () => {
+  return (
+    <div className="animate-pulse bg-gray-700 rounded-lg h-[280px] w-full"></div>
+  );
+};
 
+const LIMIT = 10;
 const CategorySlug = () => {
   const { slug } = useParams();
   const [movies, setMovies] = useState([]);
@@ -88,8 +94,8 @@ const CategorySlug = () => {
                   />
                   <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition duration-300"></div>
                   <div className="absolute bottom-4 left-4 right-4 z-10">
-                    <p className="text-sm text-gray-300 mb-1">
-                      {movie?.project?.genres?.join(", ") || "N/A"}
+                    <p className="ext-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
+                      {movie?.project?.genres?.map((g) => g?.name) || "N/A"}
                     </p>
                     <h3 className="text-lg font-bold leading-tight">
                       {movie?.project?.title}
@@ -107,8 +113,10 @@ const CategorySlug = () => {
       )}
 
       {isFetching && (
-        <div className="text-center text-sm text-gray-400 mt-6">
-          Loading more movies...
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-6 mt-4">
+          {Array.from({ length: 10 }).map((_, idx) => (
+            <CategorySkeleton key={idx} />
+          ))}
         </div>
       )}
     </div>

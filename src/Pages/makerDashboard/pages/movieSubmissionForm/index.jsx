@@ -237,7 +237,6 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
-            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">

@@ -10,6 +10,13 @@ import { putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
 import DatePicker from "react-datepicker";
+import Select from "react-select";
+import { customStyles } from "../../../../Utils/utils";
+
+const yesNoOptions = [
+  { value: true, label: "Yes" },
+  { value: false, label: "No" },
+];
 
 const CreditsForm = () => {
   const [formFields, setFormFields] = useState({
@@ -83,10 +90,6 @@ const CreditsForm = () => {
 
   const handleSubmit = async (values) => {
     try {
-      // const convertToFullNameArray = (peopleArray) =>
-      //   peopleArray.map((person) =>
-      //     `${person.firstName.trim()} ${person.lastName.trim()}`.trim()
-      //   );
       function convertToFullNameArray(arr) {
         return (arr || []).map((person) => ({
           name: [person.firstName, person.lastName]
@@ -98,6 +101,25 @@ const CreditsForm = () => {
         }));
       }
 
+      function convertDistributors(arr) {
+        return (arr || []).map((d) => ({
+          type: d.type || "",
+          country: d.country || "",
+          mediaRights: d.mediaRights || "",
+        }));
+      }
+
+      function convertAwards(screenings) {
+        return (screenings || []).map((a) => ({
+          name: a.eventName || "",
+          premiere: a.premiere || "",
+          city: a.cityName || "",
+          country: a.country || "",
+          date: a.screeningDate ? new Date(a.screeningDate).toISOString() : "",
+          selection: a.selection === "Yes",
+        }));
+      }
+
       const updatedProject = {
         ...data.project,
         directors: convertToFullNameArray(values.directors),
@@ -106,7 +128,11 @@ const CreditsForm = () => {
         cast: convertToFullNameArray(values.keyCast),
         otherCredits: convertToFullNameArray(values.otherCredits),
         rawCredits: convertToFullNameArray(values.rawCredits),
+        awards: convertAwards(values.screenings),
+        distributors: convertDistributors(values.distributors),
       };
+
+      console.log({ updatedProject });
 
       const params = {
         ...data,
@@ -585,16 +611,20 @@ const CreditsForm = () => {
                 dropdownMode="select"
               />
             </div>
-            <Field
-              name={`screenings[${index}].awards`}
-              placeholder="Awards/Selection"
-              className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
-              value={values.screenings[index]?.awards || ""}
-              onChange={(e) => {
+            <Select
+              options={yesNoOptions}
+              placeholder="Selection"
+              value={yesNoOptions.find(
+                (option) => option.value === values.screenings[index]?.selection
+              )}
+              onChange={(selectedOption) => {
                 const updated = [...values.screenings];
-                updated[index].awards = e.target.value;
+                updated[index].selection = selectedOption.value;
                 setFieldValue("screenings", updated);
               }}
+              className="react-select-container"
+              classNamePrefix="react-select"
+              styles={customStyles}
             />
           </div>
         </div>
@@ -614,7 +644,6 @@ const CreditsForm = () => {
         onSubmit={handleSubmit}
       >
         {({ values, setFieldValue, isSubmitting }) => {
-          console.log({ values });
           return (
             <Form className="space-y-6">
               {renderDirectorGroup(values, setFieldValue)}

@@ -66,8 +66,6 @@ const PrivateHeroSection = () => {
 
   const item = movies[currentIndex];
 
-  console.log({ movies });
-
   const totalDuration = Number(movies[0]?.project.duration || 0);
   const minutesCovered = Number(movies[0]?.minutesCovered || 0);
   const remainingTime = totalDuration - minutesCovered;
@@ -77,7 +75,6 @@ const PrivateHeroSection = () => {
 
   const progress =
     totalDuration > 0 ? (minutesCovered / totalDuration) * 100 : 0;
-  console.log({ minutesCovered });
 
   return (
     <div className="relative w-full h-[90vh] overflow-hidden">

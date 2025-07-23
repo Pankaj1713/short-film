@@ -16,7 +16,7 @@ const CategorySkeleton = () => {
 
 const Categories = () => {
   const [categories, setCategories] = useState([]);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
   const observerRef = useRef();
