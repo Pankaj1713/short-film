@@ -133,7 +133,7 @@ const Plans = ({ title, state }) => {
         <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 gap-6 mt-10">
           {plans.map((plan, index) => {
             const isFree = plan.amount === 0;
-
+console.log({plan});
             return (
               <motion.div
                 key={index}
@@ -151,7 +151,7 @@ const Plans = ({ title, state }) => {
 
                   <ul className="mt-6 space-y-3 text-base text-left">
                     {/* Static description */}
-                    {plan.description.map((desc, i) => (
+                    {/* {plan?.description?.map((desc, i) => (
                       <li
                         key={`desc-${i}`}
                         className="flex justify-between items-center px-1"
@@ -163,7 +163,7 @@ const Plans = ({ title, state }) => {
                           <RxCross2 className="text-red-500 text-lg" />
                         )}
                       </li>
-                    ))}
+                    ))} */}
 
                     {/* Boolean-based features */}
                     <li className="flex justify-between items-center px-1">
