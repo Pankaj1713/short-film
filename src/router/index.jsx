@@ -48,7 +48,7 @@ const CreditsForm = lazy(() =>
   import("../Pages/makerDashboard/pages/creditsForm")
 );
 const AdditionalInformation = lazy(() =>
-  import("../Pages/makerDashboard/pages/addionalinformation")
+  import("../Pages/makerDashboard/pages/additionalinformation")
 );
 const MovieSubmissionForm = lazy(() =>
   import("../Pages/makerDashboard/pages/movieSubmissionForm")

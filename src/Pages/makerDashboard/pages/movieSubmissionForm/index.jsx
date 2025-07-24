@@ -12,12 +12,17 @@ import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
-import { postAPI, putAPI } from "../../../../api/services";
+import { postAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
 import { toast } from "react-toastify";
+import axios from "axios";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
+
+const LIBRARY_ID = import.meta.env.VITE_BUNNY_LIBRARY_ID;
+const ACCESS_KEY = import.meta.env.VITE_BUNNY_KEY;
+const DASH_BUNNY_PULL_ZONE = import.meta.env.VITE_BUNNY_PULL_ZONE;
 
 const validationSchema = Yup.object().shape({
   firstName: Yup.string().required("Required"),
@@ -31,13 +36,13 @@ const validationSchema = Yup.object().shape({
   synopsis: Yup.string().required("Required"),
   synopsisOriginal: Yup.string().required("Required"),
   agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
-  movieFile: Yup.mixed()
-    .required("Movie file is required")
-    .test("fileSize", "The file is too large. Max size is 10GB", (value) => {
-      if (typeof value === "string") return true;
-      if (!value) return true;
-      return value.size <= MAX_FILE_SIZE;
-    }),
+  // movieFile: Yup.mixed()
+  //   .required("Movie file is required")
+  //   .test("fileSize", "The file is too large. Max size is 10GB", (value) => {
+  //     if (typeof value === "string") return true;
+  //     if (!value) return true;
+  //     return value.size <= MAX_FILE_SIZE;
+  //   }),
   thumbnail: Yup.mixed().required("Thumbnail is required"),
   trailer: Yup.mixed().required("Trailer is required"),
   behindScene: Yup.mixed().notRequired(),
@@ -49,8 +54,20 @@ const MovieSubmissionForm = () => {
   const navigate = useNavigate();
   const [uploadingIndex, setUploadingIndex] = useState({});
   const [uploadProgress, setUploadProgress] = useState({});
+  const [progress, setProgress] = useState(0);
+  const [hlsUrl, setHlsUrl] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
+  const [isMovieFileUploading, setIsMovieFileUploading] = useState(false);
+  const [movieFileProgress, setMovieFileProgress] = useState(0);
 
-  // Modified function for single image upload
+  // State for trailer upload
+  const [isTrailerUploading, setIsTrailerUploading] = useState(false);
+  const [trailerProgress, setTrailerProgress] = useState(0);
+
+  // State for behindScene upload
+  const [isBehindSceneUploading, setIsBehindSceneUploading] = useState(false);
+  const [behindSceneProgress, setBehindSceneProgress] = useState(0);
+
   const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -101,8 +118,8 @@ const MovieSubmissionForm = () => {
     thumbnail: null,
     trailer: null,
     behindScene: null,
-    banner: null, // Changed to single value
-    poster: null, // Changed to single value
+    banner: null,
+
     agreeTerms: false,
   };
 
@@ -157,63 +174,190 @@ const MovieSubmissionForm = () => {
     return url?.split("/").pop() || "";
   };
 
-  const handleSubmit = async (values) => {
-    const payload = {
-      submitter: {
-        firstName: values.firstName,
-        lastName: values.lastName,
-        dob: values.birthdate,
-        gender: values.gender,
-        email: values.email,
-        phone: values.phone,
-        address: values.homeAddress,
+  const resizeImage = (file, width, height) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+
+          // Fill background with black (for padding)
+          ctx.fillStyle = "#000";
+          ctx.fillRect(0, 0, width, height);
+
+          // Maintain aspect ratio
+          const ratio = Math.min(width / img.width, height / img.height);
+          const newWidth = img.width * ratio;
+          const newHeight = img.height * ratio;
+          const x = (width - newWidth) / 2;
+          const y = (height - newHeight) / 2;
+          ctx.drawImage(img, x, y, newWidth, newHeight);
+
+          canvas.toBlob((blob) => {
+            const resizedFile = new File([blob], file.name, {
+              type: file.type,
+            });
+            resolve(resizedFile);
+          }, file.type);
+        };
+        img.src = event.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+  const createVideo = async (title) => {
+    const response = await axios.post(
+      `https://video.bunnycdn.com/library/${LIBRARY_ID}/videos`,
+      { title },
+      {
+        headers: {
+          AccessKey: ACCESS_KEY,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    return response.data.guid; // videoId
+  };
+
+  const uploadWithProgress = (file, url, setProgress) => {
+    return axios.put(url, file, {
+      headers: {
+        AccessKey: ACCESS_KEY,
+        "Content-Type": "application/octet-stream",
       },
-      project: {
-        title: values.projectTitle,
-        orgTitle: values.projectTitleOriginal,
-        synopsis: values.synopsis,
-        synopsisOrg: values.synopsisOriginal,
+      onUploadProgress: (evt) => {
+        if (evt.total) {
+          const percent = Math.round((evt.loaded * 100) / evt.total);
+          setProgress(percent);
+        }
       },
-      banner: {
-        name: getFileNameFromUrl(values.banner),
-        url: values.banner,
-        type: "image",
-      },
-      poster: {
-        name: getFileNameFromUrl(values.poster),
-        url: values.poster,
-        type: "image",
-      },
-    };
+    });
+  };
+
+  const handleFile = async (
+    e,
+    setFieldValue,
+    fieldName,
+    setIsUploadingField,
+    setProgressField
+  ) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setIsUploadingField(true);
+    setProgressField(0);
 
     try {
+      const videoId = await createVideo(file.name);
+      const uploadUrl = `https://video.bunnycdn.com/library/${LIBRARY_ID}/videos/${videoId}`;
+      await uploadWithProgress(file, uploadUrl, setProgressField);
+
+      const hlsUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/playlist.m3u8`;
+
+      // Save video info to Formik so it can be reused
+      setFieldValue(fieldName, {
+        file,
+        videoId,
+        hlsUrl,
+        name: file.name,
+        type: "video",
+      });
+    } catch (error) {
+      console.error("Upload failed:", error);
+    } finally {
+      setIsUploadingField(false);
+    }
+  };
+
+  const handleSubmit = async (values) => {
+    const resizedPoster = values.posterFile
+      ? await resizeImage(values.posterFile, 600, 400)
+      : null;
+
+    const resizedBanner = values.bannerFile
+      ? await resizeImage(values.bannerFile, 1280, 720)
+      : null;
+
+    const resizedThumbnail = values.thumbnailFile
+      ? await resizeImage(values.thumbnailFile, 1280, 720)
+      : null;
+
+    const bannerUrl = resizedBanner
+      ? await uploadToStorage(resizedBanner)
+      : values.banner;
+
+    const posterUrl = resizedPoster
+      ? await uploadToStorage(resizedPoster)
+      : values.poster;
+
+    const thumbUrl = resizedThumbnail
+      ? await uploadToStorage(resizedThumbnail)
+      : values.thumbnail;
+
+    try {
+      const payload = {
+        submitter: {
+          firstName: values.firstName,
+          lastName: values.lastName,
+          dob: values.birthdate,
+          gender: values.gender,
+          email: values.email,
+          phone: values.phone,
+          address: values.homeAddress,
+        },
+        project: {
+          title: values.projectTitle,
+          orgTitle: values.projectTitleOriginal,
+          synopsis: values.synopsis,
+          synopsisOrg: values.synopsisOriginal,
+        },
+        banner: {
+          name: getFileNameFromUrl(bannerUrl),
+          url: bannerUrl,
+          type: "image",
+        },
+        poster: {
+          name: getFileNameFromUrl(posterUrl),
+          url: posterUrl,
+          type: "image",
+        },
+        thumbnail: {
+          name: getFileNameFromUrl(thumbUrl),
+          url: thumbUrl,
+          type: "image",
+        },
+        file: values.movieFile?.hlsUrl
+          ? {
+              name: values.movieFile.name,
+              url: values.movieFile.hlsUrl,
+              type: "video",
+            }
+          : null,
+        trailer: values.trailer?.hlsUrl
+          ? {
+              name: values.trailer.name,
+              url: values.trailer.hlsUrl,
+              type: "video",
+            }
+          : null,
+        behindTheScene: values.behindScene?.hlsUrl
+          ? {
+              name: values.behindScene.name,
+              url: values.behindScene.hlsUrl,
+              type: "video",
+            }
+          : null,
+      };
+
       const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
       const uploadId = res?.data?._id;
 
       if (!uploadId) throw new Error("Upload ID missing");
-
-      // 🎬 Upload movie file (optional)
-      if (values.movieFile) {
-        const formData = new FormData();
-        formData.append("file", values.movieFile);
-        await putAPI(`${APIS.UPLOAD_VIDEO}/${uploadId}`, formData);
-      }
-
-      // 📽️ Upload trailer (optional)
-      if (values.trailer) {
-        const formData = new FormData();
-        formData.append("file", values.trailer);
-        formData.append("type", "trailer");
-        await putAPI(`/user/uploadFile/${uploadId}`, formData);
-      }
-
-      // 🎥 Upload behind-the-scene (optional)
-      if (values.behindScene) {
-        const formData = new FormData();
-        formData.append("file", values.behindScene);
-        formData.append("type", "bts");
-        await putAPI(`${APIS.UPLOAD_FILE}/${uploadId}`, formData);
-      }
 
       toast.success("Movie uploaded successfully");
       const { file, trailer, behindTheScene, ...cleanedData } = res?.data || {};
@@ -237,6 +381,7 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -493,30 +638,54 @@ const MovieSubmissionForm = () => {
                         type="file"
                         className="hidden"
                         accept=".mp4"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            setFieldValue("movieFile", file);
-                          }
-                        }}
+                        onChange={(e) =>
+                          handleFile(
+                            e,
+                            setFieldValue,
+                            "movieFile",
+                            setIsMovieFileUploading,
+                            setMovieFileProgress
+                          )
+                        }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                         Upload Movie
                       </div>
                     </label>
-                    {values.movieFile && (
-                      <div className="mt-4 w-full">
-                        <p className="text-sm text-gray-300 truncate text-center text-green-500">
-                          {typeof values.movieFile === "string"
-                            ? values.movieFile.split("/").pop()
-                            : values.movieFile.name}
+
+                    {isMovieFileUploading && (
+                      <>
+                        <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
+                          <div
+                            className="bg-primary h-2 rounded-full transition-all duration-300"
+                            style={{
+                              width: `${movieFileProgress || 0}%`,
+                            }}
+                          />
+                        </div>
+                        <p className="text-sm mt-1 text-gray-300 text-center">
+                          Uploading: {movieFileProgress || 0}%
                         </p>
-                      </div>
+                      </>
                     )}
+
+                    {!isMovieFileUploading &&
+                      movieFileProgress === 100 &&
+                      values.movieFile && (
+                        <div className="mt-4 w-full">
+                          <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                            {typeof values.movieFile === "string"
+                              ? values.movieFile.split("/").pop()
+                              : values.movieFile.name}
+                          </p>
+                        </div>
+                      )}
+
                     <p className="text-sm text-gray-300 mt-2">
                       Supported format: .mp4
                     </p>
                     <div className="h-1 mt-1 flex items-center">
+                      {/* ErrorMessage component assumes it gets 'name' prop */}
                       <ErrorMessage
                         name="movieFile"
                         component="div"
@@ -598,26 +767,48 @@ const MovieSubmissionForm = () => {
                         type="file"
                         className="hidden"
                         accept=".mp4"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            setFieldValue("trailer", file);
-                          }
-                        }}
+                        onChange={(e) =>
+                          handleFile(
+                            e,
+                            setFieldValue,
+                            "trailer",
+                            setIsTrailerUploading,
+                            setTrailerProgress
+                          )
+                        }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                         Upload Trailer
                       </div>
                     </label>
-                    {values.trailer && (
-                      <div className="mt-4 w-full">
-                        <p className="text-sm text-gray-300 truncate text-center text-green-500">
-                          {typeof values.trailer === "string"
-                            ? values.trailer.split("/").pop()
-                            : values.trailer.name}
+                    {isTrailerUploading && (
+                      <>
+                        <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
+                          <div
+                            className="bg-primary h-2 rounded-full transition-all duration-300"
+                            style={{
+                              width: `${trailerProgress || 0}%`,
+                            }}
+                          />
+                        </div>
+                        <p className="text-sm mt-1 text-gray-300 text-center">
+                          Uploading: {trailerProgress || 0}%
                         </p>
-                      </div>
+                      </>
                     )}
+
+                    {!isTrailerUploading &&
+                      trailerProgress === 100 &&
+                      values.trailer && (
+                        <div className="mt-4 w-full">
+                          <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                            {typeof values.trailer === "string"
+                              ? values.trailer.split("/").pop()
+                              : values.trailer.name}
+                          </p>
+                        </div>
+                      )}
+
                     <p className="text-sm text-gray-300 mt-2">
                       Supported format: .mp4
                     </p>
@@ -641,26 +832,47 @@ const MovieSubmissionForm = () => {
                         type="file"
                         className="hidden"
                         accept=".mp4"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            setFieldValue("behindScene", file);
-                          }
-                        }}
+                        onChange={(e) =>
+                          handleFile(
+                            e,
+                            setFieldValue,
+                            "behindScene",
+                            setIsBehindSceneUploading,
+                            setBehindSceneProgress
+                          )
+                        }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                         Upload Behind The Scene
                       </div>
                     </label>
-                    {values.behindScene && (
-                      <div className="mt-4 w-full">
-                        <p className="text-sm text-gray-300 truncate text-center text-green-500">
-                          {typeof values.behindScene === "string"
-                            ? values.behindScene.split("/").pop()
-                            : values.behindScene.name}
+                    {isBehindSceneUploading && (
+                      <>
+                        <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
+                          <div
+                            className="bg-primary h-2 rounded-full transition-all duration-300"
+                            style={{
+                              width: `${behindSceneProgress || 0}%`,
+                            }}
+                          />
+                        </div>
+                        <p className="text-sm mt-1 text-gray-300 text-center">
+                          Uploading: {behindSceneProgress || 0}%
                         </p>
-                      </div>
+                      </>
                     )}
+
+                    {!isBehindSceneUploading &&
+                      behindSceneProgress === 100 &&
+                      values.behindScene && (
+                        <div className="mt-4 w-full">
+                          <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                            {typeof values.behindScene === "string"
+                              ? values.behindScene.split("/").pop()
+                              : values.behindScene.name}
+                          </p>
+                        </div>
+                      )}
                     <p className="text-sm text-gray-300 mt-2">
                       Supported format: .mp4
                     </p>

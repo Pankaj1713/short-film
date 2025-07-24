@@ -140,7 +140,9 @@ const PrivateHeroSection = () => {
             })}
           </span>
         </div>
-        <p className="mt-4 max-w-lg">{item.project?.synopsis || ""}</p>
+        <p className="mt-4 max-w-lg line-clamp-3">
+          {item.project?.synopsis || ""}
+        </p>
 
         {minutesCovered > 0 && (
           <div className="mt-4 w-full max-w-md flex items-center gap-2">
