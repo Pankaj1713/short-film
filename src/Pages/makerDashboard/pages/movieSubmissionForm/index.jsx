@@ -59,6 +59,7 @@ const MovieSubmissionForm = () => {
   const [isUploading, setIsUploading] = useState(false);
   const [isMovieFileUploading, setIsMovieFileUploading] = useState(false);
   const [movieFileProgress, setMovieFileProgress] = useState(0);
+  const [videoId, setVideoId] = useState("");
 
   // State for trailer upload
   const [isTrailerUploading, setIsTrailerUploading] = useState(false);
@@ -221,7 +222,7 @@ const MovieSubmissionForm = () => {
         },
       }
     );
-    return response.data.guid; // videoId
+    return response.data.guid;
   };
 
   const uploadWithProgress = (file, url, setProgress) => {
@@ -275,6 +276,7 @@ const MovieSubmissionForm = () => {
   };
 
   const handleSubmit = async (values) => {
+    console.log({ values });
     const resizedPoster = values.posterFile
       ? await resizeImage(values.posterFile, 600, 400)
       : null;
@@ -307,7 +309,7 @@ const MovieSubmissionForm = () => {
           dob: values.birthdate,
           gender: values.gender,
           email: values.email,
-          phone: values.phone,
+          number: values.phone,
           address: values.homeAddress,
         },
         project: {
@@ -336,6 +338,7 @@ const MovieSubmissionForm = () => {
               name: values.movieFile.name,
               url: values.movieFile.hlsUrl,
               type: "video",
+              videoId: values.movieFile.videoId,
             }
           : null,
         trailer: values.trailer?.hlsUrl
@@ -343,6 +346,7 @@ const MovieSubmissionForm = () => {
               name: values.trailer.name,
               url: values.trailer.hlsUrl,
               type: "video",
+              videoId: values.trailer.videoId,
             }
           : null,
         behindTheScene: values.behindScene?.hlsUrl
@@ -350,6 +354,7 @@ const MovieSubmissionForm = () => {
               name: values.behindScene.name,
               url: values.behindScene.hlsUrl,
               type: "video",
+              videoId: values.behindScene.videoId,
             }
           : null,
       };

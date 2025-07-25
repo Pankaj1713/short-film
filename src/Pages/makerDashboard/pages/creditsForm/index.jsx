@@ -90,6 +90,7 @@ const CreditsForm = () => {
   });
 
   const handleSubmit = async (values) => {
+    console.log({ values });
     try {
       function convertToFullNameArray(arr) {
         return (arr || []).map((person) => ({
@@ -124,11 +125,21 @@ const CreditsForm = () => {
       const updatedProject = {
         ...data.project,
         directors: convertToFullNameArray(values.directors),
-        writers: convertToFullNameArray(values.writers),
-        producers: convertToFullNameArray(values.producers),
-        cast: convertToFullNameArray(values.keyCast),
-        otherCredits: convertToFullNameArray(values.otherCredits),
-        rawCredits: convertToFullNameArray(values.rawCredits),
+        writers: values?.writers?.map(
+          (person) => person.firstName + person.lastName
+        ),
+        producers: values?.producers?.map(
+          (person) => person.firstName + person.lastName
+        ),
+        cast: values?.keyCast?.map(
+          (person) => person.firstName + person.lastName
+        ),
+        otherCredits: values?.otherCredits?.map(
+          (person) => person.firstName + person.lastName
+        ),
+        rawCredits: values?.rawCredits?.map(
+          (person) => person.firstName + person.lastName
+        ),
         awards: convertAwards(values.screenings),
         distributors: convertDistributors(values.distributors),
       };

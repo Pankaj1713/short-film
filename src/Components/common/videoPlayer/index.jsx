@@ -17,6 +17,7 @@ export default function VideoPlayer() {
   const [profileData, setProfileData] = useState(null);
   const location = useLocation();
   const movie = location.state?.movie;
+  console.log({ movie });
   const poster = movie?.banner?.url;
   const navigate = useNavigate();
 
@@ -65,7 +66,22 @@ export default function VideoPlayer() {
     if (!video) return;
 
     const source = decodeURIComponent(videoId);
-    const defaultOptions = {};
+    const defaultOptions = {
+      controls: [
+        "play-large", // The big play button in the center
+        "rewind", // 10s back
+        "play", // Play/pause button
+        "fast-forward", // 10s forward
+        "progress", // Seek bar
+        "current-time",
+        "duration", // Duration of media
+        "mute",
+        "volume",
+        "captions", // Subtitles toggle
+        "settings", // Settings (quality, speed, etc)
+        "fullscreen", // Fullscreen toggle
+      ],
+    };
 
     const updateQuality = (newQuality) => {
       if (hlsRef.current) {
@@ -179,10 +195,12 @@ export default function VideoPlayer() {
     >
       <button
         onClick={() => navigate(-1)}
-        className="absolute top-4 left-4 z-50  text-white hover:bg-opacity-80 transition"
+        className="absolute top-4 left-4 z-50 text-white hover:bg-opacity-80 transition"
       >
         <FaArrowLeft size={24} />
       </button>
+
+      {/* --- Video element goes here --- */}
       <div className="absolute inset-0 bg-black">
         <video
           ref={videoRef}
@@ -191,9 +209,11 @@ export default function VideoPlayer() {
           preload="metadata"
           playsInline
           className="w-full"
-          autoPlay={true}
+          autoPlay
           poster={poster}
-        />
+        >
+          <track kind="subtitles" src="" srcLang="en" label="English" default />
+        </video>
       </div>
     </motion.div>
   );

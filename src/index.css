@@ -23,7 +23,7 @@ body {
 .plyr--video .plyr__control:focus-visible,
 .plyr--video .plyr__control:hover,
 .plyr--video .plyr__control[aria-expanded="true"] {
-  background-color: #272727 !important;
+  background-color: transparent !important;
 }
 
 .react-tel-input .selected-flag:hover,

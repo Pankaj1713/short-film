@@ -90,7 +90,7 @@ const MakerHeader = () => {
           <Button variant="primary" onClick={handleSwitch}>
             Explore Films
           </Button>
-          <Link to={ROUTES.ADMIN_DASHBOARD}>
+          {/* <Link to={ROUTES.ADMIN_DASHBOARD}>
             <span
               className={`font-medium transition-colors duration-200 border-b ${
                 currentPath === ROUTES.ADMIN_DASHBOARD
@@ -100,9 +100,9 @@ const MakerHeader = () => {
             >
               Dashboard
             </span>
-          </Link>
+          </Link> */}
 
-          <Link to={ROUTES.PUBLISHED_MOVIES}>
+          {/* <Link to={ROUTES.PUBLISHED_MOVIES}>
             <span
               className={`font-medium transition-colors duration-200 border-b ${
                 currentPath === ROUTES.PUBLISHED_MOVIES
@@ -112,9 +112,9 @@ const MakerHeader = () => {
             >
               Movies
             </span>
-          </Link>
+          </Link> */}
 
-          <Link to={ROUTES.EARNINGS}>
+          {/* <Link to={ROUTES.EARNINGS}>
             <span
               className={`font-medium transition-colors duration-200 border-b ${
                 currentPath === ROUTES.EARNINGS
@@ -124,7 +124,7 @@ const MakerHeader = () => {
             >
               Earnings
             </span>
-          </Link>
+          </Link> */}
 
           <FaSearch
             className="cursor-pointer hover:text-primary"
@@ -145,6 +145,17 @@ const MakerHeader = () => {
               />
             </MenuHandler>
             <MenuList className="z-[9999]">
+              <MenuItem
+                onClick={() => {
+                  navigate(ROUTES.ADMIN_DASHBOARD);
+                  handleMenuClick();
+                }}
+              >
+                Dashboard
+              </MenuItem>
+              <MenuItem onClick={() => navigate(ROUTES.MOVIE_SUBMISSION)}>
+                Upload Short Film
+              </MenuItem>
               <MenuItem onClick={() => navigate(ROUTES.MAKER_PROFILE)}>
                 Edit Profile
               </MenuItem>
@@ -183,21 +194,7 @@ const MakerHeader = () => {
         } overflow-hidden`}
       >
         <div className="flex flex-col space-y-4 py-4 bg-secondary rounded-md px-4 w-full">
-          <Link
-            to={ROUTES.ADMIN_DASHBOARD}
-            className={`hover:text-primary border-b w-fit ${
-              currentPath === ROUTES.ADMIN_DASHBOARD
-                ? "border-white"
-                : "border-transparent"
-            }`}
-            onClick={() => {
-              navigate(ROUTES.ADMIN_DASHBOARD);
-              handleMenuClick();
-            }}
-          >
-            Dashboard
-          </Link>
-          <Link
+          {/* <Link
             to={ROUTES.PUBLISHED_MOVIES}
             className={`hover:text-primary border-b w-fit ${
               currentPath === ROUTES.PUBLISHED_MOVIES
@@ -210,8 +207,8 @@ const MakerHeader = () => {
             }}
           >
             Movies
-          </Link>
-          <Link
+          </Link> */}
+          {/* <Link
             to={ROUTES.EARNINGS}
             className={`hover:text-primary border-b w-fit ${
               currentPath === ROUTES.EARNINGS
@@ -224,7 +221,7 @@ const MakerHeader = () => {
             }}
           >
             Earnings
-          </Link>
+          </Link> */}
           <Button variant="primary" onClick={handleSwitch}>
             Switch to User
           </Button>
@@ -243,6 +240,20 @@ const MakerHeader = () => {
           </div>
 
           <div className="flex flex-col text-white space-y-2 pt-4 border-t border-gray-500">
+            <Link
+              to={ROUTES.ADMIN_DASHBOARD}
+              className={`hover:text-primary border-b w-fit ${
+                currentPath === ROUTES.ADMIN_DASHBOARD
+                  ? "border-white"
+                  : "border-transparent"
+              }`}
+              onClick={() => {
+                navigate(ROUTES.ADMIN_DASHBOARD);
+                handleMenuClick();
+              }}
+            >
+              Dashboard
+            </Link>
             <span
               className="cursor-pointer hover:text-primary"
               onClick={() => {
