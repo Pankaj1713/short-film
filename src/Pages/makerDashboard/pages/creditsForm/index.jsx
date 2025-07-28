@@ -51,7 +51,6 @@ const CreditsForm = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const data = location?.state;
-  console.log({ data });
 
   const personSchema = Yup.object().shape({
     firstName: Yup.string().required("First name is required"),
@@ -90,7 +89,6 @@ const CreditsForm = () => {
   });
 
   const handleSubmit = async (values) => {
-    console.log({ values });
     try {
       function convertToFullNameArray(arr) {
         return (arr || []).map((person) => ({
@@ -144,13 +142,11 @@ const CreditsForm = () => {
         distributors: convertDistributors(values.distributors),
       };
 
-      console.log({ updatedProject });
 
       const params = {
         ...data,
         project: updatedProject,
       };
-      console.log({ params });
       const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
       await putAPI(url, params);
       toast.success("Form submitted successfully");

@@ -17,7 +17,6 @@ export default function VideoPlayer() {
   const [profileData, setProfileData] = useState(null);
   const location = useLocation();
   const movie = location.state?.movie;
-  console.log({ movie });
   const poster = movie?.banner?.url;
   const navigate = useNavigate();
 

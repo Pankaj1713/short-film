@@ -8,7 +8,6 @@ import {
 import React, { useRef, useState } from "react";
 import { FaPlay } from "react-icons/fa";
 import { motion } from "framer-motion";
-import VideoPlayer from "../../../../Components/common/videoPlayer";
 import { useNavigate } from "react-router-dom";
 import CreditsGrid from "./components/creditsSection";
 import { ROUTES } from "../../../../router/routes";
@@ -22,22 +21,8 @@ const categories = [
   { label: "Screenings/Awards", value: "3" },
 ];
 
-const categoryImages = {
-  0: "/images/movie.jpg",
-  1: "/images/movie1.jpg",
-  2: "/images/movie2.jpg",
-  3: "/images/movie3.jpg",
-};
-
-const videoSources = [
-  { label: "1080p", src: "videos/shortFilm.mp4" },
-  { label: "720p", src: "/videos/shortFilm.mp4" },
-  { label: "480p", src: "/videos/videoplayback.mp4" },
-];
-
 const ShortMovie = ({ selectedMovie }) => {
   const [activeTab, setActiveTab] = useState("0");
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isVideoVisible, setIsVideoVisible] = useState(false);
   const videoRef = useRef(null);
   const navigate = useNavigate();
@@ -69,7 +54,6 @@ const ShortMovie = ({ selectedMovie }) => {
               value={value}
               onClick={() => {
                 setActiveTab(value);
-                setIsPlaying(false);
                 setIsVideoVisible(false);
               }}
               className={`pb-2 px-3 whitespace-nowrap text-base sm:text-lg font-semibold transition-colors duration-300 ${
@@ -101,18 +85,13 @@ const ShortMovie = ({ selectedMovie }) => {
                 onAnimationComplete={() =>
                   videoRef.current?.requestFullscreen()
                 }
-              >
-                <VideoPlayer videoSources={videoSources} ref={videoRef} />
-              </motion.div>
+              ></motion.div>
             ) : (
               <div className="flex">
                 <div className="relative w-full aspect-video rounded-xl overflow-hidden">
                   <div
                     className="w-full h-full grayscale bg-black/80 cursor-pointer relative"
                     onClick={handleThumbnailClick}
-                    // onClick={() =>
-                    //   navigate(ROUTES.BROWSE_MOVIES, { state: { movie: item } })
-                    // }
                   >
                     <img
                       src={selectedMovie?.banner?.url}

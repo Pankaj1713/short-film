@@ -50,7 +50,6 @@ const EditorsChoice = () => {
               src={movie.poster.url}
               alt={movie.project.title}
               className="w-full h-36 object-cover rounded-md cursor-pointer"
-              // onClick={() => handleThumbnailClick(movie?.file?.url)}
               onClick={() =>
                 navigate(ROUTES.BROWSE_MOVIES, {
                   state: { movie: movie },

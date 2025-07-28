@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import Button from "../../../../Components/common/button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { Checkbox } from "@material-tailwind/react";
@@ -54,54 +54,14 @@ const MovieSubmissionForm = () => {
   const navigate = useNavigate();
   const [uploadingIndex, setUploadingIndex] = useState({});
   const [uploadProgress, setUploadProgress] = useState({});
-  const [progress, setProgress] = useState(0);
-  const [hlsUrl, setHlsUrl] = useState("");
-  const [isUploading, setIsUploading] = useState(false);
   const [isMovieFileUploading, setIsMovieFileUploading] = useState(false);
   const [movieFileProgress, setMovieFileProgress] = useState(0);
-  const [videoId, setVideoId] = useState("");
 
-  // State for trailer upload
   const [isTrailerUploading, setIsTrailerUploading] = useState(false);
   const [trailerProgress, setTrailerProgress] = useState(0);
 
-  // State for behindScene upload
   const [isBehindSceneUploading, setIsBehindSceneUploading] = useState(false);
   const [behindSceneProgress, setBehindSceneProgress] = useState(0);
-
-  const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    setUploadingIndex((prev) => ({ ...prev, [fieldName]: true }));
-    setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
-
-    try {
-      const result = await uploadFileToS3(
-        file,
-        (progress) => {
-          setUploadProgress((prev) => ({
-            ...prev,
-            [fieldName]: progress,
-          }));
-        },
-        (err) => {
-          console.error("Upload error:", err);
-        }
-      );
-
-      if (result?.success && result?.url) {
-        setFieldValue(fieldName, result.url);
-      } else {
-        console.error("Upload failed:", result?.error || "Unknown error");
-      }
-    } catch (error) {
-      console.error("Upload error:", error);
-    } finally {
-      setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
-      setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
-    }
-  };
 
   const INITIAL_VALUES = {
     firstName: "",
@@ -175,41 +135,70 @@ const MovieSubmissionForm = () => {
     return url?.split("/").pop() || "";
   };
 
-  const resizeImage = (file, width, height) =>
+  const resizeImage = (file, targetWidth, targetHeight) =>
     new Promise((resolve, reject) => {
       const reader = new FileReader();
+
       reader.onload = (event) => {
         const img = new Image();
+
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
+          canvas.width = targetWidth;
+          canvas.height = targetHeight;
           const ctx = canvas.getContext("2d");
 
-          // Fill background with black (for padding)
-          ctx.fillStyle = "#000";
-          ctx.fillRect(0, 0, width, height);
+          const sourceRatio = img.width / img.height;
+          const targetRatio = targetWidth / targetHeight;
 
-          // Maintain aspect ratio
-          const ratio = Math.min(width / img.width, height / img.height);
-          const newWidth = img.width * ratio;
-          const newHeight = img.height * ratio;
-          const x = (width - newWidth) / 2;
-          const y = (height - newHeight) / 2;
-          ctx.drawImage(img, x, y, newWidth, newHeight);
+          let sx, sy, sWidth, sHeight;
+
+          if (sourceRatio > targetRatio) {
+            sHeight = img.height;
+            sWidth = img.height * targetRatio;
+            sx = (img.width - sWidth) / 2;
+            sy = 0;
+          } else {
+            sWidth = img.width;
+            sHeight = img.width / targetRatio;
+            sx = 0;
+            sy = (img.height - sHeight) / 2;
+          }
+
+          ctx.drawImage(
+            img,
+            sx,
+            sy,
+            sWidth,
+            sHeight,
+            0,
+            0,
+            targetWidth,
+            targetHeight
+          );
 
           canvas.toBlob((blob) => {
+            if (!blob) return reject(new Error("Canvas toBlob failed"));
             const resizedFile = new File([blob], file.name, {
               type: file.type,
             });
             resolve(resizedFile);
           }, file.type);
         };
+
+        img.onerror = reject;
         img.src = event.target.result;
       };
+
       reader.onerror = reject;
       reader.readAsDataURL(file);
     });
+
+  const fetchUrlAsFile = async (url, fileName = "image.jpg") => {
+    const response = await fetch(url);
+    const blob = await response.blob();
+    return new File([blob], fileName, { type: blob.type });
+  };
 
   const createVideo = async (title) => {
     const response = await axios.post(
@@ -260,7 +249,6 @@ const MovieSubmissionForm = () => {
 
       const hlsUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/playlist.m3u8`;
 
-      // Save video info to Formik so it can be reused
       setFieldValue(fieldName, {
         file,
         videoId,
@@ -275,31 +263,51 @@ const MovieSubmissionForm = () => {
     }
   };
 
+  const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploadingIndex((prev) => ({ ...prev, [fieldName]: true }));
+    setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
+
+    try {
+      let resizedFile = file;
+
+      if (file.type.startsWith("image/")) {
+        if (fieldName === "poster") {
+          resizedFile = await resizeImage(file, 315, 380);
+        } else if (fieldName === "banner") {
+          resizedFile = await resizeImage(file, 1280, 720);
+        }
+      }
+
+      const result = await uploadFileToS3(
+        resizedFile,
+        (progress) => {
+          setUploadProgress((prev) => ({
+            ...prev,
+            [fieldName]: progress,
+          }));
+        },
+        (err) => {
+          console.error("Upload error:", err);
+        }
+      );
+
+      if (result?.success && result?.url) {
+        setFieldValue(fieldName, result.url); // ✅ Save S3 URL to Formik
+      } else {
+        console.error("Upload failed:", result?.error || "Unknown error");
+      }
+    } catch (error) {
+      console.error("Upload error:", error);
+    } finally {
+      setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
+      setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
+    }
+  };
+
   const handleSubmit = async (values) => {
-    console.log({ values });
-    const resizedPoster = values.posterFile
-      ? await resizeImage(values.posterFile, 600, 400)
-      : null;
-
-    const resizedBanner = values.bannerFile
-      ? await resizeImage(values.bannerFile, 1280, 720)
-      : null;
-
-    const resizedThumbnail = values.thumbnailFile
-      ? await resizeImage(values.thumbnailFile, 1280, 720)
-      : null;
-
-    const bannerUrl = resizedBanner
-      ? await uploadToStorage(resizedBanner)
-      : values.banner;
-
-    const posterUrl = resizedPoster
-      ? await uploadToStorage(resizedPoster)
-      : values.poster;
-
-    const thumbUrl = resizedThumbnail
-      ? await uploadToStorage(resizedThumbnail)
-      : values.thumbnail;
 
     try {
       const payload = {
@@ -319,18 +327,18 @@ const MovieSubmissionForm = () => {
           synopsisOrg: values.synopsisOriginal,
         },
         banner: {
-          name: getFileNameFromUrl(bannerUrl),
-          url: bannerUrl,
+          name: getFileNameFromUrl(values.banner),
+          url: values.banner,
           type: "image",
         },
         poster: {
-          name: getFileNameFromUrl(posterUrl),
-          url: posterUrl,
+          name: getFileNameFromUrl(values.poster),
+          url: values.poster,
           type: "image",
         },
         thumbnail: {
-          name: getFileNameFromUrl(thumbUrl),
-          url: thumbUrl,
+          name: getFileNameFromUrl(values.thumbnail),
+          url: values.thumbnail,
           type: "image",
         },
         file: values.movieFile?.hlsUrl
@@ -365,12 +373,14 @@ const MovieSubmissionForm = () => {
       if (!uploadId) throw new Error("Upload ID missing");
 
       toast.success("Movie uploaded successfully");
+
       const { file, trailer, behindTheScene, ...cleanedData } = res?.data || {};
       navigate(ROUTES.ADDITIONAL_INFORMATION, {
         state: cleanedData,
       });
     } catch (error) {
       console.error("Upload error:", error);
+      toast.error("Failed to upload movie.");
     }
   };
 
@@ -386,7 +396,6 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
-            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">

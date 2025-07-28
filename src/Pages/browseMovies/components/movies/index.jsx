@@ -2,9 +2,9 @@ import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ROUTES } from "../../../../router/routes";
+import { useLocation, useNavigate } from "react-router-dom";
 import moment from "moment";
+import { ROUTES } from "../../../../router/routes";
 import { formatDuration } from "../../../../Utils/utils";
 
 const Movies = ({ onMovieSelect }) => {
@@ -16,45 +16,39 @@ const Movies = ({ onMovieSelect }) => {
     if (movie && onMovieSelect) {
       onMovieSelect(movie);
     }
+    window.scrollTo(0, 0);
   }, [movie, onMovieSelect]);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const handleThumbnailClick = (data, movie) => {
-    const selectedVideo = data;
-    navigate(`/player/${encodeURIComponent(selectedVideo)}`, {
+  const handleThumbnailClick = (videoUrl, movie) => {
+    navigate(`/player/${encodeURIComponent(videoUrl)}`, {
       state: { movie },
     });
   };
 
   return (
-    <div className=" bg-secondary text-white">
-      <div className="relative w-full h-[90vh] overflow-hidden text-white">
+    <div className="bg-secondary text-white">
+      {/* Banner Section */}
+      <div className="relative w-full h-[90vh] overflow-hidden">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5 }}
           className="absolute inset-0 z-0"
         >
-          <img
-            src={movie?.banner?.url}
-            alt="Movie Background"
-            className="w-full h-full object-cover"
-          />
+          <img src={movie?.banner?.url} alt="Movie Background" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
         </motion.div>
 
-        <div className="relative z-10 h-full flex flex-col justify-center px-10 md:px-20">
-          <h1 className="text-4xl md:text-6xl font-extrabold font-bebas leading-tight drop-shadow-lg">
+        {/* Content Overlay */}
+        <div className="relative z-10 h-full flex flex-col justify-center px-4 md:px-20">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold font-bebas leading-tight drop-shadow-lg">
             {movie?.project?.title}
           </h1>
 
-          <div className="flex gap-4 text-sm mt-4 opacity-80">
+          <div className="flex flex-wrap gap-2 sm:gap-4 text-sm mt-3 sm:mt-4 opacity-80">
             <span>
-              {movie?.project?.genres?.length > 0
-                ? movie.project.genres.map((genre) => genre?.name).join(", ")
+              {movie?.project?.genres?.length
+                ? movie.project.genres.map((g) => g?.name).join(", ")
                 : "N/A"}
             </span>
             <span>•</span>
@@ -62,41 +56,47 @@ const Movies = ({ onMovieSelect }) => {
           </div>
 
           {/* Buttons */}
-          <div className="mt-6 flex gap-4 items-center ">
+          <div className="mt-5 sm:mt-6 flex flex-wrap gap-3 sm:gap-4 items-center">
             <button
-              className="flex items-center gap-2 px-6 py-2 bg-primary text-white font-semibold rounded-md hover:bg-secondary transition"
+              className="flex items-center gap-2 px-5 py-2 bg-primary text-white font-semibold rounded-md hover:bg-secondary transition text-sm"
               onClick={() => handleThumbnailClick(movie?.file?.url, movie)}
             >
-              <FaCirclePlay /> Watch
+              <FaCirclePlay className="text-lg" /> Watch
             </button>
             <button
-              className="px-6 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md"
+              className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
               onClick={() => handleThumbnailClick(movie?.trailer?.url)}
             >
               Trailer
             </button>
-
             <button className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30">
               <FaPlus />
             </button>
           </div>
 
-          {/* Director + Duration */}
-          <div className="mt-6 text-sm flex items-center gap-4">
-            <span>By {movie?.project?.directors?.map((d) => d)}</span>
+          {/* Info */}
+          <div className="mt-5 text-sm flex flex-wrap gap-4">
+            <span className="border border-white/30 rounded-md px-2">
+              {movie?.project?.flag || "U / A 16+"}
+            </span>
+            <span>By {movie?.project?.directors?.map((d) => d.name)}</span>
             <span>|</span>
             <span>{formatDuration(movie?.project?.duration)}</span>
           </div>
-          <p className="mt-4 leading-relaxed">{movie?.project?.synopsis}</p>
+
+          <p className="mt-3 text-sm sm:text-base leading-relaxed max-w-3xl">
+            {movie?.project?.synopsis}
+          </p>
         </div>
       </div>
-      {/* Filmmaker BIO Section */}
-      <div className="py-10 px-10 md:px-20">
-        <h2 className="uppercase text-3xl md:text-5xl font-bebas mb-6">
+
+      {/* Filmmaker Bio */}
+      <div className="py-10 px-6 sm:px-10 md:px-20">
+        <h2 className="uppercase text-2xl sm:text-3xl md:text-5xl font-bebas mb-6">
           Meet the Filmmaker
         </h2>
 
-        <div className="bg-bgGray rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-start gap-6">
+        <div className="bg-bgGray rounded-3xl p-5 sm:p-6 md:p-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
           <img
             src="images/profileImage.png"
             alt="Profile"
@@ -108,29 +108,25 @@ const Movies = ({ onMovieSelect }) => {
               onClick={() =>
                 navigate(ROUTES.ABOUT_AUTHOR, { state: { movie } })
               }
-              // to={ROUTES.ABOUT_AUTHOR}
               className="mb-2 cursor-pointer"
             >
               <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
-                {movie?.project?.directors?.map((d) => d)}
+                {movie?.project?.directors?.map((d) => d.name)}
               </h3>
-              <p className="text-sm ">Joined on 2020</p>
+              <p className="text-sm">
+                Joined {moment(movie?.userId?.createdAt).format("YYYY")}
+              </p>
             </div>
 
-            <p className="text-sm leading-relaxed text-paragraphColor mb-4">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
-              maximus fringilla lectus, id finibus metus tempus nec. Curabitur
-              non porttitor neque, ac mattis lorem. Fusce at euismod neque, in
-              elementum augue. Cras et vehicula nibh. Maecenas nulla metus,
-              luctus lacinia quam et, ultricies cursus odio. Nulla tempor
-              euismod bibendum. Suspendisse non elementum sem.
+            <p className="text-sm leading-relaxed text-paragraphColor">
+              {movie?.project?.directors?.map((d) => d.bio)}
             </p>
 
-            <p className="text-sm leading-relaxed text-paragraphColor">
+            {/* <p className="text-sm leading-relaxed text-paragraphColor">
               Aenean sit amet orci imperdiet mi maximus lacinia. Vestibulum id
               malesuada lorem. Nulla quis ullamcorper mi. Donec et arcu mattis,
               convallis lorem eget, rhoncus diam.
-            </p>
+            </p> */}
           </div>
         </div>
       </div>

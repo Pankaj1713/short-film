@@ -33,6 +33,7 @@ const ShortFilms = () => {
   const [isFetching, setIsFetching] = useState(false);
   const [isEditorChoice, setIsEditorChoice] = useState(false);
   const [isSponsored, setIsSponsored] = useState(false);
+  const [durationRange, setDurationRange] = useState(0);
 
   useEffect(() => {
     const fetchMovies = async () => {
@@ -50,12 +51,9 @@ const ShortFilms = () => {
           url += `&category=${selectedGenres.join(",")}`;
         }
 
-        // if (isEditorChoice) {
-        //   url += `&type="editorChoice"`;
-        // }
-        // if (isSponsored) {
-        //   url += `&type="sponsored"`;
-        // }
+        if (durationRange > 0) {
+          url += `&duration=${durationRange}`;
+        }
 
         if (isSponsored) {
           url += `&type="sponsored"`;
@@ -79,6 +77,7 @@ const ShortFilms = () => {
     selectedGenres,
     isEditorChoice,
     isSponsored,
+    durationRange,
   ]);
 
   useEffect(() => {
@@ -99,7 +98,6 @@ const ShortFilms = () => {
     fetchGenres();
   }, []);
 
-
   const handleToggle = (value, setValue, current) => {
     if (current.includes(value)) {
       setValue(current.filter((v) => v !== value));
@@ -113,8 +111,8 @@ const ShortFilms = () => {
     setSelectedLanguages([]);
     setSelectedCountries([]);
     setSelectedDurations([]);
+    setDurationRange(0);
   };
-
 
   const renderTags = (items, selectedItems, setItems) => (
     <div className="flex gap-2 overflow-x-auto whitespace-nowrap pb-1">
@@ -209,54 +207,73 @@ const ShortFilms = () => {
             <summary className="cursor-pointer text-base font-medium text-white mb-2">
               Duration
             </summary>
-            <div className="flex flex-wrap gap-2">
-              {renderTags(durations, selectedDurations, setSelectedDurations)}
+
+            <div className="mt-3">
+              <label
+                htmlFor="durationSlider"
+                className="block mb-1 text-sm text-gray-300"
+              >
+                Max Duration: {durationRange} min
+              </label>
+              <input
+                id="durationSlider"
+                type="range"
+                min={0}
+                max={180}
+                step={15}
+                value={durationRange}
+                onChange={(e) => setDurationRange(Number(e.target.value))}
+                className="w-full accent-primary"
+              />
             </div>
           </details>
 
           {/* Placeholder Filters */}
-          <details className="px-2 py-2 border-b border-borderColor">
+          <details open className="px-2 py-2 border-b border-borderColor">
             <summary className="cursor-pointer text-base font-medium text-white mb-2">
               Collection
             </summary>
-          </details>
-          {/* Editor's Choice Checkbox */}
-          <div className="px-2 py-2 border-b border-borderColor flex items-center gap-3">
-            <Checkbox
-              id="editorChoice"
-              color="amber"
-              crossOrigin={undefined}
-              className="h-4 w-4"
-              ripple={false}
-              checked={isEditorChoice}
-              onChange={() => setIsEditorChoice((v) => !v)}
-            />
-            <label
-              htmlFor="editorChoice"
-              className="cursor-pointer text-base font-medium text-white mb-0 select-none"
-            >
-              Editor's Choice
-            </label>
-          </div>
 
-          {/* Sponsored Checkbox */}
-          <div className="px-2 py-2 flex items-center gap-3">
-            <Checkbox
-              id="sponsored"
-              color="amber"
-              crossOrigin={undefined}
-              className="h-4 w-4"
-              ripple={false}
-              checked={isSponsored}
-              onChange={() => setIsSponsored((v) => !v)}
-            />
-            <label
-              htmlFor="sponsored"
-              className="cursor-pointer text-base font-medium text-white mb-0 select-none"
-            >
-              Sponsored
-            </label>
-          </div>
+            <div className="flex flex-col gap-3 mt-2 ml-1">
+              {/* Editor's Choice */}
+              <div className="flex items-center gap-3">
+                <Checkbox
+                  id="editorChoice"
+                  color="amber"
+                  crossOrigin={undefined}
+                  className="h-4 w-4"
+                  ripple={false}
+                  checked={isEditorChoice}
+                  onChange={() => setIsEditorChoice((v) => !v)}
+                />
+                <label
+                  htmlFor="editorChoice"
+                  className="cursor-pointer text-base font-medium text-white select-none"
+                >
+                  Editor's Choice
+                </label>
+              </div>
+
+              {/* Sponsored */}
+              <div className="flex items-center gap-3">
+                <Checkbox
+                  id="sponsored"
+                  color="amber"
+                  crossOrigin={undefined}
+                  className="h-4 w-4"
+                  ripple={false}
+                  checked={isSponsored}
+                  onChange={() => setIsSponsored((v) => !v)}
+                />
+                <label
+                  htmlFor="sponsored"
+                  className="cursor-pointer text-base font-medium text-white select-none"
+                >
+                  Sponsored
+                </label>
+              </div>
+            </div>
+          </details>
         </div>
 
         {/* Movie Grid */}

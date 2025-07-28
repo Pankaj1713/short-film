@@ -8,12 +8,12 @@ import { getAPI } from "../../api/services";
 import moment from "moment";
 import { formatDuration } from "../../Utils/utils";
 
+const LIMIT = 10;
 const AboutAuthor = () => {
   const [movies, setMovies] = useState([]);
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const [isFetching, setIsFetching] = useState(false);
-  const observer = useRef();
   const location = useLocation();
   const movie = location?.state?.movie;
   const navigate = useNavigate();
@@ -45,21 +45,7 @@ const AboutAuthor = () => {
     }
   }, [userId]);
 
-  const lastMovieRef = useCallback(
-    (node) => {
-      if (isFetching) return;
-      if (observer.current) observer.current.disconnect();
-
-      observer.current = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && hasMore) {
-          setPage((prev) => prev + 1);
-        }
-      });
-
-      if (node) observer.current.observe(node);
-    },
-    [isFetching, hasMore]
-  );
+  console.log({ movie });
 
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">
@@ -80,34 +66,27 @@ const AboutAuthor = () => {
             />
           </div>
           <h3 className="text-xl font-bold">
-            {movie?.project?.directors?.map((director) => director)}
+            {movie?.project?.directors?.map((director) => director.name)}
           </h3>
-          <p className="text-sm text-gray-400">Joined on 2020</p>
+          <p className="text-sm text-gray-400">
+            {" "}
+            Joined {moment(movie?.userId?.createdAt).format("YYYY")}
+          </p>
         </div>
 
         <div className="flex-1 text-center md:text-left">
           <h2 className="text-2xl md:text-3xl font-bold font-bebas mb-4">
-            ABOUT {movie?.project?.directors?.map((director) => director)}
+            ABOUT {movie?.project?.directors?.map((director) => director.name)}
           </h2>
-          <p className="text-paragraphColor text-sm mb-4 leading-relaxed">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
-            maximus fringilla lectus, id finibus metus tempus nec. Curabitur non
-            porttitor neque, ac mattis lorem. Fusce at euismod neque, in
-            elementum augue. Cras et vehicula nibh. Maecenas nulla metus, luctus
-            lacinia quam et, ultricies cursus odio.
-          </p>
           <p className="text-paragraphColor text-sm leading-relaxed">
-            Aenean sit amet orci imperdiet mi maximus lacinia. Vestibulum id
-            malesuada lorem. Nulla quis ullamcorper mi. Donec et arcu mattis,
-            convallis lorem eget, rhoncus diam. Praesent id elit augue. Etiam et
-            ante leo. Nunc pellentesque, neque et tincidunt dignissim, massa
-            nunc gravida eros, ac luctus lectus ex facilisis massa.
+            {movie?.project?.directors?.map((d) => d.bio)}
           </p>
         </div>
       </div>
       <div className="px-4 py-20 bg-black text-white">
         <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-          Movies by {movie?.project?.directors?.map((director) => director)}
+          Movies by{" "}
+          {movie?.project?.directors?.map((director) => director.name)}
         </h2>
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
           {movies.map((movie, index) => (
@@ -129,9 +108,9 @@ const AboutAuthor = () => {
               <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
               {/* Text content */}
               <div className="absolute bottom-0 p-4 z-10">
-                <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
+                <p className="text-sm text-white capitalize w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
                   {movie?.project?.genres?.length > 0
-                    ? movie.project.genres.join(", ")
+                    ? movie.project.genres.map((genre) => genre.name).join(", ")
                     : "N/A"}
                 </p>
                 <h3 className="text-lg font-semibold">

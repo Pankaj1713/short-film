@@ -118,7 +118,9 @@ const PrivateHeroSection = () => {
           {/* Directors */}
           {item.project?.directors && item.project.directors.length > 0 && (
             <>
-              <span>{item.project.directors.join(", ")}</span>
+              <span>
+                {item.project.directors.map((d) => d.name).join(", ")}
+              </span>
               <span>|</span>
             </>
           )}
@@ -129,7 +131,12 @@ const PrivateHeroSection = () => {
           {/* Stars */}
           <span className="flex items-center gap-1">
             {[...Array(5)].map((_, i) => {
-              const rating = typeof item.rating === "number" ? item.rating : 0;
+              const ratingRaw = item?.project?.rating ?? 0;
+              const rating =
+                typeof ratingRaw === "string" || typeof ratingRaw === "number"
+                  ? Number(ratingRaw) / 2
+                  : 0;
+
               if (i + 1 <= Math.floor(rating)) {
                 return <FaStar key={i} className="text-primary" />;
               } else if (i + 1 === Math.floor(rating) + 1 && rating % 1 !== 0) {

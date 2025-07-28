@@ -133,7 +133,6 @@ const Plans = ({ title, state }) => {
         <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 gap-6 mt-10">
           {plans.map((plan, index) => {
             const isFree = plan.amount === 0;
-console.log({plan});
             return (
               <motion.div
                 key={index}

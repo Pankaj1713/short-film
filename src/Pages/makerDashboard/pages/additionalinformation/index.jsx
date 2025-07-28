@@ -129,7 +129,7 @@ const AdditionalInformation = () => {
         iso: values.isoFilm,
         firstTimeFilmmaker: values.firstTimeFilmMaker,
         rawCredits: values.rawCredits,
-        distributors: values.distributorInformation,
+        // distributors: values.distributorInformation,
         statement: values.submitterStatement,
         biography: values.submitterBiography,
       };
@@ -567,8 +567,8 @@ const AdditionalInformation = () => {
                       <Select
                         options={filmColorOptions}
                         placeholder="Film Color"
-                        value={genderOptions.find(
-                          (option) => option.value === values.gender
+                        value={filmColorOptions.find(
+                          (option) => option.value === values.filmColor
                         )}
                         onChange={(selectedOption) =>
                           setFieldValue(
@@ -674,13 +674,6 @@ const AdditionalInformation = () => {
                     </div>
                   </div>
 
-                  <div className="col-span-2 w-full mt-4">
-                    <Field
-                      name="distributorInformation"
-                      placeholder="Distributor Information"
-                      className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
-                    />
-                  </div>
                   <div className="col-span-2 w-full mt-4">
                     <Field
                       name="submitterStatement"
