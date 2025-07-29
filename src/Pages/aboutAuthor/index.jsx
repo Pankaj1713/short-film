@@ -45,7 +45,6 @@ const AboutAuthor = () => {
     }
   }, [userId]);
 
-  console.log({ movie });
 
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">

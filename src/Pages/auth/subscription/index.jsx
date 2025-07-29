@@ -7,11 +7,13 @@ import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../router/routes";
 import Spinner from "../../../Components/common/spinner";
+import { use } from "react";
 
 const SubscriptionPlan = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [subscription, setSubscription] = useState(null);
-  const [showCardForm, setShowCardForm] = useState(false); // toggle for card form
+  const [showCardForm, setShowCardForm] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const stripe = useStripe();
   const elements = useElements();
@@ -70,6 +72,24 @@ const SubscriptionPlan = () => {
     }
   };
 
+  const handleSubscribe = async () => {
+    setLoading(true);
+    try {
+      const res = await getAPI(APIS.MANAGE_SUBSCRIPTION);
+      const redirectUrl = res?.data?.redirectionLink;
+
+      if (redirectUrl) {
+        window.location.href = redirectUrl;
+      } else {
+        console.error("Redirection link not found in response.");
+      }
+    } catch (error) {
+      console.error("Subscription error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
       <h1 className="text-2xl md:text-4xl font-bold mb-6 md:mb-8 uppercase">
@@ -84,7 +104,7 @@ const SubscriptionPlan = () => {
         <div className="flex flex-col gap-y-5">
           {subscription ? (
             <div className="bg-bgGray p-5 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
-              <div>
+              <div className="flex flex-col gap-y-3">
                 {subscription?.subscriptionId ? (
                   <>
                     <div className="text-2xl text-paragraphColor capitalize">
@@ -157,6 +177,22 @@ const SubscriptionPlan = () => {
               </Button>
             </div>
           )}
+
+          <div className="bg-bgGray p-5 rounded-xl flex flex-col md:flex-row justify-between items-center gap-4">
+            <div className="flex flex-col gap-y-3">
+              <h2 className="text-2xl text-paragraphColor capitalize">
+                Payment details
+              </h2>
+              <p className="text-3xl md:text-5xl font-bold">************6003</p>
+            </div>
+            <Button
+              disabled={loading}
+              variant="primary"
+              onClick={handleSubscribe}
+            >
+              {loading ? "Updating..." : "Update Payment Method"}
+            </Button>
+          </div>
 
           {/* Add Bank/Card Section */}
           <div className="mt-6 bg-bgGray p-5 rounded-xl">

@@ -32,4 +32,5 @@ export const APIS = {
   GET_DEVICES: "/user/getDevices",
   LOGOUT: "/user/logout",
   DEVICE_LOGOUT: "/user/logoutDevice",
+  MANAGE_SUBSCRIPTION: "/user/manageSubscription",
 };

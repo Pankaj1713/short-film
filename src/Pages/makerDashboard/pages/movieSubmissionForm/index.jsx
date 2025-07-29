@@ -1,15 +1,15 @@
+import "react-datepicker/dist/react-datepicker.css";
+import "react-phone-input-2/lib/style.css";
 import * as Yup from "yup";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import Button from "../../../../Components/common/button";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
 import { Checkbox } from "@material-tailwind/react";
 import { customStyles } from "../../../../Utils/utils";
 import Select from "react-select";
-import { genderOptions, uploadMovie } from "../../../../Utils/enums";
+import { genderOptions } from "../../../../Utils/enums";
 import PhoneInput from "react-phone-input-2";
-import "react-phone-input-2/lib/style.css";
 import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
 import { postAPI } from "../../../../api/services";
@@ -194,12 +194,6 @@ const MovieSubmissionForm = () => {
       reader.readAsDataURL(file);
     });
 
-  const fetchUrlAsFile = async (url, fileName = "image.jpg") => {
-    const response = await fetch(url);
-    const blob = await response.blob();
-    return new File([blob], fileName, { type: blob.type });
-  };
-
   const createVideo = async (title) => {
     const response = await axios.post(
       `https://video.bunnycdn.com/library/${LIBRARY_ID}/videos`,
@@ -308,7 +302,6 @@ const MovieSubmissionForm = () => {
   };
 
   const handleSubmit = async (values) => {
-
     try {
       const payload = {
         submitter: {
