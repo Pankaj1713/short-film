@@ -27,6 +27,7 @@ const validationSchema = Yup.object().shape({
   language: Yup.string().required("Required"),
   projectType: Yup.string().required("Required"),
   genres: Yup.string().required("Required"),
+  flag: Yup.string().required("Required"),
   completionDate: Yup.date()
     .required("Completion Date is required")
     .typeError("Invalid date"),
@@ -100,6 +101,7 @@ const AdditionalInformation = () => {
         twitter: values.twitter,
         facebook: values.facebook,
         instagram: values.instagram,
+        flag: values.flag,
         duration: values.duration,
         countryOrigin: values.countryOfOrigin,
         language: values.language,
@@ -179,6 +181,7 @@ const AdditionalInformation = () => {
     subtitleFile: "",
     writers: "",
     rawCredits: "",
+    flag: "",
     // screeningsAwards: "",
     distributorInformation: "",
     submitterStatement: "",
@@ -199,21 +202,12 @@ const AdditionalInformation = () => {
             return (
               <Form className="space-y-6">
                 <div className="">
-                  <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
-                    <div className="w-full">
-                      <Field
-                        name="projectWebsite"
-                        placeholder="Project Website"
-                        className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
-                      />
-                    </div>
-                    <div className="w-full mt-4 md:mt-0">
-                      <Field
-                        name="twitter"
-                        placeholder="Twitter"
-                        className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
-                      />
-                    </div>
+                  <div className="w-full">
+                    <Field
+                      name="projectWebsite"
+                      placeholder="Project Website"
+                      className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
@@ -231,6 +225,34 @@ const AdditionalInformation = () => {
                         placeholder="Instagram"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none "
                       />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
+                    <div className="w-full mt-4 md:mt-0">
+                      <Field
+                        name="twitter"
+                        placeholder="Twitter"
+                        className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="w-full mt-4 md:mt-0">
+                      <Field
+                        name="flag"
+                        placeholder="Flag *"
+                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md border focus:outline-none ${
+                          errors.flag && touched.flag
+                            ? "border-red-500"
+                            : "border border-borderColor"
+                        }`}
+                      />
+                      <div className="h-1 mt-1 flex items-center">
+                        <ErrorMessage
+                          name="flag"
+                          component="div"
+                          className="text-red-500 pt-2 text-sm"
+                        />
+                      </div>
                     </div>
                   </div>
 

@@ -25,6 +25,7 @@ const Movies = ({ onMovieSelect }) => {
     });
   };
 
+
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}

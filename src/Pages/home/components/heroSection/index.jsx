@@ -79,6 +79,7 @@ const HeroSection = () => {
 
   const item = movies[currentIndex];
 
+
   // const progress = (200 / 10) * 100;
   // const remainingTime = 300 - 38;
   //   const progress =
@@ -127,7 +128,9 @@ const HeroSection = () => {
           {/* Directors */}
           {item.project?.directors && item.project.directors.length > 0 && (
             <>
-              <span>{item.project.directors.join(", ")}</span>
+              <span>
+                By {item.project.directors.map((d) => d.name).join(", ")}
+              </span>
               <span>|</span>
             </>
           )}
@@ -136,7 +139,7 @@ const HeroSection = () => {
             <span>{formatDuration(item.project.duration)}</span>
           )}
           {/* Stars */}
-          <span className="flex items-center gap-1">
+          {/* <span className="flex items-center gap-1">
             {[...Array(5)].map((_, i) => {
               const rating = typeof item.rating === "number" ? item.rating : 0;
               if (i + 1 <= Math.floor(rating)) {
@@ -147,7 +150,7 @@ const HeroSection = () => {
                 return <FaStar key={i} className="text-gray-500" />;
               }
             })}
-          </span>
+          </span> */}
         </div>
         <p className="mt-4 max-w-lg">{item.project?.synopsis || ""}</p>
 

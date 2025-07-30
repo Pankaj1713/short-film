@@ -1,22 +1,22 @@
-import "react-datepicker/dist/react-datepicker.css";
-import "react-phone-input-2/lib/style.css";
-import * as Yup from "yup";
-import { Formik, Form, Field, ErrorMessage } from "formik";
-import Button from "../../../../Components/common/button";
 import { useState } from "react";
-import DatePicker from "react-datepicker";
+import * as Yup from "yup";
+import axios from "axios";
+import { Formik, Form, Field, ErrorMessage } from "formik";
 import { Checkbox } from "@material-tailwind/react";
-import { customStyles } from "../../../../Utils/utils";
-import Select from "react-select";
-import { genderOptions } from "../../../../Utils/enums";
 import PhoneInput from "react-phone-input-2";
-import { ROUTES } from "../../../../router/routes";
+import Select from "react-select";
 import { useNavigate } from "react-router-dom";
+import DatePicker from "react-datepicker";
+import { toast } from "react-toastify";
+import Button from "../../../../Components/common/button";
+import { customStyles } from "../../../../Utils/utils";
+import { genderOptions } from "../../../../Utils/enums";
+import { ROUTES } from "../../../../router/routes";
 import { postAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
-import { toast } from "react-toastify";
-import axios from "axios";
+import "react-datepicker/dist/react-datepicker.css";
+import "react-phone-input-2/lib/style.css";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
 
@@ -289,7 +289,7 @@ const MovieSubmissionForm = () => {
       );
 
       if (result?.success && result?.url) {
-        setFieldValue(fieldName, result.url); // ✅ Save S3 URL to Formik
+        setFieldValue(fieldName, result.url);
       } else {
         console.error("Upload failed:", result?.error || "Unknown error");
       }

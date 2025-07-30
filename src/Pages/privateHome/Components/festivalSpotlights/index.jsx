@@ -14,7 +14,7 @@ const FestivalSpotlights = () => {
         festival spotlight
       </h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-        {festivalSpotlights.map((movie, index) => (
+        {festivalSpotlights?.map((movie, index) => (
           <div key={index}>
             <img
               src={movie.poster?.url}

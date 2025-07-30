@@ -17,7 +17,6 @@ import { toast } from "react-toastify";
 const Plans = ({ title, state }) => {
   const [openLogoutModal, setOpenLogoutModal] = useState(false);
   const [plans, setPlans] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [loadingPlanId, setLoadingPlanId] = useState(null);
 
   const navigate = useNavigate();

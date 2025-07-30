@@ -10,7 +10,6 @@ import { FaPlay } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import CreditsGrid from "./components/creditsSection";
-import { ROUTES } from "../../../../router/routes";
 import ProjectOverview from "./components/projectOverview";
 import Screenings from "./components/screeningSection";
 

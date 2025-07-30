@@ -369,6 +369,7 @@ export default function VideoPlayer() {
         background-image: url('/mute.svg');
       }
   
+
       .plyr__control[data-plyr="captions"]::after {
         content: '';
         width: 20px;
@@ -377,6 +378,11 @@ export default function VideoPlayer() {
         background-size: contain;
         display: inline-block;
       }
+      
+      .plyr__control[data-plyr="captions"][aria-pressed="true"]::after {
+        background-image: url('/captions-on.svg'); 
+      }
+      
   
       .plyr__control[data-plyr="settings"]:not(.plyr__menu__container *)::after {
 
@@ -398,7 +404,7 @@ export default function VideoPlayer() {
       }
   
       .plyr__control[data-plyr="fullscreen"][aria-pressed="true"]::after {
-        background-image: url('/fullscreen.svg');
+        background-image: url('/exit-fullscreen.svg');
       }
 
       .plyr__progress--buffer,
