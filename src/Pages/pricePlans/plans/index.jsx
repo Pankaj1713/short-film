@@ -53,6 +53,7 @@ const Plans = ({ title, state }) => {
       } else {
         toast.error("Redirection link not found");
       }
+      dispatch(login(state));
     } catch (error) {
       toast.error(error?.response?.data?.message || "Something went wrong");
     } finally {
