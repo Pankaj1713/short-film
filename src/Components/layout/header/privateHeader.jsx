@@ -42,14 +42,6 @@ const PrivateHeader = () => {
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const viewMode = useSelector((state) => state.auth.viewMode);
 
-  useEffect(() => {
-    if (viewMode === "filmmaker") {
-      navigate(ROUTES.MOVIE_SUBMISSION);
-    } else {
-      navigate(ROUTES.PRIVATE_HOME);
-    }
-  }, [viewMode]);
-
   const handleSwitch = () => {
     const newMode = viewMode === "user" ? "filmmaker" : "user";
     dispatch(switchViewMode(newMode));
