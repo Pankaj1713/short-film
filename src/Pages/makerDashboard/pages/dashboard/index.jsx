@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import moment from "moment";
 import PublishedMovies from "../publishedMovies";
+import Button from "../../../../Components/common/button";
 
 const movies = [
   {
@@ -83,27 +84,36 @@ const Dashboard = () => {
         </div>
       ) : (
         <>
-          <div className="text-3xl md:text-5xl uppercase font-bebas">
-            Dashboard
+          <div className="flex justify-between items-center">
+            <div className="text-3xl md:text-5xl uppercase font-bebas">
+              Dashboard
+            </div>
+            <Button
+              variant="primary"
+              type="button"
+              onClick={() => navigate(ROUTES.MOVIE_SUBMISSION)}
+            >
+              Upload Movie
+            </Button>
           </div>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
                 <div className="text-2xl">Total Movies</div>
-                <div className="text-3xl md:">{data?.totalMovies || "N/A"}</div>
+                <div className="text-3xl md:">{data?.totalMovies ?? "N/A"}</div>
               </div>
             </div>
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
                 <div className="text-2xl">Total Views</div>
-                <div className="text-3xl md:">{data?.totalViews || "N/A"}</div>
+                <div className="text-3xl md:">{data?.totalViews ?? "N/A"}</div>
               </div>
             </div>
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
                 <div className="text-2xl">Total Earning</div>
                 <div className="text-3xl md:">
-                  {data?.totalEarning || "N/A"}
+                  {data?.totalEarning ?? "N/A"}
                 </div>
               </div>
             </div>

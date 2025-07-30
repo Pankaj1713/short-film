@@ -153,9 +153,6 @@ const MakerHeader = () => {
               >
                 Dashboard
               </MenuItem>
-              <MenuItem onClick={() => navigate(ROUTES.MOVIE_SUBMISSION)}>
-                Upload Short Film
-              </MenuItem>
               <MenuItem onClick={() => navigate(ROUTES.MAKER_PROFILE)}>
                 Edit Profile
               </MenuItem>
