@@ -36,13 +36,16 @@ const validationSchema = Yup.object().shape({
   synopsis: Yup.string().required("Required"),
   synopsisOriginal: Yup.string().required("Required"),
   agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
-  // movieFile: Yup.mixed()
-  //   .required("Movie file is required")
-  //   .test("fileSize", "The file is too large. Max size is 10GB", (value) => {
-  //     if (typeof value === "string") return true;
-  //     if (!value) return true;
-  //     return value.size <= MAX_FILE_SIZE;
-  //   }),
+  movieFile: Yup.mixed()
+    .required("Movie file is required")
+    .test("fileSize", "The file is too large. Max size is 10GB", (value) => {
+      if (!value || typeof value === "string") return true;
+
+      const actualFile = value.file || value; // fallback to raw file
+      if (!actualFile?.size) return false;
+
+      return actualFile.size <= MAX_FILE_SIZE;
+    }),
   thumbnail: Yup.mixed().required("Thumbnail is required"),
   trailer: Yup.mixed().required("Trailer is required"),
   behindScene: Yup.mixed().notRequired(),
@@ -728,6 +731,29 @@ const MovieSubmissionForm = () => {
                         Upload Thumbnail
                       </div>
                     </label>
+
+                    {values.thumbnail && (
+                      <div className="mt-4 w-full">
+                        <div className="relative">
+                          <img
+                            src={
+                              typeof values.thumbnail === "string"
+                                ? values.thumbnail
+                                : URL.createObjectURL(values.thumbnail)
+                            }
+                            alt="thumbnail-preview"
+                            className="w-full h-40 object-cover rounded-md"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setFieldValue("thumbnail", null)}
+                            className="absolute top-1 right-1 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                    )}
                     {values.thumbnail && (
                       <div className="mt-4 w-full">
                         <p className="text-sm text-gray-300 truncate text-center text-green-500">
