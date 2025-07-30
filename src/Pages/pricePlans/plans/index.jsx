@@ -10,7 +10,7 @@ import LogoutModal from "../../../Components/common/modal/logoutModal";
 import { login, logout } from "../../../Store/slices/authSlice";
 import { useDispatch } from "react-redux";
 import { APIS } from "../../../api/endPoints";
-import { getAPI, postAPI } from "../../../api/services";
+import { getAPI } from "../../../api/services";
 import ApiService from "../../../api/planServices";
 import { toast } from "react-toastify";
 

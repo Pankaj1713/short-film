@@ -25,7 +25,6 @@ const Movies = ({ onMovieSelect }) => {
     });
   };
 
-
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}
@@ -36,7 +35,11 @@ const Movies = ({ onMovieSelect }) => {
           transition={{ duration: 1.5 }}
           className="absolute inset-0 z-0"
         >
-          <img src={movie?.banner?.url} alt="Movie Background" />
+          <img
+            className="w-full h-full object-cover"
+            src={movie?.banner?.url}
+            alt="Movie Background"
+          />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
         </motion.div>
 
@@ -47,7 +50,7 @@ const Movies = ({ onMovieSelect }) => {
           </h1>
 
           <div className="flex flex-wrap gap-2 sm:gap-4 text-sm mt-3 sm:mt-4 opacity-80">
-            <span>
+            <span className="capitalize">
               {movie?.project?.genres?.length
                 ? movie.project.genres.map((g) => g?.name).join(", ")
                 : "N/A"}

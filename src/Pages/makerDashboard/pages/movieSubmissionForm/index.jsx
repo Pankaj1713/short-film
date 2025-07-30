@@ -271,7 +271,7 @@ const MovieSubmissionForm = () => {
         if (fieldName === "poster") {
           resizedFile = await resizeImage(file, 315, 380);
         } else if (fieldName === "banner") {
-          resizedFile = await resizeImage(file, 1280, 720);
+          resizedFile = await resizeImage(file, 3840, 2160);
         }
       }
 
