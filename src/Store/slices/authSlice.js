@@ -31,6 +31,10 @@ const authSlice = createSlice({
     switchViewMode: (state) => {
       state.viewMode = state.viewMode === "user" ? "filmmaker" : "user";
     },
+    // switchViewMode: (state, action) => {
+    //   console.log("Switching viewMode to:", action.payload);
+    //   state.viewMode = action.payload;
+    // },
 
     addSearchHistory: (state, action) => {
       const newItem = action.payload;
