@@ -88,7 +88,7 @@ const ResetPassword = () => {
                 />
                 <button
                   type="button"
-                  className="absolute right-3 top-3 text-white"
+                  className="absolute right-3 top-3"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
@@ -119,11 +119,11 @@ const ResetPassword = () => {
                 />
                 <button
                   type="button"
-                  className="absolute right-3 top-3 text-white"
+                  className="absolute right-3 top-3"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 >
                   {showConfirmPassword ? (
-                    <IoEyeOffOutline className="text-borderColo " />
+                    <IoEyeOffOutline className="text-borderColor " />
                   ) : (
                     <MdOutlineRemoveRedEye className="text-borderColor" />
                   )}
