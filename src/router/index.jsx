@@ -74,22 +74,22 @@ const Router = () => {
             <Route index element={<Home />} />
             <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
           </Route>
+
           <Route path={ROUTES.HOME} element={<ProtctedRoute />}>
             <Route path={ROUTES.LOGIN} element={<Login />} />
-
             <Route path={ROUTES.REGISTER} element={<Signup />} />
             <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPassword />} />
             <Route path={ROUTES.OTP} element={<Otp />} />
             <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
-            <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
           </Route>
+
           <Route element={<MakerLayout />}>
             <Route path={ROUTES.ADMIN_DASHBOARD} element={<MakerDashboard />} />
             <Route path={ROUTES.PUBLISHED_MOVIES} element={<Movies />} />
             <Route path={ROUTES.EARNINGS} element={<Earnings />} />
             <Route path={ROUTES.UPLOAD_MOVIES} element={<UploadMovie />} />
             <Route path={ROUTES.WATCH_MOVIES} element={<WatchMovie />} />
-            <Route path={ROUTES.WATCH_MOVIES_ID} element={<WatchMovie />} />
+            {/* <Route path={ROUTES.WATCH_MOVIES_ID} element={<WatchMovie />} /> */}
 
             <Route
               path={ROUTES.MOVIE_SUBMISSION}
@@ -108,6 +108,7 @@ const Router = () => {
             />
             <Route path={ROUTES.BANK_DETAILS} element={<BankDetails />} />
           </Route>
+
           <Route path={ROUTES.HOME} element={<PrivateLayout />}>
             <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
             <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
@@ -123,6 +124,7 @@ const Router = () => {
             <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
             <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
             <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
+            <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
           </Route>
 
           <Route path="*" element={<AuthRedirect />} replace />

@@ -1,27 +1,43 @@
 import moment from "moment";
 
-const Screenings = () => {
-  const credits = {
-    title: "Austin film festival",
-    city: "London",
-    country: "America",
-    date: "2025-02-15T00:00:00.000Z",
-    continent: "North America",
-  };
+const Screenings = ({ screenings }) => {
+  const credits = screenings?.project?.awards;
+  if (credits.length === 0) {
+    return (
+      <div className="rounded-2xl bg-bgGray text-white p-6 w-full max-w-md">
+        <div className="text-sm text-gray-400">No screenings available.</div>
+      </div>
+    );
+  }
 
   return (
-    <div className="rounded-2xl bg-bgGray text-white p-6 w-full max-w-md">
-      <div className="text-lg font-semibold mb-2">
-        {credits?.title || "Unknown Festival"}
-      </div>
-      <div className="text-sm text-gray-400">{credits?.city}</div>
-      <div className="text-sm text-gray-400">{credits?.country}</div>
-      <div className="text-sm text-gray-400">
-        {credits?.date
-          ? moment(credits.date).format("MMMM D, YYYY")
-          : "Date not available"}
-      </div>
-      <div className="text-sm text-gray-400">{credits?.continent}</div>
+    <div className="grid gap-4">
+      {credits.map((screening, index) => (
+        <div
+          key={screening._id || index}
+          className="rounded-2xl bg-bgGray text-white p-6 w-full max-w-md"
+        >
+          <div className="text-lg font-semibold mb-2">
+            {screening.name || "Unknown Festival"}
+          </div>
+          <div className="text-sm text-gray-400">{screening.city}</div>
+          <div className="text-sm text-gray-400">{screening.country}</div>
+          <div className="text-sm text-gray-400">
+            {screening.date
+              ? moment(screening.date).format("DD MMMM YYYY")
+              : "Date not available"}
+          </div>
+          {/* Optional fields */}
+          {screening.premiere && (
+            <div className="text-sm text-primary">
+              Premiere: {screening.premiere}
+            </div>
+          )}
+          {screening.selection && (
+            <div className="text-sm text-green-500">Official Selection</div>
+          )}
+        </div>
+      ))}
     </div>
   );
 };

@@ -96,7 +96,7 @@ const EditProfile = () => {
   return (
     <div className="bg-secondary min-h-screen text-white flex justify-center px-4 md:px-12 pt-16 md:pt-24">
       <div className="w-full max-w-2xl">
-        <h1 className="text-2xl md:text-4xl font-bold mb-6 md:mb-8">
+        <h1 className="text-2xl md:text-5xl font-bold mb-6 md:mb-8 font-bebas">
           EDIT PROFILE
         </h1>
 

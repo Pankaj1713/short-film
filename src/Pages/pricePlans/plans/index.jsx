@@ -28,7 +28,8 @@ const Plans = ({ title, state }) => {
 
   const handlePlanSelect = async (plan) => {
     if (!state?.token) {
-      console.error("User not logged in");
+      toast.info("User not logged in");
+      navigate(ROUTES.LOGIN);
       return;
     }
 
@@ -74,6 +75,16 @@ const Plans = ({ title, state }) => {
     toggleModal();
   };
 
+  const handleSkip = () => {
+    if (!state?.token) {
+      toast.info("User not logged in");
+      navigate(ROUTES.LOGIN);
+      return;
+    }
+    dispatch(login(state));
+    navigate(ROUTES.PRIVATE_HOME);
+  };
+
   useEffect(() => {
     const getPlans = async () => {
       const response = await getAPI(`${APIS.GET_PLANS}?type=${activeTab}`);
@@ -88,7 +99,10 @@ const Plans = ({ title, state }) => {
         <div>
           <img src={IMAGES.LOGO} alt="Logo" />
         </div>
-        <div>
+        <div className="flex items-center gap-4">
+          <Button variant="secondary" onClick={handleSkip}>
+            Skip
+          </Button>
           <Button variant="secondary" onClick={handleButtonClick}>
             Log Out
           </Button>

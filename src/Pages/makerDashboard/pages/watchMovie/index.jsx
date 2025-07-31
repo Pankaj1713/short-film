@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa";
@@ -11,6 +11,11 @@ const WatchMovie = () => {
   const location = useLocation();
   const data = location.state;
   const navigate = useNavigate();
+
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const handleThumbnailClick = (data) => {
     const selectedVideo = data;
@@ -40,7 +45,11 @@ const WatchMovie = () => {
           </h1>
 
           <div className="flex gap-4 text-sm mt-4 opacity-80">
-            <span>{data?.project?.genres.map((g) => g.name)}</span>
+            <span className="capitalize">
+              {data?.project?.genres?.length
+                ? data.project.genres.map((g) => g?.name).join(", ")
+                : "N/A"}
+            </span>
             <span>•</span>
             <span>{moment(data.updatedAt).format("YYYY")}</span>
           </div>
@@ -81,34 +90,35 @@ const WatchMovie = () => {
 
         <div className="bg-bgGray rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-start gap-6">
           <img
-            src="images/profileImage.png"
+            src={
+              data?.project?.directors?.find((d) => d?.image)
+                ? data.project.directors.find((d) => d.image).image
+                : "images/profileImage.png"
+            }
             alt="Profile"
             className="w-20 h-20 rounded-full object-cover"
           />
 
           <div className="flex-1">
             <Link to={ROUTES.ABOUT_AUTHOR} className="mb-2">
-              <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
+              {/* <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
                 {data?.project?.directors?.map((d) => d)}
               </h3>
               <p className="text-sm ">
                 Joined on {moment(data?.userId?.createdAt).format("YYYY")}
+              </p> */}
+              <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
+                {data?.project?.directors?.map((d) => d.name)}
+              </h3>
+              <p className="text-sm">
+                Joined {moment(data?.userId?.createdAt).format("YYYY")}
               </p>
             </Link>
 
             <p className="text-sm leading-relaxed text-paragraphColor mb-4">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
-              maximus fringilla lectus, id finibus metus tempus nec. Curabitur
-              non porttitor neque, ac mattis lorem. Fusce at euismod neque, in
-              elementum augue. Cras et vehicula nibh. Maecenas nulla metus,
-              luctus lacinia quam et, ultricies cursus odio. Nulla tempor
-              euismod bibendum. Suspendisse non elementum sem.
-            </p>
-
-            <p className="text-sm leading-relaxed text-paragraphColor">
-              Aenean sit amet orci imperdiet mi maximus lacinia. Vestibulum id
-              malesuada lorem. Nulla quis ullamcorper mi. Donec et arcu mattis,
-              convallis lorem eget, rhoncus diam.
+              {data?.project?.directors?.length
+                ? data.project.directors.map((d) => d.bio).join(", ")
+                : "N/A"}
             </p>
           </div>
         </div>

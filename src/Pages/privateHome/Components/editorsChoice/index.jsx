@@ -25,11 +25,6 @@ const EditorsChoice = () => {
 
   const navigate = useNavigate();
 
-  // const handleThumbnailClick = (data) => {
-  //   const selectedVideo = data;
-  //   navigate(`/player/${encodeURIComponent(selectedVideo)}`);
-  // };
-
   return (
     <div className="bg-black text-white p-6">
       <div className="flex items-center space-x-4 mb-6">

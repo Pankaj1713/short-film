@@ -92,7 +92,7 @@ const SubscriptionPlan = () => {
 
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
-      <h1 className="text-2xl md:text-4xl font-bold mb-6 md:mb-8 uppercase">
+      <h1 className="text-2xl md:text-5xl font-bold mb-6 md:mb-8 uppercase font-bebas">
         Subscription
       </h1>
 
@@ -128,7 +128,9 @@ const SubscriptionPlan = () => {
                         </span>
                       ) : (
                         <span className="text-paragraphColor">
-                          Next due date: {getNextDueDate() || "—"}
+                          {subscription?.trial
+                            ? ""
+                            : `Next due date: ${getNextDueDate() || "—"}`}
                         </span>
                       )}
                     </div>

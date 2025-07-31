@@ -19,8 +19,11 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const validationSchema = Yup.object({
   email: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
+    .required("Email is required")
+    .matches(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|net|org|edu)$/,
+      "Invalid email format"
+    ),
   password: Yup.string()
     .min(6, "Password must be at least 6 characters")
     .required("Password is required"),
@@ -28,11 +31,10 @@ const validationSchema = Yup.object({
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [loadingDevices, setLoadingDevices] = useState(false);
   const [devices, setDevices] = useState([]);
   const [token, setToken] = useState("");
   const [step, setStep] = useState("login");
-  const [loginValues, setLoginValues] = useState(null); // <-- for reuse later
+  const [loginValues, setLoginValues] = useState(null);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();

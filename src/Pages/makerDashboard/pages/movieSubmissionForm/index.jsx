@@ -448,6 +448,7 @@ const MovieSubmissionForm = () => {
                         wrapperClassName="w-full"
                         showYearDropdown
                         dropdownMode="select"
+                        maxDate={new Date()}
                       />
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage

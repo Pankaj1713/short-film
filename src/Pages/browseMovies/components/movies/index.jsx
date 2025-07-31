@@ -102,7 +102,11 @@ const Movies = ({ onMovieSelect }) => {
 
         <div className="bg-bgGray rounded-3xl p-5 sm:p-6 md:p-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
           <img
-            src="images/profileImage.png"
+            src={
+              movie?.project?.directors?.find((d) => d?.image)
+                ? movie.project.directors.find((d) => d.image).image
+                : "images/profileImage.png"
+            }
             alt="Profile"
             className="w-20 h-20 rounded-full object-cover"
           />
@@ -125,12 +129,6 @@ const Movies = ({ onMovieSelect }) => {
             <p className="text-sm leading-relaxed text-paragraphColor">
               {movie?.project?.directors?.map((d) => d.bio)}
             </p>
-
-            {/* <p className="text-sm leading-relaxed text-paragraphColor">
-              Aenean sit amet orci imperdiet mi maximus lacinia. Vestibulum id
-              malesuada lorem. Nulla quis ullamcorper mi. Donec et arcu mattis,
-              convallis lorem eget, rhoncus diam.
-            </p> */}
           </div>
         </div>
       </div>

@@ -1,9 +1,8 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
 import { FaPlus } from "react-icons/fa";
-import { IMAGES } from "../../../../Components/constants/assets";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import { toast } from "react-toastify";
 import moment from "moment";
@@ -13,6 +12,10 @@ const WatchMovies = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const movie = location?.state?.movie;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const handleWatch = () => {
     toast.info("Login first to watch the movie");
@@ -83,7 +86,7 @@ const WatchMovies = () => {
 
           {/* Director + Duration */}
           <div className="mt-6 text-sm flex items-center gap-4">
-            <span>By {movie?.project?.directors?.map((d) => d)}</span>
+            <span>By {movie?.project?.directors?.map((d) => d.name)}</span>
             <span>|</span>
             <span>{formatDuration(movie?.project?.duration)}</span>
           </div>
@@ -100,32 +103,25 @@ const WatchMovies = () => {
 
         <div className="bg-bgGray rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-start gap-6">
           <img
-            src="images/profileImage.png"
+            src={
+              movie?.project?.directors?.find((d) => d?.image)
+                ? movie.project.directors.find((d) => d.image).image
+                : "images/profileImage.png"
+            }
             alt="Profile"
             className="w-20 h-20 rounded-full object-cover"
           />
 
           <div className="flex-1">
-            <Link to={ROUTES.ABOUT_AUTHOR} className="mb-2">
-              <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
-                Jon Favreau
-              </h3>
-              <p className="text-sm ">Joined on 2020</p>
-            </Link>
-
-            <p className="text-sm leading-relaxed text-paragraphColor mb-4">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent
-              maximus fringilla lectus, id finibus metus tempus nec. Curabitur
-              non porttitor neque, ac mattis lorem. Fusce at euismod neque, in
-              elementum augue. Cras et vehicula nibh. Maecenas nulla metus,
-              luctus lacinia quam et, ultricies cursus odio. Nulla tempor
-              euismod bibendum. Suspendisse non elementum sem.
+            <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
+              {movie?.project?.directors?.map((d) => d.name)}
+            </h3>
+            <p className="text-sm">
+              Joined {moment(movie?.userId?.createdAt).format("YYYY")}
             </p>
 
-            <p className="text-sm leading-relaxed text-paragraphColor">
-              Aenean sit amet orci imperdiet mi maximus lacinia. Vestibulum id
-              malesuada lorem. Nulla quis ullamcorper mi. Donec et arcu mattis,
-              convallis lorem eget, rhoncus diam.
+            <p className="text-sm leading-relaxed text-paragraphColor mb-4">
+              {movie?.project?.directors?.map((d) => d.bio)}
             </p>
           </div>
         </div>

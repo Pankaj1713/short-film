@@ -48,6 +48,24 @@ export const customStyles = {
     ...base,
     color: "white",
   }),
+  multiValue: (base) => ({
+    ...base,
+    backgroundColor: "#333333",
+    borderRadius: "4px",
+  }),
+  multiValueLabel: (base) => ({
+    ...base,
+    color: "white",
+    fontWeight: 500,
+  }),
+  multiValueRemove: (base) => ({
+    ...base,
+    color: "#B3B3B3",
+    ":hover": {
+      backgroundColor: "#444444",
+      color: "white",
+    },
+  }),
 };
 
 export const CATEGORY_OPTIONS = [

@@ -88,7 +88,7 @@ const EditProfile = () => {
   return (
     <div className="bg-secondary min-h-screen text-white flex justify-center px-4 md:px-12 pt-16 md:pt-24">
       <div className="w-full max-w-2xl">
-        <h1 className="text-2xl md:text-4xl font-bold mb-6 md:mb-8">
+        <h1 className="text-2xl md:text-5xl font-bold mb-6 md:mb-8 font-bebas">
           EDIT PROFILE
         </h1>
 
@@ -138,10 +138,10 @@ const EditProfile = () => {
               />
 
               <div>
-                <label className="block mb-1 font-medium">Name</label>
                 <Field
                   name="name"
                   type="text"
+                  placeholder="Name"
                   className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none ${
                     errors.name && touched.name ? "border border-red-500" : ""
                   }`}
@@ -156,10 +156,10 @@ const EditProfile = () => {
               </div>
 
               <div>
-                <label className="block mb-1 font-medium">Email</label>
                 <Field
                   name="email"
                   type="email"
+                  placeholder="Email"
                   className="w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none disabled:cursor-not-allowed"
                   disabled
                 />

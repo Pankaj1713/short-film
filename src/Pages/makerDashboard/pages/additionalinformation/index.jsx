@@ -461,6 +461,7 @@ const AdditionalInformation = () => {
                         className="react-select-container capitalize"
                         classNamePrefix="react-select"
                         styles={customStyles}
+                        isMulti
                       />
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
@@ -486,7 +487,7 @@ const AdditionalInformation = () => {
                         wrapperClassName="w-full"
                         showYearDropdown
                         dropdownMode="select"
-                        minDate={new Date()}
+                        maxDate={new Date()}
                       />
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage

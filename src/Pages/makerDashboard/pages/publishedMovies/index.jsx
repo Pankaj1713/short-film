@@ -45,14 +45,6 @@ const PublishedMovies = ({ showbtn }) => {
           <div className="text-3xl md:text-5xl font-bold font-bebas">
             published movies
           </div>
-          {!!showbtn && (
-            <Button
-              onClick={() => navigate(ROUTES.MOVIE_SUBMISSION)}
-              variant="primary"
-            >
-              Upload Movie
-            </Button>
-          )}
         </div>
         <div>
           {uploadsData && uploadsData.length > 0 ? (

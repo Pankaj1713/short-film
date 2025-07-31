@@ -8,7 +8,9 @@ const CreditsGrid = ({ credits }) => {
               <td className="py-8 px-8 w-1/2">
                 <div className="text-sm font-normal">Director</div>
                 <div className="text-sm font-semibold text-white">
-                  {credits?.project?.directors?.join(", ")}
+                  {credits?.project?.directors
+                    ?.map((dir) => dir.name)
+                    .join(", ")}
                 </div>
               </td>
 
@@ -16,7 +18,11 @@ const CreditsGrid = ({ credits }) => {
                 <>
                   <div className="text-sm font-normal">Writer</div>
                   <div className="text-sm font-semibold text-white">
-                    {credits?.project?.writers?.join(", ")}
+                    {credits?.project?.writers
+                      ?.map((writer) =>
+                        writer.replace(/([a-z])([A-Z])/g, "$1 $2")
+                      )
+                      .join(", ")}
                   </div>
                 </>
               </td>
@@ -25,7 +31,11 @@ const CreditsGrid = ({ credits }) => {
               <td className="py-8 px-8 w-1/2">
                 <div className="text-sm font-normal">Producer</div>
                 <div className="text-sm font-semibold text-white">
-                  {credits?.project?.producers?.join(", ")}
+                  {credits?.project?.producers
+                    ?.map((writer) =>
+                      writer.replace(/([a-z])([A-Z])/g, "$1 $2")
+                    )
+                    .join(", ")}
                 </div>
               </td>
 
@@ -33,7 +43,11 @@ const CreditsGrid = ({ credits }) => {
                 <>
                   <div className="text-sm font-normal">Casting</div>
                   <div className="text-sm font-semibold text-white">
-                    {credits?.project?.cast?.join(", ")}
+                    {credits?.project?.cast
+                      ?.map((writer) =>
+                        writer.replace(/([a-z])([A-Z])/g, "$1 $2")
+                      )
+                      .join(", ")}
                   </div>
                 </>
               </td>

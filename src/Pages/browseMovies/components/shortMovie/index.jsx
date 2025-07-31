@@ -71,7 +71,7 @@ const ShortMovie = ({ selectedMovie }) => {
             ) : activeTab === "2" ? (
               <ProjectOverview credits={selectedMovie} />
             ) : activeTab === "3" ? (
-              <Screenings credits={selectedMovie} />
+              <Screenings screenings={selectedMovie} />
             ) : isVideoVisible ? (
               <motion.div
                 key="video-player"

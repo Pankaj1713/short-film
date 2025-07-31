@@ -10,8 +10,10 @@ const ProjectOverview = ({ credits }) => {
             <tr className="border-b border-borderColor last:border-none">
               <td className="py-8 px-8 w-1/2">
                 <div className="text-sm font-normal">Type</div>
-                <div className="text-sm font-semibold text-white">
-                  {credits?.project?.genres?.join(", ") || "N/A"}
+                <div className="text-sm font-semibold text-white capitalize">
+                  {credits?.project?.genres
+                    ?.map((genre) => genre.name)
+                    .join(", ") || "N/A"}
                 </div>
               </td>
 
@@ -30,7 +32,7 @@ const ProjectOverview = ({ credits }) => {
                 <div className="text-sm font-normal">Released</div>
                 <div className="text-sm font-semibold text-white">
                   {moment(credits?.project?.completionDate).format(
-                    "MMM YYYY",
+                    "DD MMM YYYY",
                     "MMM"
                   )}
                 </div>
@@ -40,7 +42,7 @@ const ProjectOverview = ({ credits }) => {
                 <>
                   <div className="text-sm font-normal">Country of Filming</div>
                   <div className="text-sm font-semibold text-white">
-                    {credits?.project?.countryOfFilming}
+                    {credits?.project?.countryOfFilming || "N/A"}
                   </div>
                 </>
               </td>
@@ -50,7 +52,7 @@ const ProjectOverview = ({ credits }) => {
               <td className="py-8 px-8 w-1/2">
                 <div className="text-sm font-normal">Country</div>
                 <div className="text-sm font-semibold text-white">
-                  {credits?.project?.counrtyOrigin}
+                  {credits?.project?.counrtyOrigin || "N/A"}
                 </div>
               </td>
 
@@ -58,7 +60,7 @@ const ProjectOverview = ({ credits }) => {
                 <>
                   <div className="text-sm font-normal">Filmed On</div>
                   <div className="text-sm font-semibold text-white">
-                    {credits?.project?.camera}
+                    {credits?.project?.camera || "N/A"}
                   </div>
                 </>
               </td>
@@ -68,7 +70,7 @@ const ProjectOverview = ({ credits }) => {
               <td className="py-8 px-8 w-1/2">
                 <div className="text-sm font-normal">Language</div>
                 <div className="text-sm font-semibold text-white">
-                  {credits?.project?.language}
+                  {credits?.project?.language || "N/A"}
                 </div>
               </td>
 
@@ -76,7 +78,7 @@ const ProjectOverview = ({ credits }) => {
                 <>
                   <div className="text-sm font-normal">Film Color</div>
                   <div className="text-sm font-semibold text-white">
-                    {credits?.project?.filmColor}
+                    {credits?.project?.filmColor || "N/A"}
                   </div>
                 </>
               </td>
@@ -86,7 +88,7 @@ const ProjectOverview = ({ credits }) => {
               <td className="py-8 px-8 w-1/2">
                 <div className="text-sm font-normal">Aspect Ratio</div>
                 <div className="text-sm font-semibold text-white">
-                  {credits?.project?.aspectRation}
+                  {credits?.project?.aspectRation || "N/A"}
                 </div>
               </td>
 

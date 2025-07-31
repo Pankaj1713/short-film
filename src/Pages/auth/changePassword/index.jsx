@@ -44,7 +44,7 @@ const ChangePassword = () => {
   return (
     <div className="bg-secondary min-h-screen text-white flex justify-center px-4 md:px-12 pt-16 md:pt-24">
       <div className="w-full max-w-2xl">
-        <h1 className="text-2xl md:text-4xl font-bold mb-6 md:mb-8">
+        <h1 className="text-2xl md:text-5xl font-bold mb-6 md:mb-8 font-bebas">
           CHANGE PASSWORD
         </h1>
 
@@ -57,12 +57,10 @@ const ChangePassword = () => {
             <Form className="w-full space-y-2">
               {/* Current Password */}
               <div className="relative">
-                <label className="block mb-1 font-medium">
-                  Current Password
-                </label>
                 <Field
                   name="currentPassword"
                   type={showCurrentPassword ? "text" : "password"}
+                  placeholder="Old Password"
                   className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none pr-12 ${
                     errors.currentPassword && touched.currentPassword
                       ? "border border-red-500"
@@ -70,7 +68,7 @@ const ChangePassword = () => {
                   }`}
                 />
                 <div
-                  className="absolute top-9 right-3 text-xl cursor-pointer text-gray-400"
+                  className="absolute top-3 right-3 text-xl cursor-pointer text-gray-400"
                   onClick={() => setShowCurrentPassword((prev) => !prev)}
                 >
                   {showCurrentPassword ? (
@@ -90,10 +88,10 @@ const ChangePassword = () => {
 
               {/* New Password */}
               <div className="relative">
-                <label className="block mb-1 font-medium">New Password</label>
                 <Field
                   name="newPassword"
                   type={showNewPassword ? "text" : "password"}
+                  placeholder="Confirm Password"
                   className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none pr-12 ${
                     errors.newPassword && touched.newPassword
                       ? "border border-red-500"
@@ -101,7 +99,7 @@ const ChangePassword = () => {
                   }`}
                 />
                 <div
-                  className="absolute top-9 right-3 text-xl cursor-pointer text-gray-400"
+                  className="absolute top-3 right-3 text-xl cursor-pointer text-gray-400"
                   onClick={() => setShowNewPassword((prev) => !prev)}
                 >
                   {showNewPassword ? (

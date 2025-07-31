@@ -12,8 +12,11 @@ import Spinner from "../../../Components/common/spinner";
 
 const validationSchema = Yup.object({
   email: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
+    .required("Email is required")
+    .matches(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|net|org|edu)$/,
+      "Invalid email format"
+    ),
 });
 
 const ForgotPassword = () => {

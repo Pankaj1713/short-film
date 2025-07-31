@@ -19,8 +19,11 @@ const validationSchema = Yup.object({
     .min(2, "Name must be at least 2 characters")
     .required("Name is required"),
   email: Yup.string()
-    .email("Invalid email format")
-    .required("Email is required"),
+    .required("Email is required")
+    .matches(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|net|org|edu)$/,
+      "Invalid email format"
+    ),
   newPassword: Yup.string()
     .min(6, "New Password must be at least 6 characters")
     .required("New Password is required"),
@@ -57,12 +60,16 @@ const Signup = () => {
       };
       const res = await postAPI(APIS.SIGNUP, payload);
       const userData = res?.data;
-      if (userData.userType === "maker") {
+      if (userData) {
         dispatch(login(userData));
-        navigate(ROUTES.ADMIN_DASHBOARD);
-      } else {
         navigate(ROUTES.PRICE_PLANS, { state: res?.data });
       }
+      // if (userData.userType === "maker") {
+      //   dispatch(login(userData));
+      //   navigate(ROUTES.ADMIN_DASHBOARD);
+      // } else {
+      //   navigate(ROUTES.PRICE_PLANS, { state: res?.data });
+      // }
     } catch (error) {
       console.error("Sign Up Error:", error);
     } finally {
@@ -191,9 +198,6 @@ const Signup = () => {
                 </div>
               </div>
 
-              {/* <Button className="w-full" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Submitting..." : "Submit"}
-              </Button> */}
               <Button
                 className="w-full flex justify-center items-center min-h-[38px] min-w-[80px]"
                 type="submit"
