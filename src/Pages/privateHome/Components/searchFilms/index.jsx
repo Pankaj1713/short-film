@@ -54,8 +54,8 @@ const SearchFilms = () => {
               }
             >
               <img
-                src={movie.banner?.url}
-                alt={movie.banner?.name || "banner"}
+                src={movie.poster?.url}
+                alt={movie.poster?.name || "banner"}
                 className="w-full h-64 object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
