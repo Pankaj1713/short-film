@@ -160,7 +160,7 @@ const Plans = ({ title, state }) => {
                   <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
                     {plan.name}
                   </h3>
-                  <p className="text-3xl font-extrabold mt-1">${plan.amount}</p>
+                  <p className="text-3xl font-extrabold mt-1">£ {plan.amount}</p>
 
                   <ul className="mt-6 space-y-3 text-base text-left">
                     {/* Static description */}

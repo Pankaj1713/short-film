@@ -127,7 +127,7 @@ const PricingPlans = ({ title }) => {
                   <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
                     {plan.name}
                   </h3>
-                  <p className="text-3xl font-extrabold mt-1">{price}</p>
+                  <p className="text-3xl font-extrabold mt-1">£ {price}</p>
 
                   <ul className="mt-6 space-y-3 text-base text-left">
                     {plan.features.map((feature, i) => (
