@@ -62,7 +62,6 @@ const Router = () => {
   return (
     <BrowserRouter>
       <Suspense
-        // fallback={null}
         fallback={
           <div className="min-h-screen flex justify-center items-center bg-black text-white">
             <Spinner />
@@ -75,7 +74,7 @@ const Router = () => {
             <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
           </Route>
 
-          <Route path={ROUTES.HOME} element={<ProtctedRoute />}>
+          <Route element={<ProtctedRoute />}>
             <Route path={ROUTES.LOGIN} element={<Login />} />
             <Route path={ROUTES.REGISTER} element={<Signup />} />
             <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPassword />} />
@@ -109,7 +108,7 @@ const Router = () => {
             <Route path={ROUTES.BANK_DETAILS} element={<BankDetails />} />
           </Route>
 
-          <Route path={ROUTES.HOME} element={<PrivateLayout />}>
+          <Route element={<PrivateLayout />}>
             <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
             <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
             <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />

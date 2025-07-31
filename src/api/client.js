@@ -39,7 +39,7 @@ AxiosInstance.interceptors.response.use(
       if (unauthorizedCodes.includes(status)) {
         toast.error("Session expired. Please log in again.");
         store.dispatch(logout());
-        window.location.href = "/";
+        // window.location.href = "/";
         return;
       }
 
