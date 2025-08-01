@@ -60,7 +60,7 @@ const Login = () => {
         setStep("device-list");
       } else {
         dispatch(login(userData));
-        dispatch(switchViewMode("user"));
+        // dispatch(switchViewMode("user"));
         navigate(ROUTES.PRIVATE_HOME);
       }
     } catch (error) {
