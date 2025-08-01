@@ -41,7 +41,7 @@ const validationSchema = Yup.object().shape({
     .test("fileSize", "The file is too large. Max size is 10GB", (value) => {
       if (!value || typeof value === "string") return true;
 
-      const actualFile = value.file || value; // fallback to raw file
+      const actualFile = value.file || value;
       if (!actualFile?.size) return false;
 
       return actualFile.size <= MAX_FILE_SIZE;
@@ -274,7 +274,7 @@ const MovieSubmissionForm = () => {
         if (fieldName === "poster") {
           resizedFile = await resizeImage(file, 315, 380);
         } else if (fieldName === "banner") {
-          resizedFile = await resizeImage(file, 3840, 2160);
+          resizedFile = await resizeImage(file, 1280, 720);
         }
       }
 
@@ -399,7 +399,7 @@ const MovieSubmissionForm = () => {
                     <div className="w-full">
                       <Field
                         name="firstName"
-                        placeholder="* First Name"
+                        placeholder="* Given Name"
                         className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.firstName && touched.firstName
                             ? "border-red-500"
@@ -417,7 +417,7 @@ const MovieSubmissionForm = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="lastName"
-                        placeholder="* Last Name"
+                        placeholder="* Surname"
                         className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.lastName && touched.lastName
                             ? "border-red-500"
@@ -439,7 +439,7 @@ const MovieSubmissionForm = () => {
                       <DatePicker
                         selected={values.birthdate}
                         onChange={(date) => setFieldValue("birthdate", date)}
-                        placeholderText="* Birthdate"
+                        placeholderText="* Date of Birth"
                         className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.birthdate && touched.birthdate
                             ? "border-red-500"
@@ -461,7 +461,7 @@ const MovieSubmissionForm = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Select
                         options={genderOptions}
-                        placeholder="Gender (optional)"
+                        placeholder="Gender Identity"
                         value={genderOptions.find(
                           (option) => option.value === values.gender
                         )}
@@ -533,7 +533,7 @@ const MovieSubmissionForm = () => {
                   <div className="col-span-2 w-full mt-4">
                     <Field
                       name="homeAddress"
-                      placeholder="* Home Address"
+                      placeholder="* Street Address"
                       className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                         errors.homeAddress && touched.homeAddress
                           ? "border-red-500"
@@ -714,7 +714,7 @@ const MovieSubmissionForm = () => {
                       <input
                         type="file"
                         className="hidden"
-                        accept="image/*"
+                        accept=".jpg,.png,image/jpeg,image/png"
                         onChange={(e) =>
                           handleFileUpload(
                             e,
@@ -922,13 +922,13 @@ const MovieSubmissionForm = () => {
                   {/* Upload Movie Banner - Single Image */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
-                      Upload Movie Banner
+                      Upload Movie Banner (16:9)
                     </p>
                     <label className="mt-4">
                       <input
                         type="file"
                         className="hidden"
-                        accept="image/*"
+                        accept=".jpg,.png,image/jpeg,image/png"
                         onChange={(e) =>
                           handleSingleImageUpload(e, "banner", setFieldValue)
                         }
@@ -992,13 +992,13 @@ const MovieSubmissionForm = () => {
                   {/* Upload Movie Poster - Single Image */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
-                      Upload Movie Poster
+                      Upload Movie Poster (1:2)
                     </p>
                     <label className="mt-4">
                       <input
                         type="file"
                         className="hidden"
-                        accept="image/*"
+                        accept=".jpg,.png,image/jpeg,image/png"
                         onChange={(e) =>
                           handleSingleImageUpload(e, "poster", setFieldValue)
                         }

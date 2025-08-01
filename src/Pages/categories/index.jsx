@@ -76,7 +76,7 @@ const Categories = () => {
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
       <h1 className="text-3xl md:text-5xl font-bebas font-bold mb-6">
-        category
+        genre
       </h1>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-4">

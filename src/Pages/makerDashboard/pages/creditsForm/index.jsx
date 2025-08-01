@@ -142,7 +142,6 @@ const CreditsForm = () => {
         distributors: convertDistributors(values.distributors),
       };
 
-
       const params = {
         ...data,
         project: updatedProject,
@@ -617,6 +616,7 @@ const CreditsForm = () => {
                 wrapperClassName="w-full"
                 showYearDropdown
                 dropdownMode="select"
+                minDate={new Date()}
               />
             </div>
             <Select

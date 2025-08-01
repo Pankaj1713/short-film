@@ -27,12 +27,6 @@ const Plans = ({ title, state }) => {
   const [activeTab, setActiveTab] = useState("monthly");
 
   const handlePlanSelect = async (plan) => {
-    if (!state?.token) {
-      toast.info("User not logged in");
-      navigate(ROUTES.LOGIN);
-      return;
-    }
-
     setLoadingPlanId(plan._id);
 
     try {
@@ -76,11 +70,6 @@ const Plans = ({ title, state }) => {
   };
 
   const handleSkip = () => {
-    if (!state?.token) {
-      toast.info("User not logged in");
-      navigate(ROUTES.LOGIN);
-      return;
-    }
     dispatch(login(state));
     navigate(ROUTES.PRIVATE_HOME);
   };
@@ -95,9 +84,13 @@ const Plans = ({ title, state }) => {
 
   return (
     <>
-      <div className="bg-secondary flex justify-between items-center px-4 py-2 fixed top-0 left-0 w-full z-50 ">
+      <div className="bg-secondary flex justify-between items-center p-4 fixed top-0 left-0 w-full z-50 ">
         <div>
-          <img src={IMAGES.LOGO} alt="Logo" />
+          <img
+            src={IMAGES.LOGO}
+            alt="Logo"
+            className="h-10 md:h-16 cursor-pointer"
+          />
         </div>
         <div className="flex items-center gap-4">
           <Button variant="secondary" onClick={handleSkip}>
@@ -144,7 +137,7 @@ const Plans = ({ title, state }) => {
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 gap-6 mt-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-6 mt-10">
           {plans.map((plan, index) => {
             const isFree = plan.amount === 0;
             return (
@@ -160,7 +153,9 @@ const Plans = ({ title, state }) => {
                   <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
                     {plan.name}
                   </h3>
-                  <p className="text-3xl font-extrabold mt-1">£ {plan.amount}</p>
+                  <p className="text-3xl font-extrabold mt-1">
+                    £ {plan.amount}
+                  </p>
 
                   <ul className="mt-6 space-y-3 text-base text-left">
                     {/* Static description */}

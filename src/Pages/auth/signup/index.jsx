@@ -64,12 +64,6 @@ const Signup = () => {
         dispatch(login(userData));
         navigate(ROUTES.PRICE_PLANS, { state: res?.data });
       }
-      // if (userData.userType === "maker") {
-      //   dispatch(login(userData));
-      //   navigate(ROUTES.ADMIN_DASHBOARD);
-      // } else {
-      //   navigate(ROUTES.PRICE_PLANS, { state: res?.data });
-      // }
     } catch (error) {
       console.error("Sign Up Error:", error);
     } finally {

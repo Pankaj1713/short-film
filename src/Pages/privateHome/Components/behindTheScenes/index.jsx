@@ -5,7 +5,8 @@ import { ROUTES } from "../../../../router/routes";
 
 export default function BehindTheScenes() {
   const navigate = useNavigate();
-  const editorsChoice = useSelector(
+
+  const behindTheScenes = useSelector(
     (state) => state?.home?.homeData?.behindTheScenes
   );
   const formatDuration = (durationStr) => {
@@ -19,24 +20,18 @@ export default function BehindTheScenes() {
     return `${hours}h ${remainingMinutes}min`;
   };
 
-  // const handleThumbnailClick = (data) => {
-  //   const selectedVideo = data;
-  //   navigate(`/player/${encodeURIComponent(selectedVideo)}`);
-  // };
-
   return (
     <div className="bg-black text-white p-6">
       <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
         BEHIND THE SCENE CONTENT
       </h2>
       <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-        {editorsChoice?.map((movie, index) => (
+        {behindTheScenes?.map((movie, index) => (
           <motion.div
             key={index}
             className="relative rounded-xl overflow-hidden cursor-pointer group"
             whileHover={{ scale: 1.05 }}
             transition={{ duration: 0.3 }}
-            // onClick={() => handleThumbnailClick(movie?.file?.url)}
             onClick={() =>
               navigate(ROUTES.BROWSE_MOVIES, {
                 state: { movie: movie },

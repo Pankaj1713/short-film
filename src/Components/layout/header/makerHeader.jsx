@@ -37,6 +37,7 @@ const MakerHeader = () => {
 
   const profileImage = useSelector((state) => state.auth.user?.image);
 
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);

@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
-import { FaPlus } from "react-icons/fa";
+import { FaPlus, FaRegHeart } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
 import moment from "moment";
 import { ROUTES } from "../../../../router/routes";
@@ -74,7 +74,7 @@ const Movies = ({ onMovieSelect }) => {
               Trailer
             </button>
             <button className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30">
-              <FaPlus />
+              <FaRegHeart />
             </button>
           </div>
 

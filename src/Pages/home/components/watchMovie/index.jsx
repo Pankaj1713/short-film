@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
-import { FaPlus } from "react-icons/fa";
+import { FaRegHeart } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import { toast } from "react-toastify";
@@ -80,7 +80,7 @@ const WatchMovies = () => {
             </button>
 
             <button className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30">
-              <FaPlus />
+              <FaRegHeart />
             </button>
           </div>
 

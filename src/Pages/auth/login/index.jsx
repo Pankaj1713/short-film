@@ -14,6 +14,7 @@ import { APIS } from "../../../api/endPoints";
 import { useDispatch } from "react-redux";
 import { login, switchViewMode } from "../../../Store/slices/authSlice";
 import Spinner from "../../../Components/common/spinner";
+import { toast } from "react-toastify";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -64,6 +65,7 @@ const Login = () => {
       }
     } catch (error) {
       console.error("Login or Get Devices failed", error);
+      toast.error(error?.response?.data?.message);
     }
   };
 
@@ -112,7 +114,10 @@ const Login = () => {
         </h2>
 
         <Formik
-          initialValues={{ email: "", password: "" }}
+          initialValues={{
+            email: "",
+            password: "",
+          }}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >

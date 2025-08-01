@@ -117,7 +117,7 @@ const BrowseByGenre = () => {
                     genreMovies?.map((movie, i) => (
                       <div
                         key={i}
-                        className="min-w-[180px] h-[270px] rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300 cursor-pointer"
+                        className="rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300 cursor-pointer"
                         onClick={() =>
                           navigate(ROUTES.BROWSE_MOVIES, {
                             state: { movie: movie },
@@ -125,9 +125,9 @@ const BrowseByGenre = () => {
                         }
                       >
                         <img
-                          src={movie.poster.url || "/fallback.png"}
+                          src={movie.poster.url}
                           alt={`movie-${i}`}
-                          className="w-full h-full object-cover"
+                          className="w-full h-64 object-cover"
                         />
                       </div>
                     ))

@@ -31,7 +31,6 @@ const PrivateHeader = () => {
 
   const toggleModal = () => setOpenLogoutModal((prev) => !prev);
   const navigate = useNavigate();
-  const profileMenuRef = useRef();
   const inputRef = useRef();
 
   const dispatch = useDispatch();
@@ -42,12 +41,15 @@ const PrivateHeader = () => {
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const viewMode = useSelector((state) => state.auth.viewMode);
 
+  useEffect(() => {
+    if (viewMode !== "user" && !!viewMode) {
+      navigate(ROUTES.MOVIE_SUBMISSION);
+    }
+  }, [viewMode]);
+
   const handleSwitch = () => {
     const newMode = viewMode === "user" ? "filmmaker" : "user";
     dispatch(switchViewMode(newMode));
-    navigate(
-      newMode === "filmmaker" ? ROUTES.MOVIE_SUBMISSION : ROUTES.PRIVATE_HOME
-    );
   };
 
   useEffect(() => {
@@ -171,7 +173,7 @@ const PrivateHeader = () => {
                   : "border-transparent hover:text-primary"
               }`}
             >
-              Browse by Theme
+              Browse by Genre
             </span>
           </Link>
 
@@ -292,7 +294,7 @@ const PrivateHeader = () => {
               className="hover:text-primary"
               onClick={toggleMenu}
             >
-              Browse by Theme
+              Browse by Genre
             </Link>
             <Button variant="primary" onClick={handleSwitch}>
               Switch to User

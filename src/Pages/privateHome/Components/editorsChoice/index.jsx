@@ -3,27 +3,14 @@ import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 
-const movieData = [
-  { title: "Joker", image: "/images/movies/frame1.png" },
-  { title: "Feel the Beat", image: "/images/movies/frame2.png" },
-  { title: "Britt-Marie Was Here", image: "/images/movies/frame3.png" },
-  { title: "Onward", image: "/images/movies/frame4.png" },
-  { title: "Britt-Marie Was Here", image: "/images/movies/frame5.png" },
-  { title: "Onward", image: "/images/movies/frame6.png" },
-  { title: "Joker", image: "/images/movies/frame7.png" },
-  { title: "Feel the Beat", image: "/images/movies/frame8.png" },
-  { title: "Britt-Marie Was Here", image: "/images/movies/frame9.png" },
-  { title: "Onward", image: "/images/movies/frame10.png" },
-  { title: "Feel the Beat", image: "/images/movies/frame11.png" },
-  { title: "Joker", image: "/images/movies/frame12.png" },
-];
-
 const EditorsChoice = () => {
   const editorsChoice = useSelector(
     (state) => state?.home?.homeData?.editorChoices
   );
 
   const navigate = useNavigate();
+
+  if (!editorsChoice || editorsChoice.length === 0) return null;
 
   return (
     <div className="bg-black text-white p-6">

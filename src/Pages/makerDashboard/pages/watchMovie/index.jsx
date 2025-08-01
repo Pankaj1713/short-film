@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
-import { FaPlus } from "react-icons/fa";
+import { FaRegHeart } from "react-icons/fa";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import moment from "moment";
@@ -11,7 +11,6 @@ const WatchMovie = () => {
   const location = useLocation();
   const data = location.state;
   const navigate = useNavigate();
-
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -70,7 +69,7 @@ const WatchMovie = () => {
             </button>
 
             <button className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30">
-              <FaPlus />
+              <FaRegHeart />
             </button>
           </div>
 

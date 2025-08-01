@@ -4,7 +4,7 @@ const initialState = {
   user: null,
   token: null,
   isAuthenticated: false,
-  viewMode: "user",
+  viewMode: "",
   searchHistory: [],
   searchResults: [],
 };
@@ -34,7 +34,6 @@ const authSlice = createSlice({
 
     addSearchHistory: (state, action) => {
       const newItem = action.payload;
-      // Avoid duplicates, limit to last 10 items
       state.searchHistory = [
         newItem,
         ...state.searchHistory.filter((item) => item !== newItem),

@@ -26,7 +26,10 @@ const validationSchema = Yup.object().shape({
   duration: Yup.string().required("Required"),
   language: Yup.string().required("Required"),
   projectType: Yup.string().required("Required"),
-  genres: Yup.string().required("Required"),
+  genres: Yup.array()
+    .min(1, "At least one genre is required")
+    .required("Required"),
+
   flag: Yup.string().required("Required"),
   completionDate: Yup.date()
     .required("Completion Date is required")
@@ -107,7 +110,7 @@ const AdditionalInformation = () => {
         language: values.language,
         countryOfFilming: values.countryOfFilming,
         projectType: values.projectType,
-        genres: [...(data.project.genres || []), values.genres],
+        genres: values.genres,
         subtitlesFiles: [
           {
             url: values.subtitleFile,
@@ -162,7 +165,7 @@ const AdditionalInformation = () => {
     trailerUrl: "",
     countryOfFilming: "",
     projectType: "",
-    genres: "",
+    genres: [],
     completionDate: "",
     studentProject: false,
     nameOfSchool: "",
@@ -449,19 +452,21 @@ const AdditionalInformation = () => {
                       <Select
                         options={genreOptions}
                         placeholder="* Genres"
-                        value={genreOptions.find(
-                          (option) => option.value === values.genres
+                        isMulti
+                        value={genreOptions.filter((option) =>
+                          values.genres.includes(option.value)
                         )}
-                        onChange={(selectedOption) => {
-                          return setFieldValue(
+                        onChange={(selectedOptions) => {
+                          setFieldValue(
                             "genres",
-                            selectedOption ? selectedOption.value : ""
+                            selectedOptions
+                              ? selectedOptions.map((option) => option.value)
+                              : []
                           );
                         }}
                         className="react-select-container capitalize"
                         classNamePrefix="react-select"
                         styles={customStyles}
-                        isMulti
                       />
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
