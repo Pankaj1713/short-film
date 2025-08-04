@@ -41,24 +41,28 @@ const ShortFilms = () => {
         setIsFetching(true);
 
         let url = `${APIS.MOVIES_LIST_DATA}?page=0&limit=10`;
+
         if (selectedCountries.length) {
           url += `&country=${selectedCountries.join(",")}`;
         }
         if (selectedLanguages.length) {
           url += `&language=${selectedLanguages.join(",")}`;
         }
-        if (selectedGenres.length) {
-          url += `&category=${selectedGenres.join(",")}`;
+        if (selectedGenres.length > 0) {
+          if (selectedGenres.length === 1) {
+            url += `&category[]=${selectedGenres[0]}`;
+          } else {
+            url += selectedGenres.map((id) => `&category=${id}`).join("");
+          }
         }
-
         if (durationRange > 0) {
           url += `&duration=${durationRange}`;
         }
 
         if (isSponsored) {
-          url += `&type="sponsored"`;
+          url += `&type=sponsored`;
         } else if (isEditorChoice) {
-          url += `&type="editorChoice"`;
+          url += `&type=editorChoice`;
         }
 
         const res = await getAPI(url);
@@ -147,7 +151,7 @@ const ShortFilms = () => {
 
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
-      <div className="text-3xl md:text-5xl font-bebas font-bold mb-6">
+      <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
         ALL SHORT FILMS
       </div>
 

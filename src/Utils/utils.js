@@ -125,3 +125,8 @@ export const formatDuration = (durationStr) => {
   const remainingMinutes = minutes % 60;
   return `${hours} h ${remainingMinutes} min`;
 };
+
+
+export const LIBRARY_ID = import.meta.env.VITE_BUNNY_LIBRARY_ID;
+export const ACCESS_KEY = import.meta.env.VITE_BUNNY_KEY;
+export const DASH_BUNNY_PULL_ZONE = import.meta.env.VITE_BUNNY_PULL_ZONE;

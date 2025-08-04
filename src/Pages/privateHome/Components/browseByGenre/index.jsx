@@ -30,7 +30,7 @@ const BrowseByGenre = () => {
         const fetchedGenres = res?.data?.data || [];
         setGenre(fetchedGenres);
         setActiveTab(fetchedGenres?.[0]?.name);
-        setCategoryId(fetchedGenres?.[0]._id);
+        if (fetchedGenres.length > 0) setCategoryId(fetchedGenres?.[0]._id);
       } catch (error) {
         console.error(error);
       } finally {
@@ -44,7 +44,7 @@ const BrowseByGenre = () => {
     const fetchMoviesByCategory = async () => {
       try {
         setIsFetching(true);
-        const url = `${APIS.MOVIES_LIST_DATA}?category=${categoryId}&page=0&limit=4`;
+        const url = `${APIS.MOVIES_LIST_DATA}?page=0&limit=4&category[]=${categoryId}`;
         const res = await getAPI(url);
         setGenreMovies(res?.data?.data || []);
       } catch (error) {

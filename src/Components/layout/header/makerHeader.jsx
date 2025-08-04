@@ -37,7 +37,6 @@ const MakerHeader = () => {
 
   const profileImage = useSelector((state) => state.auth.user?.image);
 
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -63,12 +62,8 @@ const MakerHeader = () => {
     setMenuOpen(false);
   };
 
-  // const handleSwitch = () => {
-  //   dispatch(switchViewMode(viewMode === "user" ? "filmmaker" : "user"));
-  // };
   const handleSwitch = () => {
-    const newMode = viewMode;
-    // const newMode = viewMode === "user" ? "filmmaker" : "user";
+    const newMode = viewMode === "user" ? "filmmaker" : "user";
     dispatch(switchViewMode(newMode));
     navigate(newMode === "user" ? ROUTES.PRIVATE_HOME : ROUTES.ADMIN_DASHBOARD);
   };

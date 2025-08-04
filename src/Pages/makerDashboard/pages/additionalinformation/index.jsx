@@ -12,7 +12,7 @@ import {
   languageOptions,
   projectTypeOptions,
 } from "../../../../Utils/enums";
-import { customStyles } from "../../../../Utils/utils";
+import { ACCESS_KEY, LIBRARY_ID, customStyles } from "../../../../Utils/utils";
 import { getAPI, putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import DatePicker from "react-datepicker";
@@ -20,6 +20,7 @@ import { countryOptions } from "../../../../Utils/countryOptions";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
+import axios from "axios";
 
 const validationSchema = Yup.object().shape({
   countryOfOrigin: Yup.string().required("Required"),
@@ -62,41 +63,16 @@ const AdditionalInformation = () => {
     value: genre._id,
   }));
 
-  const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    setUploadingIndex((prev) => ({ ...prev, [fieldName]: true }));
-    setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
-
-    try {
-      const result = await uploadFileToS3(
-        file,
-        (progress) => {
-          setUploadProgress((prev) => ({
-            ...prev,
-            [fieldName]: progress,
-          }));
-        },
-        (err) => {
-          console.error("Upload error:", err);
-        }
-      );
-
-      if (result?.success && result?.url) {
-        setFieldValue(fieldName, result.url);
-      } else {
-        console.error("Upload failed:", result?.error || "Unknown error");
-      }
-    } catch (error) {
-      console.error("Upload error:", error);
-    } finally {
-      setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
-      setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
-    }
-  };
-
   const handleSubmit = async (values) => {
+    let subtitleFileUrl = "";
+
+    if (values.subtitleFile) {
+      const subtitleFormData = new FormData();
+      subtitleFormData.append("file", values.subtitleFile);
+
+      const subtitleRes = await putAPI(APIS.UPLOAD_SUBTITLE, subtitleFormData);
+      subtitleFileUrl = subtitleRes?.data?.url || "";
+    }
     try {
       const updatedProject = {
         ...data.project,
@@ -113,7 +89,7 @@ const AdditionalInformation = () => {
         genres: values.genres,
         subtitlesFiles: [
           {
-            url: values.subtitleFile,
+            url: values.subtitleFileUrl,
             language: values.language,
           },
         ],
@@ -134,7 +110,6 @@ const AdditionalInformation = () => {
         iso: values.isoFilm,
         firstTimeFilmmaker: values.firstTimeFilmMaker,
         rawCredits: values.rawCredits,
-        // distributors: values.distributorInformation,
         statement: values.submitterStatement,
         biography: values.submitterBiography,
       };
@@ -208,7 +183,7 @@ const AdditionalInformation = () => {
                   <div className="w-full">
                     <Field
                       name="projectWebsite"
-                      placeholder="Project Website"
+                      placeholder="Official Project Site"
                       className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
                     />
                   </div>
@@ -217,7 +192,7 @@ const AdditionalInformation = () => {
                     <div className="w-full">
                       <Field
                         name="facebook"
-                        placeholder="Facebook"
+                        placeholder="Facebook Page"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
                       />
                     </div>
@@ -225,7 +200,7 @@ const AdditionalInformation = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="instagram"
-                        placeholder="Instagram"
+                        placeholder="Instagram Profile"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none "
                       />
                     </div>
@@ -234,7 +209,7 @@ const AdditionalInformation = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="twitter"
-                        placeholder="Twitter"
+                        placeholder="X Handle"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
                       />
                     </div>
@@ -242,7 +217,7 @@ const AdditionalInformation = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="flag"
-                        placeholder="Flag *"
+                        placeholder="* Flag(s)"
                         className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md border focus:outline-none ${
                           errors.flag && touched.flag
                             ? "border-red-500"
@@ -264,7 +239,7 @@ const AdditionalInformation = () => {
                     <div className="w-full">
                       <Field
                         name="duration"
-                        placeholder="* Duration in Minutes"
+                        placeholder="* Running Time (HH:MM:SS)"
                         className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md border focus:outline-none ${
                           errors.duration && touched.duration
                             ? "border-red-500"
@@ -282,7 +257,7 @@ const AdditionalInformation = () => {
                     <div className="w-full mt-2 md:mt-0">
                       <Select
                         options={countryOptions}
-                        placeholder="* Country of Origin"
+                        placeholder="* Country Where Film Was Produced"
                         value={genderOptions.find(
                           (option) => option.value === values.gender
                         )}
@@ -317,13 +292,12 @@ const AdditionalInformation = () => {
                           type="file"
                           accept=".srt"
                           className="hidden"
-                          onChange={(e) =>
-                            handleSingleImageUpload(
-                              e,
-                              "subtitleFile",
-                              setFieldValue
-                            )
-                          }
+                          onChange={(e) => {
+                            const file = e.currentTarget.files[0];
+                            if (file) {
+                              setFieldValue("subtitleFile", file);
+                            }
+                          }}
                         />
                         <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
                           Upload Subtitle (.SRT)
@@ -367,7 +341,7 @@ const AdditionalInformation = () => {
                     <div className="w-full">
                       <Select
                         options={languageOptions}
-                        placeholder="* Language"
+                        placeholder="* Primary Language(s)"
                         value={genderOptions.find(
                           (option) => option.value === values.gender
                         )}
@@ -392,7 +366,7 @@ const AdditionalInformation = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="trailerUrl"
-                        placeholder="Trailer URL"
+                        placeholder="Link to Trailer"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none "
                       />
                     </div>
@@ -402,7 +376,7 @@ const AdditionalInformation = () => {
                     <div className="w-full">
                       <Select
                         options={countryOptions}
-                        placeholder="Country of Filming"
+                        placeholder="Filming Location(s)"
                         value={genderOptions.find(
                           (option) => option.value === values.gender
                         )}
@@ -421,7 +395,7 @@ const AdditionalInformation = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Select
                         options={projectTypeOptions}
-                        placeholder="* Project Type"
+                        placeholder="* Type of Production"
                         value={genderOptions.find(
                           (option) => option.value === values.projectType
                         )}
@@ -451,7 +425,7 @@ const AdditionalInformation = () => {
                     <div>
                       <Select
                         options={genreOptions}
-                        placeholder="* Genres"
+                        placeholder="* Genre(s)"
                         isMulti
                         value={genreOptions.filter((option) =>
                           values.genres.includes(option.value)
@@ -483,7 +457,7 @@ const AdditionalInformation = () => {
                         onChange={(date) =>
                           setFieldValue("completionDate", date)
                         }
-                        placeholderText="* Completion Date"
+                        placeholderText="* Released Date"
                         className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.completionDate && touched.completionDate
                             ? "border-red-500"
@@ -523,14 +497,14 @@ const AdditionalInformation = () => {
                           )
                         }
                       />
-                      <span className="text-sm">Student Project</span>
+                      <span className="text-sm">Made as Part of Education</span>
                     </label>
 
                     {/* Name of School */}
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="nameOfSchool"
-                        placeholder="Name of School"
+                        placeholder="Educational Institution Name"
                         className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
                           !!values?.studentProject
                             ? "opacity-50 cursor-not-allowed"
@@ -544,7 +518,7 @@ const AdditionalInformation = () => {
                   <div className="col-span-2 w-full mt-4">
                     <Field
                       name="coverLetter"
-                      placeholder="Cover Letter"
+                      placeholder="Personal Statement or Introduction"
                       className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none ${
                         !!values?.studentProject
                           ? "opacity-50 cursor-not-allowed"
@@ -564,7 +538,7 @@ const AdditionalInformation = () => {
                     >
                       <Field
                         name="productionBudget"
-                        placeholder="Production Budget"
+                        placeholder="Estimated Budget"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none "
                       />
                     </div>
@@ -572,7 +546,7 @@ const AdditionalInformation = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="shootingFormat"
-                        placeholder="Shooting Format"
+                        placeholder="Recorded Format"
                         className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
                           !!values?.studentProject
                             ? "opacity-50 cursor-not-allowed"
@@ -587,14 +561,14 @@ const AdditionalInformation = () => {
                     <div className="w-full">
                       <Field
                         name="aspectRatio"
-                        placeholder="Aspect Ratio"
+                        placeholder="Picture Aspect Ratio"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none "
                       />
                     </div>
                     <div className="w-full mt-4 md:mt-0">
                       <Select
                         options={filmColorOptions}
-                        placeholder="Film Color"
+                        placeholder="Colour or Black & White"
                         value={filmColorOptions.find(
                           (option) => option.value === values.filmColor
                         )}
@@ -617,14 +591,14 @@ const AdditionalInformation = () => {
                     <div className="w-full">
                       <Field
                         name="camera"
-                        placeholder="Camera"
+                        placeholder="Camera Used"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
                       />
                     </div>
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="lens"
-                        placeholder="Lens"
+                        placeholder="Lens Type"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none "
                       />
                     </div>
@@ -635,14 +609,14 @@ const AdditionalInformation = () => {
                     <div className="w-full">
                       <Field
                         name="focalLength"
-                        placeholder="Focal Length"
+                        placeholder="Focal Length Details"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
                       />
                     </div>
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="shutterSpeed"
-                        placeholder="Shutter Speed"
+                        placeholder="Shutter Speed (if known)"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none "
                       />
                     </div>
@@ -653,14 +627,14 @@ const AdditionalInformation = () => {
                     <div className="w-full">
                       <Field
                         name="aperture"
-                        placeholder="Aperture"
+                        placeholder="Aperture Setting"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
                       />
                     </div>
                     <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="isoFilm"
-                        placeholder="ISO / Film"
+                        placeholder="ISO / Film Stock"
                         className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none "
                       />
                     </div>
@@ -685,7 +659,7 @@ const AdditionalInformation = () => {
                           )
                         }
                       />
-                      <span className="text-sm">First-time Filmmaker</span>
+                      <span className="text-sm">Debut Film?</span>
                     </label>
 
                     <div className="w-full">
@@ -705,14 +679,14 @@ const AdditionalInformation = () => {
                   <div className="col-span-2 w-full mt-4">
                     <Field
                       name="submitterStatement"
-                      placeholder="Submitter Statement"
+                      placeholder="Notes from the Creator"
                       className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
                     />
                   </div>
                   <div className="col-span-2 w-full mt-4">
                     <Field
                       name="submitterBiography"
-                      placeholder="Submitter Biography"
+                      placeholder="About the Submitter"
                       className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
                     />
                   </div>

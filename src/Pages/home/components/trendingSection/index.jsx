@@ -45,7 +45,7 @@ const TrendingSection = () => {
                     alt={movie?.project?.title}
                     className="w-full object-fill rounded-lg cursor-pointer"
                     onClick={() =>
-                      navigate(ROUTES.BROWSE_MOVIES, {
+                      navigate(ROUTES.WATCH_MOVIE, {
                         state: { movie: movie },
                       })
                     }

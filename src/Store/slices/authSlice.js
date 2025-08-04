@@ -4,7 +4,7 @@ const initialState = {
   user: null,
   token: null,
   isAuthenticated: false,
-  viewMode: "",
+  viewMode: "user",
   searchHistory: [],
   searchResults: [],
 };
@@ -28,8 +28,16 @@ const authSlice = createSlice({
     updateUser: (state, action) => {
       state.user = { ...state.user, ...action.payload };
     },
-    switchViewMode: (state) => {
-      state.viewMode = state.viewMode === "user" ? "filmmaker" : "user";
+    // switchViewMode: (state) => {
+    //   state.viewMode = state.viewMode === "user" ? "filmmaker" : "user";
+    // },
+
+    switchViewMode: (state, action) => {
+      if (action.payload) {
+        state.viewMode = action.payload;
+      } else {
+        state.viewMode = state.viewMode === "user" ? "filmmaker" : "user";
+      }
     },
 
     addSearchHistory: (state, action) => {

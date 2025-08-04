@@ -88,7 +88,6 @@ const Router = () => {
             <Route path={ROUTES.EARNINGS} element={<Earnings />} />
             <Route path={ROUTES.UPLOAD_MOVIES} element={<UploadMovie />} />
             <Route path={ROUTES.WATCH_MOVIES} element={<WatchMovie />} />
-            {/* <Route path={ROUTES.WATCH_MOVIES_ID} element={<WatchMovie />} /> */}
 
             <Route
               path={ROUTES.MOVIE_SUBMISSION}
@@ -120,9 +119,9 @@ const Router = () => {
             <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />
             <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
             <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
-            <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
             <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
             <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
+            <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
             <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
           </Route>
 

@@ -9,7 +9,12 @@ import { useNavigate } from "react-router-dom";
 import DatePicker from "react-datepicker";
 import { toast } from "react-toastify";
 import Button from "../../../../Components/common/button";
-import { customStyles } from "../../../../Utils/utils";
+import {
+  ACCESS_KEY,
+  DASH_BUNNY_PULL_ZONE,
+  LIBRARY_ID,
+  customStyles,
+} from "../../../../Utils/utils";
 import { genderOptions } from "../../../../Utils/enums";
 import { ROUTES } from "../../../../router/routes";
 import { postAPI } from "../../../../api/services";
@@ -19,10 +24,6 @@ import "react-datepicker/dist/react-datepicker.css";
 import "react-phone-input-2/lib/style.css";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
-
-const LIBRARY_ID = import.meta.env.VITE_BUNNY_LIBRARY_ID;
-const ACCESS_KEY = import.meta.env.VITE_BUNNY_KEY;
-const DASH_BUNNY_PULL_ZONE = import.meta.env.VITE_BUNNY_PULL_ZONE;
 
 const validationSchema = Yup.object().shape({
   firstName: Yup.string().required("Required"),
@@ -580,7 +581,7 @@ const MovieSubmissionForm = () => {
                     <div className="mt-4 md:mt-0">
                       <Field
                         name="projectTitleOriginal"
-                        placeholder="* Original Language Title (Only if different from English)"
+                        placeholder="* Original Language Title"
                         className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.projectTitleOriginal &&
                           touched.projectTitleOriginal
@@ -602,7 +603,7 @@ const MovieSubmissionForm = () => {
                     <div className=" md:mt-0">
                       <Field
                         name="synopsis"
-                        placeholder="* Synopsis"
+                        placeholder="* Short Description"
                         className={`w-full px-4 py-2  bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.synopsis && touched.synopsis
                             ? "border-red-500"
@@ -620,7 +621,7 @@ const MovieSubmissionForm = () => {
                     <div className="mt-4 md:mt-0">
                       <Field
                         name="synopsisOriginal"
-                        placeholder="* Original Language Synopsis (Only if different from English)"
+                        placeholder="* Original Language Description"
                         className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
                           errors.synopsisOriginal && touched.synopsisOriginal
                             ? "border-red-500"

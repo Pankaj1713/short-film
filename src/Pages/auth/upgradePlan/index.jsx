@@ -127,35 +127,66 @@ const UpgradePlans = ({ title }) => {
                 <p className="text-3xl font-extrabold mt-1">£ {plan.amount}</p>
 
                 <ul className="mt-6 space-y-3 text-base text-left">
-                  {[
-                    {
-                      label: plan.description,
-                      value: plan.description === "FREE",
-                    },
-                    { label: "Ads Included", value: plan.addsIncluded },
-                    { label: "Download Allowed", value: plan.download },
-                  ].map(({ label, value }, idx) => (
-                    <li
-                      key={idx}
-                      className="flex justify-between items-center px-1"
-                    >
-                      <span className="w-3/4">{label}</span>
-                      {value ? (
-                        <FaCheck className="text-green-500 text-lg" />
-                      ) : (
-                        <RxCross2 className="text-red-500 text-lg" />
-                      )}
-                    </li>
-                  ))}
+                  {/* Static fields */}
+                  <li className="flex justify-between items-center px-1">
+                    <span className="w-3/4">{plan.description}</span>
+                    <FaCheck className="text-green-500 text-lg" />
+                  </li>
 
                   <li className="flex justify-between items-center px-1">
                     <span className="w-3/4">Devices</span>
                     <span>{plan.devices}</span>
                   </li>
+
                   <li className="flex justify-between items-center px-1">
                     <span className="w-3/4">Quality</span>
                     <span>{plan.quality}</span>
                   </li>
+
+                  {/* Dynamic feature fields */}
+                  {Object.entries(plan)
+                    .filter(([key, value]) => {
+                      const excluded = [
+                        "_id",
+                        "name",
+                        "amount",
+                        "type",
+                        "description",
+                        "features",
+                        "duration",
+                        "devices",
+                        "quality",
+                        "resolution",
+                        "sub_name",
+                        "priceId",
+                        "productId",
+                        "isDeleted",
+                        "createdAt",
+                        "updatedAt",
+                        "__v",
+                        "viewingMinutes",
+                      ];
+                      return (
+                        typeof value === "boolean" && !excluded.includes(key)
+                      );
+                    })
+                    .map(([key, value], idx) => (
+                      <li
+                        key={idx}
+                        className="flex justify-between items-center px-1"
+                      >
+                        <span className="w-3/4">
+                          {key
+                            .replace(/([A-Z])/g, " $1")
+                            .replace(/^./, (str) => str.toUpperCase())}{" "}
+                        </span>
+                        {value ? (
+                          <FaCheck className="text-green-500 text-lg" />
+                        ) : (
+                          <RxCross2 className="text-red-500 text-lg" />
+                        )}
+                      </li>
+                    ))}
                 </ul>
               </div>
 

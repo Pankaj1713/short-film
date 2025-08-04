@@ -211,7 +211,7 @@ const CreditsForm = () => {
   const renderDirectorGroup = (values, setFieldValue) => (
     <div>
       <div className="flex justify-between">
-        <label className="text-xl">Director</label>
+        <label className="text-xl">Director(s)</label>
         <Button
           type="button"
           className="flex items-center gap-x-2"
@@ -455,7 +455,7 @@ const CreditsForm = () => {
     return (
       <div className="mb-6">
         <label className="block text-lg font-semibold mb-2">
-          Distributors Information
+          Distribution / Sales Rep Details
         </label>
         {values.distributors.map((item, index) => (
           <div key={index} className="space-y-4 mb-4">
@@ -655,11 +655,11 @@ const CreditsForm = () => {
           return (
             <Form className="space-y-6">
               {renderDirectorGroup(values, setFieldValue)}
-              {renderGroup("Writer", "writers", values, setFieldValue)}
-              {renderGroup("Producer", "producers", values, setFieldValue)}
-              {renderGroup("Key Cast", "keyCast", values, setFieldValue)}
+              {renderGroup("Screenwriter(s)", "writers", values, setFieldValue)}
+              {renderGroup("Producer(s)", "producers", values, setFieldValue)}
+              {renderGroup("Lead Cast", "keyCast", values, setFieldValue)}
               {renderGroup(
-                "Other Credits",
+                "Additional Crew/Credits",
                 "otherCredits",
                 values,
                 setFieldValue

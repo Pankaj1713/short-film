@@ -28,7 +28,7 @@ const CategorySlug = () => {
 
     setIsFetching(true);
     try {
-      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=10&category=${slug}`;
+      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=10&category[]=${slug}`;
       const res = await getAPI(url);
       const newMovies = res?.data?.data || [];
 
@@ -64,7 +64,7 @@ const CategorySlug = () => {
 
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
-      <div className="text-3xl md:text-5xl font-bebas font-bold mb-6">
+      <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
         ALL SHORT FILMS
       </div>
 
@@ -82,7 +82,7 @@ const CategorySlug = () => {
                 <div
                   key={movie._id || index}
                   ref={isLast ? lastMovieRef : null}
-                  className="relative rounded-xl overflow-hidden group shadow-lg"
+                  className="relative rounded-xl overflow-hidden group shadow-lg cursor-pointer"
                   onClick={() =>
                     navigate(ROUTES.BROWSE_MOVIES, { state: { movie: movie } })
                   }

@@ -1,7 +1,8 @@
-import React, { useEffect } from "react";
+import Hls from "hls.js";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
-import { FaPlus, FaRegHeart } from "react-icons/fa";
+import { FaRegHeart } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
 import moment from "moment";
 import { ROUTES } from "../../../../router/routes";
@@ -11,6 +12,9 @@ const Movies = ({ onMovieSelect }) => {
   const location = useLocation();
   const movie = location?.state?.movie;
   const navigate = useNavigate();
+
+  const [isHovered, setIsHovered] = useState(false);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     if (movie && onMovieSelect) {
@@ -25,21 +29,62 @@ const Movies = ({ onMovieSelect }) => {
     });
   };
 
+  useEffect(() => {
+    const video = videoRef.current;
+
+    if (isHovered && movie?.trailer?.url && video) {
+      if (Hls.isSupported()) {
+        const hls = new Hls();
+        hls.loadSource(movie.trailer.url);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          video.play().catch(() => {});
+        });
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = movie.trailer.url;
+        video.play().catch(() => {});
+      }
+    }
+
+    return () => {
+      if (video && Hls.isSupported()) {
+        video.pause();
+        video.removeAttribute("src"); // cleanup
+        video.load();
+      }
+    };
+  }, [isHovered, movie?.trailer?.url]);
+
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}
-      <div className="relative w-full h-[90vh] overflow-hidden">
+      <div
+        className="relative w-full h-[90vh] overflow-hidden"
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5 }}
           className="absolute inset-0 z-0"
         >
-          <img
-            className="w-full h-full object-cover"
-            src={movie?.banner?.url}
-            alt="Movie Background"
-          />
+          {isHovered && movie?.trailer?.url ? (
+            <video
+              ref={videoRef}
+              className="w-full h-full object-cover"
+              src={movie?.trailer?.url}
+              muted
+              loop
+              playsInline
+            />
+          ) : (
+            <img
+              className="w-full h-full object-cover"
+              src={movie?.banner?.url}
+              alt="Movie Background"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
         </motion.div>
 

@@ -33,4 +33,5 @@ export const APIS = {
   LOGOUT: "/user/logout",
   DEVICE_LOGOUT: "/user/logoutDevice",
   MANAGE_SUBSCRIPTION: "/user/manageSubscription",
+  UPLOAD_SUBTITLE: "/user/uploadSubtitle",
 };

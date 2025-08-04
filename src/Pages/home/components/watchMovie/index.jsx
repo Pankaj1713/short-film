@@ -74,7 +74,8 @@ const WatchMovies = () => {
             </button>
             <button
               className="px-6 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md"
-              onClick={() => handleThumbnailClick(movie?.trailer?.url)}
+              // onClick={() => handleThumbnailClick(movie?.trailer?.url)}
+              onClick={handleWatch}
             >
               Trailer
             </button>
