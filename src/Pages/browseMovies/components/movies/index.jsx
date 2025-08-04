@@ -30,26 +30,33 @@ const Movies = ({ onMovieSelect }) => {
 
   useEffect(() => {
     const video = videoRef.current;
+    let hls;
 
-    if (movie?.trailer?.url && video) {
-      if (Hls.isSupported()) {
-        const hls = new Hls();
-        hls.loadSource(movie.trailer.url);
-        hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+    const timeoutId = setTimeout(() => {
+      if (movie?.trailer?.url && video) {
+        if (Hls.isSupported()) {
+          hls = new Hls();
+          hls.loadSource(movie.trailer.url);
+          hls.attachMedia(video);
+          hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            video.play().catch(() => {});
+          });
+        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = movie.trailer.url;
           video.play().catch(() => {});
-        });
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = movie.trailer.url;
-        video.play().catch(() => {});
+        }
       }
-    }
+    }, 5000);
 
     return () => {
-      if (video && Hls.isSupported()) {
+      clearTimeout(timeoutId);
+      if (video) {
         video.pause();
-        video.removeAttribute("src"); // cleanup
+        video.removeAttribute("src");
         video.load();
+      }
+      if (hls) {
+        hls.destroy();
       }
     };
   }, [movie?.trailer?.url]);
