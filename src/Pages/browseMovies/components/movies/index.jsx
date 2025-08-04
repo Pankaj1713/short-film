@@ -13,7 +13,6 @@ const Movies = ({ onMovieSelect }) => {
   const movie = location?.state?.movie;
   const navigate = useNavigate();
 
-  const [isHovered, setIsHovered] = useState(false);
   const videoRef = useRef(null);
 
   useEffect(() => {
@@ -32,7 +31,7 @@ const Movies = ({ onMovieSelect }) => {
   useEffect(() => {
     const video = videoRef.current;
 
-    if (isHovered && movie?.trailer?.url && video) {
+    if (movie?.trailer?.url && video) {
       if (Hls.isSupported()) {
         const hls = new Hls();
         hls.loadSource(movie.trailer.url);
@@ -53,23 +52,19 @@ const Movies = ({ onMovieSelect }) => {
         video.load();
       }
     };
-  }, [isHovered, movie?.trailer?.url]);
+  }, [movie?.trailer?.url]);
 
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}
-      <div
-        className="relative w-full h-[90vh] overflow-hidden"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
+      <div className="relative w-full h-[90vh] overflow-hidden">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5 }}
           className="absolute inset-0 z-0"
         >
-          {isHovered && movie?.trailer?.url ? (
+          {movie?.trailer?.url ? (
             <video
               ref={videoRef}
               className="w-full h-full object-cover"
