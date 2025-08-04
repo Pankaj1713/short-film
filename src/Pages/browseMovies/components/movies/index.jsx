@@ -9,6 +9,7 @@ import { ROUTES } from "../../../../router/routes";
 import { formatDuration } from "../../../../Utils/utils";
 
 const Movies = ({ onMovieSelect }) => {
+  const [showVideo, setShowVideo] = useState(false);
   const location = useLocation();
   const movie = location?.state?.movie;
   const navigate = useNavigate();
@@ -34,6 +35,8 @@ const Movies = ({ onMovieSelect }) => {
 
     const timeoutId = setTimeout(() => {
       if (movie?.trailer?.url && video) {
+        setShowVideo(true);
+
         if (Hls.isSupported()) {
           hls = new Hls();
           hls.loadSource(movie.trailer.url);
@@ -46,7 +49,7 @@ const Movies = ({ onMovieSelect }) => {
           video.play().catch(() => {});
         }
       }
-    }, 5000);
+    }, 3000); // delay in ms
 
     return () => {
       clearTimeout(timeoutId);
@@ -55,9 +58,7 @@ const Movies = ({ onMovieSelect }) => {
         video.removeAttribute("src");
         video.load();
       }
-      if (hls) {
-        hls.destroy();
-      }
+      if (hls) hls.destroy();
     };
   }, [movie?.trailer?.url]);
 
@@ -71,20 +72,24 @@ const Movies = ({ onMovieSelect }) => {
           transition={{ duration: 1.5 }}
           className="absolute inset-0 z-0"
         >
-          {movie?.trailer?.url ? (
+          <img
+            src={movie?.banner?.url}
+            alt="Movie Banner"
+            className={`w-full h-full object-cover absolute top-0 left-0 transition-opacity duration-1000 ${
+              showVideo ? "opacity-0" : "opacity-100"
+            }`}
+          />
+
+          {/* Video */}
+          {movie?.trailer?.url && (
             <video
               ref={videoRef}
-              className="w-full h-full object-cover"
-              src={movie?.trailer?.url}
+              className={`w-full h-full object-cover absolute top-0 left-0 transition-opacity duration-1000 ${
+                showVideo ? "opacity-100" : "opacity-0"
+              }`}
               muted
               loop
               playsInline
-            />
-          ) : (
-            <img
-              className="w-full h-full object-cover"
-              src={movie?.banner?.url}
-              alt="Movie Background"
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
