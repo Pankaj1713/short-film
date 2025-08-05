@@ -9,8 +9,9 @@ import { AiOutlineClose } from "react-icons/ai";
 import moment from "moment";
 import { formatDuration } from "../../Utils/utils";
 import { Checkbox } from "@material-tailwind/react";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../../router/routes";
 
-const durations = ["Short", "Medium", "Micro"];
 const MovieCardSkeleton = () => (
   <div className="relative rounded-xl overflow-hidden bg-[#202020] animate-pulse shadow-lg">
     <div className="w-full h-60 bg-gray-700" />
@@ -34,6 +35,7 @@ const ShortFilms = () => {
   const [isEditorChoice, setIsEditorChoice] = useState(false);
   const [isSponsored, setIsSponsored] = useState(false);
   const [durationRange, setDurationRange] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchMovies = async () => {
@@ -289,7 +291,12 @@ const ShortFilms = () => {
             : movies.map((movie, index) => (
                 <div
                   key={index}
-                  className="relative rounded-xl overflow-hidden group shadow-lg"
+                  className="relative rounded-xl overflow-hidden group shadow-lg cursor-pointer"
+                  onClick={() =>
+                    navigate(ROUTES.BROWSE_MOVIES, {
+                      state: { movie: movie },
+                    })
+                  }
                 >
                   <img
                     src={movie?.poster?.url}

@@ -29,6 +29,10 @@ export default function NewReleases() {
     fetchTrendingMovies();
   }, []);
 
+  if (movies.length === 0) {
+    return null;
+  }
+
   return (
     <div className="px-4 md:px-12 py-8 bg-black text-white">
       <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
@@ -54,10 +58,22 @@ export default function NewReleases() {
             <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
             {/* Text content */}
             <div className="absolute bottom-0 p-4 z-10">
-              <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
-                {movie.project.genres.map((genre) => genre?.name).join(", ") ||
-                  "N/A"}
-              </p>
+              {movie?.project?.genres?.length > 0 ? (
+                movie.project.genres.map((genre, index) =>
+                  genre?.logo ? (
+                    <img
+                      key={index}
+                      src={genre.logo}
+                      alt={genre.name || `Genre ${index + 1}`}
+                      className="h-12 w-30 object-contain rounded"
+                    />
+                  ) : null
+                )
+              ) : (
+                <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
+                  N/A
+                </p>
+              )}
               <h3 className="text-lg font-semibold">{movie?.project?.title}</h3>
               <p className="text-xs text-white">
                 {moment(movie?.project?.releaseDate).format("MMM YYYY")} •{" "}

@@ -7,6 +7,11 @@ const FestivalSpotlights = () => {
   const festivalSpotlights = useSelector(
     (state) => state?.home?.homeData?.spotLights
   );
+
+  if (festivalSpotlights.length === 0) {
+    return null;
+  }
+
   const navigate = useNavigate();
   return (
     <div className="bg-black text-white p-6">

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import PrivateHeroSection from "./Components/privateHeroSection";
 import TrendingSection from "../home/components/trendingSection";
 import NewReleases from "./Components/newReleases";

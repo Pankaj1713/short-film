@@ -92,7 +92,7 @@ const SubscriptionPlan = () => {
 
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
-      <h1 className="text-2xl md:text-5xl font-bold mb-6 md:mb-8 uppercase font-bebas">
+      <h1 className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
         Subscription
       </h1>
 

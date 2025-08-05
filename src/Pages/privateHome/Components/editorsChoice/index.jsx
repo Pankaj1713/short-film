@@ -8,9 +8,13 @@ const EditorsChoice = () => {
     (state) => state?.home?.homeData?.editorChoices
   );
 
+  console.log({ editorsChoice });
+
   const navigate = useNavigate();
 
-  if (!editorsChoice || editorsChoice.length === 0) return null;
+  if (editorsChoice.length === 0) {
+    return null;
+  }
 
   return (
     <div className="bg-black text-white p-6">

@@ -57,6 +57,10 @@ const BrowseByGenre = () => {
     if (categoryId) fetchMoviesByCategory();
   }, [categoryId]);
 
+  if (genre.length === 0) {
+    return null;
+  }
+
   return (
     <div className="bg-black text-white p-6">
       <div className="flex items-center justify-between mb-4">

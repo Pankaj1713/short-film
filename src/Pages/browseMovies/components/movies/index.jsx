@@ -2,7 +2,7 @@ import Hls from "hls.js";
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
-import { FaRegHeart } from "react-icons/fa";
+import { FaRegHeart, FaHeart } from "react-icons/fa";
 import { useLocation, useNavigate } from "react-router-dom";
 import moment from "moment";
 import { ROUTES } from "../../../../router/routes";
@@ -10,11 +10,16 @@ import { formatDuration } from "../../../../Utils/utils";
 
 const Movies = ({ onMovieSelect }) => {
   const [showVideo, setShowVideo] = useState(false);
+  const [liked, setLiked] = useState(false);
   const location = useLocation();
   const movie = location?.state?.movie;
   const navigate = useNavigate();
 
   const videoRef = useRef(null);
+
+  const handleToggle = () => {
+    setLiked((prev) => !prev);
+  };
 
   useEffect(() => {
     if (movie && onMovieSelect) {
@@ -124,8 +129,16 @@ const Movies = ({ onMovieSelect }) => {
             >
               Trailer
             </button>
-            <button className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30">
-              <FaRegHeart />
+            <button
+              className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30"
+              onClick={handleToggle}
+            >
+              {/* <FaRegHeart /> */}
+              {liked ? (
+                <FaHeart className="text-red-500" />
+              ) : (
+                <FaRegHeart className="text-white" />
+              )}
             </button>
           </div>
 

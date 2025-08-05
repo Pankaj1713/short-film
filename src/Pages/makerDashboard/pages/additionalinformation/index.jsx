@@ -68,12 +68,26 @@ const AdditionalInformation = () => {
           const reader = new FileReader();
           reader.readAsDataURL(values.subtitleFile);
 
-          reader.onload = () => resolve(reader.result);
+          // reader.onload = () => resolve(reader.result);
+          reader.onload = () => {
+            const result = reader.result;
+            const base64 = result.split(",")[1];
+            resolve(base64);
+          };
           reader.onerror = (error) => reject(error);
         });
       }
 
       const fileName = values.subtitleFile?.name || "";
+
+      const payload = {
+        base64: subtitleBase64,
+        language: values.language,
+        title: fileName,
+        uploadId: data?._id,
+      };
+
+      await putAPI(APIS.UPLOAD_SUBTITLE, payload);
       const updatedProject = {
         ...data.project,
         website: values.projectWebsite,
@@ -87,14 +101,14 @@ const AdditionalInformation = () => {
         countryOfFilming: values.countryOfFilming,
         projectType: values.projectType,
         genres: values.genres,
-        subtitlesFiles: [
-          {
-            base64: values.subtitleFileUrl,
-            language: values.language,
-            title: fileName,
-            uploadId: data?._id,
-          },
-        ],
+        // subtitlesFiles: [
+        //   {
+        //     base64: subtitleBase64,
+        //     language: values.language,
+        //     title: fileName,
+        //     uploadId: data?._id,
+        //   },
+        // ],
 
         completionDate: values.completionDate,
         studentProject: values.studentProject,
@@ -179,7 +193,6 @@ const AdditionalInformation = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
-            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -293,7 +306,7 @@ const AdditionalInformation = () => {
                         <input
                           ref={fileInputRef}
                           type="file"
-                          accept=".srt"
+                          accept=".srt,.vtt"
                           className="hidden"
                           onChange={(e) => {
                             const file = e.currentTarget.files[0];

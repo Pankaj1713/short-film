@@ -247,8 +247,6 @@ export default function VideoPlayer() {
     getProfileData();
   }, []);
 
-  console.log({ profileData });
-
   // Track progress every 5 seconds
   useEffect(() => {
     const interval = setInterval(async () => {

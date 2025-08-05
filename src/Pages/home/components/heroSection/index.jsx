@@ -11,28 +11,25 @@ import { APIS } from "../../../../api/endPoints";
 
 const sliderVariants = {
   incoming: (direction) => ({
-    x: direction > 0 ? "100%" : "-100%",
-    scale: 1.3,
+    x: direction > 0 ? 200 : -200,
+    scale: 0.9,
     opacity: 0,
-    rotate: direction > 0 ? 5 : -5,
   }),
   active: {
     x: 0,
-    scale: [1, 1.1, 1],
-    opacity: [0, 1],
-    rotate: [2, 0, -2, 0],
+    scale: 1,
+    opacity: 1,
   },
   exit: (direction) => ({
-    x: direction > 0 ? "-100%" : "100%",
-    scale: 1,
-    opacity: 0.2,
-    rotate: direction > 0 ? -5 : 5,
+    x: direction > 0 ? -200 : 200,
+    scale: 0.9,
+    opacity: 0,
   }),
 };
 
 const sliderTransition = {
-  duration: 1.2,
-  ease: [0.42, 0, 0.58, 1],
+  duration: 1.8,
+  ease: "easeInOut",
 };
 
 const HeroSection = () => {
@@ -78,7 +75,6 @@ const HeroSection = () => {
   }
 
   const item = movies[currentIndex];
-
 
   // const progress = (200 / 10) * 100;
   // const remainingTime = 300 - 38;
