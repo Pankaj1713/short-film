@@ -27,7 +27,7 @@ const sliderVariants = {
 };
 
 const sliderTransition = {
-  duration: 1.8,
+  duration: 1,
   ease: "easeInOut",
 };
 
