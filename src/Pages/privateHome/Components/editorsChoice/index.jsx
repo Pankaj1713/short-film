@@ -8,7 +8,6 @@ const EditorsChoice = () => {
     (state) => state?.home?.homeData?.editorChoices
   );
 
-  console.log({ editorsChoice });
 
   const navigate = useNavigate();
 
