@@ -12,15 +12,13 @@ import {
   languageOptions,
   projectTypeOptions,
 } from "../../../../Utils/enums";
-import { ACCESS_KEY, LIBRARY_ID, customStyles } from "../../../../Utils/utils";
+import { customStyles } from "../../../../Utils/utils";
 import { getAPI, putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import DatePicker from "react-datepicker";
 import { countryOptions } from "../../../../Utils/countryOptions";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { uploadFileToS3 } from "../../../../Services/s3Service";
-import axios from "axios";
 
 const validationSchema = Yup.object().shape({
   countryOfOrigin: Yup.string().required("Required"),
@@ -39,8 +37,6 @@ const validationSchema = Yup.object().shape({
 
 const AdditionalInformation = () => {
   const [genres, setGenres] = useState([]);
-  const [uploadingIndex, setUploadingIndex] = useState({});
-  const [uploadProgress, setUploadProgress] = useState({});
   const navigate = useNavigate();
   const location = useLocation();
   const data = location?.state;
@@ -64,16 +60,20 @@ const AdditionalInformation = () => {
   }));
 
   const handleSubmit = async (values) => {
-    let subtitleFileUrl = "";
-
-    if (values.subtitleFile) {
-      const subtitleFormData = new FormData();
-      subtitleFormData.append("file", values.subtitleFile);
-
-      const subtitleRes = await putAPI(APIS.UPLOAD_SUBTITLE, subtitleFormData);
-      subtitleFileUrl = subtitleRes?.data?.url || "";
-    }
     try {
+      let subtitleBase64 = "";
+
+      if (values.subtitleFile) {
+        subtitleBase64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.readAsDataURL(values.subtitleFile);
+
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = (error) => reject(error);
+        });
+      }
+
+      const fileName = values.subtitleFile?.name || "";
       const updatedProject = {
         ...data.project,
         website: values.projectWebsite,
@@ -89,8 +89,10 @@ const AdditionalInformation = () => {
         genres: values.genres,
         subtitlesFiles: [
           {
-            url: values.subtitleFileUrl,
+            base64: values.subtitleFileUrl,
             language: values.language,
+            title: fileName,
+            uploadId: data?._id,
           },
         ],
 
@@ -177,6 +179,7 @@ const AdditionalInformation = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">

@@ -80,7 +80,6 @@ const Movies = ({ onMovieSelect }) => {
             }`}
           />
 
-          {/* Video */}
           {movie?.trailer?.url && (
             <video
               ref={videoRef}
@@ -96,7 +95,7 @@ const Movies = ({ onMovieSelect }) => {
         </motion.div>
 
         {/* Content Overlay */}
-        <div className="relative z-10 h-full flex flex-col justify-center px-4 md:px-20">
+        <div className="relative z-10 h-full flex flex-col justify-center px-4 md:px-20 h-screen">
           <h1 className="text-3xl sm:text-4xl md:text-6xl font-extrabold font-bebas leading-tight drop-shadow-lg">
             {movie?.project?.title}
           </h1>
@@ -132,7 +131,7 @@ const Movies = ({ onMovieSelect }) => {
 
           {/* Info */}
           <div className="mt-5 text-sm flex flex-wrap gap-4">
-            <span className="border border-white/30 rounded-md px-2">
+            <span className="border border-white/30 rounded-md px-2 capitalize">
               {movie?.project?.flag || "U / A 16+"}
             </span>
             <span>By {movie?.project?.directors?.map((d) => d.name)}</span>

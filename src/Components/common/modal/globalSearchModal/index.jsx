@@ -7,7 +7,6 @@ import {
   Typography,
 } from "@material-tailwind/react";
 import { motion } from "framer-motion";
-import { FaClock, FaTimes } from "react-icons/fa";
 import { getAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { useDispatch, useSelector } from "react-redux";
@@ -72,7 +71,6 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
 
     return () => clearTimeout(delayDebounce);
   }, [searchTerm]);
-
 
   return (
     <Dialog

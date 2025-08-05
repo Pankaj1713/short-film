@@ -36,12 +36,12 @@ AxiosInstance.interceptors.response.use(
     if (response) {
       const { status, data } = response;
 
-      if (unauthorizedCodes.includes(status)) {
-        toast.error("Session expired. Please log in again.");
-        store.dispatch(logout());
-        // window.location.href = "/";
-        return;
-      }
+      // if (unauthorizedCodes.includes(status)) {
+      //   toast.error("Session expired. Please log in again.");
+      //   store.dispatch(logout());
+      //   // window.location.href = "/";
+      //   return;
+      // }
 
       toast.error(data?.message || "Server error occurred");
     } else {
