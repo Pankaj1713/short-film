@@ -33,17 +33,17 @@ const Categories = () => {
 
       if (res?.statusCode === 200) {
         const newItems = res?.data?.data || [];
-        const arr = newItems.map((item, index) => ({
+        const arr = newItems?.map((item, index) => ({
           ...item,
           color:
             CATEGORY_OPTIONS[
-              (categories.length + index) % CATEGORY_OPTIONS.length
+              (categories?.length + index) % CATEGORY_OPTIONS.length
             ]?.color,
         }));
 
         setCategories((prev) => [...prev, ...arr]);
 
-        if (newItems.length < LIMIT) {
+        if (newItems?.length < LIMIT) {
           setHasMore(false);
         }
       }
@@ -80,8 +80,8 @@ const Categories = () => {
       </h1>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-4">
-        {categories.map((cat, index) => {
-          const isLastItem = index === categories.length - 1;
+        {categories?.map((cat, index) => {
+          const isLastItem = index === categories?.length - 1;
           return (
             <div
               key={cat._id || index}

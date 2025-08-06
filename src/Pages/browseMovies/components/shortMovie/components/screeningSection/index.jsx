@@ -2,7 +2,7 @@ import moment from "moment";
 
 const Screenings = ({ screenings }) => {
   const credits = screenings?.project?.awards;
-  if (credits.length === 0) {
+  if (credits?.length === 0) {
     return (
       <div className="rounded-2xl bg-bgGray text-white p-6 w-full max-w-md">
         <div className="text-sm text-gray-400">No screenings available.</div>
@@ -12,7 +12,7 @@ const Screenings = ({ screenings }) => {
 
   return (
     <div className="grid gap-4">
-      {credits.map((screening, index) => (
+      {credits?.map((screening, index) => (
         <div
           key={screening._id || index}
           className="rounded-2xl bg-bgGray text-white p-6 w-full max-w-md"

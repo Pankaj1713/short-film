@@ -16,7 +16,7 @@ const TrendingSection = () => {
       ...movie,
       banner: {
         ...movie.banner,
-        count: trendingMovies[index % trendingMovies.length]?.count,
+        count: trendingMovies[index % trendingMovies?.length]?.count,
       },
     })) || [];
 

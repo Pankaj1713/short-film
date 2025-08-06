@@ -47,7 +47,7 @@ const HeroSection = () => {
   }, []);
 
   useEffect(() => {
-    if (!movies.length) return;
+    if (!movies?.length) return;
 
     const interval = setInterval(() => {
       handleNext();
@@ -59,18 +59,18 @@ const HeroSection = () => {
   const handleNext = () => {
     setDirection(1);
     setCurrentIndex((prevIndex) =>
-      prevIndex === movies.length - 1 ? 0 : prevIndex + 1
+      prevIndex === movies?.length - 1 ? 0 : prevIndex + 1
     );
   };
 
   const handlePrev = () => {
     setDirection(-1);
     setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? movies.length - 1 : prevIndex - 1
+      prevIndex === 0 ? movies?.length - 1 : prevIndex - 1
     );
   };
 
-  if (!Array.isArray(movies) || movies.length === 0) {
+  if (!Array.isArray(movies) || movies?.length === 0) {
     return <div className="h-[90vh] w-full bg-black" />;
   }
 
@@ -122,10 +122,10 @@ const HeroSection = () => {
             </>
           )}
           {/* Directors */}
-          {item.project?.directors && item.project.directors.length > 0 && (
+          {item.project?.directors && item.project.directors?.length > 0 && (
             <>
               <span>
-                By {item.project.directors.map((d) => d.name).join(", ")}
+                By {item?.project?.directors?.map((d) => d.name).join(", ")}
               </span>
               <span>|</span>
             </>
@@ -178,7 +178,7 @@ const HeroSection = () => {
 
       <div className="absolute inset-0 bg-black/50 pointer-events-none"></div>
 
-      {movies.length > 1 && (
+      {movies?.length > 1 && (
         <div className="absolute inset-x-0 bottom-10 flex justify-between items-center px-10 text-white z-20">
           <button
             className="p-3 bg-white rounded-full text-secondary cursor-pointer hover:scale-110 transition duration-300 shadow-lg"
@@ -194,7 +194,7 @@ const HeroSection = () => {
           </button>
         </div>
       )}
-      {movies.length > 1 && (
+      {movies?.length > 1 && (
         <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30 flex gap-2">
           {movies.map((_, idx) => (
             <button

@@ -44,14 +44,14 @@ const ShortFilms = () => {
 
         let url = `${APIS.MOVIES_LIST_DATA}?page=0&limit=10`;
 
-        if (selectedCountries.length) {
+        if (selectedCountries?.length) {
           url += `&country=${selectedCountries.join(",")}`;
         }
-        if (selectedLanguages.length) {
+        if (selectedLanguages?.length) {
           url += `&language=${selectedLanguages.join(",")}`;
         }
-        if (selectedGenres.length > 0) {
-          if (selectedGenres.length === 1) {
+        if (selectedGenres?.length > 0) {
+          if (selectedGenres?.length === 1) {
             url += `&category[]=${selectedGenres[0]}`;
           } else {
             url += selectedGenres.map((id) => `&category=${id}`).join("");

@@ -46,7 +46,7 @@ const WatchMovie = () => {
           <div className="flex gap-4 text-sm mt-4 opacity-80">
             <span className="capitalize">
               {data?.project?.genres?.length
-                ? data.project.genres.map((g) => g?.name).join(", ")
+                ? data?.project?.genres?.map((g) => g?.name).join(", ")
                 : "N/A"}
             </span>
             <span>•</span>
@@ -116,7 +116,7 @@ const WatchMovie = () => {
 
             <p className="text-sm leading-relaxed text-paragraphColor mb-4">
               {data?.project?.directors?.length
-                ? data.project.directors.map((d) => d.bio).join(", ")
+                ? data?.project?.directors?.map((d) => d.bio).join(", ")
                 : "N/A"}
             </p>
           </div>

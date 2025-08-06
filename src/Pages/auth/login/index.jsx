@@ -198,7 +198,7 @@ const Login = () => {
           </Link>
         </div>
 
-        {step === "device-list" && devices.length > 0 && (
+        {step === "device-list" && devices?.length > 0 && (
           <div className="mt-6 bg-black text-white rounded-md p-4 space-y-4">
             <h3 className="text-xl font-semibold text-center">
               Active Devices

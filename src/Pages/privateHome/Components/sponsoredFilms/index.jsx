@@ -29,7 +29,7 @@ export default function SponsoredFilms() {
     fetchTrendingMovies();
   }, []);
 
-  if (movies.length === 0) {
+  if (movies?.length === 0) {
     return null;
   }
 

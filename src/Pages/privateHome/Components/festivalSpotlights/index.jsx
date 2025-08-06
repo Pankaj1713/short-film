@@ -8,7 +8,7 @@ const FestivalSpotlights = () => {
     (state) => state?.home?.homeData?.spotLights
   );
 
-  if (festivalSpotlights.length === 0) {
+  if (festivalSpotlights?.length === 0) {
     return null;
   }
 

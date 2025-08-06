@@ -29,7 +29,7 @@ export default function RelatedFilms({ selectedMovie }) {
 
       setMovies((prev) => [...prev, ...newMovies]);
 
-      if (newMovies.length < LIMIT) setHasMore(false);
+      if (newMovies?.length < LIMIT) setHasMore(false);
     } catch (error) {
       console.error("Error fetching movies:", error);
     } finally {
@@ -68,8 +68,8 @@ export default function RelatedFilms({ selectedMovie }) {
         Explore more like this
       </h2>
       <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-        {movies.map((movie, index) => {
-          const isLast = index === movies.length - 1;
+        {movies?.map((movie, index) => {
+          const isLast = index === movies?.length - 1;
           return (
             <div ref={isLast ? lastMovieRef : null} key={index}>
               <motion.div

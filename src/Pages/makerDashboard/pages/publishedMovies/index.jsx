@@ -47,9 +47,9 @@ const PublishedMovies = ({ showbtn }) => {
           </div>
         </div>
         <div>
-          {uploadsData && uploadsData.length > 0 ? (
+          {uploadsData && uploadsData?.length > 0 ? (
             <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-              {uploadsData.map((movie, index) => (
+              {uploadsData?.map((movie, index) => (
                 <motion.div
                   key={index}
                   className="relative rounded-xl overflow-hidden cursor-pointer group"
@@ -69,7 +69,7 @@ const PublishedMovies = ({ showbtn }) => {
                     <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center capitalize">
                       {movie?.project?.genres?.length
                         ? movie?.project?.genres
-                            .map((genre) => genre?.name)
+                            ?.map((genre) => genre?.name)
                             .join(", ")
                         : "NA"}
                     </p>

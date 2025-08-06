@@ -30,7 +30,7 @@ const BrowseByGenre = () => {
         const fetchedGenres = res?.data?.data || [];
         setGenre(fetchedGenres);
         setActiveTab(fetchedGenres?.[0]?.name);
-        if (fetchedGenres.length > 0) setCategoryId(fetchedGenres?.[0]._id);
+        if (fetchedGenres?.length > 0) setCategoryId(fetchedGenres?.[0]._id);
       } catch (error) {
         console.error(error);
       } finally {
@@ -57,7 +57,7 @@ const BrowseByGenre = () => {
     if (categoryId) fetchMoviesByCategory();
   }, [categoryId]);
 
-  if (genre.length === 0) {
+  if (genre?.length === 0) {
     return null;
   }
 

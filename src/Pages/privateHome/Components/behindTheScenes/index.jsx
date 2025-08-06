@@ -20,7 +20,7 @@ export default function BehindTheScenes() {
     return `${hours}h ${remainingMinutes}min`;
   };
 
-  if (behindTheScenes.length === 0) {
+  if (behindTheScenes?.length === 0) {
     return null;
   }
 

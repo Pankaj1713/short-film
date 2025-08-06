@@ -11,7 +11,7 @@ const EditorsChoice = () => {
 
   const navigate = useNavigate();
 
-  if (editorsChoice.length === 0) {
+  if (editorsChoice?.length === 0) {
     return null;
   }
 

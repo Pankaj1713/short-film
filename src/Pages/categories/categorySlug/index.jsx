@@ -34,7 +34,7 @@ const CategorySlug = () => {
 
       setMovies((prev) => [...prev, ...newMovies]);
 
-      if (newMovies.length < LIMIT) setHasMore(false);
+      if (newMovies?.length < LIMIT) setHasMore(false);
     } catch (error) {
       console.error("Error fetching movies:", error);
     } finally {
@@ -68,7 +68,7 @@ const CategorySlug = () => {
         ALL SHORT FILMS
       </div>
 
-      {movies.length === 0 && !isFetching ? (
+      {movies?.length === 0 && !isFetching ? (
         <p className="text-paragraphColor text-lg mt-10">
           No movies found in this category.
         </p>
@@ -76,8 +76,8 @@ const CategorySlug = () => {
         <div className="flex flex-col md:flex-row gap-6 items-start">
           {/* Movie Grid */}
           <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
-            {movies.map((movie, index) => {
-              const isLast = index === movies.length - 1;
+            {movies?.map((movie, index) => {
+              const isLast = index === movies?.length - 1;
               return (
                 <div
                   key={movie._id || index}

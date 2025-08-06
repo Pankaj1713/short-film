@@ -27,6 +27,7 @@ const PrivateHome = () => {
       dispatch(setHomeLoading());
       try {
         const res = await getAPI(APIS.HOME_LIST);
+        console.log({ res });
         dispatch(setHomeData(res?.data));
       } catch (error) {
         dispatch(setHomeError(error.message || "Something went wrong"));

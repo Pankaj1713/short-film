@@ -31,7 +31,7 @@ const AboutAuthor = () => {
 
       setMovies((prev) => [...prev, ...newMovies]);
 
-      if (newMovies.length < LIMIT) setHasMore(false);
+      if (newMovies?.length < LIMIT) setHasMore(false);
     } catch (error) {
       console.error("Error fetching movies:", error);
     } finally {
