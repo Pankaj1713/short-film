@@ -131,7 +131,7 @@ const PrivateHeroSection = () => {
           {item.project?.directors && item.project.directors.length > 0 && (
             <>
               <span>
-                {item.project.directors.map((d) => d.name).join(", ")}
+                {item?.project?.directors?.map((d) => d.name).join(", ")}
               </span>
               <span>|</span>
             </>
@@ -142,7 +142,7 @@ const PrivateHeroSection = () => {
           )}
           {/* Stars */}
           <span className="flex items-center gap-1">
-            {[...Array(5)].map((_, i) => {
+            {[...Array(5)]?.map((_, i) => {
               const ratingRaw = item?.project?.rating ?? 0;
               const rating =
                 typeof ratingRaw === "string" || typeof ratingRaw === "number"
@@ -210,7 +210,7 @@ const PrivateHeroSection = () => {
       )}
       {movies.length > 1 && (
         <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-30 flex gap-2">
-          {movies.map((_, idx) => (
+          {movies?.map((_, idx) => (
             <button
               key={idx}
               onClick={() => {

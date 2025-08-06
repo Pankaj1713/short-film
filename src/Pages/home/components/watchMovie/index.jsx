@@ -57,7 +57,7 @@ const WatchMovies = () => {
           <div className="flex gap-4 text-sm mt-4 opacity-80">
             <span>
               {movie?.project?.genres?.length > 0
-                ? movie.project.genres.map((genre) => genre?.name).join(", ")
+                ? movie?.project?.genres.map((genre) => genre?.name).join(", ")
                 : "N/A"}
             </span>
             <span>•</span>

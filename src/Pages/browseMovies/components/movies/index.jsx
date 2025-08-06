@@ -108,7 +108,7 @@ const Movies = ({ onMovieSelect }) => {
           <div className="flex flex-wrap gap-2 sm:gap-4 text-sm mt-3 sm:mt-4 opacity-80">
             <span className="capitalize">
               {movie?.project?.genres?.length
-                ? movie.project.genres.map((g) => g?.name).join(", ")
+                ? movie?.project?.genres.map((g) => g?.name).join(", ")
                 : "N/A"}
             </span>
             <span>•</span>

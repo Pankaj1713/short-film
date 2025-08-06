@@ -51,7 +51,7 @@ export default function BehindTheScenes() {
             <div className="absolute bottom-0 p-4 z-10">
               <p className="text-sm text-white capitalize w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
                 {movie?.project?.genres?.length > 0
-                  ? movie.project.genres.map((genre) => genre.name).join(", ")
+                  ? movie?.project?.genres?.map((genre) => genre.name).join(", ")
                   : "N/A"}
               </p>
               <h3 className="text-lg font-semibold">{movie?.project?.title}</h3>

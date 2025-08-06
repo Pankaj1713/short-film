@@ -39,7 +39,7 @@ export default function NewReleases() {
         NEW RELEASES
       </h2>
       <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
-        {movies.map((movie, index) => (
+        {movies?.map((movie, index) => (
           <motion.div
             key={index}
             className="relative rounded-xl overflow-hidden cursor-pointer group"
@@ -59,7 +59,7 @@ export default function NewReleases() {
             {/* Text content */}
             <div className="absolute bottom-0 p-4 z-10">
               {movie?.project?.genres?.length > 0 ? (
-                movie.project.genres.map((genre, index) =>
+                movie?.project?.genres?.map((genre, index) =>
                   genre?.logo ? (
                     <img
                       key={index}
