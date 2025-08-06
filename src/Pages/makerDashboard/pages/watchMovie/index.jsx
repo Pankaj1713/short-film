@@ -23,7 +23,7 @@ const WatchMovie = () => {
 
   return (
     <div className=" bg-secondary text-white">
-      <div className="relative w-full h-[90vh] overflow-hidden text-white">
+      <div className="relative w-full h-screen overflow-hidden text-white">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

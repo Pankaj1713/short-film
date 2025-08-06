@@ -83,7 +83,7 @@ const HeroSection = () => {
   // const remainingTime = currentMovie.totalDuration - currentMovie.watchedTime;
 
   return (
-    <div className="relative w-full h-[90vh] overflow-hidden">
+    <div className="relative w-full h-screen overflow-hidden">
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={currentIndex}

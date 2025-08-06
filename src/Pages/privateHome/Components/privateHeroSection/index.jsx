@@ -8,20 +8,35 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { formatDuration } from "../../../../Utils/utils";
 
+// const sliderVariants = {
+//   incoming: (direction) => ({
+//     x: direction > 0 ? 200 : -200,
+//     scale: 0.9,
+//     opacity: 0,
+//   }),
+//   active: {
+//     x: 0,
+//     scale: 1,
+//     opacity: 1,
+//   },
+//   exit: (direction) => ({
+//     x: direction > 0 ? -200 : 200,
+//     scale: 0.9,
+//     opacity: 0,
+//   }),
+// };
+
 const sliderVariants = {
-  incoming: (direction) => ({
-    x: direction > 0 ? 200 : -200,
-    scale: 0.9,
+  incoming: () => ({
+    scale: 1.2,
     opacity: 0,
   }),
   active: {
-    x: 0,
     scale: 1,
     opacity: 1,
   },
-  exit: (direction) => ({
-    x: direction > 0 ? -200 : 200,
-    scale: 0.9,
+  exit: () => ({
+    scale: 0.95,
     opacity: 0,
   }),
 };
@@ -74,7 +89,7 @@ const PrivateHeroSection = () => {
     totalDuration > 0 ? (minutesCovered / totalDuration) * 100 : 0;
 
   return (
-    <div className="relative w-full h-[90vh] overflow-hidden">
+    <div className="relative w-full h-screen overflow-hidden">
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={currentIndex}

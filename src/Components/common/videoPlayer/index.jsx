@@ -105,8 +105,8 @@ export default function VideoPlayer() {
   
       .plyr__control[data-plyr="play"]::after {
         content: '';
-        width: 20px;
-        height: 20px;
+        width: 40px;
+        height: 40px;
         background: url('/play.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
@@ -118,8 +118,8 @@ export default function VideoPlayer() {
   
       .plyr__control[data-plyr="rewind"]::after {
         content: '';
-        width: 20px;
-        height: 20px;
+        width: 40px;
+        height: 40px;
         background: url('/rewind.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
@@ -127,8 +127,8 @@ export default function VideoPlayer() {
   
       .plyr__control[data-plyr="fast-forward"]::after {
         content: '';
-        width: 20px;
-        height: 20px;
+        width: 40px;
+        height: 40px;
         background: url('/forward.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
@@ -136,8 +136,8 @@ export default function VideoPlayer() {
   
       .plyr__control[data-plyr="mute"]::after {
         content: '';
-        width: 20px;
-        height: 20px;
+        width: 40px;
+        height: 40px;
         background: url('/volume.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
@@ -150,8 +150,8 @@ export default function VideoPlayer() {
 
       .plyr__control[data-plyr="captions"]::after {
         content: '';
-        width: 20px;
-        height: 20px;
+        width: 40px;
+        height: 40px;
         background: url('/captions.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
@@ -165,8 +165,8 @@ export default function VideoPlayer() {
       .plyr__control[data-plyr="settings"]:not(.plyr__menu__container *)::after {
 
         content: '';
-        width: 20px;
-        height: 20px;
+        width: 40px;
+        height: 40px;
         background: url('/settings.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
@@ -174,8 +174,8 @@ export default function VideoPlayer() {
   
       .plyr__control[data-plyr="fullscreen"]::after {
         content: '';
-        width: 20px;
-        height: 20px;
+        width: 40px;
+        height: 40px;
         background: url('/fullscreen.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
@@ -214,8 +214,8 @@ export default function VideoPlayer() {
       }
       .plyr__control[data-plyr="restart"]::after {
         content: '';
-        width: 20px;
-        height: 20px;
+        width: 40px;
+        height: 40px;
         background: url('/replay.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
@@ -407,7 +407,7 @@ export default function VideoPlayer() {
         onClick={() => navigate(-1)}
         className="absolute top-4 left-4 z-50 text-white hover:bg-opacity-80 transition"
       >
-        <FaArrowLeft size={24} />
+        <FaArrowLeft size={40} />
       </button>
 
       {/* Spinner overlay */}

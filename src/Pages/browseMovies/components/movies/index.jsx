@@ -70,7 +70,7 @@ const Movies = ({ onMovieSelect }) => {
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}
-      <div className="relative w-full h-[90vh] overflow-hidden">
+      <div className="relative w-full h-screen overflow-hidden">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
