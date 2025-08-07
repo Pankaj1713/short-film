@@ -15,6 +15,7 @@ import VideoPlayer from "../Components/common/videoPlayer";
 import SearchFilms from "../Pages/privateHome/Components/searchFilms";
 import Movies from "../Pages/makerDashboard/pages/movies";
 import BankDetails from "../Pages/makerDashboard/makersAuth/bankDetails";
+import StripeSuccessPage from "../Components/stripeSuccess";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -124,6 +125,7 @@ const Router = () => {
             <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
             <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
           </Route>
+            <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
 
           <Route path="*" element={<AuthRedirect />} replace />
         </Routes>

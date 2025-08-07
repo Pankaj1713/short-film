@@ -28,7 +28,6 @@ const ShortFilms = () => {
   const [selectedGenres, setSelectedGenres] = useState([]);
   const [selectedLanguages, setSelectedLanguages] = useState([]);
   const [selectedCountries, setSelectedCountries] = useState([]);
-  const [selectedDurations, setSelectedDurations] = useState([]);
   const [countryList, setCountryList] = useState([]);
   const [movies, setMovies] = useState([]);
   const [isFetching, setIsFetching] = useState(false);
@@ -116,7 +115,6 @@ const ShortFilms = () => {
     setSelectedGenres([]);
     setSelectedLanguages([]);
     setSelectedCountries([]);
-    setSelectedDurations([]);
     setDurationRange(0);
   };
 
@@ -225,7 +223,7 @@ const ShortFilms = () => {
                 id="durationSlider"
                 type="range"
                 min={0}
-                max={180}
+                max={60}
                 step={15}
                 value={durationRange}
                 onChange={(e) => setDurationRange(Number(e.target.value))}

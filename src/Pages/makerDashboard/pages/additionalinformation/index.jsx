@@ -133,6 +133,7 @@ const AdditionalInformation = () => {
       const params = {
         ...data,
         project: updatedProject,
+        steps: 2,
       };
 
       const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;

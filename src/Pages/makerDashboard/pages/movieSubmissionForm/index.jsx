@@ -362,6 +362,7 @@ const MovieSubmissionForm = () => {
               videoId: values.behindScene.videoId,
             }
           : null,
+        steps: 1,
       };
 
       const res = await postAPI(APIS.UPLOAD_MOVIE, payload);

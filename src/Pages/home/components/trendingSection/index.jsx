@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import { motion } from "framer-motion";
-import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { trendingMovies } from "../../../../Utils/enums";
@@ -39,16 +38,16 @@ const TrendingSection = () => {
                 <motion.div
                   className="overflow-hidden flex-shrink-0 w-40 md:w-48 relative"
                   whileHover={{ scale: 1.1 }}
+                  onClick={() =>
+                    navigate(ROUTES.BROWSE_MOVIES, {
+                      state: { movie: movie },
+                    })
+                  }
                 >
                   <img
                     src={movie?.poster?.url}
                     alt={movie?.project?.title}
                     className="w-full object-fill rounded-lg cursor-pointer"
-                    onClick={() =>
-                      navigate(ROUTES.WATCH_MOVIE, {
-                        state: { movie: movie },
-                      })
-                    }
                   />
                 </motion.div>
               </div>

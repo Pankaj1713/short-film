@@ -114,7 +114,7 @@ const PrivateHeroSection = () => {
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.5 }}
-        className="absolute inset-0 flex flex-col justify-center text-white px-10 z-10"
+        className="absolute inset-0 flex flex-col justify-center text-white px-4 md:px-10 z-10"
       >
         <h1 className="md:text-[56px] text-3xl font-bold font-bebas">
           {item.project?.title || ""}

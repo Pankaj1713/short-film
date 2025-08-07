@@ -34,4 +34,5 @@ export const ROUTES = {
   SEARCH: "/search",
   BANK_DETAILS: "/bank-details",
   UPGRADE_PLAN: "/upgrade-plan",
+  SUCCESS: "/success",
 };

@@ -7,14 +7,17 @@ import { useLocation, useNavigate } from "react-router-dom";
 import moment from "moment";
 import { ROUTES } from "../../../../router/routes";
 import { formatDuration } from "../../../../Utils/utils";
+import TipJarModal from "../../../../Components/common/modal/tipJarModal";
+import StripeWrapper from "../../../../Components/stripeWrapper/StripeWrapper";
 
 const Movies = ({ onMovieSelect }) => {
   const [showVideo, setShowVideo] = useState(false);
   const [liked, setLiked] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
   const location = useLocation();
   const movie = location?.state?.movie;
   const navigate = useNavigate();
-
+  const toggleModal = () => setOpenModal((prev) => !prev);
   const videoRef = useRef(null);
 
   const handleToggle = () => {
@@ -54,7 +57,7 @@ const Movies = ({ onMovieSelect }) => {
           video.play().catch(() => {});
         }
       }
-    }, 3000); // delay in ms
+    }, 3000);
 
     return () => {
       clearTimeout(timeoutId);
@@ -130,6 +133,12 @@ const Movies = ({ onMovieSelect }) => {
               Trailer
             </button>
             <button
+              className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
+              onClick={() => setOpenModal(true)}
+            >
+              Tip Jar
+            </button>
+            <button
               className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30"
               onClick={handleToggle}
             >
@@ -196,6 +205,15 @@ const Movies = ({ onMovieSelect }) => {
           </div>
         </div>
       </div>
+      {/* <StripeWrapper> */}
+      <TipJarModal
+        open={openModal}
+        handleOpen={toggleModal}
+        userId={
+          typeof movie?.userId === "string" ? movie?.userId : movie?.userId?._id
+        }
+      />
+      {/* </StripeWrapper> */}
     </div>
   );
 };

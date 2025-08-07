@@ -1,34 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import Button from "../../../../Components/common/button";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
-import { getAPI } from "../../../../api/services";
-import { APIS } from "../../../../api/endPoints";
 import moment from "moment";
 import Spinner from "../../../../Components/common/spinner";
 import { formatDuration } from "../../../../Utils/utils";
 
-const PublishedMovies = ({ showbtn }) => {
-  const [isLoading, setIsLoading] = useState(false);
-  const [uploadsData, setUploadsData] = useState();
+const PublishedMovies = ({ uploadsData, isLoading }) => {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const dashboardUploadsData = async () => {
-      setIsLoading(true);
-      try {
-        const url = `${APIS.GET_UPLOADS}?page=0&limit=10&status=approved`;
-        const res = await getAPI(url);
-        setUploadsData(res?.data);
-      } catch (error) {
-        console.error(error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    dashboardUploadsData();
-  }, []);
 
   if (isLoading) {
     return (

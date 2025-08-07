@@ -52,7 +52,6 @@ const CreditsForm = () => {
   const location = useLocation();
   const data = location?.state;
 
-
   const personSchema = Yup.object().shape({
     firstName: Yup.string().required("First name is required"),
     lastName: Yup.string().required("Last name is required"),
@@ -146,6 +145,7 @@ const CreditsForm = () => {
       const params = {
         ...data,
         project: updatedProject,
+        steps: 3,
       };
       const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
       await putAPI(url, params);

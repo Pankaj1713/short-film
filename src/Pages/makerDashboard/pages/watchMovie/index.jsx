@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
 import { FaRegHeart } from "react-icons/fa";
@@ -6,15 +6,51 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import moment from "moment";
 import { formatDuration } from "../../../../Utils/utils";
+import Hls from "hls.js";
 
 const WatchMovie = () => {
+  const [showVideo, setShowVideo] = useState(false);
   const location = useLocation();
   const data = location.state;
   const navigate = useNavigate();
+  const videoRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    let hls;
+
+    const timeoutId = setTimeout(() => {
+      if (data?.trailer?.url && video) {
+        setShowVideo(true);
+
+        if (Hls.isSupported()) {
+          hls = new Hls();
+          hls.loadSource(data.trailer.url);
+          hls.attachMedia(video);
+          hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            video.play().catch(() => {});
+          });
+        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = data.trailer.url;
+          video.play().catch(() => {});
+        }
+      }
+    }, 3000);
+
+    return () => {
+      clearTimeout(timeoutId);
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+      if (hls) hls.destroy();
+    };
+  }, [data?.trailer?.url]);
 
   const handleThumbnailClick = (data) => {
     const selectedVideo = data;
@@ -32,9 +68,23 @@ const WatchMovie = () => {
         >
           <img
             src={data?.banner?.url}
-            alt="Movie Background"
-            className="w-full h-full object-cover"
+            alt="Movie Banner"
+            className={`w-full h-full object-cover absolute top-0 left-0 transition-opacity duration-1000 ${
+              showVideo ? "opacity-0" : "opacity-100"
+            }`}
           />
+
+          {data?.trailer?.url && (
+            <video
+              ref={videoRef}
+              className={`w-full h-full object-cover absolute top-0 left-0 transition-opacity duration-1000 ${
+                showVideo ? "opacity-100" : "opacity-0"
+              }`}
+              muted
+              loop
+              playsInline
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
         </motion.div>
 
