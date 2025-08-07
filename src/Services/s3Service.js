@@ -1,6 +1,7 @@
 import { S3Client, ChecksumAlgorithm } from "@aws-sdk/client-s3";
 import { Upload } from "@aws-sdk/lib-storage";
 import { fromCognitoIdentityPool } from "@aws-sdk/credential-provider-cognito-identity";
+import { toast } from "react-toastify";
 
 const REGION = import.meta.env.VITE_AWS_REGION;
 const BUCKET_NAME = import.meta.env.VITE_S3_BUCKET_NAME;
@@ -46,6 +47,7 @@ export async function uploadFileToS3(file, onProgress, onError) {
     };
   } catch (err) {
     console.error("Upload failed:", err);
+    toast.error("Image upload failed. Please try again.");
     if (typeof onError === "function") onError(err);
     return {
       success: false,
