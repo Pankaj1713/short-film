@@ -12,11 +12,14 @@ import * as Yup from "yup";
 import { postAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../../../../router/routes";
 
-const TipJarModal = ({ open, handleOpen, userId }) => {
+const TipJarModal = ({ open, handleOpen, userId, movieData }) => {
   const [isCustomActive, setIsCustomActive] = useState(false);
-
+  console.log({ movieData });
   const amounts = [1, 2, 3, 4];
+  const navigate = useNavigate();
 
   const validationSchema = Yup.object().shape({
     amount: Yup.number()
@@ -39,6 +42,9 @@ const TipJarModal = ({ open, handleOpen, userId }) => {
     const payload = {
       userId: userId,
       amount: values.amount,
+      redirectUrl: navigate(ROUTES.BROWSE_MOVIES, {
+        state: { movie: movieData },
+      }),
     };
 
     try {

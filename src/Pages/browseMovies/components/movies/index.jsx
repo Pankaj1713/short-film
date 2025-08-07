@@ -8,7 +8,6 @@ import moment from "moment";
 import { ROUTES } from "../../../../router/routes";
 import { formatDuration } from "../../../../Utils/utils";
 import TipJarModal from "../../../../Components/common/modal/tipJarModal";
-import StripeWrapper from "../../../../Components/stripeWrapper/StripeWrapper";
 
 const Movies = ({ onMovieSelect }) => {
   const [showVideo, setShowVideo] = useState(false);
@@ -212,6 +211,7 @@ const Movies = ({ onMovieSelect }) => {
         userId={
           typeof movie?.userId === "string" ? movie?.userId : movie?.userId?._id
         }
+        movieData={movie}
       />
       {/* </StripeWrapper> */}
     </div>
