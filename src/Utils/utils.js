@@ -1,3 +1,5 @@
+import moment from "moment";
+
 export const customStyles = {
   control: (provided, state) => ({
     ...provided,
@@ -148,6 +150,21 @@ export const formatDuration = (durationStr) => {
   }
 
   return `${minutes}min ${seconds}sec`;
+};
+
+export const formatShortTime = (date) => {
+  const now = moment();
+  const diff = moment.duration(now.diff(date));
+
+  if (diff.asSeconds() < 60) {
+    return `${Math.floor(diff.asSeconds())}s`;
+  } else if (diff.asMinutes() < 60) {
+    return `${Math.floor(diff.asMinutes())}m`;
+  } else if (diff.asHours() < 24) {
+    return `${Math.floor(diff.asHours())}h`;
+  } else {
+    return `${Math.floor(diff.asDays())}d`;
+  }
 };
 
 export const LIBRARY_ID = import.meta.env.VITE_BUNNY_LIBRARY_ID;

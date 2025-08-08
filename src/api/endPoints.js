@@ -37,4 +37,5 @@ export const APIS = {
   TIP_JAR: "/user/tip",
   UPDATE_TOKEN: "/user/updateToken",
   PAY_MOVIE: "/user/submit",
+  NOTIFICATION: "/user/notifications",
 };

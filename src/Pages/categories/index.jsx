@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import { APIS } from "../../api/endPoints";
 import { getAPI } from "../../api/services";
 import { CATEGORY_OPTIONS } from "../../Utils/utils";
-import Spinner from "../../Components/common/spinner";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../router/routes";
 
