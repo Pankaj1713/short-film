@@ -88,8 +88,6 @@ const PrivateHeroSection = () => {
   const progress =
     totalDuration > 0 ? (minutesCovered / totalDuration) * 100 : 0;
 
-  console.log({ item });
-
   return (
     <div className="relative w-full h-screen overflow-hidden">
       <AnimatePresence mode="wait" custom={direction}>

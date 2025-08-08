@@ -176,7 +176,7 @@ const Movies = ({ onMovieSelect }) => {
           <img
             src={
               movie?.project?.directors?.find((d) => d?.image)
-                ? movie.project.directors.find((d) => d.image).image
+                ? movie.project.directors.find((d) => d?.image)
                 : "images/profileImage.png"
             }
             alt="Profile"

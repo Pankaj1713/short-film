@@ -56,7 +56,6 @@ const CreditsForm = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const data = location?.state;
-  console.log({ data });
 
   const personSchema = Yup.object().shape({
     firstName: Yup.string().required("First name is required"),

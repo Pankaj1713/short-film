@@ -100,7 +100,7 @@ const WatchMovie = () => {
                 : "N/A"}
             </span>
             <span>•</span>
-            <span>{moment(data.updatedAt).format("YYYY")}</span>
+            <span>{moment(data?.updatedAt).format("YYYY")}</span>
           </div>
 
           {/* Buttons */}
@@ -124,12 +124,14 @@ const WatchMovie = () => {
           </div>
 
           <div className="mt-6 text-sm flex items-center gap-4">
-            By <span>{data?.project?.directors?.map((d) => d)}</span>
+            By <span>{data?.project?.directors?.map((d) => d.name)}</span>
             <span>|</span>
             <span>{formatDuration(data?.project?.duration)}</span>
           </div>
 
-          <p className="mt-4 leading-relaxed">{data?.project?.synopsis}</p>
+          <p className="mt-4 max-w-lg line-clamp-5 leading-relaxed">
+            {data?.project?.synopsis}
+          </p>
         </div>
       </div>
       <div className="py-10 px-10 md:px-20">
