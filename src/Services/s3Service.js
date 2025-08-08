@@ -8,6 +8,7 @@ const BUCKET_NAME = import.meta.env.VITE_S3_BUCKET_NAME;
 const IDENTITY_POOL_ID = import.meta.env.VITE_COGNITO_IDENTITY_POOL_ID;
 const AWS_CDN_URL = import.meta.env.VITE_AWS_CDN_URL?.replace(/\/$/, "");
 
+
 const s3Client = new S3Client({
   region: REGION,
   credentials: fromCognitoIdentityPool({
@@ -18,22 +19,14 @@ const s3Client = new S3Client({
 
 export async function uploadFileToS3(file, onProgress, onError) {
   try {
-    if (!file) throw new Error("No file provided");
-
-    // Safe + unique file name
-    const timestamp = Date.now();
     const sanitizedFileName = file.name.replace(/[^\w.\-]/g, "_");
-    const fileKey = `uploads/${timestamp}_${sanitizedFileName}`;
-
-    // Upload to S3
     const upload = new Upload({
       client: s3Client,
       params: {
         Bucket: BUCKET_NAME,
-        Key: fileKey,
+        Key: `uploads/${sanitizedFileName}`,
         Body: file,
         ContentType: file.type || "application/octet-stream",
-        ACL: "public-read",
         ChecksumAlgorithm: ChecksumAlgorithm.CRC32,
       },
       partSize: 5 * 1024 * 1024,
@@ -49,11 +42,9 @@ export async function uploadFileToS3(file, onProgress, onError) {
     });
 
     await upload.done();
-
-    // Always return CDN URL, never S3 link
     return {
       success: true,
-      url: `${AWS_CDN_URL}/${fileKey}`,
+      url: `https://theshortfilmshowcase-website.b-cdn.net/uploads/${sanitizedFileName}`,
     };
   } catch (err) {
     console.error("Upload failed:", err);
