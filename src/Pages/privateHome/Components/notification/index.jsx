@@ -8,7 +8,7 @@ import { formatShortTime } from "../../../../Utils/utils";
 const Notification = () => {
   const [notifications, setNotifications] = useState([]);
   const [search, setSearch] = useState("");
-  const [page, setPage] = useState(0); // start at 0
+  const [page, setPage] = useState(0);
   const [limit] = useState(10);
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
@@ -67,7 +67,6 @@ const Notification = () => {
         limit,
       });
 
-      // Correct here — your API returns the array at response.data
       const newData = response?.data?.data || [];
 
       setNotifications((prev) =>
@@ -84,7 +83,6 @@ const Notification = () => {
   useEffect(() => {
     fetchNotifications();
   }, [debouncedSearch, page]);
-
 
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
