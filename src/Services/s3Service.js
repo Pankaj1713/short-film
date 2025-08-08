@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 const REGION = import.meta.env.VITE_AWS_REGION;
 const BUCKET_NAME = import.meta.env.VITE_S3_BUCKET_NAME;
 const IDENTITY_POOL_ID = import.meta.env.VITE_COGNITO_IDENTITY_POOL_ID;
+const AWS_CDN_URL = import.meta.env.VITE_AWS_CDN_URL;
 
 const s3Client = new S3Client({
   region: REGION,
@@ -43,7 +44,7 @@ export async function uploadFileToS3(file, onProgress, onError) {
     await upload.done();
     return {
       success: true,
-      url: `https://${BUCKET_NAME}.s3.${REGION}.amazonaws.com/uploads/${sanitizedFileName}`,
+      url: `${AWS_CDN_URL}/uploads/${sanitizedFileName}`,
     };
   } catch (err) {
     console.error("Upload failed:", err);

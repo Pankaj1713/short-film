@@ -2,7 +2,8 @@
 import React, { useEffect } from "react";
 import { messaging, getToken, onMessage } from "./firebase";
 
-const VAPID_KEY = "YOUR_PUBLIC_VAPID_KEY"; // From Firebase Console
+const VAPID_KEY =
+  "BHk-32qXputA7umxTMoHl02hD3Pm5NdIhhyAuz93MV6E8T6_TSi6FIjTLLrth0pKWKknV-mJyrTNeoD01INkjno";
 
 const NotificationSetup = () => {
   useEffect(() => {
@@ -19,7 +20,6 @@ const NotificationSetup = () => {
 
     requestPermission();
 
-    // Handle foreground messages
     onMessage(messaging, (payload) => {
       console.log("Message received in foreground:", payload);
       alert(payload.notification.title + ": " + payload.notification.body);

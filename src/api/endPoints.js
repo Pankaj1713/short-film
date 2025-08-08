@@ -35,4 +35,5 @@ export const APIS = {
   MANAGE_SUBSCRIPTION: "/user/manageSubscription",
   UPLOAD_SUBTITLE: "/user/uploadSubtitle",
   TIP_JAR: "/user/tip",
+  UPDATE_TOKEN: "/user/updateToken",
 };
