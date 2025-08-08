@@ -15,6 +15,8 @@ import { useDispatch } from "react-redux";
 import { login, switchViewMode } from "../../../Store/slices/authSlice";
 import Spinner from "../../../Components/common/spinner";
 import { toast } from "react-toastify";
+import { getToken } from "firebase/messaging";
+import { messaging } from "../../../Firebase/firebase";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -40,6 +42,38 @@ const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
+  const getFirebaseToken = async () => {
+    try {
+      const token = await getToken(messaging, {
+        vapidKey: import.meta.env.VITE_FIREBASE_VAPID_KEY,
+      });
+      return token;
+    } catch (err) {
+      console.error("Failed to get Firebase token", err);
+      return null;
+    }
+  };
+
+  const updateDeviceToken = async (userToken) => {
+    try {
+      const firebaseToken = await getFirebaseToken();
+      if (firebaseToken) {
+        await putAPI(
+          APIS.UPDATE_TOKEN,
+          {
+            deviceToken: firebaseToken,
+            deviceType: "web",
+          },
+          {
+            headers: { token: userToken },
+          }
+        );
+      }
+    } catch (err) {
+      console.error("Failed to update device token", err);
+    }
+  };
+
   const handleSubmit = async (values) => {
     const payload = { email: values.email, password: values.password };
     setLoginValues(payload);
@@ -48,6 +82,8 @@ const Login = () => {
       const userToken = res?.data?.token;
       const userData = res?.data;
       setToken(userToken);
+
+      await updateDeviceToken(userToken);
 
       const response = await axios.get(`${BASE_URL}${APIS.GET_DEVICES}`, {
         headers: { token: userToken },
@@ -88,6 +124,9 @@ const Login = () => {
 
         if (!devicesLimitExceed && loginValues) {
           const loginRes = await postAPI(APIS.LOGIN, loginValues);
+          console.log({ loginRes });
+          const newUserToken = loginRes?.data?.token;
+          await updateDeviceToken(newUserToken);
           dispatch(login(loginRes.data));
           dispatch(switchViewMode("user"));
           navigate(ROUTES.PRIVATE_HOME);
