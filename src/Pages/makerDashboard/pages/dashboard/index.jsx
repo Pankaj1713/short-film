@@ -66,6 +66,8 @@ const Dashboard = () => {
     fetchViewedMovies();
   }, []);
 
+  console.log({ draftData });
+
   return (
     <div className="pt-10">
       {loading ? (
@@ -217,9 +219,20 @@ const Dashboard = () => {
                     className="relative rounded-xl overflow-hidden cursor-pointer group"
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.3 }}
-                    onClick={() =>
-                      navigate(ROUTES.WATCH_MOVIES, { state: movie })
-                    }
+                    // onClick={() =>
+                    //   navigate(ROUTES.WATCH_MOVIES, { state: movie })
+                    // }
+                    onClick={() => {
+                      if (movie.steps === 1) {
+                        navigate(ROUTES.ADDITIONAL_INFORMATION, {
+                          state: movie,
+                        });
+                      } else if (movie.steps === 2) {
+                        navigate(ROUTES.CREDITS_FORM, { state: movie });
+                      } else {
+                        navigate(ROUTES.WATCH_MOVIES, { state: movie });
+                      }
+                    }}
                   >
                     <img
                       src={movie?.banner?.url}

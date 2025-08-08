@@ -36,4 +36,5 @@ export const APIS = {
   UPLOAD_SUBTITLE: "/user/uploadSubtitle",
   TIP_JAR: "/user/tip",
   UPDATE_TOKEN: "/user/updateToken",
+  PAY_MOVIE: "/user/submit",
 };

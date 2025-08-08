@@ -107,7 +107,7 @@ const Movies = ({ onMovieSelect }) => {
             {movie?.project?.title}
           </h1>
 
-          <div className="flex flex-wrap gap-2 sm:gap-4 text-sm mt-3 sm:mt-4 opacity-80">
+          <div className="flex flex-wrap sm:gap-2 text-sm mt-3 sm:mt-4 opacity-80">
             <span className="capitalize">
               {movie?.project?.genres?.length
                 ? movie?.project?.genres.map((g) => g?.name).join(", ")
@@ -160,7 +160,7 @@ const Movies = ({ onMovieSelect }) => {
             <span>{formatDuration(movie?.project?.duration)}</span>
           </div>
 
-          <p className="mt-3 text-sm sm:text-base leading-relaxed max-w-3xl">
+          <p className="mt-4 max-w-lg line-clamp-5 leading-relaxed">
             {movie?.project?.synopsis}
           </p>
         </div>

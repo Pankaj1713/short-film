@@ -394,6 +394,7 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -963,6 +964,16 @@ const MovieSubmissionForm = () => {
                       </div>
                     )}
 
+                    {values.banner && (
+                      <div className="mt-4 w-full">
+                        <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                          {typeof values.banner === "string"
+                            ? values.banner.split("/").pop()
+                            : values.banner.name}
+                        </p>
+                      </div>
+                    )}
+
                     {uploadingIndex.banner && (
                       <>
                         <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
@@ -1030,6 +1041,16 @@ const MovieSubmissionForm = () => {
                             ✕
                           </button>
                         </div>
+                      </div>
+                    )}
+
+                    {values.poster && (
+                      <div className="mt-4 w-full">
+                        <p className="text-sm text-gray-300 truncate text-center text-green-500">
+                          {typeof values.poster === "string"
+                            ? values.poster.split("/").pop()
+                            : values.poster.name}
+                        </p>
                       </div>
                     )}
 

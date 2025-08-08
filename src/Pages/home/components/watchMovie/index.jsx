@@ -93,7 +93,9 @@ const WatchMovies = () => {
           </div>
 
           {/* Description */}
-          <p className="mt-4 leading-relaxed">{movie?.project?.synopsis}</p>
+          <p className="mt-4 max-w-lg line-clamp-5 leading-relaxed">
+            {movie?.project?.synopsis}
+          </p>
         </div>
       </div>
       {/* Filmmaker BIO Section */}

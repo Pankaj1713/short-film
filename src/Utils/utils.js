@@ -115,17 +115,40 @@ export const CATEGORY_OPTIONS = [
   { name: "Western", color: "bg-[#26272c]" },
 ];
 
+// export const formatDuration = (durationStr) => {
+//   if (!durationStr) return "N/A";
+
+//   const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
+//   if (isNaN(minutes)) return "N/A";
+
+//   const hours = Math.floor(minutes / 60);
+//   const remainingMinutes = minutes % 60;
+//   return `${hours} h ${remainingMinutes} min`;
+// };
+
 export const formatDuration = (durationStr) => {
   if (!durationStr) return "N/A";
 
-  const minutes = parseInt(durationStr.replace(/[^\d]/g, ""), 10);
-  if (isNaN(minutes)) return "N/A";
+  const parts = durationStr.split(":").map(Number);
 
-  const hours = Math.floor(minutes / 60);
-  const remainingMinutes = minutes % 60;
-  return `${hours} h ${remainingMinutes} min`;
+  let hours = 0,
+    minutes = 0,
+    seconds = 0;
+
+  if (parts.length === 3) {
+    [hours, minutes, seconds] = parts;
+  } else if (parts.length === 2) {
+    [minutes, seconds] = parts;
+  } else {
+    return "N/A";
+  }
+
+  if (hours > 0) {
+    return `${hours}h ${minutes}min ${seconds}sec`;
+  }
+
+  return `${minutes}min ${seconds}sec`;
 };
-
 
 export const LIBRARY_ID = import.meta.env.VITE_BUNNY_LIBRARY_ID;
 export const ACCESS_KEY = import.meta.env.VITE_BUNNY_KEY;

@@ -3,6 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   user: null,
   token: null,
+  fcmToken: null,
   isAuthenticated: false,
   viewMode: "user",
   searchHistory: [],
@@ -49,6 +50,10 @@ const authSlice = createSlice({
         (item) => item !== action.payload
       );
     },
+
+    setFcmToken: (state, action) => {
+      state.fcmToken = action.payload;
+    },
   },
 });
 
@@ -59,6 +64,7 @@ export const {
   switchViewMode,
   addSearchHistory,
   removeSearchHistory,
+  setFcmToken,
 } = authSlice.actions;
 
 export default authSlice.reducer;

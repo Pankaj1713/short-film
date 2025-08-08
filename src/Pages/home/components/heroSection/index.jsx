@@ -113,7 +113,7 @@ const HeroSection = () => {
         <h1 className="md:text-[56px] text-3xl font-bold font-bebas">
           {item.project?.title || ""}
         </h1>
-        <div className="flex items-center gap-4 mt-2 text-sm">
+        <div className="flex items-center gap-2 mt-2 text-sm">
           {/* Year */}
           {item.project?.completionDate && (
             <>
@@ -148,7 +148,9 @@ const HeroSection = () => {
             })}
           </span> */}
         </div>
-        <p className="mt-4 max-w-lg">{item.project?.synopsis || ""}</p>
+        <p className="mt-4 max-w-lg line-clamp-5 leading-relaxed">
+          {item.project?.synopsis || ""}
+        </p>
 
         {/* <div className="mt-4 w-full max-w-md flex items-center gap-2">
           <div className="w-full h-2 bg-gray-700 rounded-full relative min-w-0">

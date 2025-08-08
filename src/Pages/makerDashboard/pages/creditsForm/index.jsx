@@ -12,6 +12,7 @@ import { uploadFileToS3 } from "../../../../Services/s3Service";
 import DatePicker from "react-datepicker";
 import Select from "react-select";
 import { customStyles } from "../../../../Utils/utils";
+import PayMovieModal from "../../../../Components/common/modal/payMovieModal";
 
 const yesNoOptions = [
   { value: true, label: "Yes" },
@@ -48,9 +49,14 @@ const CreditsForm = () => {
   const [uploadingIndex, setUploadingIndex] = useState({});
   const [uploadProgress, setUploadProgress] = useState({});
 
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const toggleModal = () => setModalOpen((prev) => !prev);
+
   const navigate = useNavigate();
   const location = useLocation();
   const data = location?.state;
+  console.log({ data });
 
   const personSchema = Yup.object().shape({
     firstName: Yup.string().required("First name is required"),
@@ -145,12 +151,12 @@ const CreditsForm = () => {
       const params = {
         ...data,
         project: updatedProject,
-        steps: 3,
       };
       const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
       await putAPI(url, params);
-      toast.success("Form submitted successfully");
-      navigate(ROUTES.ADMIN_DASHBOARD);
+      // toast.success("Form submitted successfully");
+      toggleModal();
+      // navigate(ROUTES.ADMIN_DASHBOARD);
     } catch (error) {
       console.error(error);
     }
@@ -691,6 +697,12 @@ const CreditsForm = () => {
           );
         }}
       </Formik>
+      <PayMovieModal
+        open={modalOpen}
+        handleOpen={toggleModal}
+        userId={data?._id}
+        fixedAmount={4.99}
+      />
     </div>
   );
 };

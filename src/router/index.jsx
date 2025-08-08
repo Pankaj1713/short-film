@@ -125,7 +125,7 @@ const Router = () => {
             <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
             <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
           </Route>
-            <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
+          <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
 
           <Route path="*" element={<AuthRedirect />} replace />
         </Routes>

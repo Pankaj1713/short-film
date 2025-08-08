@@ -8,4 +8,4 @@ export const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
-export const vapidKey = import.meta.env.VITE_FIREBASE_VAPID_KEY;
+export const VAPID_KEY = import.meta.env.VITE_FIREBASE_VAPID_KEY;

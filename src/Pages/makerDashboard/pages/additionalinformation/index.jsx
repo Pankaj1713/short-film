@@ -68,7 +68,6 @@ const AdditionalInformation = () => {
           const reader = new FileReader();
           reader.readAsDataURL(values.subtitleFile);
 
-          // reader.onload = () => resolve(reader.result);
           reader.onload = () => {
             const result = reader.result;
             const base64 = result.split(",")[1];
@@ -87,7 +86,7 @@ const AdditionalInformation = () => {
         uploadId: data?._id,
       };
 
-      await putAPI(APIS.UPLOAD_SUBTITLE, payload);
+      // await putAPI(APIS.UPLOAD_SUBTITLE, payload);
       const updatedProject = {
         ...data.project,
         website: values.projectWebsite,
@@ -194,6 +193,7 @@ const AdditionalInformation = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">

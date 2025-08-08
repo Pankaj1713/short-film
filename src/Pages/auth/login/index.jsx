@@ -9,14 +9,12 @@ import { IMAGES } from "../../../Components/constants/assets";
 import Button from "../../../Components/common/button";
 import { IoEyeOffOutline } from "react-icons/io5";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
-import { postAPI } from "../../../api/services";
+import { postAPI, putAPI } from "../../../api/services";
 import { APIS } from "../../../api/endPoints";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { login, switchViewMode } from "../../../Store/slices/authSlice";
 import Spinner from "../../../Components/common/spinner";
 import { toast } from "react-toastify";
-import { getToken } from "firebase/messaging";
-import { messaging } from "../../../Firebase/firebase";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
@@ -42,30 +40,22 @@ const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const getFirebaseToken = async () => {
-    try {
-      const token = await getToken(messaging, {
-        vapidKey: import.meta.env.VITE_FIREBASE_VAPID_KEY,
-      });
-      return token;
-    } catch (err) {
-      console.error("Failed to get Firebase token", err);
-      return null;
-    }
-  };
+  const firebaseToken = useSelector((state) => state.auth.fcmToken);
 
   const updateDeviceToken = async (userToken) => {
     try {
-      const firebaseToken = await getFirebaseToken();
       if (firebaseToken) {
-        await putAPI(
-          APIS.UPDATE_TOKEN,
+        await axios.put(
+          `${BASE_URL}${APIS.UPDATE_TOKEN}`,
           {
             deviceToken: firebaseToken,
             deviceType: "web",
           },
           {
-            headers: { token: userToken },
+            headers: {
+              token: userToken,
+              "Content-Type": "application/json",
+            },
           }
         );
       }
@@ -124,7 +114,6 @@ const Login = () => {
 
         if (!devicesLimitExceed && loginValues) {
           const loginRes = await postAPI(APIS.LOGIN, loginValues);
-          console.log({ loginRes });
           const newUserToken = loginRes?.data?.token;
           await updateDeviceToken(newUserToken);
           dispatch(login(loginRes.data));
