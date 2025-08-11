@@ -3,18 +3,16 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { FaCirclePlay } from "react-icons/fa6";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import moment from "moment";
 import { ROUTES } from "../../../../router/routes";
 import { formatDuration } from "../../../../Utils/utils";
 import TipJarModal from "../../../../Components/common/modal/tipJarModal";
 
-const Movies = ({ onMovieSelect }) => {
+const Movies = ({ movie }) => {
   const [showVideo, setShowVideo] = useState(false);
   const [liked, setLiked] = useState(false);
   const [openModal, setOpenModal] = useState(false);
-  const location = useLocation();
-  const movie = location?.state?.movie;
   const navigate = useNavigate();
   const toggleModal = () => setOpenModal((prev) => !prev);
   const videoRef = useRef(null);
@@ -24,11 +22,8 @@ const Movies = ({ onMovieSelect }) => {
   };
 
   useEffect(() => {
-    if (movie && onMovieSelect) {
-      onMovieSelect(movie);
-    }
     window.scrollTo(0, 0);
-  }, [movie, onMovieSelect]);
+  }, []);
 
   const handleThumbnailClick = (videoUrl, movie) => {
     navigate(`/player/${encodeURIComponent(videoUrl)}`, {
@@ -175,8 +170,8 @@ const Movies = ({ onMovieSelect }) => {
         <div className="bg-bgGray rounded-3xl p-5 sm:p-6 md:p-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
           <img
             src={
-              movie?.project?.directors?.find((d) => d?.image)
-                ? movie.project.directors.find((d) => d?.image)
+              movie?.project?.directors.length
+                ? movie.project.directors.map((d) => d?.image)
                 : "images/profileImage.png"
             }
             alt="Profile"

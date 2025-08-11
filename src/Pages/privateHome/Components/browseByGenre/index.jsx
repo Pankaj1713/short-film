@@ -26,7 +26,7 @@ const BrowseByGenre = () => {
     const getGenre = async () => {
       try {
         setLoading(true);
-        const res = await getAPI(APIS.GET_CATEGORIES);
+        const res = await getAPI(`${APIS.GET_GENRES}?limit=25`);
         const fetchedGenres = res?.data?.data || [];
         setGenre(fetchedGenres);
         setActiveTab(fetchedGenres?.[0]?.name);

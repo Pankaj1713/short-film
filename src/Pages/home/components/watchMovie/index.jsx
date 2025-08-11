@@ -22,12 +22,6 @@ const WatchMovies = () => {
     navigate(ROUTES.LOGIN);
   };
 
-  const handleThumbnailClick = (data, movie) => {
-    const selectedVideo = data;
-    navigate(`/player/${encodeURIComponent(selectedVideo)}`, {
-      state: { movie },
-    });
-  };
   return (
     <div className=" bg-secondary text-white">
       <div className="relative w-full h-screen overflow-hidden text-white">

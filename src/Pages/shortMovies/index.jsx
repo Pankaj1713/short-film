@@ -88,7 +88,7 @@ const ShortFilms = () => {
   useEffect(() => {
     const fetchGenres = async () => {
       try {
-        const res = await getAPI(APIS.GET_GENRES);
+        const res = await getAPI(`${APIS.GET_GENRES}?limit=25`);
         setGenres(res?.data?.data || []);
       } catch (err) {
         console.error("Failed to load genres", err);
@@ -119,7 +119,7 @@ const ShortFilms = () => {
   };
 
   const renderTags = (items, selectedItems, setItems) => (
-    <div className="flex gap-2 overflow-x-auto whitespace-nowrap pb-1">
+    <div className="flex gap-2 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
       {items.map((item) => {
         // Use _id for ID, name for label
         const id = item._id || item;

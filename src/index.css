@@ -111,3 +111,16 @@ input[type="number"] {
 .plyr {
   --plyr-color-main: #e69e0e !important;
 }
+
+@layer utilities {
+  /* For Chrome, Safari, Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* For IE, Edge, Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}

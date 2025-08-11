@@ -1,9 +1,8 @@
 import React, { Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ROUTES } from "./routes";
 import Spinner from "../Components/common/spinner";
 import AuthRedirect from "./authLayout/AuthRedirect";
-import ProtctedRoute from "./authLayout/ProtctedRoute";
 import MakerLayout from "./authLayout/MakerLayout";
 import WatchMovies from "../Pages/home/components/watchMovie";
 import Notification from "../Pages/privateHome/Components/notification";
@@ -16,6 +15,7 @@ import SearchFilms from "../Pages/privateHome/Components/searchFilms";
 import Movies from "../Pages/makerDashboard/pages/movies";
 import BankDetails from "../Pages/makerDashboard/makersAuth/bankDetails";
 import StripeSuccessPage from "../Components/stripeSuccess";
+import ProtectedRoute from "./authLayout/ProtctedRoute";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -75,7 +75,7 @@ const Router = () => {
             <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
           </Route>
 
-          <Route element={<ProtctedRoute />}>
+          <Route element={<ProtectedRoute />}>
             <Route path={ROUTES.LOGIN} element={<Login />} />
             <Route path={ROUTES.REGISTER} element={<Signup />} />
             <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPassword />} />
@@ -111,6 +111,10 @@ const Router = () => {
           <Route element={<PrivateLayout />}>
             <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
             <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
+            <Route
+              path={ROUTES.BROWSE_MOVIES_BY_ID}
+              element={<BrowseMovies />}
+            />
             <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
             <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
             <Route path={ROUTES.CATEGORIES} element={<Categories />} />

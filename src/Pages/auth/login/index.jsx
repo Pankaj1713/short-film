@@ -4,12 +4,12 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import AuthHeader from "../../../Components/layout/header/authHeader";
 import { ROUTES } from "../../../router/routes";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { IMAGES } from "../../../Components/constants/assets";
 import Button from "../../../Components/common/button";
 import { IoEyeOffOutline } from "react-icons/io5";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
-import { postAPI, putAPI } from "../../../api/services";
+import { postAPI } from "../../../api/services";
 import { APIS } from "../../../api/endPoints";
 import { useDispatch, useSelector } from "react-redux";
 import { login, switchViewMode } from "../../../Store/slices/authSlice";
@@ -37,8 +37,11 @@ const Login = () => {
   const [step, setStep] = useState("login");
   const [loginValues, setLoginValues] = useState(null);
 
+  const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const from = location.state?.from?.pathname || "/";
 
   const firebaseToken = useSelector((state) => state.auth.fcmToken);
 
@@ -87,7 +90,8 @@ const Login = () => {
       } else {
         dispatch(login(userData));
         dispatch(switchViewMode("user"));
-        navigate(ROUTES.PRIVATE_HOME);
+        navigate(from, { replace: true });
+        // navigate(ROUTES.PRIVATE_HOME);
       }
     } catch (error) {
       console.error("Login or Get Devices failed", error);
@@ -118,7 +122,8 @@ const Login = () => {
           await updateDeviceToken(newUserToken);
           dispatch(login(loginRes.data));
           dispatch(switchViewMode("user"));
-          navigate(ROUTES.PRIVATE_HOME);
+          navigate(from, { replace: true });
+          // navigate(ROUTES.PRIVATE_HOME);
           return;
         }
       }

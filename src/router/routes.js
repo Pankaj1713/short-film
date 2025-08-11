@@ -8,6 +8,7 @@ export const ROUTES = {
   PRICE_PLANS: "/plans",
   PRIVATE_HOME: "/home",
   BROWSE_MOVIES: "/browse",
+  BROWSE_MOVIES_BY_ID: "/browse/:id",
   ABOUT_AUTHOR: "/about-author",
   SHORT_FILMS: "/short-films",
   CATEGORIES: "/categories",

@@ -9,10 +9,11 @@ const PrivateLayout = () => {
   const userType = useSelector((state) => state?.auth?.user?.userType);
   const location = useLocation();
 
+
   const hideLayout = location.pathname.startsWith("/player/");
 
   if (userType !== "user") {
-    return <Navigate to={ROUTES.LOGIN} replace />;
+    return <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
   }
 
   return (

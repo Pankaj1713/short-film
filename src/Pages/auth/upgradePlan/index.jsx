@@ -69,7 +69,7 @@ const UpgradePlans = ({ title }) => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen">
+      <div className="flex justify-center items-center min-h-screen bg-black">
         <Spinner />
       </div>
     );
