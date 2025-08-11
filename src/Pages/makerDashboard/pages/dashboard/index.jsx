@@ -157,7 +157,9 @@ const Dashboard = () => {
                           </p>
                         )}
 
-                        <h3 className="text-lg font-semibold">{movie.title}</h3>
+                        <h3 className="text-lg font-semibold">
+                          {movie?.project?.title}
+                        </h3>
                         <p className="text-xs text-white">
                           {moment(movie.createdAt).format("YYYY")} •{" "}
                           {formatDuration(movie?.project?.duration) ||
@@ -224,7 +226,9 @@ const Dashboard = () => {
                         </p>
                       )}
 
-                      <h3 className="text-lg font-semibold">{movie.title}</h3>
+                      <h3 className="text-lg font-semibold">
+                        {movie?.project?.title}
+                      </h3>
                       <p className="text-xs text-white">
                         {moment(movie.createdAt).format("YYYY")} •{" "}
                         {formatDuration(movie?.project?.duration) || "2h 5min"}
@@ -298,7 +302,9 @@ const Dashboard = () => {
                         </p>
                       )}
 
-                      <h3 className="text-lg font-semibold">{movie.title}</h3>
+                      <h3 className="text-lg font-semibold">
+                        {movie?.project?.title}
+                      </h3>
                       <p className="text-xs text-white">
                         {moment(movie.createdAt).format("YYYY")} •{" "}
                         {formatDuration(movie?.project?.duration) || "2h 5min"}
