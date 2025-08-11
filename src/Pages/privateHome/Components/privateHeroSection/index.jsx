@@ -76,17 +76,34 @@ const PrivateHeroSection = () => {
     );
   };
 
+  const parseDurationToSeconds = (durationStr) => {
+    if (!durationStr) return 0;
+    const parts = durationStr.split(":").map(Number);
+    if (parts.length === 3) {
+      const [h, m, s] = parts;
+      return h * 3600 + m * 60 + s;
+    } else if (parts.length === 2) {
+      const [m, s] = parts;
+      return m * 60 + s;
+    }
+    return 0;
+  };
+
   const item = movies[currentIndex];
 
-  const totalDuration = Number(movies[0]?.project.duration || 0);
-  const minutesCovered = Number(movies[0]?.minutesCovered || 0);
-  const remainingTime = totalDuration - minutesCovered;
+  const totalDuration = parseDurationToSeconds(movies[0]?.project.duration);
+  const minutesCovered = (Number(movies[0]?.minutesCovered) || 0) * 60;
 
-  const formattedTotalDuration = formatDuration(movies[0]?.project.duration);
-  const formattedRemainingTime = formatDuration(String(remainingTime));
+  const remainingTimeSecs = totalDuration - minutesCovered;
 
+  // Progress in %
   const progress =
     totalDuration > 0 ? (minutesCovered / totalDuration) * 100 : 0;
+
+  const formattedTotalDuration = formatDuration(movies[0]?.project.duration);
+  const formattedRemainingTime = formatDuration(
+    new Date(remainingTimeSecs * 1000).toISOString().substr(11, 8)
+  );
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
