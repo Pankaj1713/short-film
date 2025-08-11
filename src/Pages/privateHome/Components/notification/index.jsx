@@ -2,7 +2,6 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import { FaThumbsUp, FaCommentDots, FaBell, FaTimes } from "react-icons/fa";
 import { getAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
-import moment from "moment";
 import { formatShortTime } from "../../../../Utils/utils";
 
 const Notification = () => {

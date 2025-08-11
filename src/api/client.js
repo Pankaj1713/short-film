@@ -37,7 +37,7 @@ AxiosInstance.interceptors.response.use(
       const { status, data } = response;
 
       if (unauthorizedCodes.includes(status)) {
-        toast.error("Session expired. Please log in again.");
+        toast.error(data?.message || "Unauthorized");
         store.dispatch(logout());
         return;
       }
