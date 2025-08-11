@@ -68,6 +68,17 @@ const MakerHeader = () => {
     navigate(newMode === "user" ? ROUTES.PRIVATE_HOME : ROUTES.ADMIN_DASHBOARD);
   };
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMenuOpen(false); // auto-close hamburger on desktop
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <div
       className={`fixed top-0 left-0 w-full z-50 px-4 py-3 text-white transition-all duration-300 ${

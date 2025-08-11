@@ -17,7 +17,9 @@ const Footer = () => {
               <h3 className="font-semibold text-lg mb-2">Company</h3>
               <ul className="space-y-1 text-paragraphColor">
                 <li>
-                  <a href="https://theshortfilmshow.com/about/">About us</a>
+                  <a href="https://theshortfilmshow.com/about/" target="_blank">
+                    About us
+                  </a>
                 </li>
                 <li>
                   <a href="#">Short Films</a>
@@ -31,12 +33,18 @@ const Footer = () => {
               <h3 className="font-semibold text-lg mb-2">Legal</h3>
               <ul className="space-y-1 text-paragraphColor">
                 <li>
-                  <a href="https://theshortfilmshow.com/website-terms-of-use/">
+                  <a
+                    href="https://theshortfilmshow.com/website-terms-of-use/"
+                    target="_blank"
+                  >
                     Terms & Conditions
                   </a>
                 </li>
                 <li>
-                  <a href="https://theshortfilmshow.com/privacy-policy/">
+                  <a
+                    href="https://theshortfilmshow.com/privacy-policy/"
+                    target="_blank"
+                  >
                     Privacy Policy
                   </a>
                 </li>
@@ -46,12 +54,17 @@ const Footer = () => {
               <h3 className="font-semibold text-lg mb-2">Support</h3>
               <ul className="space-y-1 text-paragraphColor">
                 <li>
-                  <a href="https://theshortfilmshow.com/contact-us/">
+                  <a
+                    href="https://theshortfilmshow.com/contact-us/"
+                    target="_blank"
+                  >
                     Contact Us
                   </a>
                 </li>
                 <li>
-                  <a href="https://theshortfilmshow.com/faq/">FAQs</a>
+                  <a href="https://theshortfilmshow.com/faq/" target="_blank">
+                    FAQs
+                  </a>
                 </li>
               </ul>
             </div>
