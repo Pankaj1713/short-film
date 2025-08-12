@@ -284,7 +284,17 @@ const PrivateHeader = () => {
               className="cursor-pointer"
             />
           ) : (
-            <FaBars size={22} onClick={toggleMenu} className="cursor-pointer" />
+            <div className="flex items-center gap-4">
+              <FaSearch
+                className="cursor-pointer hover:text-primary"
+                onClick={() => setOpenSearchModal(true)}
+              />
+              <FaBars
+                size={22}
+                onClick={toggleMenu}
+                className="cursor-pointer"
+              />
+            </div>
           )}
         </div>
       </div>
@@ -311,10 +321,6 @@ const PrivateHeader = () => {
               Switch to User
             </Button>
             <div className="flex items-center space-x-4">
-              <FaSearch
-                className="cursor-pointer hover:text-primary"
-                onClick={() => setOpenSearchModal(true)}
-              />
               <FaBell
                 className="cursor-pointer hover:text-primary"
                 onClick={() => navigate(ROUTES.NOTIFICATION)}

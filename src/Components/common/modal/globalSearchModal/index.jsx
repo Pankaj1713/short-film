@@ -34,15 +34,31 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
     onClose();
   };
 
+  // const handleInputChange = (e) => {
+  //   const term = e.target.value;
+  //   setSearchTerm(term);
+
+  //   // Update URL with search query
+  //   navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
+
+  //   if (term.trim()) {
+  //     dispatch(addSearchHistory(term));
+  //   }
+  // };
+
   const handleInputChange = (e) => {
     const term = e.target.value;
     setSearchTerm(term);
 
-    // Update URL with search query
-    navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
-
     if (term.trim()) {
       dispatch(addSearchHistory(term));
+    }
+  };
+
+  const handleSearchSubmit = () => {
+    if (searchTerm.trim()) {
+      navigate(`/search?q=${encodeURIComponent(searchTerm)}`);
+      onClose();
     }
   };
 
@@ -97,6 +113,9 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
             className="text-white"
             value={searchTerm}
             onChange={handleInputChange}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSearchSubmit();
+            }}
             crossOrigin={undefined}
           />
         </DialogBody>

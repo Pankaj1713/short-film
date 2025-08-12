@@ -327,6 +327,11 @@ export default function VideoPlayer() {
 
         playerRef.current = new Plyr(video, options);
 
+        if (playerRef.current.captions) {
+          playerRef.current.captions.active = true;
+          playerRef.current.captions.language = "en";
+        }
+
         // Start from saved time
         const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
         video.addEventListener("loadedmetadata", () => {
@@ -429,13 +434,7 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster}
         >
-          <track
-            kind="subtitles"
-            src="https://vz-6c601f31-413.b-cdn.net/09e0764a-204c-42c1-85a1-5e5c2d652529/playlist.m3u8"
-            srcLang="en"
-            label="English"
-            default
-          />
+          <track kind="subtitles" src="" srcLang="en" label="English" default />
         </video>
       </div>
     </motion.div>
