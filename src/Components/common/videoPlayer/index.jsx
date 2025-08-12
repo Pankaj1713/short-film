@@ -421,7 +421,7 @@ export default function VideoPlayer() {
     >
       <button
         onClick={() => navigate(-1)}
-        className="absolute top-4 left-4 z-50 text-white hover:bg-opacity-80 transition"
+        className="absolute top-4 left-4 z-50 text-[#f6ae1b] hover:bg-opacity-80 transition"
       >
         <FaArrowLeft size={40} />
       </button>
