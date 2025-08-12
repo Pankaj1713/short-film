@@ -273,6 +273,17 @@ export default function VideoPlayer() {
     return () => clearInterval(interval);
   }, [movie]);
 
+  useEffect(() => {
+    if (videoLoading) {
+      document.body.classList.add("hide-plyr-loading");
+    } else {
+      document.body.classList.remove("hide-plyr-loading");
+    }
+    return () => {
+      document.body.classList.remove("hide-plyr-loading");
+    };
+  }, [videoLoading]);
+
   // Setup Plyr + HLS
   useEffect(() => {
     if (!profileData || !plyrLoaded) return;

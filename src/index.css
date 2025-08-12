@@ -124,3 +124,9 @@ input[type="number"] {
     scrollbar-width: none; /* Firefox */
   }
 }
+
+/* Add this to your global styles or in a <style> tag if you use styled-jsx */
+.hide-plyr-loading .plyr__spinner,
+.hide-plyr-loading .plyr__control--overlaid {
+  display: none !important;
+}
