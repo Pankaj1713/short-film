@@ -4,6 +4,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import Button from "../../../../Components/common/button";
 import { Checkbox } from "@material-tailwind/react";
 import Select from "react-select";
+import AsyncSelect from "react-select/async";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import {
@@ -45,7 +46,7 @@ const AdditionalInformation = () => {
   useEffect(() => {
     const handleGenres = async () => {
       try {
-        const res = await getAPI(APIS.GET_GENRES);
+        const res = await getAPI(`${APIS.GET_GENRES}?limit=25`);
         setGenres(res?.data?.data);
       } catch (error) {
         console.error(error);
@@ -457,6 +458,7 @@ const AdditionalInformation = () => {
                         className="react-select-container capitalize"
                         classNamePrefix="react-select"
                         styles={customStyles}
+                        menuPortalTarget={document.body}
                       />
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage

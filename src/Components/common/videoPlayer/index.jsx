@@ -94,6 +94,17 @@ export default function VideoPlayer() {
   }, []);
 
   useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://dsp-media.smartyads.com/sma-outstream.js";
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!plyrLoaded) return;
 
     const style = document.createElement("style");
@@ -246,6 +257,36 @@ export default function VideoPlayer() {
     };
     getProfileData();
   }, []);
+
+  useEffect(() => {
+    let checkInterval;
+
+    const initAd = () => {
+      window.smaOutstream({
+        elementId: "ad-container",
+        vastUrl: "https://vast.smartyads.com/vast?key=placementId=8752",
+        width: 640,
+        height: 360,
+        autoplay: true,
+        mute: true,
+        onComplete: () => {
+          const adContainer = document.getElementById("ad-container");
+          if (adContainer) adContainer.style.display = "none";
+          playerRef.current?.play();
+        },
+      });
+    };
+
+    checkInterval = setInterval(() => {
+      if (window.smaOutstream) {
+        clearInterval(checkInterval);
+        // Delay ad start by 5 seconds
+        setTimeout(initAd, 5000);
+      }
+    }, 200);
+
+    return () => clearInterval(checkInterval);
+  }, [plyrLoaded]);
 
   // Track progress every 5 seconds
   useEffect(() => {
@@ -435,6 +476,11 @@ export default function VideoPlayer() {
 
       {/* Video */}
       <div className="absolute inset-0 bg-black">
+        <div
+          id="ad-container"
+          className="absolute inset-0 flex items-center justify-center z-50 bg-black"
+          style={{ display: "none" }}
+        ></div>
         <video
           ref={videoRef}
           controls
