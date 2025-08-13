@@ -264,7 +264,8 @@ export default function VideoPlayer() {
     const initAd = () => {
       window.smaOutstream({
         elementId: "ad-container",
-        vastUrl: "https://vast.smartyads.com/vast?key=placementId=8752",
+        vastUrl:
+          "https://n1.smartyads.com/?c=v&m=api&res=vast&placementId=8752&host=theshortfilmshowcase.com&ip=CLIENT_IP&gdpr=0&gdpr_consent=&gpp=&gpp_sid=&coppa=0&wPlayer=640&hPlayer=360",
         width: 640,
         height: 360,
         autoplay: true,
