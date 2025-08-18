@@ -130,3 +130,13 @@ input[type="number"] {
 .hide-plyr-loading .plyr__control--overlaid {
   display: none !important;
 }
+
+#ad-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: black;
+  z-index: 9999;
+}

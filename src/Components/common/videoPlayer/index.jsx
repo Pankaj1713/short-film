@@ -303,12 +303,14 @@ export default function VideoPlayer() {
     let checkInterval;
 
     const initAd = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
       window.smaOutstream({
         elementId: "ad-container",
-        vastUrl:
-          "https://n1.smartyads.com/?c=v&m=api&res=vast&placementId=8752&host=theshortfilmshowcase.com&ip=CLIENT_IP&gdpr=0&gdpr_consent=&gpp=&gpp_sid=&coppa=0&wPlayer=640&hPlayer=360",
-        width: 640,
-        height: 360,
+        width: width,
+        height: height,
+        vastUrl: `https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8786&host=theshortfilmshowcase.com&ip={{IP}}&gdpr={{GDPR}}&gdpr_consent={{GDPR_CONSENT_534}}&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa={{COPPA}}&wPlayer=${width}&hPlayer=${height}`,
         autoplay: true,
         mute: true,
         onComplete: () => {
@@ -459,6 +461,24 @@ export default function VideoPlayer() {
         });
       });
 
+      const enableFullscreenLandscape = async () => {
+        try {
+          if (video.requestFullscreen) {
+            await video.requestFullscreen();
+          } else if (video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen();
+          }
+
+          if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock("landscape");
+          }
+        } catch (err) {
+          console.warn("Fullscreen/Orientation request failed:", err);
+        }
+      };
+
+      video.addEventListener("play", enableFullscreenLandscape, { once: true });
+
       hlsRef.current.on(Hls.Events.ERROR, (event, data) => {
         if (data.fatal) {
           switch (data.type) {
@@ -479,7 +499,7 @@ export default function VideoPlayer() {
       });
     } else {
       video.src = source;
-      playerRef.current = new window.Plyr(video, defaultOptions); 
+      playerRef.current = new window.Plyr(video, defaultOptions);
       playerRef.current.play().catch((err) => {
         console.warn("Autoplay failed:", err);
       });
