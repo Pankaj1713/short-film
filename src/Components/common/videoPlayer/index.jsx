@@ -461,24 +461,6 @@ export default function VideoPlayer() {
         });
       });
 
-      const enableFullscreenLandscape = async () => {
-        try {
-          if (video.requestFullscreen) {
-            await video.requestFullscreen();
-          } else if (video.webkitEnterFullscreen) {
-            video.webkitEnterFullscreen();
-          }
-
-          if (screen.orientation && screen.orientation.lock) {
-            await screen.orientation.lock("landscape");
-          }
-        } catch (err) {
-          console.warn("Fullscreen/Orientation request failed:", err);
-        }
-      };
-
-      video.addEventListener("play", enableFullscreenLandscape, { once: true });
-
       hlsRef.current.on(Hls.Events.ERROR, (event, data) => {
         if (data.fatal) {
           switch (data.type) {
