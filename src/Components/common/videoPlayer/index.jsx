@@ -396,127 +396,108 @@ export default function VideoPlayer() {
       hlsRef.current.loadSource(source);
       hlsRef.current.attachMedia(video);
 
-      // hlsRef.current.on(Hls.Events.MANIFEST_PARSED, () => {
-      //   const profileQualities = (profileData || []).map((res) =>
-      //     Number.parseInt(res.replace("p", ""))
-      //   );
-
-      //   const options = {
-      //     ...defaultOptions,
-      //     quality: {
-      //       default: profileQualities.includes(720) ? 720 : 0,
-      //       options: profileQualities,
-      //       forced: true,
-      //       onChange: updateQuality,
-      //     },
-      //     i18n: {
-      //       qualityLabel: {
-      //         0: "Auto",
-      //       },
-      //     },
-      //   };
-
-      //   playerRef.current = new window.Plyr(video, options); // Use window.Plyr
-
-      //   playerRef.current.on("ready", () => {
-      //     setTimeout(() => {
-      //       // Check for HLS subtitle tracks first
-      //       if (
-      //         hlsRef.current &&
-      //         hlsRef.current.subtitleTracks &&
-      //         hlsRef.current.subtitleTracks.length > 0
-      //       ) {
-      //         console.log(
-      //           "HLS subtitle tracks found:",
-      //           hlsRef.current.subtitleTracks.length
-      //         );
-
-      //         // Enable the first subtitle track
-      //         hlsRef.current.subtitleTrack = 0;
-      //         playerRef.current.captions.active = true;
-      //         console.log("HLS captions activated successfully");
-      //       } else {
-      //         // Fallback to regular text tracks for non-HLS content
-      //         const tracks = video.textTracks;
-      //         console.log("Regular text tracks found:", tracks.length);
-
-      //         if (tracks && tracks.length > 0) {
-      //           for (let i = 0; i < tracks.length; i++) {
-      //             const track = tracks[i];
-      //             if (track.kind === "subtitles" || track.kind === "captions") {
-      //               track.mode = "showing";
-      //               playerRef.current.captions.active = true;
-      //               playerRef.current.captions.language =
-      //                 track.language || "en";
-      //               console.log("Regular captions activated successfully");
-      //               break;
-      //             }
-      //           }
-      //         }
-      //       }
-      //     }, 1000);
-      //   });
-
-      //   hlsRef.current.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, (event, data) => {
-      //     console.log("HLS subtitle tracks updated:", data.subtitleTracks);
-      //   });
-
-      //   hlsRef.current.on(Hls.Events.SUBTITLE_TRACK_SWITCH, (event, data) => {
-      //     console.log("HLS subtitle track switched to:", data.id);
-      //   });
-
-      //   playerRef.current.on("captionsEnabled", () => {
-      //     console.log("Captions enabled");
-      //   });
-
-      //   const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
-      //   video.addEventListener("loadedmetadata", () => {
-      //     if (startTimeInSeconds > 0 && startTimeInSeconds < video.duration) {
-      //       video.currentTime = startTimeInSeconds;
-      //     }
-      //     playerRef.current.play().catch((err) => {
-      //       console.warn("Autoplay failed:", err);
-      //     });
-      //   });
-
-      //   // Video is now loaded
-      //   video.addEventListener("loadeddata", () => {
-      //     setVideoLoading(false);
-      //   });
-
-      //   // Update Auto quality label
-      //   hlsRef.current.on(Hls.Events.LEVEL_SWITCHED, (_, data) => {
-      //     const span = document.querySelector(
-      //       ".plyr__menu__container [data-plyr='quality'][value='0'] span"
-      //     );
-      //     if (span && hlsRef.current.autoLevelEnabled) {
-      //       span.innerHTML = `AUTO (${
-      //         hlsRef.current.levels[data.level].height
-      //       }p)`;
-      //     } else if (span) {
-      //       span.innerHTML = "AUTO";
-      //     }
-      //   });
-      // });
-
       hlsRef.current.on(Hls.Events.MANIFEST_PARSED, () => {
-        const trackEl = document.createElement("track");
-        trackEl.kind = "subtitles";
-        trackEl.label = "English";
-        trackEl.srclang = "en";
-        trackEl.src = "/sample-subtitles.vtt";
-        trackEl.default = true;
-        video.appendChild(trackEl);
+        const profileQualities = (profileData || []).map((res) =>
+          Number.parseInt(res.replace("p", ""))
+        );
 
-        trackEl.addEventListener("load", () => {
-          const track = video.textTracks[0];
-          if (track) {
-            track.mode = "showing";
-            console.log("Cues loaded:", track.cues?.length);
+        const options = {
+          ...defaultOptions,
+          quality: {
+            default: profileQualities.includes(720) ? 720 : 0,
+            options: profileQualities,
+            forced: true,
+            onChange: updateQuality,
+          },
+          i18n: {
+            qualityLabel: {
+              0: "Auto",
+            },
+          },
+        };
+
+        playerRef.current = new window.Plyr(video, options); // Use window.Plyr
+
+        playerRef.current.on("ready", () => {
+          setTimeout(() => {
+            // Check for HLS subtitle tracks first
+            if (
+              hlsRef.current &&
+              hlsRef.current.subtitleTracks &&
+              hlsRef.current.subtitleTracks.length > 0
+            ) {
+              console.log(
+                "HLS subtitle tracks found:",
+                hlsRef.current.subtitleTracks.length
+              );
+
+              // Enable the first subtitle track
+              hlsRef.current.subtitleTrack = 0;
+              playerRef.current.captions.active = true;
+              console.log("HLS captions activated successfully");
+            } else {
+              // Fallback to regular text tracks for non-HLS content
+              const tracks = video.textTracks;
+              console.log("Regular text tracks found:", tracks.length);
+
+              if (tracks && tracks.length > 0) {
+                for (let i = 0; i < tracks.length; i++) {
+                  const track = tracks[i];
+                  if (track.kind === "subtitles" || track.kind === "captions") {
+                    track.mode = "showing";
+                    playerRef.current.captions.active = true;
+                    playerRef.current.captions.language =
+                      track.language || "en";
+                    console.log("Regular captions activated successfully");
+                    break;
+                  }
+                }
+              }
+            }
+          }, 1000);
+        });
+
+        hlsRef.current.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, (event, data) => {
+          console.log("HLS subtitle tracks updated:", data.subtitleTracks);
+        });
+
+        hlsRef.current.on(Hls.Events.SUBTITLE_TRACK_SWITCH, (event, data) => {
+          console.log("HLS subtitle track switched to:", data.id);
+        });
+
+        playerRef.current.on("captionsEnabled", () => {
+          console.log("Captions enabled");
+        });
+
+        const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
+        video.addEventListener("loadedmetadata", () => {
+          if (startTimeInSeconds > 0 && startTimeInSeconds < video.duration) {
+            video.currentTime = startTimeInSeconds;
+          }
+          playerRef.current.play().catch((err) => {
+            console.warn("Autoplay failed:", err);
+          });
+        });
+
+        // Video is now loaded
+        video.addEventListener("loadeddata", () => {
+          setVideoLoading(false);
+        });
+
+        // Update Auto quality label
+        hlsRef.current.on(Hls.Events.LEVEL_SWITCHED, (_, data) => {
+          const span = document.querySelector(
+            ".plyr__menu__container [data-plyr='quality'][value='0'] span"
+          );
+          if (span && hlsRef.current.autoLevelEnabled) {
+            span.innerHTML = `AUTO (${
+              hlsRef.current.levels[data.level].height
+            }p)`;
+          } else if (span) {
+            span.innerHTML = "AUTO";
           }
         });
       });
-      
 
       hlsRef.current.on(Hls.Events.ERROR, (event, data) => {
         if (data.fatal) {
