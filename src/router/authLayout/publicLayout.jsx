@@ -8,7 +8,7 @@ import { ROUTES } from "../routes";
 const PublicLayout = () => {
   const { token, user } = useSelector((state) => state.auth);
 
-  if (token && user?.userType === "maker")
+  if (token && user?.userType === "filmmaker")
     return <Navigate to={ROUTES.ADMIN_DASHBOARD} replace />;
   if (token && user?.userType === "user")
     return <Navigate to={ROUTES.PRIVATE_HOME} replace />;

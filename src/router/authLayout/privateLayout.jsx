@@ -9,7 +9,6 @@ const PrivateLayout = () => {
   const userType = useSelector((state) => state?.auth?.user?.userType);
   const location = useLocation();
 
-
   const hideLayout = location.pathname.startsWith("/player/");
 
   if (userType !== "user") {

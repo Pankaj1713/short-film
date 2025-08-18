@@ -170,8 +170,8 @@ const Movies = ({ movie }) => {
         <div className="bg-bgGray rounded-3xl p-5 sm:p-6 md:p-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
           <img
             src={
-              movie?.project?.directors.length
-                ? movie.project.directors.map((d) => d?.image)
+              movie?.project?.directors?.[0]?.image
+                ? movie.project.directors[0].image
                 : "images/profileImage.png"
             }
             alt="Profile"
@@ -194,7 +194,11 @@ const Movies = ({ movie }) => {
             </div>
 
             <p className="text-sm leading-relaxed text-paragraphColor">
-              {movie?.project?.directors?.map((d) => d.bio)}
+              {movie?.project?.directors?.length
+                ? movie.project.directors
+                    .map((d) => d.bio || "No Bio")
+                    .join(", ")
+                : "No Bio"}
             </p>
           </div>
         </div>

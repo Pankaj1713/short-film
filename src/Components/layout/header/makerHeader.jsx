@@ -89,7 +89,7 @@ const MakerHeader = () => {
         <img
           src={IMAGES.LOGO}
           alt="Logo"
-          onClick={() => navigate(ROUTES.ADMIN_DASHBOARD)}
+          onClick={handleSwitch}
           className="h-10 md:h-16 cursor-pointer"
         />
 

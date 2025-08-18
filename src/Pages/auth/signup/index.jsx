@@ -53,7 +53,7 @@ const Signup = () => {
   const handleSubmit = async (values, { setSubmitting }) => {
     try {
       const payload = {
-        userType: userType === "maker" ? "maker" : "user",
+        userType: userType === "filmmaker" ? "filmmaker" : "user",
         name: values?.name,
         email: values?.email,
         password: values?.newPassword,

@@ -6,19 +6,6 @@ import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa6";
 import Spinner from "../spinner";
 
-const restartButton = document.createElement("button");
-restartButton.className = "plyr__control plyr__control--restart";
-restartButton.setAttribute("type", "button");
-restartButton.innerHTML = `<img src="/restart.svg" alt="Restart" width="20" />`;
-
-restartButton.addEventListener("click", () => {
-  playerRef.current.currentTime = 0;
-});
-
-const controlsBar = document.querySelector(".plyr__controls");
-if (controlsBar)
-  controlsBar.insertBefore(restartButton, controlsBar.firstChild);
-
 const defaultOptions = {
   controls: [
     "restart",
@@ -35,6 +22,11 @@ const defaultOptions = {
     "settings",
     "fullscreen",
   ],
+  captions: {
+    active: false,
+    language: "en",
+    update: true,
+  },
   seekTime: 10,
 };
 
@@ -110,7 +102,7 @@ export default function VideoPlayer() {
     const style = document.createElement("style");
     style.id = "plyr-custom-icons";
     style.textContent = `
-      .plyr__control svg, .plyr__control use {
+       .plyr__control svg, .plyr__control use {
         display: none !important;
       }
   
@@ -230,8 +222,56 @@ export default function VideoPlayer() {
         background: url('/replay.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
-      }      
+      }     
+      .plyr__captions {
+        display: block !important;
+        position: absolute !important;
+        bottom: 80px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        z-index: 3 !important;
+        pointer-events: none !important;
+        max-width: 90% !important;
+        text-align: center !important;
+      }
 
+      .plyr__caption {
+        background: rgba(0, 0, 0, 0.8) !important;
+        color: white !important;
+        font-size: 18px !important;
+        font-weight: 400 !important;
+        line-height: 1.4 !important;
+        padding: 10px 16px !important;
+        border-radius: 6px !important;
+        display: inline-block !important;
+        margin: 0 auto !important;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8) !important;
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+      }
+
+      /* Ensure captions are visible when active */
+      .plyr--captions-active .plyr__captions {
+        display: block !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+
+      /* Hide captions when not active */
+      .plyr:not(.plyr--captions-active) .plyr__captions {
+        display: none !important;
+      }
+
+      /* Style the video container */
+      .plyr {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .plyr__video-wrapper {
+        background: #000;
+      }
     `;
 
     if (!document.getElementById("plyr-custom-icons")) {
@@ -326,7 +366,6 @@ export default function VideoPlayer() {
     };
   }, [videoLoading]);
 
-  // Setup Plyr + HLS
   useEffect(() => {
     if (!profileData || !plyrLoaded) return;
 
@@ -335,7 +374,6 @@ export default function VideoPlayer() {
 
     const source = decodeURIComponent(videoId);
     const Hls = window.Hls;
-    const Plyr = window.Plyr;
 
     const updateQuality = (newQuality) => {
       if (hlsRef.current) {
@@ -358,63 +396,127 @@ export default function VideoPlayer() {
       hlsRef.current.loadSource(source);
       hlsRef.current.attachMedia(video);
 
+      // hlsRef.current.on(Hls.Events.MANIFEST_PARSED, () => {
+      //   const profileQualities = (profileData || []).map((res) =>
+      //     Number.parseInt(res.replace("p", ""))
+      //   );
+
+      //   const options = {
+      //     ...defaultOptions,
+      //     quality: {
+      //       default: profileQualities.includes(720) ? 720 : 0,
+      //       options: profileQualities,
+      //       forced: true,
+      //       onChange: updateQuality,
+      //     },
+      //     i18n: {
+      //       qualityLabel: {
+      //         0: "Auto",
+      //       },
+      //     },
+      //   };
+
+      //   playerRef.current = new window.Plyr(video, options); // Use window.Plyr
+
+      //   playerRef.current.on("ready", () => {
+      //     setTimeout(() => {
+      //       // Check for HLS subtitle tracks first
+      //       if (
+      //         hlsRef.current &&
+      //         hlsRef.current.subtitleTracks &&
+      //         hlsRef.current.subtitleTracks.length > 0
+      //       ) {
+      //         console.log(
+      //           "HLS subtitle tracks found:",
+      //           hlsRef.current.subtitleTracks.length
+      //         );
+
+      //         // Enable the first subtitle track
+      //         hlsRef.current.subtitleTrack = 0;
+      //         playerRef.current.captions.active = true;
+      //         console.log("HLS captions activated successfully");
+      //       } else {
+      //         // Fallback to regular text tracks for non-HLS content
+      //         const tracks = video.textTracks;
+      //         console.log("Regular text tracks found:", tracks.length);
+
+      //         if (tracks && tracks.length > 0) {
+      //           for (let i = 0; i < tracks.length; i++) {
+      //             const track = tracks[i];
+      //             if (track.kind === "subtitles" || track.kind === "captions") {
+      //               track.mode = "showing";
+      //               playerRef.current.captions.active = true;
+      //               playerRef.current.captions.language =
+      //                 track.language || "en";
+      //               console.log("Regular captions activated successfully");
+      //               break;
+      //             }
+      //           }
+      //         }
+      //       }
+      //     }, 1000);
+      //   });
+
+      //   hlsRef.current.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, (event, data) => {
+      //     console.log("HLS subtitle tracks updated:", data.subtitleTracks);
+      //   });
+
+      //   hlsRef.current.on(Hls.Events.SUBTITLE_TRACK_SWITCH, (event, data) => {
+      //     console.log("HLS subtitle track switched to:", data.id);
+      //   });
+
+      //   playerRef.current.on("captionsEnabled", () => {
+      //     console.log("Captions enabled");
+      //   });
+
+      //   const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
+      //   video.addEventListener("loadedmetadata", () => {
+      //     if (startTimeInSeconds > 0 && startTimeInSeconds < video.duration) {
+      //       video.currentTime = startTimeInSeconds;
+      //     }
+      //     playerRef.current.play().catch((err) => {
+      //       console.warn("Autoplay failed:", err);
+      //     });
+      //   });
+
+      //   // Video is now loaded
+      //   video.addEventListener("loadeddata", () => {
+      //     setVideoLoading(false);
+      //   });
+
+      //   // Update Auto quality label
+      //   hlsRef.current.on(Hls.Events.LEVEL_SWITCHED, (_, data) => {
+      //     const span = document.querySelector(
+      //       ".plyr__menu__container [data-plyr='quality'][value='0'] span"
+      //     );
+      //     if (span && hlsRef.current.autoLevelEnabled) {
+      //       span.innerHTML = `AUTO (${
+      //         hlsRef.current.levels[data.level].height
+      //       }p)`;
+      //     } else if (span) {
+      //       span.innerHTML = "AUTO";
+      //     }
+      //   });
+      // });
+
       hlsRef.current.on(Hls.Events.MANIFEST_PARSED, () => {
-        const profileQualities = (profileData || []).map((res) =>
-          Number.parseInt(res.replace("p", ""))
-        );
+        const trackEl = document.createElement("track");
+        trackEl.kind = "subtitles";
+        trackEl.label = "English";
+        trackEl.srclang = "en";
+        trackEl.src = "/sample-subtitles.vtt";
+        trackEl.default = true;
+        video.appendChild(trackEl);
 
-        const options = {
-          ...defaultOptions,
-          quality: {
-            default: profileQualities.includes(720) ? 720 : 0,
-            options: profileQualities,
-            forced: true,
-            onChange: updateQuality,
-          },
-          i18n: {
-            qualityLabel: {
-              0: "Auto",
-            },
-          },
-        };
-
-        playerRef.current = new Plyr(video, options);
-
-        if (playerRef.current.captions) {
-          playerRef.current.captions.active = true;
-          playerRef.current.captions.language = "en";
-        }
-
-        // Start from saved time
-        const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
-        video.addEventListener("loadedmetadata", () => {
-          if (startTimeInSeconds > 0 && startTimeInSeconds < video.duration) {
-            video.currentTime = startTimeInSeconds;
-          }
-          playerRef.current.play().catch((err) => {
-            console.warn("Autoplay failed:", err);
-          });
-        });
-
-        // Video is now loaded
-        video.addEventListener("loadeddata", () => {
-          setVideoLoading(false);
-        });
-
-        // Update Auto quality label
-        hlsRef.current.on(Hls.Events.LEVEL_SWITCHED, (_, data) => {
-          const span = document.querySelector(
-            ".plyr__menu__container [data-plyr='quality'][value='0'] span"
-          );
-          if (span && hlsRef.current.autoLevelEnabled) {
-            span.innerHTML = `AUTO (${
-              hlsRef.current.levels[data.level].height
-            }p)`;
-          } else if (span) {
-            span.innerHTML = "AUTO";
+        trackEl.addEventListener("load", () => {
+          const track = video.textTracks[0];
+          if (track) {
+            track.mode = "showing";
+            console.log("Cues loaded:", track.cues?.length);
           }
         });
       });
+      
 
       hlsRef.current.on(Hls.Events.ERROR, (event, data) => {
         if (data.fatal) {
@@ -436,7 +538,7 @@ export default function VideoPlayer() {
       });
     } else {
       video.src = source;
-      playerRef.current = new Plyr(video, defaultOptions);
+      playerRef.current = new window.Plyr(video, defaultOptions); // Use window.Plyr
       playerRef.current.play().catch((err) => {
         console.warn("Autoplay failed:", err);
       });
@@ -492,7 +594,13 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster}
         >
-          <track kind="subtitles" src="" srcLang="en" label="English" default />
+          <track
+            kind="subtitles"
+            src="/sample-subtitles.vtt"
+            srcLang="en"
+            label="English"
+            default
+          />
         </video>
       </div>
     </motion.div>
