@@ -23,9 +23,8 @@ const defaultOptions = {
     "fullscreen",
   ],
   captions: {
-    active: false,
-    language: "en",
-    update: true,
+    active: true,
+    language: "es",
   },
   seekTime: 10,
 };
@@ -419,54 +418,16 @@ export default function VideoPlayer() {
         playerRef.current = new window.Plyr(video, options); // Use window.Plyr
 
         playerRef.current.on("ready", () => {
-          setTimeout(() => {
-            // Check for HLS subtitle tracks first
-            if (
-              hlsRef.current &&
-              hlsRef.current.subtitleTracks &&
-              hlsRef.current.subtitleTracks.length > 0
-            ) {
-              console.log(
-                "HLS subtitle tracks found:",
-                hlsRef.current.subtitleTracks.length
-              );
-
-              // Enable the first subtitle track
-              hlsRef.current.subtitleTrack = 0;
-              playerRef.current.captions.active = true;
-              console.log("HLS captions activated successfully");
-            } else {
-              // Fallback to regular text tracks for non-HLS content
-              const tracks = video.textTracks;
-              console.log("Regular text tracks found:", tracks.length);
-
-              if (tracks && tracks.length > 0) {
-                for (let i = 0; i < tracks.length; i++) {
-                  const track = tracks[i];
-                  if (track.kind === "subtitles" || track.kind === "captions") {
-                    track.mode = "showing";
-                    playerRef.current.captions.active = true;
-                    playerRef.current.captions.language =
-                      track.language || "en";
-                    console.log("Regular captions activated successfully");
-                    break;
-                  }
-                }
+          const tracks = video.textTracks;
+          console.log({ tracks });
+          if (tracks && tracks.length > 0) {
+            for (let i = 0; i < tracks.length; i++) {
+              const track = tracks[i];
+              if (track.kind === "subtitles" || track.kind === "captions") {
+                track.mode = "showing"; // 👈 force enable
               }
             }
-          }, 1000);
-        });
-
-        hlsRef.current.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, (event, data) => {
-          console.log("HLS subtitle tracks updated:", data.subtitleTracks);
-        });
-
-        hlsRef.current.on(Hls.Events.SUBTITLE_TRACK_SWITCH, (event, data) => {
-          console.log("HLS subtitle track switched to:", data.id);
-        });
-
-        playerRef.current.on("captionsEnabled", () => {
-          console.log("Captions enabled");
+          }
         });
 
         const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
@@ -577,9 +538,9 @@ export default function VideoPlayer() {
         >
           <track
             kind="subtitles"
-            src="/sample-subtitles.vtt"
-            srcLang="en"
-            label="English"
+            src="https://bitdash-a.akamaihd.net/content/sintel/subtitles/subtitles_es.vtt"
+            srcLang="es"
+            label="Español"
             default
           />
         </video>

@@ -1131,3 +1131,78 @@ const MovieSubmissionForm = () => {
 };
 
 export default MovieSubmissionForm;
+
+//import React, { useEffect, useRef } from "react";
+// import Plyr from "plyr";
+// import Hls from "hls.js";
+// import "plyr/dist/plyr.css";
+
+// const VideoPlayer = () => {
+//   const videoRef = useRef(null);
+//   const playerRef = useRef(null);
+
+//   useEffect(() => {
+//     const video = videoRef.current;
+
+//     if (video) {
+//       if (Hls.isSupported()) {
+//         const hls = new Hls();
+//         hls.loadSource("https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"); // sample m3u8
+//         hls.attachMedia(video);
+//       } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+//         // Safari support
+//         video.src = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8";
+//       }
+
+//       // Initialize Plyr after attaching HLS
+//       playerRef.current = new Plyr(video, {
+//         controls: [
+//           "play-large",
+//           "play",
+//           "progress",
+//           "current-time",
+//           "duration",
+//           "mute",
+//           "volume",
+//           "captions",
+//           "settings",
+//           "fullscreen",
+//         ],
+//         settings: ["captions", "quality", "speed"],
+//       });
+//     }
+
+//     return () => {
+//       if (playerRef.current) {
+//         playerRef.current.destroy();
+//       }
+//     };
+//   }, []);
+
+//   return (
+//     <video
+//       ref={videoRef}
+//       className="plyr-react plyr"
+//       playsInline
+//       controls
+//       crossOrigin="anonymous"
+//     >
+//       {/* Example subtitles */}
+//       <track
+//         kind="captions"
+//         label="English"
+//         srcLang="en"
+//         src="https://bitdash-a.akamaihd.net/content/sintel/subtitles/subtitles_en.vtt"
+//         default
+//       />
+//       <track
+//         kind="captions"
+//         label="Spanish"
+//         srcLang="es"
+//         src="https://bitdash-a.akamaihd.net/content/sintel/subtitles/subtitles_es.vtt"
+//       />
+//     </video>
+//   );
+// };
+
+// export default VideoPlayer;
