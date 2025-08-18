@@ -104,7 +104,7 @@ export default function VideoPlayer() {
        .plyr__control svg, .plyr__control use {
         display: none !important;
       }
-  
+
       .plyr__control[data-plyr="play"]::after {
         content: '';
         width: 40px;
@@ -113,11 +113,11 @@ export default function VideoPlayer() {
         background-size: contain;
         display: inline-block;
       }
-  
+
       .plyr__control[data-plyr="play"][aria-pressed="true"]::after {
         background-image: url('/pause.svg');
       }
-  
+
       .plyr__control[data-plyr="rewind"]::after {
         content: '';
         width: 40px;
@@ -126,7 +126,7 @@ export default function VideoPlayer() {
         background-size: contain;
         display: inline-block;
       }
-  
+
       .plyr__control[data-plyr="fast-forward"]::after {
         content: '';
         width: 40px;
@@ -135,7 +135,7 @@ export default function VideoPlayer() {
         background-size: contain;
         display: inline-block;
       }
-  
+
       .plyr__control[data-plyr="mute"]::after {
         content: '';
         width: 40px;
@@ -144,11 +144,10 @@ export default function VideoPlayer() {
         background-size: contain;
         display: inline-block;
       }
-  
+
       .plyr__control[data-plyr="mute"][aria-pressed="true"]::after {
         background-image: url('/mute.svg');
       }
-  
 
       .plyr__control[data-plyr="captions"]::after {
         content: '';
@@ -158,12 +157,11 @@ export default function VideoPlayer() {
         background-size: contain;
         display: inline-block;
       }
-      
+
       .plyr__control[data-plyr="captions"][aria-pressed="true"]::after {
-        background-image: url('/captions-on.svg'); 
+        background-image: url('/captions-on.svg');
       }
-      
-  
+
       .plyr__control[data-plyr="settings"]:not(.plyr__menu__container *)::after {
 
         content: '';
@@ -173,7 +171,7 @@ export default function VideoPlayer() {
         background-size: contain;
         display: inline-block;
       }
-  
+
       .plyr__control[data-plyr="fullscreen"]::after {
         content: '';
         width: 40px;
@@ -182,7 +180,7 @@ export default function VideoPlayer() {
         background-size: contain;
         display: inline-block;
       }
-  
+
       .plyr__control[data-plyr="fullscreen"][aria-pressed="true"]::after {
         background-image: url('/exit-fullscreen.svg');
       }
@@ -201,11 +199,11 @@ export default function VideoPlayer() {
         background-color: transparent !important;
         box-shadow: none !important;
       }
-      
+
       .plyr__control--overlaid svg {
         display: none !important;
       }
-      
+
       .plyr__control--overlaid::after {
         content: '';
         display: block;
@@ -221,7 +219,7 @@ export default function VideoPlayer() {
         background: url('/replay.svg') no-repeat center;
         background-size: contain;
         display: inline-block;
-      }     
+      }
       .plyr__captions {
         display: block !important;
         position: absolute !important;
@@ -271,6 +269,10 @@ export default function VideoPlayer() {
       .plyr__video-wrapper {
         background: #000;
       }
+      .plyr__captions:empty,
+      .plyr__caption:empty {
+        display: none !important;
+}
     `;
 
     if (!document.getElementById("plyr-custom-icons")) {
@@ -415,16 +417,15 @@ export default function VideoPlayer() {
           },
         };
 
-        playerRef.current = new window.Plyr(video, options); // Use window.Plyr
+        playerRef.current = new window.Plyr(video, options);
 
         playerRef.current.on("ready", () => {
           const tracks = video.textTracks;
-          console.log({ tracks });
           if (tracks && tracks.length > 0) {
             for (let i = 0; i < tracks.length; i++) {
               const track = tracks[i];
               if (track.kind === "subtitles" || track.kind === "captions") {
-                track.mode = "showing"; // 👈 force enable
+                track.mode = "showing";
               }
             }
           }
@@ -440,12 +441,10 @@ export default function VideoPlayer() {
           });
         });
 
-        // Video is now loaded
         video.addEventListener("loadeddata", () => {
           setVideoLoading(false);
         });
 
-        // Update Auto quality label
         hlsRef.current.on(Hls.Events.LEVEL_SWITCHED, (_, data) => {
           const span = document.querySelector(
             ".plyr__menu__container [data-plyr='quality'][value='0'] span"
@@ -480,7 +479,7 @@ export default function VideoPlayer() {
       });
     } else {
       video.src = source;
-      playerRef.current = new window.Plyr(video, defaultOptions); // Use window.Plyr
+      playerRef.current = new window.Plyr(video, defaultOptions); 
       playerRef.current.play().catch((err) => {
         console.warn("Autoplay failed:", err);
       });
@@ -537,11 +536,10 @@ export default function VideoPlayer() {
           poster={poster}
         >
           <track
-            kind="subtitles"
-            src="https://bitdash-a.akamaihd.net/content/sintel/subtitles/subtitles_es.vtt"
+            kind="captions"
+            label="Spanish"
             srcLang="es"
-            label="Español"
-            default
+            src="https://bitdash-a.akamaihd.net/content/sintel/subtitles/subtitles_es.vtt"
           />
         </video>
       </div>
