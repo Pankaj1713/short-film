@@ -13,10 +13,6 @@ const WatchMovies = () => {
   const location = useLocation();
   const movie = location?.state?.movie;
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const handleWatch = () => {
     toast.info("Login first to watch the movie");
     navigate(ROUTES.LOGIN);

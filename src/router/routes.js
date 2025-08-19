@@ -17,7 +17,7 @@ export const ROUTES = {
   CHANGE_PASSWORD: "/change-password",
   SUBSCRIPTION: "/subscription",
   CONTACT_US: "/contact-us",
-  ADMIN_DASHBOARD: "/maker",
+  ADMIN_DASHBOARD: "/filmmaker",
   PUBLISHED_MOVIES: "/published-movies",
   EARNINGS: "/Earnings",
   UPLOAD_MOVIES: "/upload-movies",

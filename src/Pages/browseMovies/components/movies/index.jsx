@@ -21,10 +21,6 @@ const Movies = ({ movie }) => {
     setLiked((prev) => !prev);
   };
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const handleThumbnailClick = (videoUrl, movie) => {
     navigate(`/player/${encodeURIComponent(videoUrl)}`, {
       state: { movie },

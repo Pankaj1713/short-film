@@ -16,10 +16,6 @@ const WatchMovie = () => {
   const videoRef = useRef(null);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  useEffect(() => {
     const video = videoRef.current;
     let hls;
 

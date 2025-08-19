@@ -16,6 +16,7 @@ import Movies from "../Pages/makerDashboard/pages/movies";
 import BankDetails from "../Pages/makerDashboard/makersAuth/bankDetails";
 import StripeSuccessPage from "../Components/stripeSuccess";
 import ProtectedRoute from "./authLayout/ProtctedRoute";
+import ScrollToTop from "./authLayout/scrollToTop";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -62,6 +63,7 @@ const Router = () => {
   const viewMode = useSelector((state) => state.auth.viewMode);
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Suspense
         fallback={
           <div className="min-h-screen flex justify-center items-center bg-black text-white">
