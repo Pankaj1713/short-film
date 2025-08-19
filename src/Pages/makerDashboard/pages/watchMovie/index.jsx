@@ -130,7 +130,8 @@ const WatchMovie = () => {
           </p>
         </div>
       </div>
-      <div className="py-10 px-10 md:px-20">
+
+      {/* <div className="py-10 px-10 md:px-20">
         <h2 className="uppercase text-3xl md:text-5xl font-bebas mb-6">
           Meet the Filmmaker
         </h2>
@@ -148,12 +149,6 @@ const WatchMovie = () => {
 
           <div className="flex-1">
             <Link to={ROUTES.ABOUT_AUTHOR} className="mb-2">
-              {/* <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
-                {data?.project?.directors?.map((d) => d)}
-              </h3>
-              <p className="text-sm ">
-                Joined on {moment(data?.userId?.createdAt).format("YYYY")}
-              </p> */}
               <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
                 {data?.project?.directors?.map((d) => d.name)}
               </h3>
@@ -169,7 +164,7 @@ const WatchMovie = () => {
             </p>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };
