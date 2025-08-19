@@ -94,20 +94,20 @@ const MakerHeader = () => {
         />
 
         <div className="hidden md:flex items-center space-x-6 text-white">
-          <Button variant="primary" onClick={handleSwitch}>
-            Explore Films
-          </Button>
-          {/* <Link to={ROUTES.ADMIN_DASHBOARD}>
+          <Link to={ROUTES.ADMIN_DASHBOARD}>
             <span
-              className={`font-medium transition-colors duration-200 border-b ${
+              className={`font-medium transition-colors duration-200 ${
                 currentPath === ROUTES.ADMIN_DASHBOARD
                   ? "border-white"
                   : "border-transparent hover:text-primary"
               }`}
             >
-              Dashboard
+              Explore Dashboard
             </span>
-          </Link> */}
+          </Link>
+          <Button variant="primary" onClick={handleSwitch}>
+            Explore Films
+          </Button>
 
           {/* <Link to={ROUTES.PUBLISHED_MOVIES}>
             <span
@@ -152,14 +152,14 @@ const MakerHeader = () => {
               />
             </MenuHandler>
             <MenuList className="z-[9999]">
-              <MenuItem
+              {/* <MenuItem
                 onClick={() => {
                   navigate(ROUTES.ADMIN_DASHBOARD);
                   handleMenuClick();
                 }}
               >
                 Dashboard
-              </MenuItem>
+              </MenuItem> */}
               <MenuItem onClick={() => navigate(ROUTES.MAKER_PROFILE)}>
                 Edit Profile
               </MenuItem>

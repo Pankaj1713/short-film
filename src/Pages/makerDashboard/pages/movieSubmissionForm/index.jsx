@@ -1131,4 +1131,3 @@ const MovieSubmissionForm = () => {
 };
 
 export default MovieSubmissionForm;
-

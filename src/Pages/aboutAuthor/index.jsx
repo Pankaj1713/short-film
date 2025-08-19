@@ -47,12 +47,12 @@ const AboutAuthor = () => {
 
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">
-      <button
+      {/* <button
         className="text-white text-2xl mb-6 md:mb-10"
-        onClick={() => navigate(ROUTES.BROWSE_MOVIES)}
+        onClick={() => navigate(ROUTES.BROWSE_MOVIES, { state: movie })}
       >
         <IoArrowBackOutline />
-      </button>
+      </button> */}
 
       <div className="flex flex-col md:flex-row items-center md:items-start gap-10">
         <div className="bg-[#1c1c1c] rounded-2xl p-6 w-full max-w-xs text-center shadow-lg">
