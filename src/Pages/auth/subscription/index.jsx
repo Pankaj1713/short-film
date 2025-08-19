@@ -113,7 +113,7 @@ const SubscriptionPlan = () => {
                     </div>
 
                     <div className="text-3xl md:text-5xl font-bold">
-                      € {subscription.subscriptionId.amount}{" "}
+                    £ {subscription.subscriptionId.amount}{" "}
                       {subscription.subscriptionId.type === "yearly"
                         ? "/ year"
                         : subscription.subscriptionId.type === "monthly"

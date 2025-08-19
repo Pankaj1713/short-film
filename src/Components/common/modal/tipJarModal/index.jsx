@@ -98,7 +98,7 @@ const TipJarModal = ({ open, handleOpen, userId, movieData }) => {
                     }`}
                     onClick={() => handleAmountClick(amount, setFieldValue)}
                   >
-                    € {amount}
+                    £ {amount}
                   </button>
                 ))}
                 <button
@@ -271,7 +271,7 @@ export default TipJarModal;
 //                     }`}
 //                     onClick={() => handleAmountClick(amount, setFieldValue)}
 //                   >
-//                     € {amount}
+//                     £ {amount}
 //                   </button>
 //                 ))}
 //                 <button
