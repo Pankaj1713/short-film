@@ -24,7 +24,7 @@ const defaultOptions = {
   ],
   captions: {
     active: true,
-    language: "es",
+    language: "en",
   },
   seekTime: 10,
 };
@@ -539,9 +539,9 @@ export default function VideoPlayer() {
         >
           <track
             kind="captions"
-            label="Spanish"
-            srcLang="es"
-            src="https://bitdash-a.akamaihd.net/content/sintel/subtitles/subtitles_es.vtt"
+            label="English"
+            srcLang="en"
+            src="/subtitle.vtt"
           />
         </video>
       </div>
