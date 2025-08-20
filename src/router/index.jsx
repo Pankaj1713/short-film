@@ -111,25 +111,22 @@ const Router = () => {
           </Route>
 
           <Route element={<PrivateLayout />}>
-            <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
-            <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
-            <Route
-              path={ROUTES.BROWSE_MOVIES_BY_ID}
-              element={<BrowseMovies />}
-            />
-            <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
-            <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
-            <Route path={ROUTES.CATEGORIES} element={<Categories />} />
-            <Route path={ROUTES.CATEGORY_SLUG} element={<CategorySlug />} />
-            <Route path={ROUTES.CHANGE_PASSWORD} element={<ChangePassword />} />
-            <Route path={ROUTES.EDIT_PROFILE} element={<EditProfile />} />
-            <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />
-            <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
-            <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
-            <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
-            <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
-            <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
-            <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
+          <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
+          <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
+          <Route path={ROUTES.BROWSE_MOVIES_BY_ID} element={<BrowseMovies />} />
+          <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
+          <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
+          <Route path={ROUTES.CATEGORIES} element={<Categories />} />
+          <Route path={ROUTES.CATEGORY_SLUG} element={<CategorySlug />} />
+          <Route path={ROUTES.CHANGE_PASSWORD} element={<ChangePassword />} />
+          <Route path={ROUTES.EDIT_PROFILE} element={<EditProfile />} />
+          <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />
+          <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
+          <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
+          <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
+          <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
+          <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
+          <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
           </Route>
           <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
 

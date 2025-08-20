@@ -22,7 +22,6 @@ import { APIS } from "../../../api/endPoints.js";
 const PrivateHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [openLogoutModal, setOpenLogoutModal] = useState(false);
   const [openSearchModal, setOpenSearchModal] = useState(false);
   const [showSearchInput, setShowSearchInput] = useState(false);
@@ -96,7 +95,6 @@ const PrivateHeader = () => {
   };
 
   const handleButtonClick = () => {
-    setShowProfileMenu(false);
     toggleModal();
   };
 
@@ -105,7 +103,6 @@ const PrivateHeader = () => {
       navigate(path);
     }, 200);
     setMenuOpen(false);
-    setShowProfileMenu(false);
   };
 
   const handleSearchClick = () => {
@@ -150,7 +147,6 @@ const PrivateHeader = () => {
       className={`fixed top-0 left-0 w-full z-50 px-4 py-4 text-white transition-all duration-300 ${
         isScrolled || menuOpen ? "bg-secondary shadow-md" : "bg-transparent"
       }`}
-      onClick={() => setShowProfileMenu(false)}
     >
       <div className="flex items-center justify-between">
         <img
