@@ -22,6 +22,7 @@ import { APIS } from "../../../../api/endPoints";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
 import "react-datepicker/dist/react-datepicker.css";
 import "react-phone-input-2/lib/style.css";
+import { useSelector } from "react-redux";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
 
@@ -67,10 +68,12 @@ const MovieSubmissionForm = () => {
   const [isBehindSceneUploading, setIsBehindSceneUploading] = useState(false);
   const [behindSceneProgress, setBehindSceneProgress] = useState(0);
 
+  const email = useSelector((state) => state?.auth?.user?.email);
+
   const INITIAL_VALUES = {
     firstName: "",
     lastName: "",
-    email: "",
+    email: email,
     phone: "",
     birthdate: "",
     gender: "",
@@ -246,11 +249,13 @@ const MovieSubmissionForm = () => {
       await uploadWithProgress(file, uploadUrl, setProgressField);
 
       const hlsUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/playlist.m3u8`;
+      const thumbnailUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/thumbnail.jpg`;
 
       setFieldValue(fieldName, {
         file,
         videoId,
         hlsUrl,
+        thumbnailUrl,
         name: file.name,
         type: "video",
       });
@@ -493,7 +498,8 @@ const MovieSubmissionForm = () => {
                       <Field
                         name="email"
                         placeholder="* Email Address"
-                        className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
+                        disabled
+                        className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none cursor-not-allowed ${
                           errors.email && touched.email
                             ? "border-red-500"
                             : "border border-borderColor"

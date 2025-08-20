@@ -1,4 +1,4 @@
-import { Formik, Form, Field, ErrorMessage } from "formik";
+import { Formik, Form, Field, ErrorMessage, FieldArray } from "formik";
 import * as Yup from "yup";
 import "react-datepicker/dist/react-datepicker.css";
 import Button from "../../../../Components/common/button";
@@ -13,13 +13,14 @@ import {
   languageOptions,
   projectTypeOptions,
 } from "../../../../Utils/enums";
-import { customStyles } from "../../../../Utils/utils";
+import { ACCESS_KEY, LIBRARY_ID, customStyles } from "../../../../Utils/utils";
 import { getAPI, putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import DatePicker from "react-datepicker";
 import { countryOptions } from "../../../../Utils/countryOptions";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
+import axios from "axios";
 
 const validationSchema = Yup.object().shape({
   countryOfOrigin: Yup.string().required("Required"),
@@ -41,6 +42,7 @@ const AdditionalInformation = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const data = location?.state;
+  console.log({ data });
   const fileInputRef = useRef(null);
 
   useEffect(() => {
@@ -60,34 +62,61 @@ const AdditionalInformation = () => {
     value: genre._id,
   }));
 
+  const createVideo = async (title) => {
+    const response = await axios.post(
+      `https://video.bunnycdn.com/library/${LIBRARY_ID}/videos`,
+      { title },
+      {
+        headers: {
+          AccessKey: ACCESS_KEY,
+          "Content-Type": "application/json",
+        },
+      }
+    );
+    return response.data.guid;
+  };
+
+  // Upload a subtitle file to Bunny and return the caption URL and ID
+  const uploadSubtitle = async (videoId, file, language) => {
+    const reader = new FileReader();
+    const base64 = await new Promise((resolve, reject) => {
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = reject;
+    });
+
+    const payload = {
+      srclang: language,
+      label: language,
+      captionsFile: base64,
+    };
+
+    const res = await fetch(
+      `https://video.bunnycdn.com/library/${LIBRARY_ID}/videos/${videoId}/captions`,
+      {
+        method: "POST",
+        headers: {
+          AccessKey: ACCESS_KEY,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      }
+    );
+
+    if (!res.ok) {
+      // 🔎 Show Bunny’s real error
+      const errorText = await res.text();
+      console.error("Bunny subtitle error:", errorText);
+      throw new Error(errorText || "Subtitle upload failed");
+    }
+
+    return await res.json();
+  };
+
   const handleSubmit = async (values) => {
     try {
       let subtitleBase64 = "";
 
-      if (values.subtitleFile) {
-        subtitleBase64 = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.readAsDataURL(values.subtitleFile);
-
-          reader.onload = () => {
-            const result = reader.result;
-            const base64 = result.split(",")[1];
-            resolve(base64);
-          };
-          reader.onerror = (error) => reject(error);
-        });
-      }
-
-      const fileName = values.subtitleFile?.name || "";
-
-      const payload = {
-        base64: subtitleBase64,
-        language: values.language,
-        title: fileName,
-        uploadId: data?._id,
-      };
-
-      // await putAPI(APIS.UPLOAD_SUBTITLE, payload);
       const updatedProject = {
         ...data.project,
         website: values.projectWebsite,
@@ -129,6 +158,10 @@ const AdditionalInformation = () => {
         statement: values.submitterStatement,
         biography: values.submitterBiography,
       };
+
+      if (values.subtitleFile) {
+        await uploadThumbnail(values.videoId, values.subtitleFile);
+      }
 
       const params = {
         ...data,
@@ -194,6 +227,7 @@ const AdditionalInformation = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -299,57 +333,119 @@ const AdditionalInformation = () => {
                   </div>
 
                   <div className="col-span-2 w-full mt-4">
-                    <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
-                      <p className="text-xl font-normal text-center">
-                        Subtitle file (optional)
+                    <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white w-full">
+                      <p className="text-xl font-semibold text-center mb-6">
+                        Subtitle Files (optional)
                       </p>
-                      <label className="mt-4">
-                        <input
-                          ref={fileInputRef}
-                          type="file"
-                          accept=",.vtt"
-                          className="hidden"
-                          onChange={(e) => {
-                            const file = e.currentTarget.files[0];
-                            if (file) {
-                              setFieldValue("subtitleFile", file);
-                            }
-                          }}
-                        />
-                        <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                          Upload Subtitle (.VTT)
-                        </div>
-                      </label>
-                      {values.subtitleFile && (
-                        <div className="mt-4 w-full">
-                          <p className="text-sm text-green-500 truncate text-center">
-                            {typeof values.subtitleFile === "string"
-                              ? values.subtitleFile.split("/").pop()
-                              : values.subtitleFile.name}
-                          </p>
-                          <button
-                            type="button"
-                            className="block mx-auto mt-2 text-xs text-red-400 underline hover:text-red-600 transition cursor-pointer"
-                            onClick={() => {
-                              setFieldValue("subtitleFile", null);
-                              if (fileInputRef.current)
-                                fileInputRef.current.value = null;
-                            }}
-                          >
-                            Remove file
-                          </button>
-                        </div>
-                      )}
-                      <p className="text-sm text-gray-300 mt-2">
+
+                      <FieldArray
+                        name="subtitles"
+                        render={(arrayHelpers) => (
+                          <div className="space-y-4">
+                            {values.subtitles && values.subtitles.length > 0 ? (
+                              values.subtitles.map((sub, index) => (
+                                <div
+                                  key={index}
+                                  className="flex flex-col md:grid md:grid-cols-12 gap-3 items-center bg-gray-900 border border-gray-700 rounded-lg p-4"
+                                >
+                                  {/* File Upload */}
+                                  <div className="w-full md:col-span-4">
+                                    <input
+                                      type="file"
+                                      accept=".vtt"
+                                      id={`subtitle-${index}`}
+                                      className="hidden"
+                                      onChange={async (e) => {
+                                        const file = e.currentTarget.files?.[0];
+                                        if (!file) return;
+
+                                        try {
+                                          const videoId = await createVideo(
+                                            file.name
+                                          );
+                                          const bunnyCaption =
+                                            await uploadSubtitle(
+                                              videoId,
+                                              file,
+                                              sub.language || "en"
+                                            );
+
+                                          arrayHelpers.replace(index, {
+                                            ...sub,
+                                            file,
+                                            bunnyId: bunnyCaption.guid,
+                                            bunnyUrl: bunnyCaption.captionUrl,
+                                            uploaded: true,
+                                          });
+
+                                          toast.success(
+                                            `Subtitle uploaded: ${file.name}`
+                                          );
+                                        } catch (err) {
+                                          console.log({ err });
+                                          toast.error("Subtitle upload failed");
+                                        }
+                                      }}
+                                    />
+                                    <label
+                                      htmlFor={`subtitle-${index}`}
+                                      className="block cursor-pointer bg-primary text-black text-sm px-4 py-2 rounded-md text-center font-medium hover:bg-yellow-600 transition w-full"
+                                    >
+                                      {sub.file ? "Change File" : "Upload .VTT"}
+                                    </label>
+
+                                    {sub.file && (
+                                      <p className="text-xs text-green-400 mt-1 truncate text-center md:text-left">
+                                        {sub.file.name}
+                                      </p>
+                                    )}
+                                  </div>
+
+                                  {/* Language Input */}
+                                  <div className="w-full md:col-span-6">
+                                    <Field
+                                      name={`subtitles.${index}.language`}
+                                      placeholder="Language (e.g. en, fr, es)"
+                                      className="w-full px-3 py-2 bg-black border border-gray-600 text-white rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
+                                    />
+                                  </div>
+
+                                  {/* Remove Button */}
+                                  <div className="w-full md:col-span-2 flex justify-end mt-2 md:mt-0">
+                                    <button
+                                      type="button"
+                                      onClick={() => arrayHelpers.remove(index)}
+                                      className="w-full md:w-auto text-red-400 hover:text-red-600 text-sm font-medium"
+                                    >
+                                      Remove
+                                    </button>
+                                  </div>
+                                </div>
+                              ))
+                            ) : (
+                              <p className="text-gray-500 text-center">
+                                No subtitles added
+                              </p>
+                            )}
+
+                            {/* Add Subtitle */}
+                            <Button
+                              type="button"
+                              variant="primary"
+                              className="w-full"
+                              onClick={() =>
+                                arrayHelpers.push({ file: null, language: "" })
+                              }
+                            >
+                              + Add Subtitle
+                            </Button>
+                          </div>
+                        )}
+                      />
+
+                      <p className="text-sm text-gray-400 mt-4 text-center">
                         Supported format: .vtt
                       </p>
-                      <div className="h-1 mt-1 flex items-center">
-                        <ErrorMessage
-                          name="subtitleFile"
-                          component="div"
-                          className="text-red-500 pt-2 text-sm"
-                        />
-                      </div>
                     </div>
                   </div>
 
@@ -685,11 +781,11 @@ const AdditionalInformation = () => {
                         name="rawCredits"
                         placeholder="Raw Credits"
                         className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !!values?.firstTimeFilmMaker
+                          !values?.firstTimeFilmMaker
                             ? "opacity-50 cursor-not-allowed"
                             : "border border-borderColor"
                         }`}
-                        disabled={!!values?.firstTimeFilmMaker}
+                        disabled={!values?.firstTimeFilmMaker}
                       />
                     </div>
                   </div>
