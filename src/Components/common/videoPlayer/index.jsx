@@ -311,7 +311,7 @@ export default function VideoPlayer() {
         elementId: "ad-container",
         width: width,
         height: height,
-        vastUrl: `https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8786&host=theshortfilmshowcase.com&ip={{IP}}&gdpr={{GDPR}}&gdpr_consent={{GDPR_CONSENT_534}}&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa={{COPPA}}&wPlayer=${width}&hPlayer=${height}`,
+        vastUrl: `https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip={{IP}}&gdpr={{GDPR}}&gdpr_consent={{GDPR_CONSENT_534}}&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa={{COPPA}}&wPlayer=${width}&hPlayer=${height}`,
         autoplay: true,
         mute: true,
         onComplete: () => {

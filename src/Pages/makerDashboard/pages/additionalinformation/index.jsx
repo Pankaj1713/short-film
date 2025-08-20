@@ -524,11 +524,11 @@ const AdditionalInformation = () => {
                         name="nameOfSchool"
                         placeholder="Educational Institution Name"
                         className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !!values?.studentProject
+                          !values?.studentProject
                             ? "opacity-50 cursor-not-allowed"
                             : "border border-borderColor"
                         }`}
-                        disabled={!!values?.studentProject}
+                        disabled={!values?.studentProject}
                       />
                     </div>
                   </div>
@@ -538,11 +538,11 @@ const AdditionalInformation = () => {
                       name="coverLetter"
                       placeholder="Personal Statement or Introduction"
                       className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none ${
-                        !!values?.studentProject
+                        !values?.studentProject
                           ? "opacity-50 cursor-not-allowed"
                           : "border border-borderColor"
                       }`}
-                      disabled={!!values?.studentProject}
+                      disabled={!values?.studentProject}
                     />
                   </div>
 
@@ -566,11 +566,11 @@ const AdditionalInformation = () => {
                         name="shootingFormat"
                         placeholder="Recorded Format"
                         className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !!values?.studentProject
+                          !values?.studentProject
                             ? "opacity-50 cursor-not-allowed"
                             : "border border-borderColor"
                         }`}
-                        disabled={!!values?.studentProject}
+                        disabled={!values?.studentProject}
                       />
                     </div>
                   </div>
