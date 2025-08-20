@@ -307,7 +307,7 @@ const AdditionalInformation = () => {
                         <input
                           ref={fileInputRef}
                           type="file"
-                          accept=".srt,.vtt"
+                          accept=",.vtt"
                           className="hidden"
                           onChange={(e) => {
                             const file = e.currentTarget.files[0];
@@ -317,7 +317,7 @@ const AdditionalInformation = () => {
                           }}
                         />
                         <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                          Upload Subtitle (.SRT)
+                          Upload Subtitle (.VTT)
                         </div>
                       </label>
                       {values.subtitleFile && (
@@ -341,7 +341,7 @@ const AdditionalInformation = () => {
                         </div>
                       )}
                       <p className="text-sm text-gray-300 mt-2">
-                        Supported format: .srt
+                        Supported format: .vtt
                       </p>
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage

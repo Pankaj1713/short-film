@@ -542,7 +542,7 @@ export default function VideoPlayer() {
             kind="captions"
             label="English"
             srcLang="en"
-            src="/subtitle.vtt"
+            src="/paani.vtt"
           />
         </video>
       </div>

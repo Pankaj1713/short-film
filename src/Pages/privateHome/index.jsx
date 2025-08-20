@@ -51,7 +51,7 @@ const PrivateHome = () => {
           <FestivalSpotlights />
           <BehindTheScenes />
           <BrowseByGenre />
-          <ExploreFilms />
+          {/* <ExploreFilms /> */}
         </>
       )}
     </div>
