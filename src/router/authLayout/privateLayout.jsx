@@ -11,9 +11,9 @@ const PrivateLayout = () => {
 
   const hideLayout = location.pathname.startsWith("/player/");
 
-  // if (userType !== "user") {
-  //   return <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
-  // }
+  if (userType !== "user") {
+    return <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
+  }
 
   return (
     <>

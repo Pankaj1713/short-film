@@ -41,7 +41,8 @@ const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const from = location.state?.from?.pathname || "/";
+  const from = location.state?.from?.pathname;
+
 
   const firebaseToken = useSelector((state) => state.auth.fcmToken);
 
@@ -72,7 +73,6 @@ const Login = () => {
     setLoginValues(payload);
     try {
       const res = await postAPI(APIS.LOGIN, payload);
-      console.log({ res });
       const userToken = res?.data?.token;
       const userData = res?.data;
       setToken(userToken);
@@ -82,7 +82,6 @@ const Login = () => {
       const response = await axios.get(`${BASE_URL}${APIS.GET_DEVICES}`, {
         headers: { token: userToken },
       });
-      console.log({ response });
 
       const { devicesLimitExceed, devices } = response?.data?.data;
 
