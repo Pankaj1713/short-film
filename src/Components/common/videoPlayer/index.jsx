@@ -6,29 +6,6 @@ import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa6";
 import Spinner from "../spinner";
 
-const defaultOptions = {
-  controls: [
-    "restart",
-    "play-large",
-    "rewind",
-    "play",
-    "fast-forward",
-    "progress",
-    "current-time",
-    "duration",
-    "mute",
-    "volume",
-    "captions",
-    "settings",
-    "fullscreen",
-  ],
-  captions: {
-    active: true,
-    language: "en",
-  },
-  seekTime: 10,
-};
-
 export default function VideoPlayer() {
   const videoRef = useRef(null);
   const playerRef = useRef(null);
@@ -42,6 +19,45 @@ export default function VideoPlayer() {
   const movie = location.state?.movie;
   const poster = movie?.banner?.url;
   const navigate = useNavigate();
+
+  const availableSubtitles = movie?.subtitlesFiles || [];
+
+  const firstSubtitleLang =
+    availableSubtitles.length > 0
+      ? availableSubtitles[0].language?.toLowerCase().slice(0, 2)
+      : "en";
+
+  const languageMap = {
+    English: "en",
+    Hindi: "hi",
+    French: "fr",
+    Spanish: "es",
+    German: "de",
+  };
+
+  const defaultOptions = {
+    controls: [
+      "restart",
+      "play-large",
+      "rewind",
+      "play",
+      "fast-forward",
+      "progress",
+      "current-time",
+      "duration",
+      "mute",
+      "volume",
+      "captions",
+      "settings",
+      "fullscreen",
+    ],
+    captions: {
+      active: true,
+      language: firstSubtitleLang,
+      update: true,
+    },
+    seekTime: 10,
+  };
 
   useEffect(() => {
     const loadPlyr = async () => {
@@ -311,7 +327,8 @@ export default function VideoPlayer() {
         elementId: "ad-container",
         width: width,
         height: height,
-        vastUrl: `https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip={{IP}}&gdpr={{GDPR}}&gdpr_consent={{GDPR_CONSENT_534}}&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa={{COPPA}}&wPlayer=${width}&hPlayer=${height}`,
+        vastUrl: `https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip=[IP]&wPlayer=[WPLAYER]&hPlayer=[HPLAYER]&gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT_534]&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa=[COPPA]&ua=[UA]&lmt=[LMT]&dnt=[DNT]&language=[LANGUAGE]&content_id=[CONTENT_ID]&content_title=[CONTENT_TITLE]&content_len=[CONTENT_LEN]&content_context=[CONTENT_CONTEXT]&keywords=[KEYWORDS]`,
+        // vastUrl: `https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip={{IP}}&gdpr={{GDPR}}&gdpr_consent={{GDPR_CONSENT_534}}&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa={{COPPA}}&wPlayer=${width}&hPlayer=${height}`,
         autoplay: true,
         mute: true,
         onComplete: () => {
@@ -540,10 +557,20 @@ export default function VideoPlayer() {
         >
           <track
             kind="captions"
-            label="English"
-            srcLang="en"
-            src="/paani.vtt"
+            label="Hindi"
+            srcLang="hi"
+            src="https://theshortfilmshowcase-website.b-cdn.net/uploads/paaniPaani.vtt"
           />
+          {/* {movie?.subtitlesFiles?.map((sub, index) => {
+            return( <track
+              key={index}
+              kind="subtitles"
+              src={sub.fileUrl}
+              srcLang="hi"
+              label={sub.language}
+              default={index === 0}
+            />)
+          })} */}
         </video>
       </div>
     </motion.div>
