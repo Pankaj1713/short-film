@@ -44,7 +44,7 @@ const PrivateHeader = () => {
     if (viewMode !== "user" && !!viewMode) {
       navigate(ROUTES.MOVIE_SUBMISSION);
     }
-  }, [viewMode]);
+  }, []);
 
   const handleSwitch = () => {
     const newMode = viewMode === "user" ? "filmmaker" : "user";
