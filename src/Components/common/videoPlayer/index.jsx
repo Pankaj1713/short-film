@@ -27,14 +27,6 @@ export default function VideoPlayer() {
       ? availableSubtitles[0].language?.toLowerCase().slice(0, 2)
       : "en";
 
-  const languageMap = {
-    English: "en",
-    Hindi: "hi",
-    French: "fr",
-    Spanish: "es",
-    German: "de",
-  };
-
   const defaultOptions = {
     controls: [
       "restart",
@@ -102,7 +94,7 @@ export default function VideoPlayer() {
 
   useEffect(() => {
     const script = document.createElement("script");
-    script.src = "https://dsp-media.smartyads.com/sma-outstream.js";
+    script.src = "https://n1.smartyads.com/tag.js";
     script.async = true;
     document.body.appendChild(script);
 
@@ -516,6 +508,21 @@ export default function VideoPlayer() {
     };
   }, [videoId, profileData, plyrLoaded, movie]);
 
+  // const subTitlessss = [
+  //   ...movie.subtitlesFiles,
+  //   {
+  //     language: "English",
+  //     url: "/subtitle.vtt",
+  //   },
+  // ];
+
+  // console.log({ subTitlessss });
+
+  // const language = movie?.subtitleFiles?.find(
+  //   (it) => it?.language?.toLowerCase().slice(0, 2) === firstSubtitleLang
+  // );
+  const language = movie?.subtitlesFiles[0];
+
   return (
     <motion.div
       className="relative h-screen bg-black"
@@ -555,22 +562,34 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster}
         >
-          <track
-            kind="captions"
-            label="Hindi"
-            srcLang="hi"
-            src="https://theshortfilmshowcase-website.b-cdn.net/uploads/paaniPaani.vtt"
-          />
-          {/* {movie?.subtitlesFiles?.map((sub, index) => {
-            return( <track
-              key={index}
+          {/* {!!movie?.subtitleFiles.length > 0 &&
+            movie?.subtitleFiles?.map((sub, index) => {
+              console.log({ sub: languageMap[sub.language] });
+              return (
+                <track
+                  key={index}
+                  kind="subtitles"
+                  src={sub.fileUrl}
+                  srcLang={languageMap[sub.language]}
+                  label={sub.language}
+                />
+              );
+            })} */}
+
+          {/* {subTitlessss[0] && (
+            <track
               kind="subtitles"
-              src={sub.fileUrl}
-              srcLang="hi"
+              src={subTitlessss.fileUrl}
+              srcLang={subTitlessss[0]}
               label={sub.language}
-              default={index === 0}
-            />)
-          })} */}
+            />
+          )} */}
+          <track
+            kind="subtitles"
+            src={language.url}
+            srcLang={language.language}
+            label={language.language}
+          />
         </video>
       </div>
     </motion.div>
