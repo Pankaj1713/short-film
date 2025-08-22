@@ -20,12 +20,19 @@ export default function VideoPlayer() {
   const poster = movie?.banner?.url;
   const navigate = useNavigate();
 
-  const availableSubtitles = movie?.subtitlesFiles || [];
+  const availableSubtitles = [
+    ...movie?.subtitlesFiles,
+    {
+      language: "English",
+      url: "/subtitle.vtt",
+    },
+  ];
+
+  console.log({ availableSubtitles });
 
   const firstSubtitleLang =
-    availableSubtitles.length > 0
-      ? availableSubtitles[0].language?.toLowerCase().slice(0, 2)
-      : "en";
+    availableSubtitles.length > 0 &&
+    availableSubtitles[0].language?.toLowerCase().slice(0, 2);
 
   const defaultOptions = {
     controls: [
@@ -94,7 +101,7 @@ export default function VideoPlayer() {
 
   useEffect(() => {
     const script = document.createElement("script");
-    script.src = "https://n1.smartyads.com/tag.js";
+    script.src = "https://dsp-media.smartyads.com/sma-outstream.js";
     script.async = true;
     document.body.appendChild(script);
 
@@ -508,20 +515,8 @@ export default function VideoPlayer() {
     };
   }, [videoId, profileData, plyrLoaded, movie]);
 
-  // const subTitlessss = [
-  //   ...movie.subtitlesFiles,
-  //   {
-  //     language: "English",
-  //     url: "/subtitle.vtt",
-  //   },
-  // ];
-
-  // console.log({ subTitlessss });
-
-  // const language = movie?.subtitleFiles?.find(
-  //   (it) => it?.language?.toLowerCase().slice(0, 2) === firstSubtitleLang
-  // );
-  const language = movie?.subtitlesFiles[0];
+  const subtitle1 = movie?.subtitlesFiles[0];
+  console.log({ subtitle1 });
 
   return (
     <motion.div
@@ -562,33 +557,11 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster}
         >
-          {/* {!!movie?.subtitleFiles.length > 0 &&
-            movie?.subtitleFiles?.map((sub, index) => {
-              console.log({ sub: languageMap[sub.language] });
-              return (
-                <track
-                  key={index}
-                  kind="subtitles"
-                  src={sub.fileUrl}
-                  srcLang={languageMap[sub.language]}
-                  label={sub.language}
-                />
-              );
-            })} */}
-
-          {/* {subTitlessss[0] && (
-            <track
-              kind="subtitles"
-              src={subTitlessss.fileUrl}
-              srcLang={subTitlessss[0]}
-              label={sub.language}
-            />
-          )} */}
           <track
-            kind="subtitles"
-            src={language.url}
-            srcLang={language.language}
-            label={language.language}
+            kind="captions"
+            label={subtitle1?.language}
+            srcLang={firstSubtitleLang}
+            src={subtitle1?.url}
           />
         </video>
       </div>
