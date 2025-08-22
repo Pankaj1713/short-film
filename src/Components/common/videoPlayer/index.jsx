@@ -28,8 +28,6 @@ export default function VideoPlayer() {
     },
   ];
 
-  console.log({ availableSubtitles });
-
   const firstSubtitleLang =
     availableSubtitles.length > 0 &&
     availableSubtitles[0].language?.toLowerCase().slice(0, 2);
@@ -516,7 +514,6 @@ export default function VideoPlayer() {
   }, [videoId, profileData, plyrLoaded, movie]);
 
   const subtitle1 = movie?.subtitlesFiles[0];
-  console.log({ subtitle1 });
 
   return (
     <motion.div

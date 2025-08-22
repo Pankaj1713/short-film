@@ -6,15 +6,15 @@ import PrivateHeader from "../../Components/layout/header/privateHeader";
 import Footer from "../../Components/layout/footer/footer";
 
 const PrivateLayout = () => {
-  const userType = useSelector((state) => state?.auth?.user?.userType);
+  const token = useSelector((state) => state?.auth?.token);
   const location = useLocation();
 
   const hideLayout = location.pathname.startsWith("/player/");
 
-  // if (userType !== "user") {
-  //   return <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
-  // }
-  <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
+  if (!token) {
+    return <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
+  }
+  // <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
 
   return (
     <>
