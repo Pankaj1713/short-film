@@ -15,22 +15,26 @@ export default function VideoPlayer() {
   const [profileData, setProfileData] = useState(null);
   const [videoLoading, setVideoLoading] = useState(true);
   const [plyrLoaded, setPlyrLoaded] = useState(false);
+
   const location = useLocation();
   const movie = location.state?.movie;
   const poster = movie?.banner?.url;
   const navigate = useNavigate();
 
-  const availableSubtitles = [
-    ...movie?.subtitlesFiles,
-    {
-      language: "English",
-      url: "/subtitle.vtt",
-    },
-  ];
+  const languageNameToCode = {
+    English: "en",
+    Hindi: "hi",
+    Spanish: "es",
+    Portuguese: "pt",
+    Arabic: "ar",
+    Chinese: "zh",
+  };
+
+  const availableSubtitles = movie?.subtitlesFiles || [];
 
   const firstSubtitleLang =
     availableSubtitles.length > 0 &&
-    availableSubtitles[0].language?.toLowerCase().slice(0, 2);
+    languageNameToCode[availableSubtitles[0].language];
 
   const defaultOptions = {
     controls: [
@@ -51,9 +55,13 @@ export default function VideoPlayer() {
     captions: {
       active: true,
       language: firstSubtitleLang,
-      update: true,
     },
     seekTime: 10,
+    ads: {
+      enabled: true,
+      tagUrl:
+        "https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip=[IP]&wPlayer=[WPLAYER]&hPlayer=[HPLAYER]&gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT_534]&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa=[COPPA]&ua=[UA]&lmt=[LMT]&dnt=[DNT]&language=[LANGUAGE]&content_id=[CONTENT_ID]&content_title=[CONTENT_TITLE]&content_len=[CONTENT_LEN]&content_context=[CONTENT_CONTEXT]&keywords=[KEYWORDS]",
+    },
   };
 
   useEffect(() => {
@@ -313,40 +321,6 @@ export default function VideoPlayer() {
     getProfileData();
   }, []);
 
-  useEffect(() => {
-    let checkInterval;
-
-    const initAd = () => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-
-      window.smaOutstream({
-        elementId: "ad-container",
-        width: width,
-        height: height,
-        vastUrl: `https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip=[IP]&wPlayer=[WPLAYER]&hPlayer=[HPLAYER]&gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT_534]&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa=[COPPA]&ua=[UA]&lmt=[LMT]&dnt=[DNT]&language=[LANGUAGE]&content_id=[CONTENT_ID]&content_title=[CONTENT_TITLE]&content_len=[CONTENT_LEN]&content_context=[CONTENT_CONTEXT]&keywords=[KEYWORDS]`,
-        // vastUrl: `https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip={{IP}}&gdpr={{GDPR}}&gdpr_consent={{GDPR_CONSENT_534}}&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa={{COPPA}}&wPlayer=${width}&hPlayer=${height}`,
-        autoplay: true,
-        mute: true,
-        onComplete: () => {
-          const adContainer = document.getElementById("ad-container");
-          if (adContainer) adContainer.style.display = "none";
-          playerRef.current?.play();
-        },
-      });
-    };
-
-    checkInterval = setInterval(() => {
-      if (window.smaOutstream) {
-        clearInterval(checkInterval);
-        // Delay ad start by 5 seconds
-        setTimeout(initAd, 5000);
-      }
-    }, 200);
-
-    return () => clearInterval(checkInterval);
-  }, [plyrLoaded]);
-
   // Track progress every 5 seconds
   useEffect(() => {
     const interval = setInterval(async () => {
@@ -513,8 +487,6 @@ export default function VideoPlayer() {
     };
   }, [videoId, profileData, plyrLoaded, movie]);
 
-  const subtitle1 = movie?.subtitlesFiles[0];
-
   return (
     <motion.div
       className="relative h-screen bg-black"
@@ -554,12 +526,25 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster}
         >
-          <track
+          {/* <track
             kind="captions"
             label={subtitle1?.language}
             srcLang={firstSubtitleLang}
             src={subtitle1?.url}
-          />
+          /> */}
+          {availableSubtitles?.map((subtitle, idx) => (
+            <track
+              key={subtitle.language + idx}
+              kind="captions"
+              label={subtitle.language}
+              srcLang={
+                languageNameToCode[subtitle.language] ||
+                subtitle.language?.slice(0, 2).toLowerCase()
+              }
+              src={subtitle.url}
+              default={idx === 0} // one track must be marked default
+            />
+          ))}
         </video>
       </div>
     </motion.div>

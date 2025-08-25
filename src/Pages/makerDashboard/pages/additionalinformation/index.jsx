@@ -314,7 +314,7 @@ const AdditionalInformation = () => {
                                         />
                                         <label
                                           htmlFor={`subtitle-${index}`}
-                                          className="block cursor-pointer bg-primary text-black text-sm px-4 py-2 rounded-md text-center font-medium hover:bg-yellow-600 transition w-full"
+                                          className="block cursor-pointer bg-primary text-white text-sm px-4 py-2 rounded-md text-center font-medium hover:bg-yellow-600 transition w-full"
                                         >
                                           {sub.file
                                             ? "Change File"

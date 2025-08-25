@@ -87,7 +87,7 @@ const MovieSubmissionForm = () => {
     trailer: null,
     behindScene: null,
     banner: null,
-
+    poster: null,
     agreeTerms: false,
   };
 

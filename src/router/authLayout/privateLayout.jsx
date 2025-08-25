@@ -14,7 +14,6 @@ const PrivateLayout = () => {
   if (!token) {
     return <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
   }
-  // <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
 
   return (
     <>
