@@ -15,11 +15,27 @@ export default function VideoPlayer() {
   const [profileData, setProfileData] = useState(null);
   const [videoLoading, setVideoLoading] = useState(true);
   const [plyrLoaded, setPlyrLoaded] = useState(false);
+  const [showAds, setShowAds] = useState(null);
 
   const location = useLocation();
   const movie = location.state?.movie;
   const poster = movie?.banner?.url;
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const getProfileData = async () => {
+      try {
+        const response = await getAPI(APIS.PROFILE);
+        setShowAds(response?.data?.subscription?.subscriptionId?.addsIncluded);
+        setProfileData(
+          response?.data?.subscription?.subscriptionId?.resolution
+        );
+      } catch (error) {
+        console.error("Error fetching profile data:", error);
+      }
+    };
+    getProfileData();
+  }, []);
 
   const languageNameToCode = {
     English: "en",
@@ -57,11 +73,13 @@ export default function VideoPlayer() {
       language: firstSubtitleLang,
     },
     seekTime: 10,
-    ads: {
-      enabled: true,
-      tagUrl:
-        "https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip=[IP]&wPlayer=[WPLAYER]&hPlayer=[HPLAYER]&gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT_534]&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa=[COPPA]&ua=[UA]&lmt=[LMT]&dnt=[DNT]&language=[LANGUAGE]&content_id=[CONTENT_ID]&content_title=[CONTENT_TITLE]&content_len=[CONTENT_LEN]&content_context=[CONTENT_CONTEXT]&keywords=[KEYWORDS]",
-    },
+    ...(showAds && {
+      ads: {
+        enabled: true,
+        tagUrl:
+          "https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip=[IP]&wPlayer=[WPLAYER]&hPlayer=[HPLAYER]&gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT_534]&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa=[COPPA]&ua=[UA]&lmt=[LMT]&dnt=[DNT]&language=[LANGUAGE]&content_id=[CONTENT_ID]&content_title=[CONTENT_TITLE]&content_len=[CONTENT_LEN]&content_context=[CONTENT_CONTEXT]&keywords=[KEYWORDS]",
+      },
+    }),
   };
 
   useEffect(() => {
@@ -103,17 +121,6 @@ export default function VideoPlayer() {
     };
 
     loadPlyr();
-  }, []);
-
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://dsp-media.smartyads.com/sma-outstream.js";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
   }, []);
 
   useEffect(() => {
@@ -307,20 +314,6 @@ export default function VideoPlayer() {
     };
   }, [plyrLoaded]);
 
-  useEffect(() => {
-    const getProfileData = async () => {
-      try {
-        const response = await getAPI(APIS.PROFILE);
-        setProfileData(
-          response?.data?.subscription?.subscriptionId?.resolution
-        );
-      } catch (error) {
-        console.error("Error fetching profile data:", error);
-      }
-    };
-    getProfileData();
-  }, []);
-
   // Track progress every 5 seconds
   useEffect(() => {
     const interval = setInterval(async () => {
@@ -421,6 +414,33 @@ export default function VideoPlayer() {
             }
           }
         });
+
+        // if (showAds) {
+        //   playerRef.current.once("ready", () => {
+        //     // stop immediate playback
+        //     playerRef.current.pause();
+        //   });
+
+        //   // when ads start
+        //   playerRef.current.on("adstart", () => {
+        //     console.log("Ad started");
+        //     // make sure content is paused while ad runs
+        //     playerRef.current.pause();
+        //   });
+
+        //   // when ad ends
+        //   playerRef.current.on("adend", () => {
+        //     console.log("Ad ended, now play content");
+        //     playerRef.current.play(); // resume movie
+        //   });
+        // } else {
+        //   // no ads → just autoplay content
+        //   playerRef.current.once("ready", () => {
+        //     playerRef.current.play().catch((err) => {
+        //       console.warn("Autoplay failed:", err);
+        //     });
+        //   });
+        // }
 
         const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
         video.addEventListener("loadedmetadata", () => {

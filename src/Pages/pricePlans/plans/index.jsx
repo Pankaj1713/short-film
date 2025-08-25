@@ -70,7 +70,9 @@ const Plans = ({ title, state }) => {
   };
 
   const handleSkip = () => {
-    dispatch(login(state));
+    if (state) {
+      dispatch(login(state));
+    }
     navigate(ROUTES.PRIVATE_HOME);
   };
 
