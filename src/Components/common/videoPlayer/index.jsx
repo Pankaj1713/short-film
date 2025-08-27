@@ -37,6 +37,21 @@ export default function VideoPlayer() {
     getProfileData();
   }, []);
 
+  useEffect(() => {
+    const playerWrapper = document.querySelector(".plyr");
+    if (!playerWrapper) return;
+
+    if (videoLoading) {
+      playerWrapper.classList.add("hide-plyr-loading");
+    } else {
+      playerWrapper.classList.remove("hide-plyr-loading");
+    }
+
+    return () => {
+      playerWrapper?.classList.remove("hide-plyr-loading");
+    };
+  }, [videoLoading]);
+
   const languageNameToCode = {
     English: "en",
     Hindi: "hi",
@@ -415,33 +430,6 @@ export default function VideoPlayer() {
           }
         });
 
-        // if (showAds) {
-        //   playerRef.current.once("ready", () => {
-        //     // stop immediate playback
-        //     playerRef.current.pause();
-        //   });
-
-        //   // when ads start
-        //   playerRef.current.on("adstart", () => {
-        //     console.log("Ad started");
-        //     // make sure content is paused while ad runs
-        //     playerRef.current.pause();
-        //   });
-
-        //   // when ad ends
-        //   playerRef.current.on("adend", () => {
-        //     console.log("Ad ended, now play content");
-        //     playerRef.current.play(); // resume movie
-        //   });
-        // } else {
-        //   // no ads → just autoplay content
-        //   playerRef.current.once("ready", () => {
-        //     playerRef.current.play().catch((err) => {
-        //       console.warn("Autoplay failed:", err);
-        //     });
-        //   });
-        // }
-
         const startTimeInSeconds = (movie?.minutesCovered || 0) * 60;
         video.addEventListener("loadedmetadata", () => {
           if (startTimeInSeconds > 0 && startTimeInSeconds < video.duration) {
@@ -522,20 +510,19 @@ export default function VideoPlayer() {
         <FaArrowLeft size={40} />
       </button>
 
-      {/* Spinner overlay */}
       {videoLoading && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
           <Spinner />
         </div>
       )}
 
-      {/* Video */}
       <div className="absolute inset-0 bg-black">
         <div
           id="ad-container"
           className="absolute inset-0 flex items-center justify-center z-50 bg-black"
           style={{ display: "none" }}
         ></div>
+
         <video
           ref={videoRef}
           controls
@@ -546,12 +533,6 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster}
         >
-          {/* <track
-            kind="captions"
-            label={subtitle1?.language}
-            srcLang={firstSubtitleLang}
-            src={subtitle1?.url}
-          /> */}
           {availableSubtitles?.map((subtitle, idx) => (
             <track
               key={subtitle.language + idx}

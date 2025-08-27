@@ -14,6 +14,7 @@ const BrowseMovies = () => {
   const location = useLocation();
   const movie = location?.state?.movie;
 
+
   const { id } = useParams();
 
   useEffect(() => {
@@ -33,6 +34,10 @@ const BrowseMovies = () => {
       getMovies();
     }
   }, [id]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   if (loading) {
     return (
