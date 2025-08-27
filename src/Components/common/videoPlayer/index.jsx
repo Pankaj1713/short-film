@@ -562,7 +562,7 @@ export default function VideoPlayer() {
                 subtitle.language?.slice(0, 2).toLowerCase()
               }
               src={subtitle.url}
-              default={idx === 0} // one track must be marked default
+              default={idx === 0}
             />
           ))}
         </video>

@@ -95,16 +95,18 @@ export default function RelatedFilms({ selectedMovie }) {
                       : "N/A"}
                   </p> */}
                   {movie?.project?.genres?.length > 0 ? (
-                    movie?.project?.genres?.map((genre, index) =>
-                      genre?.logo ? (
-                        <img
-                          key={index}
-                          src={genre.logo}
-                          alt={genre.name || `Genre ${index + 1}`}
-                          className="h-12 w-30 object-contain rounded"
-                        />
-                      ) : null
-                    )
+                    movie?.project?.genres
+                      ?.slice(0, 1)
+                      ?.map((genre, index) =>
+                        genre?.logo ? (
+                          <img
+                            key={index}
+                            src={genre.logo}
+                            alt={genre.name || `Genre ${index + 1}`}
+                            className="h-12 w-30 object-contain rounded"
+                          />
+                        ) : null
+                      )
                   ) : (
                     <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
                       N/A

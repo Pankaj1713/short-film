@@ -13,6 +13,7 @@ import { APIS } from "../../../api/endPoints";
 import { useDispatch } from "react-redux";
 import { login } from "../../../Store/slices/authSlice";
 import Spinner from "../../../Components/common/spinner";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
   name: Yup.string()
@@ -62,8 +63,10 @@ const Signup = () => {
       const res = await postAPI(APIS.SIGNUP, payload);
       const userData = res?.data;
       if (userData) {
-        dispatch(login(userData));
-        navigate(ROUTES.PRICE_PLANS, { state: res?.data });
+        // dispatch(login(userData));
+        // navigate(ROUTES.PRICE_PLANS, { state: res?.data });
+        toast.success(res.data.message);
+        navigate(ROUTES.LOGIN);
       }
     } catch (error) {
       console.error("Sign Up Error:", error);
