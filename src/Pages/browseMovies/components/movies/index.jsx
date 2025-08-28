@@ -27,6 +27,7 @@ const Movies = ({ movie }) => {
     });
   };
 
+
   useEffect(() => {
     const video = videoRef.current;
     let hls;
@@ -144,7 +145,7 @@ const Movies = ({ movie }) => {
           {/* Info */}
           <div className="mt-5 text-sm flex flex-wrap gap-4">
             <span className="border border-white/30 rounded-md px-2 capitalize">
-              {movie?.project?.flag || "U / A 16+"}
+              {movie?.project?.flag?.label || "U / A 16+"}
             </span>
             <span>By {movie?.project?.directors?.map((d) => d.name)}</span>
             <span>|</span>

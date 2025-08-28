@@ -63,15 +63,16 @@ const MakerHeader = () => {
   };
 
   const handleSwitch = () => {
-    const newMode = viewMode === "user" ? "filmmaker" : "user";
-    dispatch(switchViewMode(newMode));
-    navigate(newMode === "user" ? ROUTES.PRIVATE_HOME : ROUTES.ADMIN_DASHBOARD);
+    // const newMode = viewMode === "user" ? "filmmaker" : "user";
+    // dispatch(switchViewMode(newMode));
+    // navigate(newMode === "user" ? ROUTES.PRIVATE_HOME : ROUTES.ADMIN_DASHBOARD);
+    navigate(ROUTES.PRIVATE_HOME);
   };
 
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 768) {
-        setMenuOpen(false); // auto-close hamburger on desktop
+        setMenuOpen(false);
       }
     };
 

@@ -61,11 +61,13 @@ export default function VideoPlayer() {
     Chinese: "zh",
   };
 
+
   const availableSubtitles = movie?.subtitlesFiles || [];
 
   const firstSubtitleLang =
     availableSubtitles.length > 0 &&
     languageNameToCode[availableSubtitles[0].language];
+
 
   const defaultOptions = {
     controls: [
@@ -533,19 +535,20 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster}
         >
-          {availableSubtitles?.map((subtitle, idx) => (
-            <track
-              key={subtitle.language + idx}
-              kind="captions"
-              label={subtitle.language}
-              srcLang={
-                languageNameToCode[subtitle.language] ||
-                subtitle.language?.slice(0, 2).toLowerCase()
-              }
-              src={subtitle.url}
-              default={idx === 0}
-            />
-          ))}
+          {!!availableSubtitles &&
+            availableSubtitles?.map((subtitle, idx) => (
+              <track
+                key={subtitle.language + idx}
+                kind="captions"
+                label={subtitle.language}
+                srcLang={
+                  languageNameToCode[subtitle.language] ||
+                  subtitle.language?.slice(0, 2).toLowerCase()
+                }
+                src={subtitle.url}
+                default={idx === 0}
+              />
+            ))}
         </video>
       </div>
     </motion.div>

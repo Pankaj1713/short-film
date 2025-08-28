@@ -35,6 +35,21 @@ export const languageOptions = [
   { value: "thai", label: "Thai" },
 ];
 
+export const flagOptions = [
+  { value: "drugUse", label: "Drug Use" },
+  { value: "sexualContent", label: "Sexual Content" },
+  { value: "violence", label: "Violence" },
+  { value: "language", label: "Language (Mild/Strong)" },
+  { value: "sexualViolence", label: "Sexual Violence" },
+  { value: "selfHarm", label: "Self-Harm" },
+  { value: "triggerWarning", label: "Trigger Warning" },
+  { value: "flashingImages", label: "Flashing Images" },
+  { value: "smoking", label: "Smoking" },
+  { value: "alcoholUse", label: "Alcohol Use" },
+  { value: "mildNudity", label: "Mild Nudity" },
+  { value: "distressingScenes", label: "Distressing Scenes" },
+];
+
 export const projectTypeOptions = [
   { value: "animation", label: "Animation" },
   { value: "documentary", label: "Documentary" },

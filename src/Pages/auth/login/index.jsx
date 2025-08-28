@@ -43,7 +43,6 @@ const Login = () => {
 
   const from = location.state?.from?.pathname;
 
-
   const firebaseToken = useSelector((state) => state.auth.fcmToken);
 
   const updateDeviceToken = async (userToken) => {
@@ -122,7 +121,7 @@ const Login = () => {
           const newUserToken = loginRes?.data?.token;
           await updateDeviceToken(newUserToken);
           dispatch(login(loginRes.data));
-          dispatch(switchViewMode("user"));
+          // dispatch(switchViewMode("user"));
           navigate(from, { replace: true });
           // navigate(ROUTES.PRIVATE_HOME);
           return;

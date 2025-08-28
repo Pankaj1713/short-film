@@ -9,7 +9,7 @@ const LIMIT = 20;
 
 const CategorySkeleton = () => {
   return (
-    <div className="animate-pulse bg-gray-700 rounded-lg h-24 w-full"></div>
+    <div className="animate-pulse bg-gray-700 rounded-lg h-14 w-full"></div>
   );
 };
 
@@ -85,12 +85,13 @@ const Categories = () => {
             <div
               key={cat._id || index}
               ref={isLastItem ? lastItemRef : null}
-              className={`${cat.color} hover:bg-[#333] capitalize text-center py-8 px-2 rounded-lg text-sm font-semibold transition duration-300 cursor-pointer`}
+              className={`text-center transition duration-300 cursor-pointer`}
+              // className={`${cat.color} hover:bg-[#333] capitalize text-center py-8 px-2 rounded-lg text-sm font-semibold transition duration-300 cursor-pointer`}
               onClick={() =>
                 navigate(ROUTES.CATEGORY_SLUG.replace(":slug", cat._id))
               }
             >
-              {cat.name}
+              <img src={cat?.logo} alt={cat.name} />
             </div>
           );
         })}

@@ -700,7 +700,7 @@ const CreditsForm = () => {
         open={modalOpen}
         handleOpen={toggleModal}
         userId={data?._id}
-        fixedAmount={4.99}
+        fixedAmount={3.99}
       />
     </div>
   );

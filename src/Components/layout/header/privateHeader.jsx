@@ -40,15 +40,16 @@ const PrivateHeader = () => {
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const viewMode = useSelector((state) => state.auth.viewMode);
 
-  useEffect(() => {
-    if (viewMode !== "user" && !!viewMode) {
-      navigate(ROUTES.MOVIE_SUBMISSION);
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (viewMode !== "user" && !!viewMode) {
+  //     navigate(ROUTES.MOVIE_SUBMISSION);
+  //   }
+  // }, []);
 
   const handleSwitch = () => {
-    const newMode = viewMode === "user" ? "filmmaker" : "user";
-    dispatch(switchViewMode(newMode));
+    // const newMode = viewMode === "user" ? "filmmaker" : "user";
+    // dispatch(switchViewMode(newMode));
+    navigate(ROUTES.MOVIE_SUBMISSION);
   };
 
   useEffect(() => {

@@ -9,6 +9,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import {
   filmColorOptions,
+  flagOptions,
   genderOptions,
   languageOptions,
   projectTypeOptions,
@@ -198,7 +199,7 @@ const AdditionalInformation = () => {
                       />
                     </div>
 
-                    <div className="w-full mt-4 md:mt-0">
+                    {/* <div className="w-full mt-4 md:mt-0">
                       <Field
                         name="flag"
                         placeholder="* Flag(s)"
@@ -208,6 +209,33 @@ const AdditionalInformation = () => {
                             : "border border-borderColor"
                         }`}
                       />
+                      <div className="h-1 mt-1 flex items-center">
+                        <ErrorMessage
+                          name="flag"
+                          component="div"
+                          className="text-red-500 pt-2 text-sm"
+                        />
+                      </div>
+                    </div> */}
+                    <div className="w-full mt-4 md:mt-0">
+                      <Select
+                        options={flagOptions}
+                        placeholder="* Flag(s)"
+                        value={genderOptions.find(
+                          (option) => option.value === values.projectType
+                        )}
+                        onChange={(selectedOption) => {
+                          return setFieldValue(
+                            "flag",
+                            selectedOption ? selectedOption.label : ""
+                          );
+                        }}
+                        isSearchable={false}
+                        className="react-select-container"
+                        classNamePrefix="react-select"
+                        styles={customStyles}
+                      />
+
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
                           name="flag"
