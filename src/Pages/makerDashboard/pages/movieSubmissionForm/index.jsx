@@ -244,7 +244,7 @@ const MovieSubmissionForm = () => {
       await uploadWithProgress(file, uploadUrl, setProgressField);
 
       const hlsUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/playlist.m3u8`;
-      const thumbnailUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/thumbnail.jpg`;
+      // const thumbnailUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/thumbnail.jpg`;
 
       setFieldValue(fieldName, {
         file,
@@ -394,6 +394,7 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -885,9 +886,6 @@ const MovieSubmissionForm = () => {
                             values.behindScene.url.endsWith(".mp4") &&
                             firstFile.type.startsWith("image")
                           ) {
-                            // alert(
-                            //   "You already uploaded a video. Cannot upload photos."
-                            // );
                             toast.warning(
                               "You already uploaded a video. Cannot upload photos."
                             );
@@ -900,9 +898,6 @@ const MovieSubmissionForm = () => {
                             values.behindScene.length > 0 &&
                             firstFile.type.startsWith("video")
                           ) {
-                            // alert(
-                            //   "You already uploaded photos. Cannot upload video."
-                            // );
                             toast.warning(
                               "You already uploaded photos. Cannot upload video."
                             );
@@ -933,7 +928,6 @@ const MovieSubmissionForm = () => {
 
                             let remainingSlots = 6 - existing.length;
                             if (remainingSlots <= 0) {
-                              // alert("You can only upload up to 6 images.");
                               toast.warning(
                                 "You can only upload up to 6 images."
                               );
@@ -947,7 +941,8 @@ const MovieSubmissionForm = () => {
 
                             for (const file of files) {
                               try {
-                                const url = await uploadFileToS3(file); // <-- your function
+                                const url = await uploadFileToS3(file);
+                                console.log({ url });
                                 uploadedFiles.push({ url, name: file.name });
                                 setBehindSceneProgress(
                                   Math.round(
@@ -994,29 +989,43 @@ const MovieSubmissionForm = () => {
                         {/* Video Preview */}
                         {values.behindScene.url &&
                         values.behindScene.url.endsWith(".mp4") ? (
-                          <div className="flex flex-col items-center">
+                          <div className="relative flex flex-col items-center">
                             <video
                               src={values.behindScene.url}
                               controls
                               className="w-full max-h-48 rounded-md"
                             />
+                            <button
+                              type="button"
+                              onClick={() => setFieldValue("behindScene", null)}
+                              className="absolute top-0 right-0 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
+                            >
+                              ✕
+                            </button>
                             <p className="text-sm text-gray-300 mt-2 text-center">
                               {values.behindScene.name}
                             </p>
                           </div>
                         ) : Array.isArray(values.behindScene) ? (
-                          // Images Preview
                           <div className="grid grid-cols-3 gap-2">
                             {values.behindScene.map((file, idx) => (
-                              <div
-                                key={idx}
-                                className="flex flex-col items-center"
-                              >
+                              <div key={idx} className="relative">
                                 <img
-                                  src={file.url}
+                                  src={file.url.url}
                                   alt={`bts-${idx}`}
                                   className="w-full h-24 object-cover rounded-md"
                                 />
+                                <button
+                                  onClick={() => {
+                                    const updated = values.behindScene.filter(
+                                      (_, i) => i !== idx
+                                    );
+                                    setFieldValue("behindScene", updated);
+                                  }}
+                                  className="absolute top-0 right-0 bg-red-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-700"
+                                >
+                                  ✕
+                                </button>
                                 <p className="text-xs text-gray-400 mt-1 truncate w-full text-center">
                                   {file.name}
                                 </p>
