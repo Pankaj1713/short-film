@@ -155,34 +155,29 @@ const MovieSubmissionForm = () => {
           canvas.height = targetHeight;
           const ctx = canvas.getContext("2d");
 
+          ctx.fillStyle = "white"; // or transparent background
+          ctx.fillRect(0, 0, targetWidth, targetHeight);
+
           const sourceRatio = img.width / img.height;
           const targetRatio = targetWidth / targetHeight;
 
-          let sx, sy, sWidth, sHeight;
+          let drawWidth, drawHeight, dx, dy;
 
           if (sourceRatio > targetRatio) {
-            sHeight = img.height;
-            sWidth = img.height * targetRatio;
-            sx = (img.width - sWidth) / 2;
-            sy = 0;
+            // wider → fit width
+            drawWidth = targetWidth;
+            drawHeight = targetWidth / sourceRatio;
+            dx = 0;
+            dy = (targetHeight - drawHeight) / 2; // center vertically
           } else {
-            sWidth = img.width;
-            sHeight = img.width / targetRatio;
-            sx = 0;
-            sy = (img.height - sHeight) / 2;
+            // taller → fit height
+            drawHeight = targetHeight;
+            drawWidth = targetHeight * sourceRatio;
+            dx = (targetWidth - drawWidth) / 2; // center horizontally
+            dy = 0;
           }
 
-          ctx.drawImage(
-            img,
-            sx,
-            sy,
-            sWidth,
-            sHeight,
-            0,
-            0,
-            targetWidth,
-            targetHeight
-          );
+          ctx.drawImage(img, dx, dy, drawWidth, drawHeight);
 
           canvas.toBlob((blob) => {
             if (!blob) return reject(new Error("Canvas toBlob failed"));
@@ -516,7 +511,7 @@ const MovieSubmissionForm = () => {
                     <div className="w-full mt-4 md:mt-0">
                       <PhoneInput
                         name="phone"
-                        country={"in"}
+                        country={"gb"}
                         value={values.phone}
                         onChange={(value) => setFieldValue("phone", value)}
                         inputClass={`!w-full !bg-bgGray py-5 !border-none  !text-paragraphColor !rounded-md focus:outline-none `}
@@ -656,7 +651,7 @@ const MovieSubmissionForm = () => {
                       <input
                         type="file"
                         className="hidden"
-                        accept=".mp4"
+                        accept=".mp4, .mov"
                         onChange={(e) =>
                           handleFile(
                             e,
@@ -668,7 +663,7 @@ const MovieSubmissionForm = () => {
                         }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                        Upload Movie
+                        Upload
                       </div>
                     </label>
 
@@ -701,7 +696,7 @@ const MovieSubmissionForm = () => {
                       )}
 
                     <p className="text-sm text-gray-300 mt-2">
-                      Supported format: .mp4
+                      Supported format: .mp4, .mov
                     </p>
                     <div className="h-1 mt-1 flex items-center">
                       {/* ErrorMessage component assumes it gets 'name' prop */}
@@ -716,7 +711,7 @@ const MovieSubmissionForm = () => {
                   {/* Upload Thumbnail */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
-                      Upload Movie Thumbnail
+                      Video Thumbnail
                     </p>
                     <label className="mt-4">
                       <input
@@ -737,7 +732,7 @@ const MovieSubmissionForm = () => {
                         }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                        Upload Thumbnail
+                        Upload
                       </div>
                     </label>
 
@@ -802,7 +797,7 @@ const MovieSubmissionForm = () => {
                   {/* Upload Trailer */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
-                      Upload Movie Trailer
+                      Film Trailer
                     </p>
                     <label className="mt-4">
                       <input
@@ -820,7 +815,7 @@ const MovieSubmissionForm = () => {
                         }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                        Upload Trailer
+                        Upload
                       </div>
                     </label>
                     {isTrailerUploading && (
@@ -866,28 +861,117 @@ const MovieSubmissionForm = () => {
                   {/* Upload Behind The Scene */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
-                      Upload Behind The Scene of Movie{" "}
+                      Behind The Scenes{" "}
                       <span className="text-sm text-gray-400">(optional)</span>
                     </p>
+
                     <label className="mt-4">
                       <input
                         type="file"
                         className="hidden"
-                        accept=".mp4"
-                        onChange={(e) =>
-                          handleFile(
-                            e,
-                            setFieldValue,
-                            "behindScene",
-                            setIsBehindSceneUploading,
-                            setBehindSceneProgress
-                          )
-                        }
+                        accept="image/*,video/*"
+                        multiple
+                        onChange={async (e) => {
+                          let files = Array.from(e.target.files);
+                          if (files.length === 0) return;
+
+                          const firstFile = files[0];
+
+                          // 🚨 Rule: if already uploaded video → block photo upload
+                          if (
+                            values.behindScene &&
+                            typeof values.behindScene === "object" &&
+                            values.behindScene.url &&
+                            values.behindScene.url.endsWith(".mp4") &&
+                            firstFile.type.startsWith("image")
+                          ) {
+                            // alert(
+                            //   "You already uploaded a video. Cannot upload photos."
+                            // );
+                            toast.warning(
+                              "You already uploaded a video. Cannot upload photos."
+                            );
+                            return;
+                          }
+
+                          // 🚨 Rule: if already uploaded photos → block video upload
+                          if (
+                            Array.isArray(values.behindScene) &&
+                            values.behindScene.length > 0 &&
+                            firstFile.type.startsWith("video")
+                          ) {
+                            // alert(
+                            //   "You already uploaded photos. Cannot upload video."
+                            // );
+                            toast.warning(
+                              "You already uploaded photos. Cannot upload video."
+                            );
+                            return;
+                          }
+
+                          if (firstFile.type.startsWith("video")) {
+                            // ✅ only allow one video
+                            handleFile(
+                              e,
+                              (field, value) => {
+                                if (typeof value === "string") {
+                                  setFieldValue("behindScene", {
+                                    url: value,
+                                    name: firstFile.name,
+                                  });
+                                }
+                              },
+                              "behindScene",
+                              setIsBehindSceneUploading,
+                              setBehindSceneProgress
+                            );
+                          } else if (firstFile.type.startsWith("image")) {
+                            // ✅ max 6 images
+                            let existing = Array.isArray(values.behindScene)
+                              ? values.behindScene
+                              : [];
+
+                            let remainingSlots = 6 - existing.length;
+                            if (remainingSlots <= 0) {
+                              // alert("You can only upload up to 6 images.");
+                              toast.warning(
+                                "You can only upload up to 6 images."
+                              );
+                              return;
+                            }
+
+                            files = files.slice(0, remainingSlots);
+
+                            setIsBehindSceneUploading(true);
+                            const uploadedFiles = [...existing];
+
+                            for (const file of files) {
+                              try {
+                                const url = await uploadFileToS3(file); // <-- your function
+                                uploadedFiles.push({ url, name: file.name });
+                                setBehindSceneProgress(
+                                  Math.round(
+                                    (uploadedFiles.length /
+                                      (existing.length + files.length)) *
+                                      100
+                                  )
+                                );
+                              } catch (err) {
+                                console.error("Image upload failed:", err);
+                              }
+                            }
+
+                            setFieldValue("behindScene", uploadedFiles);
+                            setIsBehindSceneUploading(false);
+                          }
+                        }}
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                        Upload Behind The Scene
+                        Upload
                       </div>
                     </label>
+
+                    {/* Progress Bar */}
                     {isBehindSceneUploading && (
                       <>
                         <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
@@ -904,20 +988,49 @@ const MovieSubmissionForm = () => {
                       </>
                     )}
 
-                    {!isBehindSceneUploading &&
-                      behindSceneProgress === 100 &&
-                      values.behindScene && (
-                        <div className="mt-4 w-full">
-                          <p className="text-sm text-gray-300 truncate text-center text-green-500">
-                            {typeof values.behindScene === "string"
-                              ? values.behindScene.split("/").pop()
-                              : values.behindScene.name}
-                          </p>
-                        </div>
-                      )}
+                    {/* Preview */}
+                    {!isBehindSceneUploading && values.behindScene && (
+                      <div className="mt-4 w-full">
+                        {/* Video Preview */}
+                        {values.behindScene.url &&
+                        values.behindScene.url.endsWith(".mp4") ? (
+                          <div className="flex flex-col items-center">
+                            <video
+                              src={values.behindScene.url}
+                              controls
+                              className="w-full max-h-48 rounded-md"
+                            />
+                            <p className="text-sm text-gray-300 mt-2 text-center">
+                              {values.behindScene.name}
+                            </p>
+                          </div>
+                        ) : Array.isArray(values.behindScene) ? (
+                          // Images Preview
+                          <div className="grid grid-cols-3 gap-2">
+                            {values.behindScene.map((file, idx) => (
+                              <div
+                                key={idx}
+                                className="flex flex-col items-center"
+                              >
+                                <img
+                                  src={file.url}
+                                  alt={`bts-${idx}`}
+                                  className="w-full h-24 object-cover rounded-md"
+                                />
+                                <p className="text-xs text-gray-400 mt-1 truncate w-full text-center">
+                                  {file.name}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        ) : null}
+                      </div>
+                    )}
+
                     <p className="text-sm text-gray-300 mt-2">
-                      Supported format: .mp4
+                      Supported formats: Images (jpg, png) or Video (.mp4)
                     </p>
+
                     <div className="h-1 mt-1 flex items-center">
                       <ErrorMessage
                         name="behindScene"
@@ -930,7 +1043,7 @@ const MovieSubmissionForm = () => {
                   {/* Upload Movie Banner - Single Image */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
-                      Upload Movie Banner (16:9)
+                      Hero Banner (16:9)
                     </p>
                     <label className="mt-4">
                       <input
@@ -942,7 +1055,7 @@ const MovieSubmissionForm = () => {
                         }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                        Upload Movie Banner
+                        Upload
                       </div>
                     </label>
 
@@ -1022,7 +1135,7 @@ const MovieSubmissionForm = () => {
                         }
                       />
                       <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
-                        Upload Movie Poster
+                        Upload
                       </div>
                     </label>
 

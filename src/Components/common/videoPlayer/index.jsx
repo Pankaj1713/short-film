@@ -61,13 +61,11 @@ export default function VideoPlayer() {
     Chinese: "zh",
   };
 
-
   const availableSubtitles = movie?.subtitlesFiles || [];
 
   const firstSubtitleLang =
     availableSubtitles.length > 0 &&
     languageNameToCode[availableSubtitles[0].language];
-
 
   const defaultOptions = {
     controls: [
@@ -498,13 +496,15 @@ export default function VideoPlayer() {
   }, [videoId, profileData, plyrLoaded, movie]);
 
   return (
-    <motion.div
-      className="relative h-screen bg-black"
+    <div
+      className="relative h-screen w-full bg-black"
       initial={{ opacity: 0, y: 30, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 30, scale: 0.95 }}
-      transition={{ duration: 0.5, ease: "easeInOut" }}
+      transition={{ duration: 0.6, ease: "easeInOut" }}
+      style={{ willChange: "transform, opacity" }}
     >
+      {/* Back button */}
       <button
         onClick={() => navigate(-1)}
         className="absolute top-4 left-4 z-50 text-[#f6ae1b] hover:bg-opacity-80 transition"
@@ -512,31 +512,27 @@ export default function VideoPlayer() {
         <FaArrowLeft size={40} />
       </button>
 
+      {/* Loading spinner overlay */}
       {videoLoading && (
         <div className="absolute inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
           <Spinner />
         </div>
       )}
 
-      <div className="absolute inset-0 bg-black">
-        <div
-          id="ad-container"
-          className="absolute inset-0 flex items-center justify-center z-50 bg-black"
-          style={{ display: "none" }}
-        ></div>
-
+      {/* Video container */}
+      <div className="absolute inset-0 bg-black flex items-center justify-center">
         <video
           ref={videoRef}
           controls
           crossOrigin="anonymous"
           preload="metadata"
           playsInline
-          className="w-full"
+          className="w-full max-h-full object-contain"
           autoPlay
           poster={poster}
         >
-          {!!availableSubtitles &&
-            availableSubtitles?.map((subtitle, idx) => (
+          {availableSubtitles &&
+            availableSubtitles.map((subtitle, idx) => (
               <track
                 key={subtitle.language + idx}
                 kind="captions"
@@ -551,6 +547,6 @@ export default function VideoPlayer() {
             ))}
         </video>
       </div>
-    </motion.div>
+    </div>
   );
 }

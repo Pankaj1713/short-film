@@ -27,7 +27,6 @@ const Movies = ({ movie }) => {
     });
   };
 
-
   useEffect(() => {
     const video = videoRef.current;
     let hls;
@@ -172,7 +171,7 @@ const Movies = ({ movie }) => {
                 : "images/profileImage.png"
             }
             alt="Profile"
-            className="w-20 h-20 rounded-full object-cover"
+            className="w-20 h-20 rounded-md object-cover"
           />
 
           <div className="flex-1">
@@ -185,9 +184,6 @@ const Movies = ({ movie }) => {
               <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
                 {movie?.project?.directors?.map((d) => d.name)}
               </h3>
-              <p className="text-sm">
-                Joined {moment(movie?.userId?.createdAt).format("YYYY")}
-              </p>
             </div>
 
             <p className="text-sm leading-relaxed text-paragraphColor">

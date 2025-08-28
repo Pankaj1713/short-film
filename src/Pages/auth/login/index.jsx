@@ -89,7 +89,7 @@ const Login = () => {
         setStep("device-list");
       } else {
         dispatch(login(userData));
-        dispatch(switchViewMode("user"));
+        // dispatch(switchViewMode("user"));
         navigate(from, { replace: true });
         // navigate(ROUTES.PRIVATE_HOME);
       }

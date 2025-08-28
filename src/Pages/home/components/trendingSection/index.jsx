@@ -51,7 +51,7 @@ const TrendingSection = () => {
                   <img
                     src={movie?.poster?.url}
                     alt={movie?.project?.title}
-                    className="w-full object-fill rounded-lg cursor-pointer"
+                    className="w-full h-64 object-fill rounded-lg cursor-pointer"
                   />
                 </motion.div>
               </div>
