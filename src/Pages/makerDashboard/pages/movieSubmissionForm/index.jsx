@@ -50,7 +50,6 @@ const validationSchema = Yup.object().shape({
     }),
   thumbnail: Yup.mixed().required("Thumbnail is required"),
   trailer: Yup.mixed().required("Trailer is required"),
-  behindScene: Yup.mixed().notRequired(),
   banner: Yup.mixed().required("Banner is required"),
   poster: Yup.mixed().required("Poster is required"),
 });
@@ -155,7 +154,7 @@ const MovieSubmissionForm = () => {
           canvas.height = targetHeight;
           const ctx = canvas.getContext("2d");
 
-          ctx.fillStyle = "white"; // or transparent background
+          ctx.fillStyle = "white";
           ctx.fillRect(0, 0, targetWidth, targetHeight);
 
           const sourceRatio = img.width / img.height;
@@ -164,16 +163,14 @@ const MovieSubmissionForm = () => {
           let drawWidth, drawHeight, dx, dy;
 
           if (sourceRatio > targetRatio) {
-            // wider → fit width
             drawWidth = targetWidth;
             drawHeight = targetWidth / sourceRatio;
             dx = 0;
-            dy = (targetHeight - drawHeight) / 2; // center vertically
+            dy = (targetHeight - drawHeight) / 2;
           } else {
-            // taller → fit height
             drawHeight = targetHeight;
             drawWidth = targetHeight * sourceRatio;
-            dx = (targetWidth - drawWidth) / 2; // center horizontally
+            dx = (targetWidth - drawWidth) / 2;
             dy = 0;
           }
 
@@ -244,7 +241,7 @@ const MovieSubmissionForm = () => {
       await uploadWithProgress(file, uploadUrl, setProgressField);
 
       const hlsUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/playlist.m3u8`;
-      // const thumbnailUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/thumbnail.jpg`;
+      const thumbnailUrl = `https://${DASH_BUNNY_PULL_ZONE}.b-cdn.net/${videoId}/thumbnail.jpg`;
 
       setFieldValue(fieldName, {
         file,
@@ -394,7 +391,6 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
-            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -906,16 +902,23 @@ const MovieSubmissionForm = () => {
 
                           if (firstFile.type.startsWith("video")) {
                             // ✅ only allow one video
+                            // handleFile(
+                            //   e,
+                            //   (field, value) => {
+                            //     if (typeof value === "string") {
+                            //       setFieldValue("behindScene", {
+                            //         url: value,
+                            //         name: firstFile.name,
+                            //       });
+                            //     }
+                            //   },
+                            //   "behindScene",
+                            //   setIsBehindSceneUploading,
+                            //   setBehindSceneProgress
+                            // );
                             handleFile(
                               e,
-                              (field, value) => {
-                                if (typeof value === "string") {
-                                  setFieldValue("behindScene", {
-                                    url: value,
-                                    name: firstFile.name,
-                                  });
-                                }
-                              },
+                              setFieldValue,
                               "behindScene",
                               setIsBehindSceneUploading,
                               setBehindSceneProgress
@@ -942,7 +945,6 @@ const MovieSubmissionForm = () => {
                             for (const file of files) {
                               try {
                                 const url = await uploadFileToS3(file);
-                                console.log({ url });
                                 uploadedFiles.push({ url, name: file.name });
                                 setBehindSceneProgress(
                                   Math.round(
@@ -987,11 +989,11 @@ const MovieSubmissionForm = () => {
                     {!isBehindSceneUploading && values.behindScene && (
                       <div className="mt-4 w-full">
                         {/* Video Preview */}
-                        {values.behindScene.url &&
-                        values.behindScene.url.endsWith(".mp4") ? (
+                        {values.behindScene.thumbnailUrl &&
+                        values.behindScene.thumbnailUrl.endsWith(".mp4") ? (
                           <div className="relative flex flex-col items-center">
-                            <video
-                              src={values.behindScene.url}
+                            <img
+                              src={values.behindScene.thumbnailUrl}
                               controls
                               className="w-full max-h-48 rounded-md"
                             />
@@ -1039,14 +1041,6 @@ const MovieSubmissionForm = () => {
                     <p className="text-sm text-gray-300 mt-2">
                       Supported formats: Images (jpg, png) or Video (.mp4)
                     </p>
-
-                    <div className="h-1 mt-1 flex items-center">
-                      <ErrorMessage
-                        name="behindScene"
-                        component="div"
-                        className="text-red-500 pt-2 text-sm"
-                      />
-                    </div>
                   </div>
 
                   {/* Upload Movie Banner - Single Image */}
@@ -1132,7 +1126,7 @@ const MovieSubmissionForm = () => {
                   {/* Upload Movie Poster - Single Image */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <p className="text-xl font-normal text-center">
-                      Upload Movie Poster (1:2)
+                      Poster (1:2)
                     </p>
                     <label className="mt-4">
                       <input
