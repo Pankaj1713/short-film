@@ -22,7 +22,8 @@ import { APIS } from "../../../../api/endPoints";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
 import "react-datepicker/dist/react-datepicker.css";
 import "react-phone-input-2/lib/style.css";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setMovieForm } from "../../../../Store/slices/movieSlice";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
 
@@ -68,6 +69,8 @@ const MovieSubmissionForm = () => {
   const [behindSceneProgress, setBehindSceneProgress] = useState(0);
 
   const email = useSelector((state) => state?.auth?.user?.email);
+  const movieForm = useSelector((state) => state.movie.formData);
+  const dispatch = useDispatch();
 
   const INITIAL_VALUES = {
     firstName: "",
@@ -351,16 +354,16 @@ const MovieSubmissionForm = () => {
               videoId: values.trailer.videoId,
             }
           : null,
-        behindTheScene: values.behindScene?.hlsUrl
-          ? {
-              name: values.behindScene.name,
-              url: values.behindScene.hlsUrl,
-              type: "video",
-              videoId: values.behindScene.videoId,
-            }
+        behindTheScene: values.behindScene
+          ? values.behindScene.map((s) => ({
+              name: s.name,
+              url: s.url,
+              type: "image",
+            }))
           : null,
         steps: 1,
       };
+      // dispatch(setMovieForm(payload));
 
       const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
       const uploadId = res?.data?._id;
@@ -387,6 +390,7 @@ const MovieSubmissionForm = () => {
       <div>
         <Formik
           initialValues={INITIAL_VALUES}
+          // initialValues={movieForm || INITIAL_VALUES}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
@@ -901,21 +905,6 @@ const MovieSubmissionForm = () => {
                           }
 
                           if (firstFile.type.startsWith("video")) {
-                            // ✅ only allow one video
-                            // handleFile(
-                            //   e,
-                            //   (field, value) => {
-                            //     if (typeof value === "string") {
-                            //       setFieldValue("behindScene", {
-                            //         url: value,
-                            //         name: firstFile.name,
-                            //       });
-                            //     }
-                            //   },
-                            //   "behindScene",
-                            //   setIsBehindSceneUploading,
-                            //   setBehindSceneProgress
-                            // );
                             handleFile(
                               e,
                               setFieldValue,
@@ -944,8 +933,11 @@ const MovieSubmissionForm = () => {
 
                             for (const file of files) {
                               try {
-                                const url = await uploadFileToS3(file);
-                                uploadedFiles.push({ url, name: file.name });
+                                const res = await uploadFileToS3(file);
+                                uploadedFiles.push({
+                                  url: res.url, // take only the url string
+                                  name: file.name,
+                                });
                                 setBehindSceneProgress(
                                   Math.round(
                                     (uploadedFiles.length /
@@ -1013,7 +1005,7 @@ const MovieSubmissionForm = () => {
                             {values.behindScene.map((file, idx) => (
                               <div key={idx} className="relative">
                                 <img
-                                  src={file.url.url}
+                                  src={file.url}
                                   alt={`bts-${idx}`}
                                   className="w-full h-24 object-cover rounded-md"
                                 />

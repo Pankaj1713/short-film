@@ -303,11 +303,24 @@ const ShortFilms = () => {
                   />
                   <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition duration-300"></div>
                   <div className="absolute bottom-4 left-4 right-4 z-10">
-                    <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center mb-1">
-                      {movie?.project?.genres
-                        .map((genre) => genre?.name)
-                        .join(", ") || "N/A"}
-                    </p>
+                    {movie?.project?.genres?.length > 0 ? (
+                      movie?.project?.genres
+                        ?.slice(0, 1)
+                        ?.map((genre, index) =>
+                          genre?.logo ? (
+                            <img
+                              key={index}
+                              src={genre.logo}
+                              alt={genre.name || `Genre ${index + 1}`}
+                              className="h-12 w-30 object-contain rounded"
+                            />
+                          ) : null
+                        )
+                    ) : (
+                      <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
+                        N/A
+                      </p>
+                    )}
                     <h3 className="text-lg font-bold leading-tight">
                       {movie?.project?.title}
                     </h3>

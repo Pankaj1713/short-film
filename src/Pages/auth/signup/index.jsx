@@ -22,7 +22,7 @@ const validationSchema = Yup.object({
   email: Yup.string()
     .required("Email is required")
     .matches(
-      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|net|org|edu)$/,
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|net|org|edu|co.uk)$/,
       "Invalid email format"
     ),
   newPassword: Yup.string()
@@ -54,18 +54,16 @@ const Signup = () => {
   const handleSubmit = async (values, { setSubmitting }) => {
     try {
       const payload = {
-        // userType: userType === "filmmaker" ? "filmmaker" : "user",
         userType: "user",
         name: values?.name,
         email: values?.email,
         password: values?.newPassword,
       };
       const res = await postAPI(APIS.SIGNUP, payload);
-      const userData = res?.data;
-      if (userData) {
+      if (res) {
         // dispatch(login(userData));
         // navigate(ROUTES.PRICE_PLANS, { state: res?.data });
-        toast.success(res.data.message);
+        toast.success(res.message);
         navigate(ROUTES.LOGIN);
       }
     } catch (error) {

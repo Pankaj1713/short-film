@@ -36,4 +36,5 @@ export const ROUTES = {
   BANK_DETAILS: "/bank-details",
   UPGRADE_PLAN: "/upgrade-plan",
   SUCCESS: "/success",
+  FAVOURITE_MOVIES: "/favourite-movies",
 };

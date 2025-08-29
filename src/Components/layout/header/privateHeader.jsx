@@ -248,20 +248,30 @@ const PrivateHeader = () => {
               />
             </MenuHandler>
             <MenuList className="z-[9999]">
+              <MenuItem
+                onClick={() => handleNavigation(ROUTES.FAVOURITE_MOVIES)}
+              >
+                Favourite Movies
+              </MenuItem>
+
               <MenuItem onClick={() => handleNavigation(ROUTES.EDIT_PROFILE)}>
                 Edit Profile
               </MenuItem>
+
               <MenuItem
                 onClick={() => handleNavigation(ROUTES.CHANGE_PASSWORD)}
               >
                 Change Password
               </MenuItem>
+
               <MenuItem onClick={() => handleNavigation(ROUTES.SUBSCRIPTION)}>
                 Subscription Payments
               </MenuItem>
+
               <MenuItem onClick={() => handleNavigation(ROUTES.CONTACT_US)}>
                 Contact Us
               </MenuItem>
+
               <MenuItem
                 className="text-red-500 hover:text-red-700"
                 onClick={handleButtonClick}

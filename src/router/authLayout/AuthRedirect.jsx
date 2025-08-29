@@ -7,9 +7,9 @@ const AuthRedirect = () => {
 
   if (!token || !user) return <Navigate to={ROUTES.LOGIN} replace />;
 
-  if (user?.userType === "filmmaker")
-    return <Navigate to={ROUTES.ADMIN_DASHBOARD} replace />;
-  return <Navigate to={ROUTES.PRIVATE_HOME} replace />;
+  // if (user?.userType === "filmmaker")
+  //   return <Navigate to={ROUTES.ADMIN_DASHBOARD} replace />;
+  // return <Navigate to={ROUTES.PRIVATE_HOME} replace />;
 };
 
 export default AuthRedirect;

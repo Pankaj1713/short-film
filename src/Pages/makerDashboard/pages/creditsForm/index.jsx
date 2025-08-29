@@ -654,7 +654,7 @@ const CreditsForm = () => {
       <Formik
         initialValues={formFields}
         enableReinitialize
-        validationSchema={validationSchema}
+        // validationSchema={validationSchema}
         onSubmit={handleSubmit}
       >
         {({ values, setFieldValue, isSubmitting }) => {

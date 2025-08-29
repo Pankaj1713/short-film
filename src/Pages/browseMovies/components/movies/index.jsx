@@ -8,24 +8,32 @@ import moment from "moment";
 import { ROUTES } from "../../../../router/routes";
 import { formatDuration } from "../../../../Utils/utils";
 import TipJarModal from "../../../../Components/common/modal/tipJarModal";
+import { putAPI } from "../../../../api/services";
+import { APIS } from "../../../../api/endPoints";
 
 const Movies = ({ movie }) => {
   const [showVideo, setShowVideo] = useState(false);
   const [liked, setLiked] = useState(false);
   const [openModal, setOpenModal] = useState(false);
   const navigate = useNavigate();
-  const toggleModal = () => setOpenModal((prev) => !prev);
   const videoRef = useRef(null);
 
-  const handleToggle = () => {
-    setLiked((prev) => !prev);
-  };
+  const toggleModal = () => setOpenModal((prev) => !prev);
 
   const handleThumbnailClick = (videoUrl, movie) => {
     navigate(`/player/${encodeURIComponent(videoUrl)}`, {
       state: { movie },
     });
   };
+
+  // 🔹 Check localStorage + movie.isSaved
+  useEffect(() => {
+    const savedMovies = JSON.parse(localStorage.getItem("savedMovies")) || [];
+    if (movie?._id && (movie?.isSaved || savedMovies.includes(movie._id))) {
+      setLiked(true);
+    }
+  }, [movie]);
+
 
   useEffect(() => {
     const video = videoRef.current;
@@ -59,6 +67,37 @@ const Movies = ({ movie }) => {
       if (hls) hls.destroy();
     };
   }, [movie?.trailer?.url]);
+
+  const handleSave = async () => {
+    try {
+      const movieId = movie?._id;
+      if (!movieId) return;
+
+      // If already liked → call remove API / toggle off
+      if (liked) {
+        await putAPI(`${APIS.SAVE_MOVIE}?_id=${movieId}`);
+
+        // update state + localStorage
+        setLiked(false);
+        let savedMovies = JSON.parse(localStorage.getItem("savedMovies")) || [];
+        savedMovies = savedMovies.filter((id) => id !== movieId);
+        localStorage.setItem("savedMovies", JSON.stringify(savedMovies));
+      } else {
+        // Save movie
+        await putAPI(`${APIS.SAVE_MOVIE}?_id=${movieId}`);
+
+        setLiked(true);
+        const savedMovies =
+          JSON.parse(localStorage.getItem("savedMovies")) || [];
+        if (!savedMovies.includes(movieId)) {
+          savedMovies.push(movieId);
+          localStorage.setItem("savedMovies", JSON.stringify(savedMovies));
+        }
+      }
+    } catch (error) {
+      console.error("Error saving/removing movie:", error);
+    }
+  };
 
   return (
     <div className="bg-secondary text-white">
@@ -130,9 +169,8 @@ const Movies = ({ movie }) => {
             </button>
             <button
               className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30"
-              onClick={handleToggle}
+              onClick={handleSave}
             >
-              {/* <FaRegHeart /> */}
               {liked ? (
                 <FaHeart className="text-red-500" />
               ) : (
@@ -196,7 +234,8 @@ const Movies = ({ movie }) => {
           </div>
         </div>
       </div>
-      {/* <StripeWrapper> */}
+
+      {/* Tip Modal */}
       <TipJarModal
         open={openModal}
         handleOpen={toggleModal}
@@ -205,7 +244,6 @@ const Movies = ({ movie }) => {
         }
         movieData={movie}
       />
-      {/* </StripeWrapper> */}
     </div>
   );
 };

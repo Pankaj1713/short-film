@@ -38,4 +38,6 @@ export const APIS = {
   UPDATE_TOKEN: "/user/updateToken",
   PAY_MOVIE: "/user/submit",
   NOTIFICATION: "/user/notifications",
+  SAVE_MOVIE: "/home/save",
+  GET_FAVOURITE_MOVIES: "/home/savedList",
 };

@@ -72,6 +72,10 @@ const Login = () => {
     setLoginValues(payload);
     try {
       const res = await postAPI(APIS.LOGIN, payload);
+      if (res?.data?.verify === false) {
+        toast.info(res?.message || "Please verify your account before login");
+        return;
+      }
       const userToken = res?.data?.token;
       const userData = res?.data;
       setToken(userToken);
