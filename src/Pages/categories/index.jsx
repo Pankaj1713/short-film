@@ -5,7 +5,7 @@ import { CATEGORY_OPTIONS } from "../../Utils/utils";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../router/routes";
 
-const LIMIT = 20;
+const LIMIT = 25;
 
 const CategorySkeleton = () => {
   return (

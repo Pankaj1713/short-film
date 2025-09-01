@@ -22,7 +22,7 @@ const validationSchema = Yup.object({
   email: Yup.string()
     .required("Email is required")
     .matches(
-      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|net|org|edu|co.uk)$/,
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|net|org|edu|co.uk|tv)$/,
       "Invalid email format"
     ),
   newPassword: Yup.string()

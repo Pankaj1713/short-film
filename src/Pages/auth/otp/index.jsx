@@ -76,7 +76,7 @@ const Otp = () => {
   return (
     <div
       className="relative min-h-screen flex items-center justify-center bg-cover bg-center"
-      style={{ backgroundImage: `url(${IMAGES.AUTH_IMAGE})` }}
+      style={{ backgroundImage: `url(${IMAGES.LOGIN_IMAGE})` }}
     >
       <div className="absolute inset-0 bg-black/70"></div>
 

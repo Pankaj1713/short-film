@@ -14,7 +14,6 @@ const BrowseMovies = () => {
   const location = useLocation();
   const movie = location?.state?.movie;
 
-
   const { id } = useParams();
 
   useEffect(() => {

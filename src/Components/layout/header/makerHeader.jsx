@@ -235,7 +235,10 @@ const MakerHeader = () => {
               className="cursor-pointer hover:text-primary"
               onClick={() => setOpenSearchModal(true)}
             />
-            <FaBell className="cursor-pointer hover:text-primary" />
+            <FaBell
+              className="cursor-pointer hover:text-primary"
+              onClick={() => navigate(ROUTES.MAKER_NOTIFICATION)}
+            />
             <img
               src={profileImage || "/images/profileImage.png"}
               // src="/images/profileImage.png"

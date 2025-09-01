@@ -1,38 +1,47 @@
-import React from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { FaThumbsUp, FaCommentDots, FaBell, FaTimes } from "react-icons/fa";
-
-const notifications = [
-  {
-    id: 1,
-    type: "like",
-    message: "John liked your post",
-    time: "2 minutes ago",
-    avatar: "https://randomuser.me/api/portraits/men/1.jpg",
-  },
-  {
-    id: 2,
-    type: "comment",
-    message: "Sarah commented on your photo",
-    time: "5 minutes ago",
-    avatar: "https://randomuser.me/api/portraits/women/2.jpg",
-  },
-  {
-    id: 3,
-    type: "follow",
-    message: "Mark started following you",
-    time: "1 hour ago",
-    avatar: "https://randomuser.me/api/portraits/men/3.jpg",
-  },
-  {
-    id: 4,
-    type: "mention",
-    message: "Alex mentioned you in a post",
-    time: "2 hours ago",
-    avatar: "https://randomuser.me/api/portraits/women/4.jpg",
-  },
-];
+import { getAPI } from "../../../../api/services";
+import { APIS } from "../../../../api/endPoints";
+import { formatShortTime } from "../../../../Utils/utils";
 
 const MakerNotification = () => {
+  const [notifications, setNotifications] = useState([]);
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(0);
+  const [limit] = useState(10);
+  const [loading, setLoading] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
+  const observer = useRef();
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(0);
+      setNotifications([]);
+      setHasMore(true);
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  }, [search]);
+
+  const lastNotificationRef = useCallback(
+    (node) => {
+      if (loading) return;
+      if (observer.current) observer.current.disconnect();
+
+      observer.current = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && hasMore) {
+          setPage((prev) => prev + 1);
+        }
+      });
+
+      if (node) observer.current.observe(node);
+    },
+    [loading, hasMore]
+  );
+
   const getNotificationIcon = (type) => {
     switch (type) {
       case "like":
@@ -48,40 +57,106 @@ const MakerNotification = () => {
     }
   };
 
+  const fetchNotifications = async () => {
+    setLoading(true);
+    try {
+      const response = await getAPI(APIS.NOTIFICATION, {
+        search: debouncedSearch,
+        page,
+        limit,
+      });
+
+      const newData = response?.data?.data || [];
+
+      setNotifications((prev) =>
+        page === 0 ? newData : [...prev, ...newData]
+      );
+
+      setHasMore(newData.length === limit);
+    } catch (error) {
+      console.error(error);
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    fetchNotifications();
+  }, [debouncedSearch, page]);
+
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
-      <div className="w-full max-w-2xl mx-auto ">
+      <div className="w-full max-w-2xl mx-auto">
         <h1 className="text-2xl font-semibold text-gray-800 mb-6">
           Notifications
         </h1>
+
+        {/* Search Bar */}
+        <input
+          type="text"
+          placeholder="Search notifications..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="mb-4 w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none border border-borderColor"
+        />
+
+        {/* Notification List */}
         <div className="space-y-4">
-          {notifications.map((notif) => (
-            <div
-              key={notif.id}
-              className="flex items-center justify-between p-4 bg-white rounded-lg shadow-md hover:bg-gray-100 transition-colors"
-            >
-              <div className="flex items-center space-x-4">
-                <img
-                  src={notif.avatar}
-                  alt="user avatar"
-                  className="w-10 h-10 rounded-full object-cover"
-                />
-                <div>
-                  <p className="text-sm text-gray-700">
-                    <strong className="font-semibold">{notif.message}</strong>
-                  </p>
-                  <p className="text-xs text-gray-500">{notif.time}</p>
+          {notifications.length === 0 && !loading && (
+            <p className="text-center text-gray-400">No notifications found</p>
+          )}
+
+          {notifications.map((notif, index) => {
+            const isLast = index === notifications.length - 1;
+            return (
+              <div
+                ref={isLast ? lastNotificationRef : null}
+                key={notif._id || notif.id}
+                className="flex items-center justify-between p-4 bg-white rounded-lg shadow-md hover:bg-gray-100 transition-colors"
+              >
+                <div className="flex items-center space-x-4">
+                  <img
+                    src={notif.to.image || "/images/profileImage.png"}
+                    alt="user avatar"
+                    className="w-10 h-10 rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="text-sm text-gray-700">
+                      <strong className="font-semibold">{notif.message}</strong>
+                    </p>
+                  </div>
+                </div>
+                <div className="text-xs text-gray-500">
+                  {formatShortTime(notif.createdAt)}
                 </div>
               </div>
-              <div className="flex items-center space-x-2">
-                {getNotificationIcon(notif.type)}
-                <button className="text-gray-500 hover:text-gray-700">
-                  <FaTimes />
-                </button>
+            );
+          })}
+
+          {loading &&
+            Array.from({ length: 3 }).map((_, i) => (
+              <div
+                key={i}
+                className="flex items-center justify-between p-4 bg-gray-200 rounded-lg animate-pulse"
+              >
+                <div className="flex items-center space-x-4">
+                  <div className="w-10 h-10 bg-gray-300 rounded-full" />
+
+                  <div className="flex flex-col space-y-2">
+                    <div className="w-48 h-4 bg-gray-300 rounded" />
+                    <div className="w-32 h-3 bg-gray-300 rounded" />
+                  </div>
+                </div>
+
+                <div className="w-10 h-3 bg-gray-300 rounded" />
               </div>
-            </div>
-          ))}
+            ))}
         </div>
+
+        {!hasMore && !loading && notifications.length > 0 && (
+          <p className="text-center text-gray-500 mt-4">
+            No more notifications
+          </p>
+        )}
       </div>
     </div>
   );

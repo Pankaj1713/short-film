@@ -34,7 +34,6 @@ const Movies = ({ movie }) => {
     }
   }, [movie]);
 
-
   useEffect(() => {
     const video = videoRef.current;
     let hls;
@@ -225,11 +224,7 @@ const Movies = ({ movie }) => {
             </div>
 
             <p className="text-sm leading-relaxed text-paragraphColor">
-              {movie?.project?.directors?.length
-                ? movie.project.directors
-                    .map((d) => d.bio || "No Bio")
-                    .join(", ")
-                : "No Bio"}
+              {movie?.project?.biography ? movie.project.biography : "No Bio"}
             </p>
           </div>
         </div>
