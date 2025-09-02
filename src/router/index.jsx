@@ -17,6 +17,8 @@ import BankDetails from "../Pages/makerDashboard/makersAuth/bankDetails";
 import StripeSuccessPage from "../Components/stripeSuccess";
 import ProtectedRoute from "./authLayout/ProtectedRoute";
 import FavouriteMovies from "../Pages/favouriteMovies";
+import Exclusive from "../Pages/makerDashboard/exclusive";
+import NonExclusive from "../Pages/makerDashboard/nonExclusive";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -129,6 +131,8 @@ const Router = () => {
             <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
             <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
             <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
+            <Route path={ROUTES.EXCLUSIVE} element={<Exclusive />} />
+            <Route path={ROUTES.NON_EXCLUSIVE} element={<NonExclusive />} />
             <Route
               path={ROUTES.FAVOURITE_MOVIES}
               element={<FavouriteMovies />}

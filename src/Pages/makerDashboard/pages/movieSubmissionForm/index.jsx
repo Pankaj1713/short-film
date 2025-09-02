@@ -157,8 +157,27 @@ const MovieSubmissionForm = () => {
           canvas.height = targetHeight;
           const ctx = canvas.getContext("2d");
 
-          // 🚀 Draw stretched image (ignore aspect ratio)
-          ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+          ctx.fillStyle = "white";
+          ctx.fillRect(0, 0, targetWidth, targetHeight);
+
+          const sourceRatio = img.width / img.height;
+          const targetRatio = targetWidth / targetHeight;
+
+          let drawWidth, drawHeight, dx, dy;
+
+          if (sourceRatio > targetRatio) {
+            drawWidth = targetWidth;
+            drawHeight = targetWidth / sourceRatio;
+            dx = 0;
+            dy = (targetHeight - drawHeight) / 2;
+          } else {
+            drawHeight = targetHeight;
+            drawWidth = targetHeight * sourceRatio;
+            dx = (targetWidth - drawWidth) / 2;
+            dy = 0;
+          }
+
+          ctx.drawImage(img, dx, dy, drawWidth, drawHeight);
 
           canvas.toBlob((blob) => {
             if (!blob) return reject(new Error("Canvas toBlob failed"));
@@ -254,7 +273,8 @@ const MovieSubmissionForm = () => {
 
       if (file.type.startsWith("image/")) {
         if (fieldName === "poster") {
-          resizedFile = await resizeImage(file, 315, 380);
+          // resizedFile = await resizeImage(file, 315, 380);
+          resizedFile = await resizeImage(file, 500, 380);
         } else if (fieldName === "banner") {
           resizedFile = await resizeImage(file, 1280, 720);
         }

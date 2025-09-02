@@ -13,6 +13,7 @@ const BrowseMovies = () => {
 
   const location = useLocation();
   const movie = location?.state?.movie;
+  console.log({ movie });
 
   const { id } = useParams();
 

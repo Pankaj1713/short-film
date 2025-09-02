@@ -37,4 +37,6 @@ export const ROUTES = {
   UPGRADE_PLAN: "/upgrade-plan",
   SUCCESS: "/success",
   FAVOURITE_MOVIES: "/favourite-movies",
+  EXCLUSIVE: "/exclusive",
+  NON_EXCLUSIVE: "/non-exclusive",
 };

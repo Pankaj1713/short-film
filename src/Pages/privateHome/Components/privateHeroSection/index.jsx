@@ -91,8 +91,8 @@ const PrivateHeroSection = () => {
 
   const item = movies[currentIndex];
 
-  const totalDuration = parseDurationToSeconds(movies[0]?.project.duration);
-  const minutesCovered = (Number(movies[0]?.minutesCovered) || 0) * 60;
+  const totalDuration = parseDurationToSeconds(item?.project?.duration);
+  const minutesCovered = (Number(item?.minutesCovered) || 0) * 60;
 
   const remainingTimeSecs = totalDuration - minutesCovered;
 

@@ -13,6 +13,7 @@ import DatePicker from "react-datepicker";
 import Select from "react-select";
 import { customStyles } from "../../../../Utils/utils";
 import PayMovieModal from "../../../../Components/common/modal/payMovieModal";
+import { Radio } from "@material-tailwind/react";
 
 const yesNoOptions = [
   { value: true, label: "Yes" },
@@ -44,6 +45,7 @@ const CreditsForm = () => {
         mediaRights: "",
       },
     ],
+    distributionType: "exclusive",
   });
 
   const [uploadingIndex, setUploadingIndex] = useState({});
@@ -145,6 +147,7 @@ const CreditsForm = () => {
         ),
         awards: convertAwards(values.screenings),
         distributors: convertDistributors(values.distributors),
+        exclusive: distributionType === "exclusive" ? true : false,
       };
 
       const params = {
@@ -654,10 +657,11 @@ const CreditsForm = () => {
       <Formik
         initialValues={formFields}
         enableReinitialize
-        // validationSchema={validationSchema}
+        validationSchema={validationSchema}
         onSubmit={handleSubmit}
       >
         {({ values, setFieldValue, isSubmitting }) => {
+          console.log({ values });
           return (
             <Form className="space-y-6">
               {renderDirectorGroup(values, setFieldValue)}
@@ -674,7 +678,51 @@ const CreditsForm = () => {
               {renderScreeningsGroup(values, setFieldValue)}
               {renderDistributorsGroup(values, setFieldValue)}
 
-              <div className="flex justify-between gap-4 pt-6">
+              <div className="flex items-center gap-x-6">
+                {/* Exclusive Option */}
+                <div className="flex items-center gap-2">
+                  <Radio
+                    name="distributionType"
+                    value="exclusive"
+                    color="amber"
+                    checked={values.distributionType === "exclusive"}
+                    onChange={() =>
+                      setFieldValue("distributionType", "exclusive")
+                    }
+                  />
+                  <a
+                    href="/exclusive"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-blue-600 hover:underline cursor-pointer"
+                  >
+                    Exclusive
+                  </a>
+                </div>
+
+                {/* Non Exclusive Option */}
+                <div className="flex items-center gap-2">
+                  <Radio
+                    name="distributionType"
+                    value="nonExclusive"
+                    color="amber"
+                    checked={values.distributionType === "nonExclusive"}
+                    onChange={() =>
+                      setFieldValue("distributionType", "nonExclusive")
+                    }
+                  />
+                  <a
+                    href="/non-exclusive"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-blue-600 hover:underline cursor-pointer"
+                  >
+                    Non Exclusive
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex justify-between gap-4">
                 <Button
                   type="button"
                   variant="secondary"
