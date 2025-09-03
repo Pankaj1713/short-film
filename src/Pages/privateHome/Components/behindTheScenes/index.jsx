@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
+import moment from "moment/moment";
 
 export default function BehindTheScenes() {
   const navigate = useNavigate();
@@ -43,17 +44,12 @@ export default function BehindTheScenes() {
             }
           >
             <img
-              src={movie?.banner?.url}
+              src={movie?.poster?.url}
               alt={movie?.project?.title}
               className="w-full h-64 object-cover cursor-pointer"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
             <div className="absolute bottom-0 p-4 z-10">
-              {/* <p className="text-sm text-white capitalize w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
-                {movie?.project?.genres?.length > 0
-                  ? movie?.project?.genres?.map((genre) => genre.name).join(", ")
-                  : "N/A"}
-              </p> */}
               {movie?.project?.genres?.length > 0 ? (
                 movie?.project?.genres
                   ?.slice(0, 1)
@@ -74,7 +70,7 @@ export default function BehindTheScenes() {
               )}
               <h3 className="text-lg font-semibold">{movie?.project?.title}</h3>
               <p className="text-xs text-white">
-                {movie.year || "2015"} •{" "}
+                {moment(movie?.project?.completionDate).format("MMM YYYY")} •{" "}
                 {formatDuration(movie?.project?.duration)}
               </p>
             </div>
