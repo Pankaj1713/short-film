@@ -63,7 +63,7 @@ const BrowseByGenre = () => {
 
   return (
     <div className="bg-black text-white p-6">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-4 py-10 md:py-20">
         <h2 className="text-3xl md:text-5xl font-bold font-bebas">
           BROWSE BY GENRE
         </h2>

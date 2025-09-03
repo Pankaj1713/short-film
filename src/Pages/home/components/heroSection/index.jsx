@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { FaCirclePlay } from "react-icons/fa6";
 import { ROUTES } from "../../../../router/routes";
@@ -71,16 +70,11 @@ const HeroSection = () => {
   };
 
   if (!Array.isArray(movies) || movies?.length === 0) {
-    return <div className="h-[90vh] w-full bg-black" />;
+    return null;
   }
 
   const item = movies[currentIndex];
 
-  // const progress = (200 / 10) * 100;
-  // const remainingTime = 300 - 38;
-  //   const progress =
-  //   (currentMovie.watchedTime / currentMovie.totalDuration) * 100;
-  // const remainingTime = currentMovie.totalDuration - currentMovie.watchedTime;
 
   return (
     <div className="relative w-full h-screen overflow-hidden">
@@ -121,7 +115,6 @@ const HeroSection = () => {
               <span>|</span>
             </>
           )}
-          {/* Directors */}
           {item.project?.directors && item.project.directors?.length > 0 && (
             <>
               <span>
@@ -130,40 +123,13 @@ const HeroSection = () => {
               <span>|</span>
             </>
           )}
-          {/* Duration */}
           {item.project?.duration && (
             <span>{formatDuration(item.project.duration)}</span>
           )}
-          {/* Stars */}
-          {/* <span className="flex items-center gap-1">
-            {[...Array(5)].map((_, i) => {
-              const rating = typeof item.rating === "number" ? item.rating : 0;
-              if (i + 1 <= Math.floor(rating)) {
-                return <FaStar key={i} className="text-primary" />;
-              } else if (i + 1 === Math.floor(rating) + 1 && rating % 1 !== 0) {
-                return <FaStarHalfAlt key={i} className="text-primary" />;
-              } else {
-                return <FaStar key={i} className="text-gray-500" />;
-              }
-            })}
-          </span> */}
         </div>
         <p className="mt-4 max-w-lg line-clamp-5 leading-relaxed">
           {item.project?.synopsis || ""}
         </p>
-
-        {/* <div className="mt-4 w-full max-w-md flex items-center gap-2">
-          <div className="w-full h-2 bg-gray-700 rounded-full relative min-w-0">
-            <div
-              className="h-full bg-white rounded-full transition-all duration-500"
-              style={{ width: `${progress}%` }}
-            ></div>
-          </div>
-          <div className="text-sm flex-shrink-0">
-            {remainingTime}m remaining
-            {remainingTime}m remaining
-          </div>
-        </div> */}
 
         <motion.button
           whileHover={{ scale: 1.1 }}
@@ -172,7 +138,6 @@ const HeroSection = () => {
           onClick={() =>
             navigate(ROUTES.WATCH_MOVIE, { state: { movie: item } })
           }
-          // onClick={() => navigate(ROUTES.WATCH_MOVIE)}
         >
           <FaCirclePlay /> Watch
         </motion.button>

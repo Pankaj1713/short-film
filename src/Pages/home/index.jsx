@@ -9,7 +9,7 @@ import Ads from "../../Components/common/Ads";
 const Home = () => {
   return (
     <div className="bg-secondary ">
-      <Ads slot="8657" />
+      {/* <Ads slot="8657" /> */}
       <HeroSection />
       <TrendingSection />
       <LatestHits />
