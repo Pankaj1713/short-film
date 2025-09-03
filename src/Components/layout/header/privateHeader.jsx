@@ -251,7 +251,7 @@ const PrivateHeader = () => {
               <MenuItem
                 onClick={() => handleNavigation(ROUTES.FAVOURITE_MOVIES)}
               >
-                Favourite Movies
+                Favourite Films
               </MenuItem>
 
               <MenuItem onClick={() => handleNavigation(ROUTES.EDIT_PROFILE)}>

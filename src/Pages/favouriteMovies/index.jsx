@@ -35,16 +35,15 @@ const FavouriteMovies = ({ title }) => {
     getFavouriteMovies();
   }, [limit]);
 
-
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
       <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
-        Favourite Movies
+        Favourite Films
       </div>
 
       {movies?.length === 0 && !isFetching ? (
         <p className="text-paragraphColor text-lg mt-10">
-          No movies found in this category.
+          No film found in this category.
         </p>
       ) : (
         <div className="flex flex-col md:flex-row gap-6 items-start">
