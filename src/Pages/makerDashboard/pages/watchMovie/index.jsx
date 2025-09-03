@@ -64,7 +64,7 @@ const WatchMovie = () => {
         >
           <img
             src={data?.banner?.url}
-            alt="Movie Banner"
+            alt="Film Banner"
             className={`w-full h-full object-cover absolute top-0 left-0 transition-opacity duration-1000 ${
               showVideo ? "opacity-0" : "opacity-100"
             }`}

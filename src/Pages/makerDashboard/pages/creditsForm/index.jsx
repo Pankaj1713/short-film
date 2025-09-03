@@ -661,7 +661,6 @@ const CreditsForm = () => {
         onSubmit={handleSubmit}
       >
         {({ values, setFieldValue, isSubmitting }) => {
-          console.log({ values });
           return (
             <Form className="space-y-6">
               {renderDirectorGroup(values, setFieldValue)}

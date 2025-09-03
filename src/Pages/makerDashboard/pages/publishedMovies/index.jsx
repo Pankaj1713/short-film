@@ -22,7 +22,7 @@ const PublishedMovies = ({ uploadsData, isLoading }) => {
       <div className="py-10 bg-black text-white">
         <div className="flex items-center justify-between mb-6">
           <div className="text-3xl md:text-5xl font-bold font-bebas">
-            published movies
+            published films
           </div>
         </div>
         <div>
@@ -73,7 +73,7 @@ const PublishedMovies = ({ uploadsData, isLoading }) => {
             </div>
           ) : (
             <div className="text-center text-gray-500 text-lg py-10">
-              No movies found.
+              No films found.
             </div>
           )}
         </div>

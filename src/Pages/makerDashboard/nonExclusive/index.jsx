@@ -413,7 +413,7 @@ const NonExclusive = () => {
             <h2 className="text-lg font-semibold my-2">8.2 Compliance</h2>
             <p>
               You agree to comply with all applicable laws, regulations, and
-              these Terms when submitting Content to us. Shape
+              these Terms when submitting Content to us.
             </p>
           </section>
 
@@ -595,9 +595,11 @@ const NonExclusive = () => {
               content will be handled on a case-by-case basis and documented
               separately. Opt-Out Option: If you wish to opt out of specific
               promotional use, you may submit a written request to
-              support@theshortfilmshow.com. We will make reasonable efforts to
-              accommodate your request, subject to operational and legal
-              constraints.
+              <a href="mailto:support@theshortfilmshow.com">
+                support@theshortfilmshow.com
+              </a>
+              . We will make reasonable efforts to accommodate your request,
+              subject to operational and legal constraints.
             </p>
           </section>
 
@@ -613,8 +615,10 @@ const NonExclusive = () => {
               http://theshortfilmshow.com/privacy-policy/. Filmmaker data will
               be stored for five (5) years from the last activity on the
               platform. You may request deletion of your data by contacting
-              support@theshortfilmshow.com, subject to legal and financial
-              obligations.
+              <a href="mailto:support@theshortfilmshow.com">
+                support@theshortfilmshow.com
+              </a>
+              , subject to legal and financial obligations.
             </p>
           </section>
 

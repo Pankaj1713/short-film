@@ -33,7 +33,7 @@ const AboutAuthor = () => {
 
       if (newMovies?.length < LIMIT) setHasMore(false);
     } catch (error) {
-      console.error("Error fetching movies:", error);
+      console.error("Error fetching films:", error);
     } finally {
       setIsFetching(false);
     }
@@ -83,7 +83,7 @@ const AboutAuthor = () => {
       </div>
       <div className="px-4 py-20 bg-black text-white">
         <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-          Movies by{" "}
+          Films by{" "}
           {movie?.project?.directors?.map((director) => director.name)}
         </h2>
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">

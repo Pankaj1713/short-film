@@ -94,7 +94,7 @@ const Movies = ({ movie }) => {
         }
       }
     } catch (error) {
-      console.error("Error saving/removing movie:", error);
+      console.error("Error saving/removing film:", error);
     }
   };
 
@@ -110,7 +110,7 @@ const Movies = ({ movie }) => {
         >
           <img
             src={movie?.banner?.url}
-            alt="Movie Banner"
+            alt="Film Banner"
             className={`w-full h-full object-cover absolute top-0 left-0 transition-opacity duration-1000 ${
               showVideo ? "opacity-0" : "opacity-100"
             }`}

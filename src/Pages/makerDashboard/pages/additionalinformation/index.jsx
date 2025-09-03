@@ -4,7 +4,6 @@ import "react-datepicker/dist/react-datepicker.css";
 import Button from "../../../../Components/common/button";
 import { Checkbox } from "@material-tailwind/react";
 import Select from "react-select";
-import AsyncSelect from "react-select/async";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../../router/routes";
 import {
@@ -14,7 +13,7 @@ import {
   languageOptions,
   projectTypeOptions,
 } from "../../../../Utils/enums";
-import { ACCESS_KEY, LIBRARY_ID, customStyles } from "../../../../Utils/utils";
+import { customStyles } from "../../../../Utils/utils";
 import { getAPI, putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import DatePicker from "react-datepicker";

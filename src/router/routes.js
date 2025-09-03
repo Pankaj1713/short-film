@@ -20,7 +20,6 @@ export const ROUTES = {
   ADMIN_DASHBOARD: "/filmmaker",
   PUBLISHED_MOVIES: "/published-movies",
   EARNINGS: "/Earnings",
-  UPLOAD_MOVIES: "/upload-movies",
   MOVIE_SUBMISSION: "/short-film",
   ADDITIONAL_INFORMATION: "/additional-information",
   CREDITS_FORM: "/credits",

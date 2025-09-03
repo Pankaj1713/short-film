@@ -40,7 +40,7 @@ const validationSchema = Yup.object().shape({
   synopsisOriginal: Yup.string().required("Required"),
   agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
   movieFile: Yup.mixed()
-    .required("Movie file is required")
+    .required("Film file is required")
     .test("fileSize", "The file is too large. Max size is 10GB", (value) => {
       if (!value || typeof value === "string") return true;
 
@@ -371,7 +371,7 @@ const MovieSubmissionForm = () => {
 
       if (!uploadId) throw new Error("Upload ID missing");
 
-      toast.success("Movie uploaded successfully");
+      toast.success("Film uploaded successfully");
 
       const { file, trailer, behindTheScene, ...cleanedData } = res?.data || {};
       navigate(ROUTES.ADDITIONAL_INFORMATION, {

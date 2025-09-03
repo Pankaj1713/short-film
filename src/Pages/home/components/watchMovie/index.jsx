@@ -14,7 +14,7 @@ const WatchMovies = () => {
   const movie = location?.state?.movie;
 
   const handleWatch = () => {
-    toast.info("Login first to watch the movie");
+    toast.info("Login first to watch the film");
     navigate(ROUTES.LOGIN);
   };
 
@@ -30,7 +30,7 @@ const WatchMovies = () => {
         >
           <img
             src={movie?.banner?.url}
-            alt="Movie Background"
+            alt="Film Background"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />

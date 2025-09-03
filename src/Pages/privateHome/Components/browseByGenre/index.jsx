@@ -130,14 +130,14 @@ const BrowseByGenre = () => {
                       >
                         <img
                           src={movie.poster.url}
-                          alt={`movie-${i}`}
+                          alt={`film-${i}`}
                           className="w-full h-64 object-cover"
                         />
                       </div>
                     ))
                   ) : (
                     <p className="text-paragraphColor w-full h-[270px] flex items-center justify-center">
-                      No movies found.
+                      No film found.
                     </p>
                   )
                 ) : null}

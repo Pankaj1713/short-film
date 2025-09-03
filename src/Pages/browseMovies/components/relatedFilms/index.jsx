@@ -31,7 +31,7 @@ export default function RelatedFilms({ selectedMovie }) {
 
       if (newMovies?.length < LIMIT) setHasMore(false);
     } catch (error) {
-      console.error("Error fetching movies:", error);
+      console.error("Error fetching films:", error);
     } finally {
       setIsFetching(false);
     }
@@ -87,13 +87,6 @@ export default function RelatedFilms({ selectedMovie }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
                 <div className="absolute bottom-0 p-4 z-10">
-                  {/* <p className="text-sm text-white capitalize w-fit p-2 px-6 bg-gray-500 rounded-md text-center">
-                    {movie?.project?.genres?.length > 0
-                      ? movie?.project?.genres
-                          .map((genre) => genre?.name)
-                          .join(", ")
-                      : "N/A"}
-                  </p> */}
                   {movie?.project?.genres?.length > 0 ? (
                     movie?.project?.genres
                       ?.slice(0, 1)

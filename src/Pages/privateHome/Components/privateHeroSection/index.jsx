@@ -120,7 +120,7 @@ const PrivateHeroSection = () => {
         >
           <img
             src={item.banner?.url || ""}
-            alt="Movie Banner"
+            alt="Film Banner"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0" />

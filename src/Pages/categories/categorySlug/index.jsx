@@ -71,7 +71,7 @@ const CategorySlug = () => {
 
       {movies?.length === 0 && !isFetching ? (
         <p className="text-paragraphColor text-lg mt-10">
-          No movies found in this category.
+          No film found in this category.
         </p>
       ) : (
         <div className="flex flex-col md:flex-row gap-6 items-start">

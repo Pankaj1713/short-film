@@ -43,7 +43,7 @@ const PayMovieModal = ({ open, handleOpen, userId, fixedAmount }) => {
             <FaPoundSign className="h-10 w-10 text-black" />
           </div>
           <h2 className="uppercase text-white text-3xl font-bebas">Payment</h2>
-          <p className="text-white">Pay for movie submission</p>
+          <p className="text-white">Pay for film submission</p>
           <p className="text-4xl text-white font-bold">
             £ {fixedAmount.toFixed(2)}
           </p>

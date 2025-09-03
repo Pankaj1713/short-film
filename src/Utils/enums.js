@@ -63,34 +63,6 @@ export const projectTypeOptions = [
   { value: "other", label: "Other" },
 ];
 
-export const uploadMovie = [
-  {
-    title: "Upload Movie (max 10GB)",
-    button: "Upload Movie",
-    format: "Supported format: .mp4",
-    name: "movieFile",
-  },
-  {
-    title: "Upload Movie Thumbnail",
-    button: "Upload Thumbnail",
-    format: "Supported format: .jpg, .png",
-    name: "thumbnail",
-  },
-  {
-    title: "Upload Movie Trailer",
-    button: "Upload Trailer",
-    format: "Supported format: .mp4",
-    name: "trailer",
-  },
-  {
-    title: "Upload Behind The Scene of Movie",
-    button: "Upload Behind The Scene",
-    format: "Supported format: .mp4",
-    name: "behindScene",
-    optional: true,
-  },
-];
-
 export const trendingMovies = [
   { count: "images/count/1.svg" },
   { count: "images/count/2.svg" },

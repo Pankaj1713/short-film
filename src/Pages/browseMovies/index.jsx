@@ -13,7 +13,6 @@ const BrowseMovies = () => {
 
   const location = useLocation();
   const movie = location?.state?.movie;
-  console.log({ movie });
 
   const { id } = useParams();
 
@@ -25,7 +24,7 @@ const BrowseMovies = () => {
         const movies = res?.data || [];
         setSelectedMovie(movies);
       } catch (error) {
-        console.error("Error fetching movies:", error);
+        console.error("Error fetching films:", error);
       } finally {
         setLoading(false);
       }

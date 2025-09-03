@@ -348,7 +348,7 @@ export default function VideoPlayer() {
           });
         }
       } catch (error) {
-        console.error("Error updating movie time:", error);
+        console.error("Error updating film time:", error);
       }
     }, 5000);
 

@@ -111,7 +111,7 @@ const Dashboard = () => {
 
           <div className="py-10 bg-black text-white">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-              Most viewed movies
+              Most viewed films
             </h2>
             {mostViewed && mostViewed?.length > 0 ? (
               <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
@@ -172,7 +172,7 @@ const Dashboard = () => {
               </div>
             ) : (
               <div className="text-center text-gray-500 text-lg py-10">
-                No movies found.
+                No film found.
               </div>
             )}
           </div>
@@ -181,7 +181,7 @@ const Dashboard = () => {
 
           <div className="py-10 bg-black text-white">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-              Least viewed movies
+              Least viewed films
             </h2>
             {leastViewed && leastViewed?.length > 0 ? (
               <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
@@ -239,7 +239,7 @@ const Dashboard = () => {
               </div>
             ) : (
               <div className="text-center text-gray-500 text-lg py-10">
-                No movies found.
+                No film found.
               </div>
             )}
           </div>
@@ -247,7 +247,7 @@ const Dashboard = () => {
           {draftData?.length > 0 && (
             <div className="py-10 bg-black text-white">
               <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-                draft movies
+                draft films
               </h2>
               <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
                 {draftData?.map((movie, index) => (
@@ -256,9 +256,6 @@ const Dashboard = () => {
                     className="relative rounded-xl overflow-hidden cursor-pointer group"
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.3 }}
-                    // onClick={() =>
-                    //   navigate(ROUTES.WATCH_MOVIES, { state: movie })
-                    // }
                     onClick={() => {
                       if (movie.steps === 1) {
                         navigate(ROUTES.ADDITIONAL_INFORMATION, {
@@ -278,13 +275,6 @@ const Dashboard = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
                     <div className="absolute bottom-0 p-4 z-10">
-                      {/* <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center capitalize">
-                        {movie?.project?.genres?.length
-                          ? movie?.project?.genres
-                              ?.map((genre) => genre?.name)
-                              .join(", ")
-                          : "NA"}
-                      </p> */}
                       {movie?.project?.genres?.length > 0 ? (
                         movie?.project?.genres?.map((genre, index) =>
                           genre?.logo ? (

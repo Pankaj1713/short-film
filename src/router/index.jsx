@@ -57,9 +57,6 @@ const AdditionalInformation = lazy(() =>
 const MovieSubmissionForm = lazy(() =>
   import("../Pages/makerDashboard/pages/movieSubmissionForm")
 );
-const UploadMovie = lazy(() =>
-  import("../Pages/makerDashboard/pages/uploadMovie")
-);
 
 const Router = () => {
   const viewMode = useSelector((state) => state.auth.viewMode);
@@ -90,7 +87,6 @@ const Router = () => {
             <Route path={ROUTES.ADMIN_DASHBOARD} element={<MakerDashboard />} />
             <Route path={ROUTES.PUBLISHED_MOVIES} element={<Movies />} />
             <Route path={ROUTES.EARNINGS} element={<Earnings />} />
-            <Route path={ROUTES.UPLOAD_MOVIES} element={<UploadMovie />} />
             <Route path={ROUTES.WATCH_MOVIES} element={<WatchMovie />} />
 
             <Route
