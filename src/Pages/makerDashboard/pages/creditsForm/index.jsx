@@ -147,7 +147,7 @@ const CreditsForm = () => {
         ),
         awards: convertAwards(values.screenings),
         distributors: convertDistributors(values.distributors),
-        exclusive: distributionType === "exclusive" ? true : false,
+        exclusive: values.distributionType === "exclusive" ? true : false,
       };
 
       const params = {

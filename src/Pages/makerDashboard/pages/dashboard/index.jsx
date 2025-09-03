@@ -133,24 +133,19 @@ const Dashboard = () => {
                       />
                       <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
                       <div className="absolute bottom-0 p-4 z-10">
-                        {/* <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center capitalize">
-                          {movie?.project?.genres?.length
-                            ? movie?.project?.genres
-                                ?.map((genre) => genre?.name)
-                                .join(", ")
-                            : "NA"}
-                        </p> */}
                         {movie?.project?.genres?.length > 0 ? (
-                          movie?.project?.genres?.map((genre, index) =>
-                            genre?.logo ? (
-                              <img
-                                key={index}
-                                src={genre.logo}
-                                alt={genre.name || `Genre ${index + 1}`}
-                                className="h-12 w-30 object-contain rounded"
-                              />
-                            ) : null
-                          )
+                          movie?.project?.genres
+                            ?.slice(0, 1)
+                            ?.map((genre, index) =>
+                              genre?.logo ? (
+                                <img
+                                  key={index}
+                                  src={genre.logo}
+                                  alt={genre.name || `Genre ${index + 1}`}
+                                  className="h-12 w-30 object-contain rounded"
+                                />
+                              ) : null
+                            )
                         ) : (
                           <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
                             N/A
@@ -202,24 +197,19 @@ const Dashboard = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
                     <div className="absolute bottom-0 p-4 z-10">
-                      {/* <p className="text-sm text-white w-fit p-2 px-6 bg-gray-500 rounded-md text-center capitalize">
-                        {movie?.project?.genres?.length
-                          ? movie?.project?.genres
-                              ?.map((genre) => genre?.name)
-                              .join(", ")
-                          : "NA"}
-                      </p> */}
                       {movie?.project?.genres?.length > 0 ? (
-                        movie?.project?.genres?.map((genre, index) =>
-                          genre?.logo ? (
-                            <img
-                              key={index}
-                              src={genre.logo}
-                              alt={genre.name || `Genre ${index + 1}`}
-                              className="h-12 w-30 object-contain rounded"
-                            />
-                          ) : null
-                        )
+                        movie?.project?.genres
+                          ?.slice(0, 1)
+                          ?.map((genre, index) =>
+                            genre?.logo ? (
+                              <img
+                                key={index}
+                                src={genre.logo}
+                                alt={genre.name || `Genre ${index + 1}`}
+                                className="h-12 w-30 object-contain rounded"
+                              />
+                            ) : null
+                          )
                       ) : (
                         <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
                           N/A
@@ -276,16 +266,18 @@ const Dashboard = () => {
                     <div className="absolute inset-0 bg-gradient-to-b from-secondary/80 to-transparent" />
                     <div className="absolute bottom-0 p-4 z-10">
                       {movie?.project?.genres?.length > 0 ? (
-                        movie?.project?.genres?.map((genre, index) =>
-                          genre?.logo ? (
-                            <img
-                              key={index}
-                              src={genre.logo}
-                              alt={genre.name || `Genre ${index + 1}`}
-                              className="h-12 w-30 object-contain rounded"
-                            />
-                          ) : null
-                        )
+                        movie?.project?.genres
+                          ?.slice(0, 1)
+                          ?.map((genre, index) =>
+                            genre?.logo ? (
+                              <img
+                                key={index}
+                                src={genre.logo}
+                                alt={genre.name || `Genre ${index + 1}`}
+                                className="h-12 w-30 object-contain rounded"
+                              />
+                            ) : null
+                          )
                       ) : (
                         <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
                           N/A
