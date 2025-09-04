@@ -8,7 +8,6 @@ const EditorsChoice = () => {
     (state) => state?.home?.homeData?.editorChoices
   );
 
-
   const navigate = useNavigate();
 
   if (editorsChoice?.length === 0) {
@@ -32,7 +31,7 @@ const EditorsChoice = () => {
         {editorsChoice?.map((movie, index) => (
           <div key={index}>
             <img
-              src={movie.poster.url}
+              src={movie.banner.url}
               alt={movie.project.title}
               className="w-full h-36 object-cover rounded-md cursor-pointer"
               onClick={() =>

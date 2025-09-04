@@ -356,12 +356,20 @@ const MovieSubmissionForm = () => {
             }
           : null,
         behindTheScene: values.behindScene
-          ? values.behindScene.map((s) => ({
-              name: s.name,
-              url: s.url,
-              type: "image",
-            }))
+          ? Array.isArray(values.behindScene)
+            ? values.behindScene.map((s) => ({
+                name: s.name,
+                url: s.url,
+                type: "image",
+              }))
+            : {
+                name: values.behindScene.name,
+                url: values.behindScene.hlsUrl, // use video streaming URL
+                thumbnailUrl: values.behindScene.thumbnailUrl,
+                type: "video",
+              }
           : null,
+
         steps: 1,
       };
       // dispatch(setMovieForm(payload));
@@ -982,13 +990,12 @@ const MovieSubmissionForm = () => {
                     {!isBehindSceneUploading && values.behindScene && (
                       <div className="mt-4 w-full">
                         {/* Video Preview */}
-                        {values.behindScene.thumbnailUrl &&
-                        values.behindScene.thumbnailUrl.endsWith(".mp4") ? (
+                        {values.behindScene.type === "video" ? (
                           <div className="relative flex flex-col items-center">
                             <img
                               src={values.behindScene.thumbnailUrl}
-                              controls
-                              className="w-full max-h-48 rounded-md"
+                              alt="video-thumbnail"
+                              className="w-full max-h-48 rounded-md object-cover"
                             />
                             <button
                               type="button"

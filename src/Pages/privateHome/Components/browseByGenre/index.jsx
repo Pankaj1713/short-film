@@ -129,7 +129,7 @@ const BrowseByGenre = () => {
                         }
                       >
                         <img
-                          src={movie.poster.url}
+                          src={movie.banner.url}
                           alt={`film-${i}`}
                           className="w-full h-64 object-cover"
                         />

@@ -147,16 +147,18 @@ const CreditsForm = () => {
         ),
         awards: convertAwards(values.screenings),
         distributors: convertDistributors(values.distributors),
-        exclusive: values.distributionType === "exclusive" ? true : false,
+        // exclusive: values.distributionType === "exclusive" ? true : false,
       };
 
       const params = {
         ...data,
+        exclusive: values.distributionType === "exclusive" ? true : false,
         project: updatedProject,
       };
+
       const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
       await putAPI(url, params);
-      // toast.success("Form submitted successfully");
+      // // toast.success("Form submitted successfully");
       toggleModal();
       // navigate(ROUTES.ADMIN_DASHBOARD);
     } catch (error) {

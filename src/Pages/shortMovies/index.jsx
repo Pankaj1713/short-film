@@ -297,7 +297,7 @@ const ShortFilms = () => {
                   }
                 >
                   <img
-                    src={movie?.poster?.url}
+                    src={movie?.banner?.url}
                     alt={movie?.project?.title}
                     className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-300"
                   />

@@ -44,7 +44,7 @@ export default function BehindTheScenes() {
             }
           >
             <img
-              src={movie?.poster?.url}
+              src={movie?.banner?.url}
               alt={movie?.project?.title}
               className="w-full h-64 object-cover cursor-pointer"
             />

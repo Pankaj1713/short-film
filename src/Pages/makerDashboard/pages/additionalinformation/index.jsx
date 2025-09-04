@@ -31,7 +31,10 @@ const validationSchema = Yup.object().shape({
     .min(1, "At least one genre is required")
     .required("Required"),
 
-  flag: Yup.string().required("Required"),
+  flag: Yup.array()
+    .min(1, "At least one flag is required")
+    .required("Required"),
+
   completionDate: Yup.date()
     .required("Completion Date is required")
     .typeError("Invalid date"),
@@ -102,7 +105,6 @@ const AdditionalInformation = () => {
         subtitlesFiles: values.subtitles,
         steps: 2,
       };
-
       const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
       const res = await putAPI(url, params);
       navigate(ROUTES.CREDITS_FORM, { state: res?.data });
@@ -143,7 +145,7 @@ const AdditionalInformation = () => {
     subtitleFile: "",
     writers: "",
     rawCredits: "",
-    flag: "",
+    flag: [],
     // screeningsAwards: "",
     distributorInformation: "",
     submitterStatement: "",
@@ -198,37 +200,22 @@ const AdditionalInformation = () => {
                       />
                     </div>
 
-                    {/* <div className="w-full mt-4 md:mt-0">
-                      <Field
-                        name="flag"
-                        placeholder="* Flag(s)"
-                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md border focus:outline-none ${
-                          errors.flag && touched.flag
-                            ? "border-red-500"
-                            : "border border-borderColor"
-                        }`}
-                      />
-                      <div className="h-1 mt-1 flex items-center">
-                        <ErrorMessage
-                          name="flag"
-                          component="div"
-                          className="text-red-500 pt-2 text-sm"
-                        />
-                      </div>
-                    </div> */}
                     <div className="w-full mt-4 md:mt-0">
                       <Select
                         options={flagOptions}
                         placeholder="* Flag(s)"
-                        value={genderOptions.find(
-                          (option) => option.value === values.projectType
+                        value={flagOptions.filter((option) =>
+                          values.flag.includes(option.value)
                         )}
-                        onChange={(selectedOption) => {
-                          return setFieldValue(
+                        onChange={(selectedOptions) => {
+                          setFieldValue(
                             "flag",
-                            selectedOption ? selectedOption.label : ""
+                            selectedOptions
+                              ? selectedOptions.map((opt) => opt.value)
+                              : []
                           );
                         }}
+                        isMulti
                         isSearchable={false}
                         className="react-select-container"
                         classNamePrefix="react-select"
@@ -361,7 +348,7 @@ const AdditionalInformation = () => {
                                       <div className="w-full md:col-span-6">
                                         <Field
                                           name={`subtitles.${index}.language`}
-                                          placeholder="Language (e.g. en, fr, es)"
+                                          placeholder="Language"
                                           className="w-full px-3 py-2 bg-black border border-gray-600 text-white rounded-md focus:outline-none focus:ring-1 focus:ring-primary"
                                         />
                                       </div>
