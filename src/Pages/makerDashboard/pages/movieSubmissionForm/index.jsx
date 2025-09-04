@@ -610,6 +610,37 @@ const MovieSubmissionForm = () => {
                       />
                     </div>
                   </div>
+                  <div className="w-full md:mt-0">
+                    <div className="relative w-full">
+                      <Field
+                        name="synopsis"
+                        placeholder="* Short Description"
+                        className={`w-full pr-10 px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none resize-none ${
+                          errors.synopsis && touched.synopsis
+                            ? "border-red-500"
+                            : "border border-borderColor"
+                        }`}
+                      />
+
+                      <div className="absolute inset-y-0 right-3 flex items-center group cursor-pointer">
+                        <FiInfo className="h-5 w-5 text-gray-400" />
+
+                        <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                          A brief, engaging summary of your film (1–3
+                          sentences). This is the "logline" used in promotional
+                          spots to attract viewers.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="h-1 mt-1 flex items-center">
+                      <ErrorMessage
+                        name="synopsis"
+                        component="div"
+                        className="text-red-500 pt-2 text-sm"
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
