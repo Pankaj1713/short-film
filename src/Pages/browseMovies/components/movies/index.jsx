@@ -98,8 +98,6 @@ const Movies = ({ movie }) => {
     }
   };
 
-  console.log({ movie });
-
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}
@@ -226,7 +224,7 @@ const Movies = ({ movie }) => {
             </div>
 
             <p className="text-sm leading-relaxed text-paragraphColor">
-              {movie?.project?.biography ? movie.project.biography : "No Bio"}
+              {movie?.userId?.bio ? movie.userId.bio : "No Bio"}
             </p>
           </div>
         </div>
