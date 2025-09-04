@@ -692,11 +692,24 @@ const MovieSubmissionForm = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Upload Movie */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
+                    <div className="absolute top-3 right-3 group cursor-pointer">
+                      <FiInfo className="h-5 w-5 text-gray-400 hover:text-blue-400" />
+
+                      <div className="absolute bottom-full mb-2 right-0 w-72 rounded-lg bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 shadow-lg border border-gray-700">
+                        🎬 Please upload the final, clean, ready-to-stream
+                        version of your film. The file should not include any
+                        pre-roll content like colour bars, tones, or multiple
+                        production slates. We want to present your film exactly
+                        as you intended, from the very first frame. *(Max 10GB,
+                        .mp4 / .mov format)*
+                      </div>
+                    </div>
+
                     <p className="text-xl font-normal text-center">
                       Our main short film file (max 10GB)
                     </p>
+
                     <label className="mt-4">
                       <input
                         type="file"
@@ -722,9 +735,7 @@ const MovieSubmissionForm = () => {
                         <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
                           <div
                             className="bg-primary h-2 rounded-full transition-all duration-300"
-                            style={{
-                              width: `${movieFileProgress || 0}%`,
-                            }}
+                            style={{ width: `${movieFileProgress || 0}%` }}
                           />
                         </div>
                         <p className="text-sm mt-1 text-gray-300 text-center">
@@ -748,8 +759,8 @@ const MovieSubmissionForm = () => {
                     <p className="text-sm text-gray-300 mt-2">
                       Supported format: .mp4, .mov
                     </p>
+
                     <div className="h-1 mt-1 flex items-center">
-                      {/* ErrorMessage component assumes it gets 'name' prop */}
                       <ErrorMessage
                         name="movieFile"
                         component="div"
@@ -760,9 +771,21 @@ const MovieSubmissionForm = () => {
 
                   {/* Upload Thumbnail */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
+                    <div className="absolute top-3 right-3 group cursor-pointer">
+                      <FiInfo className="h-5 w-5 text-gray-400 hover:text-blue-400" />
+
+                      <div className="absolute bottom-full mb-2 right-0 w-72 rounded-lg bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-20 shadow-lg border border-gray-700">
+                        🖼️ This specific image will be displayed in the video
+                        player before a user presses play. If none is provided,
+                        a frame from the film will be used automatically.
+                        <br /> (.jpg / .png) (16:9)
+                      </div>
+                    </div>
+
                     <p className="text-xl font-normal text-center">
                       Video Thumbnail
                     </p>
+
                     <label className="mt-4">
                       <input
                         type="file"
@@ -808,6 +831,7 @@ const MovieSubmissionForm = () => {
                         </div>
                       </div>
                     )}
+
                     {values.thumbnail && (
                       <div className="mt-4 w-full">
                         <p className="text-sm text-gray-300 truncate text-center text-green-500">
@@ -817,6 +841,7 @@ const MovieSubmissionForm = () => {
                         </p>
                       </div>
                     )}
+
                     {uploadingIndex.thumbnail && (
                       <>
                         <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
@@ -832,9 +857,11 @@ const MovieSubmissionForm = () => {
                         </p>
                       </>
                     )}
+
                     <p className="text-sm text-gray-300 mt-2">
                       Supported format: .jpg, .png
                     </p>
+
                     <div className="h-1 mt-1 flex items-center">
                       <ErrorMessage
                         name="thumbnail"
@@ -846,9 +873,21 @@ const MovieSubmissionForm = () => {
 
                   {/* Upload Trailer */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
-                    <p className="text-xl font-normal text-center">
-                      Film Trailer
-                    </p>
+                    <div className="flex items-center justify-center gap-2">
+                      <p className="text-xl font-normal text-center">
+                        Film Trailer
+                      </p>
+
+                      {/* Tooltip Icon */}
+                      <div className="absolute top-3 right-3 group cursor-pointer">
+                        <FiInfo className="h-5 w-5 text-gray-400" />
+                        <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                          Upload the official trailer for your film. This will
+                          be hosted directly on the Showcase. (.mp4 format)
+                        </div>
+                      </div>
+                    </div>
+
                     <label className="mt-4">
                       <input
                         type="file"
@@ -868,6 +907,7 @@ const MovieSubmissionForm = () => {
                         Upload
                       </div>
                     </label>
+
                     {isTrailerUploading && (
                       <>
                         <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
@@ -910,6 +950,17 @@ const MovieSubmissionForm = () => {
 
                   {/* Upload Behind The Scene */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
+                    {/* Tooltip Icon */}
+                    <div className="absolute top-3 right-3 group cursor-pointer">
+                      <FiInfo className="h-5 w-5 text-gray-400" />
+                      <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                        This specific image will be displayed in the video
+                        player before a user presses play. If none is provided,
+                        a frame from the film will be used automatically.
+                        (.jpg/.png) (16:9)
+                      </div>
+                    </div>
+
                     <p className="text-xl font-normal text-center">
                       Behind The Scenes{" "}
                       <span className="text-sm text-gray-400">(optional)</span>
@@ -984,7 +1035,7 @@ const MovieSubmissionForm = () => {
                               try {
                                 const res = await uploadFileToS3(file);
                                 uploadedFiles.push({
-                                  url: res.url, // take only the url string
+                                  url: res.url,
                                   name: file.name,
                                 });
                                 setBehindSceneProgress(
@@ -1085,6 +1136,17 @@ const MovieSubmissionForm = () => {
 
                   {/* Upload Movie Banner - Single Image */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
+                    {/* Tooltip Icon */}
+                    <div className="absolute top-3 right-3 group cursor-pointer">
+                      <FiInfo className="h-5 w-5 text-gray-400" />
+                      <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                        This is the main widescreen image featured at the top of
+                        your film's page. For best results, this image should be
+                        void of any text and logos (16:9 aspect ratio,
+                        .jpg/.png)
+                      </div>
+                    </div>
+
                     <p className="text-xl font-normal text-center">
                       Hero Banner (16:9)
                     </p>
@@ -1165,9 +1227,22 @@ const MovieSubmissionForm = () => {
 
                   {/* Upload Movie Poster - Single Image */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
-                    <p className="text-xl font-normal text-center">
-                      Poster (1:2)
-                    </p>
+                    <div className="flex items-center justify-center gap-2 relative">
+                      <p className="text-xl font-normal text-center">
+                        Poster (1:2)
+                      </p>
+
+                      {/* Info Icon with Tooltip */}
+                      <div className="relative group cursor-pointer">
+                        <FiInfo className="h-5 w-5 text-gray-400" />
+                        <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                          The vertical, portrait-style image (like a movie
+                          poster) used in promotional grids and listings across
+                          the Showcase. (1:2 aspect ratio, .jpg/.png)
+                        </div>
+                      </div>
+                    </div>
+
                     <label className="mt-4">
                       <input
                         type="file"

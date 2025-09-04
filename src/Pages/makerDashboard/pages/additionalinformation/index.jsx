@@ -21,6 +21,7 @@ import { countryOptions } from "../../../../Utils/countryOptions";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
+import { FiInfo } from "react-icons/fi";
 
 const validationSchema = Yup.object().shape({
   countryOfOrigin: Yup.string().required("Required"),
@@ -200,28 +201,49 @@ const AdditionalInformation = () => {
                       />
                     </div>
 
-                    <div className="w-full mt-4 md:mt-0">
-                      <Select
-                        options={flagOptions}
-                        placeholder="* Flag(s)"
-                        value={flagOptions.filter((option) =>
-                          values.flag.includes(option.value)
-                        )}
-                        onChange={(selectedOptions) => {
-                          setFieldValue(
-                            "flag",
-                            selectedOptions
-                              ? selectedOptions.map((opt) => opt.value)
-                              : []
-                          );
-                        }}
-                        isMulti
-                        isSearchable={false}
-                        className="react-select-container"
-                        classNamePrefix="react-select"
-                        styles={customStyles}
-                      />
+                    <div className="w-full mt-4 md:mt-0 relative">
+                      {/* Select with tooltip */}
+                      <div className="relative">
+                        <Select
+                          options={flagOptions}
+                          placeholder="* Flag(s)"
+                          value={flagOptions.filter((option) =>
+                            values.flag.includes(option.value)
+                          )}
+                          onChange={(selectedOptions) => {
+                            setFieldValue(
+                              "flag",
+                              selectedOptions
+                                ? selectedOptions.map((opt) => opt.value)
+                                : []
+                            );
+                          }}
+                          isMulti
+                          isSearchable={false}
+                          className="react-select-container pr-10"
+                          classNamePrefix="react-select"
+                          styles={customStyles}
+                        />
 
+                        {/* Info Icon with Tooltip */}
+                        <div className="absolute top-1/2 right-3 -translate-y-1/2 group cursor-pointer">
+                          <FiInfo className="h-5 w-5 text-gray-400" />
+                          <div className="absolute bottom-full mb-2 right-0 w-72 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                            Please select all applicable content warnings for
+                            your film. This information is vital for us to apply
+                            the correct age rating and will help your film find
+                            the right audience.
+                            <span className="font-semibold">
+                              {" "}
+                              Please note:
+                            </span>{" "}
+                            This section can only be completed once and cannot
+                            be edited after submission.
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Error Message */}
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
                           name="flag"
@@ -234,16 +256,31 @@ const AdditionalInformation = () => {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     {" "}
-                    <div className="w-full">
-                      <Field
-                        name="duration"
-                        placeholder="* Running Time (HH:MM:SS)"
-                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md border focus:outline-none ${
-                          errors.duration && touched.duration
-                            ? "border-red-500"
-                            : "border border-borderColor"
-                        }`}
-                      />
+                    <div className="w-full relative">
+                      {/* Field with tooltip icon */}
+                      <div className="relative">
+                        <Field
+                          name="duration"
+                          placeholder="* Running Time (HH:MM:SS)"
+                          className={`w-full px-4 py-2 pr-10 bg-bgGray border text-paragraphColor rounded-md focus:outline-none ${
+                            errors.duration && touched.duration
+                              ? "border-red-500"
+                              : "border border-borderColor"
+                          }`}
+                        />
+
+                        {/* Info Icon with Tooltip */}
+                        <div className="absolute top-1/2 right-3 -translate-y-1/2 group cursor-pointer">
+                          <FiInfo className="h-5 w-5 text-gray-400" />
+                          <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                            The total duration of your film from the first frame
+                            to the last. Please use the HH:MM:SS format (e.g.,
+                            00:14:32).
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Error Message */}
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
                           name="duration"
@@ -281,9 +318,21 @@ const AdditionalInformation = () => {
 
                   <div className="col-span-2 w-full mt-4">
                     <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white w-full">
-                      <p className="text-xl font-semibold text-center mb-6">
-                        Subtitle Files (optional)
-                      </p>
+                      <div className="flex items-center justify-center relative mb-6">
+                        <p className="text-xl font-semibold text-center">
+                          Subtitle Files (optional)
+                        </p>
+
+                        {/* Tooltip Icon */}
+                        <div className="absolute top-0 right-3 group cursor-pointer">
+                          <FiInfo className="h-5 w-5 text-gray-400" />
+                          <div className="absolute bottom-full mb-2 right-0 w-72 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                            Upload a .srt subtitle file for your film. This is
+                            highly recommended for accessibility and reaching a
+                            wider audience.
+                          </div>
+                        </div>
+                      </div>
 
                       <FieldArray
                         name="subtitles"
@@ -300,7 +349,7 @@ const AdditionalInformation = () => {
                                       <div className="w-full md:col-span-4">
                                         <input
                                           type="file"
-                                          accept=".vtt"
+                                          accept=".vtt,.srt"
                                           id={`subtitle-${index}`}
                                           className="hidden"
                                           onChange={async (e) => {
@@ -332,7 +381,7 @@ const AdditionalInformation = () => {
                                         >
                                           {sub.file
                                             ? "Change File"
-                                            : "Upload .VTT"}
+                                            : "Upload .VTT / .SRT"}
                                         </label>
 
                                         {sub.url && (
@@ -386,30 +435,45 @@ const AdditionalInformation = () => {
                       />
 
                       <p className="text-sm text-gray-400 mt-4 text-center">
-                        Supported format: .vtt
+                        Supported formats: .vtt, .srt
                       </p>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
                     {" "}
-                    <div className="w-full">
-                      <Select
-                        options={languageOptions}
-                        placeholder="* Primary Language(s)"
-                        value={genderOptions.find(
-                          (option) => option.value === values.gender
-                        )}
-                        onChange={(selectedOption) =>
-                          setFieldValue(
-                            "language",
-                            selectedOption ? selectedOption.label : ""
-                          )
-                        }
-                        className="react-select-container"
-                        classNamePrefix="react-select"
-                        styles={customStyles}
-                      />
+                    <div className="w-full relative">
+                      {/* Select with tooltip icon */}
+                      <div className="relative">
+                        <Select
+                          options={languageOptions}
+                          placeholder="* Primary Language(s)"
+                          value={genderOptions.find(
+                            (option) => option.value === values.gender
+                          )}
+                          onChange={(selectedOption) =>
+                            setFieldValue(
+                              "language",
+                              selectedOption ? selectedOption.label : ""
+                            )
+                          }
+                          className="react-select-container pr-10"
+                          classNamePrefix="react-select"
+                          styles={customStyles}
+                        />
+
+                        {/* Info Icon with Tooltip */}
+                        <div className="absolute top-1/2 right-3 -translate-y-1/2 group cursor-pointer">
+                          <FiInfo className="h-5 w-5 text-gray-400" />
+                          <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                            Select the primary language spoken in your film.
+                            Please select "No Dialogue" for silent or
+                            music-driven films.
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Error Message */}
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
                           name="language"
@@ -477,27 +541,41 @@ const AdditionalInformation = () => {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
-                    <div>
-                      <Select
-                        options={genreOptions}
-                        placeholder="* Genre(s)"
-                        isMulti
-                        value={genreOptions.filter((option) =>
-                          values.genres.includes(option.value)
-                        )}
-                        onChange={(selectedOptions) => {
-                          setFieldValue(
-                            "genres",
-                            selectedOptions
-                              ? selectedOptions.map((option) => option.value)
-                              : []
-                          );
-                        }}
-                        className="react-select-container capitalize"
-                        classNamePrefix="react-select"
-                        styles={customStyles}
-                        menuPortalTarget={document.body}
-                      />
+                    <div className="w-full relative">
+                      {/* Select with tooltip icon */}
+                      <div className="relative">
+                        <Select
+                          options={genreOptions}
+                          placeholder="* Genre(s)"
+                          isMulti
+                          value={genreOptions.filter((option) =>
+                            values.genres.includes(option.value)
+                          )}
+                          onChange={(selectedOptions) => {
+                            setFieldValue(
+                              "genres",
+                              selectedOptions
+                                ? selectedOptions.map((option) => option.value)
+                                : []
+                            );
+                          }}
+                          className="react-select-container pr-10 capitalize"
+                          classNamePrefix="react-select"
+                          styles={customStyles}
+                          menuPortalTarget={document.body}
+                        />
+
+                        {/* Info Icon with Tooltip */}
+                        <div className="absolute top-1/2 right-3 -translate-y-1/2 group cursor-pointer">
+                          <FiInfo className="h-5 w-5 text-gray-400" />
+                          <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                            Select all genres that apply. This is crucial for
+                            helping viewers discover your film on the Showcase.
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Error Message */}
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
                           name="genres"
