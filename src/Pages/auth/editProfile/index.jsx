@@ -9,18 +9,19 @@ import { getAPI, putAPI } from "../../../api/services";
 import Spinner from "../../../Components/common/spinner";
 import { updateUser } from "../../../Store/slices/authSlice";
 import { useDispatch } from "react-redux";
+
 const EditProfile = () => {
   const [localProfileData, setLocalProfileData] = useState(null);
-
   const [isLoading, setIsLoading] = useState(false);
   const [imagePreview, setImagePreview] = useState("");
-
   const fileRef = useRef();
   const dispatch = useDispatch();
 
   const validationSchema = Yup.object({
     name: Yup.string().required("Name is required"),
+    bio: Yup.string().required("Bio is required"),
     email: Yup.string().email("Invalid email").required("Email is required"),
+    // bio: Yup.string().max(300, "Bio cannot exceed 300 characters").nullable(),
   });
 
   useEffect(() => {
@@ -58,8 +59,12 @@ const EditProfile = () => {
 
       const payload = {
         name: values.name,
-        image: imageUrl || localProfileData?.image,
+        // image: imageUrl || localProfileData?.image,
+        bio: values.bio,
       };
+      if (imageUrl) {
+        payload.image = imageUrl;
+      }
 
       await putAPI(APIS.EDIT_PROFILE, payload);
       toast.success("Profile updated successfully!");
@@ -68,6 +73,7 @@ const EditProfile = () => {
         updateUser({
           name: values.name,
           image: imageUrl,
+          bio: values.bio,
         })
       );
     } catch (error) {
@@ -116,6 +122,7 @@ const EditProfile = () => {
           initialValues={{
             name: localProfileData?.name || "",
             email: localProfileData?.email || "",
+            bio: localProfileData?.bio || "",
             profileImage: null,
           }}
           validationSchema={validationSchema}
@@ -137,6 +144,7 @@ const EditProfile = () => {
                 className="hidden"
               />
 
+              {/* Name */}
               <div>
                 <Field
                   name="name"
@@ -155,6 +163,7 @@ const EditProfile = () => {
                 </div>
               </div>
 
+              {/* Email */}
               <div>
                 <Field
                   name="email"
@@ -163,6 +172,26 @@ const EditProfile = () => {
                   className="w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none disabled:cursor-not-allowed"
                   disabled
                 />
+              </div>
+
+              {/* Bio */}
+              <div>
+                <Field
+                  as="textarea"
+                  name="bio"
+                  placeholder="Tell us about yourself..."
+                  rows="4"
+                  className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none resize-none ${
+                    errors.bio && touched.bio ? "border border-red-500" : ""
+                  }`}
+                />
+                <div className="h-5">
+                  <ErrorMessage
+                    name="bio"
+                    component="div"
+                    className="text-red-500 text-sm"
+                  />
+                </div>
               </div>
 
               <Button

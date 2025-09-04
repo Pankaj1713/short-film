@@ -325,7 +325,7 @@ const PrivateHeader = () => {
               Browse by Genre
             </Link>
             <Button variant="primary" onClick={handleSwitch}>
-              Switch to User
+              Upload a Short Film
             </Button>
             <div className="flex items-center space-x-4">
               <FaBell

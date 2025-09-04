@@ -228,7 +228,7 @@ const MakerHeader = () => {
             Earnings
           </Link> */}
           <Button variant="primary" onClick={handleSwitch}>
-            Switch to User
+            Explore Films
           </Button>
           <div className="flex items-center space-x-4">
             <FaSearch

@@ -60,7 +60,7 @@ const AboutAuthor = () => {
             <img
               src="/images/profileImage.png"
               alt="Jon Favreau"
-              className="w-full h-full rounded-full object-cover"
+              className="w-full h-full rounded-md object-cover"
             />
           </div>
           <h3 className="text-xl font-bold">
@@ -83,8 +83,7 @@ const AboutAuthor = () => {
       </div>
       <div className="px-4 py-20 bg-black text-white">
         <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-          Films by{" "}
-          {movie?.project?.directors?.map((director) => director.name)}
+          Films by {movie?.project?.directors?.map((director) => director.name)}
         </h2>
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
           {movies.map((movie, index) => (
@@ -93,9 +92,10 @@ const AboutAuthor = () => {
               className="relative rounded-xl overflow-hidden cursor-pointer group"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
-              onClick={() =>
-                navigate(ROUTES.BROWSE_MOVIES, { state: { movie: movie } })
-              }
+              // onClick={() =>
+              //   navigate(ROUTES.BROWSE_MOVIES, { state: { movie: movie } })
+              // }
+              onClick={() => navigate(`/browse/${movie._id}`)}
             >
               <img
                 src={movie?.banner?.url}

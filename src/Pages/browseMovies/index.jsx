@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Movies from "./components/movies";
 import ShortMovie from "./components/shortMovie";
 import RelatedFilms from "./components/relatedFilms";
-import { useLocation, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { APIS } from "../../api/endPoints";
 import { getAPI } from "../../api/services";
 import Spinner from "../../Components/common/spinner";
@@ -11,9 +11,6 @@ const BrowseMovies = () => {
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const location = useLocation();
-  const movie = location?.state?.movie;
-
   const { id } = useParams();
 
   useEffect(() => {
@@ -21,14 +18,14 @@ const BrowseMovies = () => {
       setLoading(true);
       try {
         const res = await getAPI(`${APIS.GET_MOVIES}?_id=${id}`);
-        const movies = res?.data || [];
-        setSelectedMovie(movies);
+        setSelectedMovie(res?.data || null);
       } catch (error) {
         console.error("Error fetching films:", error);
       } finally {
         setLoading(false);
       }
     };
+
     if (id) {
       getMovies();
     }
@@ -48,9 +45,9 @@ const BrowseMovies = () => {
 
   return (
     <div className="bg-secondary text-white">
-      <Movies movie={id ? selectedMovie : movie} />
-      <ShortMovie selectedMovie={id ? selectedMovie : movie} />
-      <RelatedFilms selectedMovie={id ? selectedMovie : movie} />
+      <Movies movie={selectedMovie} />
+      <ShortMovie selectedMovie={selectedMovie} />
+      <RelatedFilms selectedMovie={selectedMovie} />
     </div>
   );
 };

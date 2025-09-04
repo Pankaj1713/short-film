@@ -75,9 +75,8 @@ const HeroSection = () => {
 
   const item = movies[currentIndex];
 
-
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div className="relative w-full  h-[80vh] sm:h-screen overflow-hidden">
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={currentIndex}

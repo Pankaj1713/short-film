@@ -98,10 +98,12 @@ const Movies = ({ movie }) => {
     }
   };
 
+  console.log({ movie });
+
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}
-      <div className="relative w-full h-screen overflow-hidden">
+      <div className="relative w-full h-[80vh] sm:h-screen overflow-hidden">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

@@ -34,11 +34,12 @@ const EditorsChoice = () => {
               src={movie.banner.url}
               alt={movie.project.title}
               className="w-full h-36 object-cover rounded-md cursor-pointer"
-              onClick={() =>
-                navigate(ROUTES.BROWSE_MOVIES, {
-                  state: { movie: movie },
-                })
-              }
+              // onClick={() =>
+              //   navigate(ROUTES.BROWSE_MOVIES, {
+              //     state: { movie: movie },
+              //   })
+              // }
+              onClick={() => navigate(`/browse/${movie._id}`)}
             />
             <p className="mt-1 text-sm">{movie.project.title}</p>
           </div>

@@ -122,11 +122,12 @@ const BrowseByGenre = () => {
                       <div
                         key={i}
                         className="rounded-lg overflow-hidden hover:scale-105 transition-transform duration-300 cursor-pointer"
-                        onClick={() =>
-                          navigate(ROUTES.BROWSE_MOVIES, {
-                            state: { movie: movie },
-                          })
-                        }
+                        // onClick={() =>
+                        //   navigate(ROUTES.BROWSE_MOVIES, {
+                        //     state: { movie: movie },
+                        //   })
+                        // }
+                        onClick={() => navigate(`/browse/${movie._id}`)}
                       >
                         <img
                           src={movie.banner.url}

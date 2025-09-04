@@ -290,11 +290,7 @@ const ShortFilms = () => {
                 <div
                   key={index}
                   className="relative rounded-xl overflow-hidden group shadow-lg cursor-pointer"
-                  onClick={() =>
-                    navigate(ROUTES.BROWSE_MOVIES, {
-                      state: { movie: movie },
-                    })
-                  }
+                  onClick={() => navigate(`/browse/${movie._id}`)}
                 >
                   <img
                     src={movie?.banner?.url}

@@ -46,9 +46,10 @@ export default function NewReleases() {
               className="relative rounded-xl overflow-hidden cursor-pointer group"
               whileHover={{ scale: 1.05 }}
               transition={{ duration: 0.3 }}
-              onClick={() =>
-                navigate(ROUTES.BROWSE_MOVIES, { state: { movie: movie } })
-              }
+              // onClick={() =>
+              //   navigate(ROUTES.BROWSE_MOVIES, { state: { movie: movie } })
+              // }
+              onClick={() => navigate(`/browse/${movie._id}`)}
             >
               <img
                 src={movie?.banner?.url}

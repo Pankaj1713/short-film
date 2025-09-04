@@ -42,11 +42,12 @@ const TrendingSection = () => {
                 <motion.div
                   className="overflow-hidden flex-shrink-0 w-40 md:w-48 relative"
                   whileHover={{ scale: 1.1 }}
-                  onClick={() =>
-                    navigate(ROUTES.BROWSE_MOVIES, {
-                      state: { movie: movie },
-                    })
-                  }
+                  // onClick={() =>
+                  //   navigate(ROUTES.BROWSE_MOVIES, {
+                  //     state: { movie: movie },
+                  //   })
+                  // }
+                  onClick={() => navigate(`/browse/${movie._id}`)}
                 >
                   <img
                     src={movie?.poster?.url}
