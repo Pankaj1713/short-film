@@ -100,7 +100,7 @@ const Login = () => {
       }
     } catch (error) {
       console.error("Login or Get Devices failed", error);
-      toast.error(error?.response?.data?.message);
+      // toast.error(error?.response?.data?.message);
     }
   };
 

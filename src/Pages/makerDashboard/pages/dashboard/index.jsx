@@ -83,13 +83,13 @@ const Dashboard = () => {
               type="button"
               onClick={() => navigate(ROUTES.MOVIE_SUBMISSION)}
             >
-              Upload Movie
+              Upload Film
             </Button>
           </div>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
-                <div className="text-2xl">Total Movies</div>
+                <div className="text-2xl">Total Films</div>
                 <div className="text-3xl md:">{data?.totalMovies ?? "N/A"}</div>
               </div>
             </div>
