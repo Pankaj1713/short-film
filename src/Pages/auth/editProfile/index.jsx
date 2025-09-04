@@ -20,7 +20,13 @@ const EditProfile = () => {
   const validationSchema = Yup.object({
     name: Yup.string().required("Name is required"),
     bio: Yup.string().required("Bio is required"),
-    email: Yup.string().email("Invalid email").required("Email is required"),
+    email: Yup.string()
+      .required("Email is required")
+      .test("valid-email", "Email is invalid", function (value) {
+        if (!value) return false;
+        if (value.length < 2) return true;
+        return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/.test(value);
+      }),
     // bio: Yup.string().max(300, "Bio cannot exceed 300 characters").nullable(),
   });
 

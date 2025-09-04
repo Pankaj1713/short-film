@@ -13,10 +13,11 @@ import Spinner from "../../../Components/common/spinner";
 const validationSchema = Yup.object({
   email: Yup.string()
     .required("Email is required")
-    .matches(
-      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|net|org|edu|co.uk|tv)$/,
-      "Invalid email format"
-    ),
+    .test("valid-email", "Email is invalid", function (value) {
+      if (!value) return false;
+      if (value.length < 2) return true;
+      return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value);
+    }),
 });
 
 const ForgotPassword = () => {

@@ -30,7 +30,13 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
 const validationSchema = Yup.object().shape({
   firstName: Yup.string().required("Required"),
   lastName: Yup.string().required("Required"),
-  email: Yup.string().email("Invalid").required("Required"),
+  email: Yup.string()
+    .required("Email is required")
+    .test("valid-email", "Email is invalid", function (value) {
+      if (!value) return false;
+      if (value.length < 2) return true;
+      return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value);
+    }),
   phone: Yup.string().required("Required"),
   birthdate: Yup.string().required("Required"),
   homeAddress: Yup.string().required("Required"),
