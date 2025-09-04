@@ -23,7 +23,7 @@ import { uploadFileToS3 } from "../../../../Services/s3Service";
 import "react-datepicker/dist/react-datepicker.css";
 import "react-phone-input-2/lib/style.css";
 import { useDispatch, useSelector } from "react-redux";
-import { setMovieForm } from "../../../../Store/slices/movieSlice";
+import { FiInfo } from "react-icons/fi";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
 
@@ -37,13 +37,11 @@ const validationSchema = Yup.object().shape({
       if (value.length < 2) return true;
       return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value);
     }),
-  phone: Yup.string().required("Required"),
   birthdate: Yup.string().required("Required"),
-  homeAddress: Yup.string().required("Required"),
   projectTitle: Yup.string().required("Required"),
-  projectTitleOriginal: Yup.string().required("Required"),
+  // projectTitleOriginal: Yup.string().required("Required"),
   synopsis: Yup.string().required("Required"),
-  synopsisOriginal: Yup.string().required("Required"),
+  // synopsisOriginal: Yup.string().required("Required"),
   agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
   movieFile: Yup.mixed()
     .required("Film file is required")
@@ -55,8 +53,8 @@ const validationSchema = Yup.object().shape({
 
       return actualFile.size <= MAX_FILE_SIZE;
     }),
-  thumbnail: Yup.mixed().required("Thumbnail is required"),
-  trailer: Yup.mixed().required("Trailer is required"),
+  // thumbnail: Yup.mixed().required("Thumbnail is required"),
+  // trailer: Yup.mixed().required("Trailer is required"),
   banner: Yup.mixed().required("Banner is required"),
   poster: Yup.mixed().required("Poster is required"),
 });
@@ -453,7 +451,7 @@ const MovieSubmissionForm = () => {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 mb-4 gap-x-4">
-                    <div className="w-full">
+                    {/* <div className="w-full">
                       <DatePicker
                         selected={values.birthdate}
                         onChange={(date) => setFieldValue("birthdate", date)}
@@ -475,7 +473,44 @@ const MovieSubmissionForm = () => {
                           className="text-red-500 pt-2 text-sm"
                         />
                       </div>
+                    </div> */}
+
+                    <div className="w-full relative">
+                      <div className="relative w-full">
+                        <DatePicker
+                          selected={values.birthdate}
+                          onChange={(date) => setFieldValue("birthdate", date)}
+                          placeholderText="* Date of Birth"
+                          className={`w-full pr-10 px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
+                            errors.birthdate && touched.birthdate
+                              ? "border-red-500"
+                              : "border border-borderColor"
+                          }`}
+                          wrapperClassName="w-full"
+                          showYearDropdown
+                          dropdownMode="select"
+                          maxDate={new Date()}
+                        />
+
+                        <div className="absolute inset-y-0 right-3 flex items-center group cursor-pointer">
+                          <FiInfo className="h-5 w-5 text-gray-400" />
+
+                          <div className="absolute bottom-full mb-2 right-0 w-56 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                            Your date of birth is used for verification purposes
+                            only.
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="h-1 mt-1 flex items-center">
+                        <ErrorMessage
+                          name="birthdate"
+                          component="div"
+                          className="text-red-500 pt-2 text-sm"
+                        />
+                      </div>
                     </div>
+
                     <div className="w-full mt-4 md:mt-0">
                       <Select
                         options={genderOptions}
@@ -539,13 +574,6 @@ const MovieSubmissionForm = () => {
                           color: "white",
                         }}
                       />
-                      <div className="h-1 mt-1 flex items-center">
-                        {errors.phone && touched.phone && (
-                          <div className="text-red-500 pt-2 text-sm">
-                            {errors.phone}
-                          </div>
-                        )}
-                      </div>
                     </div>
                   </div>
 
@@ -559,13 +587,6 @@ const MovieSubmissionForm = () => {
                           : "border border-borderColor"
                       }`}
                     />
-                    <div className="h-1 mt-1 flex items-center">
-                      <ErrorMessage
-                        name="homeAddress"
-                        component="div"
-                        className="text-red-500 pt-2 text-sm"
-                      />
-                    </div>
                   </div>
                 </div>
 
@@ -607,27 +628,40 @@ const MovieSubmissionForm = () => {
                             : "border border-borderColor"
                         }`}
                       />
-                      <div className="h-1 mt-1 flex items-center">
+                      {/* <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
                           name="projectTitleOriginal"
                           component="div"
                           className="text-red-500 pt-2 text-sm"
                         />
-                      </div>
+                      </div> */}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
-                    <div className=" md:mt-0">
-                      <Field
-                        name="synopsis"
-                        placeholder="* Short Description"
-                        className={`w-full px-4 py-2  bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
-                          errors.synopsis && touched.synopsis
-                            ? "border-red-500"
-                            : "border border-borderColor"
-                        }`}
-                      />
+                    <div className="w-full md:mt-0">
+                      <div className="relative w-full">
+                        <Field
+                          name="synopsis"
+                          placeholder="* Short Description"
+                          className={`w-full pr-10 px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none resize-none ${
+                            errors.synopsis && touched.synopsis
+                              ? "border-red-500"
+                              : "border border-borderColor"
+                          }`}
+                        />
+
+                        <div className="absolute inset-y-0 right-3 flex items-center group cursor-pointer">
+                          <FiInfo className="h-5 w-5 text-gray-400" />
+
+                          <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                            A brief, engaging summary of your film (1–3
+                            sentences). This is the "logline" used in
+                            promotional spots to attract viewers.
+                          </div>
+                        </div>
+                      </div>
+
                       <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
                           name="synopsis"
@@ -646,13 +680,13 @@ const MovieSubmissionForm = () => {
                             : "border border-borderColor"
                         }`}
                       />
-                      <div className="h-1 mt-1 flex items-center">
+                      {/* <div className="h-1 mt-1 flex items-center">
                         <ErrorMessage
                           name="synopsisOriginal"
                           component="div"
                           className="text-red-500 pt-2 text-sm"
                         />
-                      </div>
+                      </div> */}
                     </div>
                   </div>
                 </div>

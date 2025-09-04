@@ -95,8 +95,8 @@ const AdditionalInformation = () => {
         iso: values.isoFilm,
         firstTimeFilmmaker: values.firstTimeFilmMaker,
         rawCredits: values.rawCredits,
-        statement: values.submitterStatement,
-        biography: values.submitterBiography,
+        // statement: values.submitterStatement,
+        // biography: values.submitterBiography,
       };
 
       const params = {
@@ -148,8 +148,8 @@ const AdditionalInformation = () => {
     flag: [],
     // screeningsAwards: "",
     distributorInformation: "",
-    submitterStatement: "",
-    submitterBiography: "",
+    // submitterStatement: "",
+    // submitterBiography: "",
   };
   return (
     <div className="bg-secondary px-4 py-10 md:py-20 text-white">
@@ -732,20 +732,20 @@ const AdditionalInformation = () => {
                     </div>
                   </div>
 
-                  <div className="col-span-2 w-full mt-4">
+                  {/* <div className="col-span-2 w-full mt-4">
                     <Field
                       name="submitterStatement"
                       placeholder="Notes from the Creator"
                       className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
                     />
-                  </div>
-                  <div className="col-span-2 w-full mt-4">
+                  </div> */}
+                  {/* <div className="col-span-2 w-full mt-4">
                     <Field
                       name="submitterBiography"
                       placeholder="About the Submitter"
                       className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md  focus:outline-none"
                     />
-                  </div>
+                  </div> */}
                 </div>
 
                 <div className="flex justify-between gap-4">

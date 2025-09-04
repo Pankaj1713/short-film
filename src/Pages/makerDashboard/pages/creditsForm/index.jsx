@@ -77,22 +77,6 @@ const CreditsForm = () => {
     keyCast: Yup.array()
       .of(personSchema)
       .min(1, "At least one cast member is required"),
-    otherCredits: Yup.array()
-      .of(personSchema)
-      .min(1, "At least one other credit is required"),
-    rawCredits: Yup.array()
-      .of(personSchema)
-      .min(1, "At least one raw credit is required"),
-    screenings: Yup.array().of(
-      Yup.object().shape({
-        eventName: Yup.string(),
-        premiere: Yup.string(),
-        cityName: Yup.string(),
-        country: Yup.string(),
-        screeningDate: Yup.date().nullable(),
-        awards: Yup.string(),
-      })
-    ),
   });
 
   const handleSubmit = async (values) => {
@@ -103,8 +87,6 @@ const CreditsForm = () => {
             .filter(Boolean)
             .join(" ")
             .trim(),
-          bio: person.bio || "",
-          image: person.image || "",
         }));
       }
 
@@ -284,108 +266,6 @@ const CreditsForm = () => {
                 component="div"
                 className="text-red-500 text-sm mt-1"
               />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-            <div className="flex flex-col">
-              <label className="block mb-1 text-lg">Director Bio</label>
-              <Field
-                as="textarea"
-                name={`directors[${index}].bio`}
-                placeholder="Director Bio"
-                className="flex-1 px-4 py-2 bg-bgGray resize-none border border-borderColor text-paragraphColor rounded-md focus:outline-none min-h-[250px]"
-                onChange={(e) => {
-                  const updated = [...values.directors];
-                  updated[index].bio = e.target.value;
-                  setFieldValue("directors", updated);
-                }}
-                value={values.directors[index]?.bio || ""}
-              />
-              <ErrorMessage
-                name={`directors[${index}].bio`}
-                component="div"
-                className="text-red-500 text-sm mt-1"
-              />
-            </div>
-
-            <div className="flex flex-col justify-between min-h-[250px]">
-              <label className="block mb-2 text-lg">
-                Upload Director Image
-              </label>
-
-              <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center justify-center w-full h-full space-y-3">
-                {/* Upload Button */}
-                <label className="cursor-pointer">
-                  <input
-                    type="file"
-                    className="hidden"
-                    accept="image/*"
-                    onChange={(e) =>
-                      handleFileUpload(
-                        e,
-                        { name: `directors[${index}].image` },
-                        index,
-                        values,
-                        setFieldValue,
-                        setUploadingIndex,
-                        setUploadProgress,
-                        uploadFileToS3
-                      )
-                    }
-                  />
-                  <div className="bg-primary text-white font-medium py-2 px-6 rounded-md hover:bg-yellow-700 transition-all w-fit">
-                    Upload Image
-                  </div>
-                </label>
-
-                {/* Show file name */}
-                {values.directors[index]?.image && (
-                  <p className="text-sm mt-1 text-green-400 text-center">
-                    {typeof values.directors[index].image === "string"
-                      ? values.directors[index].image.split("/").pop()
-                      : values.directors[index].image.name}
-                  </p>
-                )}
-
-                {/* Show image preview */}
-                {values.directors[index]?.image && (
-                  <img
-                    src={
-                      typeof values.directors[index].image === "string"
-                        ? values.directors[index].image
-                        : URL.createObjectURL(values.directors[index].image)
-                    }
-                    alt="Uploaded Director"
-                    className="mt-2 rounded-full w-20 h-20 object-cover"
-                  />
-                )}
-
-                {/* Progress Bar */}
-                {uploadingIndex?.[`directors[${index}].image`] && (
-                  <>
-                    <div className="w-full bg-gray-800 rounded-full h-2 mt-2">
-                      <div
-                        className="bg-primary h-2 rounded-full transition-all duration-300"
-                        style={{
-                          width: `${
-                            uploadProgress?.[`directors[${index}].image`] || 0
-                          }%`,
-                        }}
-                      />
-                    </div>
-                    <p className="text-sm text-gray-300 mt-1 text-center">
-                      Uploading:{" "}
-                      {uploadProgress?.[`directors[${index}].image`] || 0}%
-                    </p>
-                  </>
-                )}
-
-                {/* Help Text */}
-                <p className="text-sm text-gray-400 text-center">
-                  Supported format: .jpg, .png
-                </p>
-              </div>
             </div>
           </div>
         </div>
