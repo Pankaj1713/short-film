@@ -39,9 +39,7 @@ const validationSchema = Yup.object().shape({
     }),
   birthdate: Yup.string().required("Required"),
   projectTitle: Yup.string().required("Required"),
-  // projectTitleOriginal: Yup.string().required("Required"),
   synopsis: Yup.string().required("Required"),
-  // synopsisOriginal: Yup.string().required("Required"),
   agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
   movieFile: Yup.mixed()
     .required("Film file is required")
@@ -85,9 +83,7 @@ const MovieSubmissionForm = () => {
     gender: "",
     homeAddress: "",
     projectTitle: "",
-    projectTitleOriginal: "",
     synopsis: "",
-    synopsisOriginal: "",
     movieFile: null,
     thumbnail: null,
     trailer: null,
@@ -324,9 +320,7 @@ const MovieSubmissionForm = () => {
         },
         project: {
           title: values.projectTitle,
-          orgTitle: values.projectTitleOriginal,
           synopsis: values.synopsis,
-          synopsisOrg: values.synopsisOriginal,
         },
         banner: {
           name: getFileNameFromUrl(values.banner),
@@ -597,96 +591,23 @@ const MovieSubmissionForm = () => {
                   Tell us a little about the film you're submitting.
                 </div>
 
-                <div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 mt-4 mb-4 gap-x-4">
-                    <div className="mt-4 md:mt-0">
-                      <Field
+                <div className="grid grid-cols-1 md:grid-cols-2 mt-4 mb-4 gap-x-4">
+                  <div className="mt-4 md:mt-0">
+                    <Field
+                      name="projectTitle"
+                      placeholder="* Film Title"
+                      className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
+                        errors.projectTitle && touched.projectTitle
+                          ? "border-red-500"
+                          : "border border-borderColor"
+                      }`}
+                    />
+                    <div className="h-1 mt-1 flex items-center">
+                      <ErrorMessage
                         name="projectTitle"
-                        placeholder="* Film Title"
-                        className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
-                          errors.projectTitle && touched.projectTitle
-                            ? "border-red-500"
-                            : "border border-borderColor"
-                        }`}
+                        component="div"
+                        className="text-red-500 pt-2 text-sm"
                       />
-                      <div className="h-1 mt-1 flex items-center">
-                        <ErrorMessage
-                          name="projectTitle"
-                          component="div"
-                          className="text-red-500 pt-2 text-sm"
-                        />
-                      </div>
-                    </div>
-                    <div className="mt-4 md:mt-0">
-                      <Field
-                        name="projectTitleOriginal"
-                        placeholder="* Original Language Title"
-                        className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
-                          errors.projectTitleOriginal &&
-                          touched.projectTitleOriginal
-                            ? "border-red-500"
-                            : "border border-borderColor"
-                        }`}
-                      />
-                      {/* <div className="h-1 mt-1 flex items-center">
-                        <ErrorMessage
-                          name="projectTitleOriginal"
-                          component="div"
-                          className="text-red-500 pt-2 text-sm"
-                        />
-                      </div> */}
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
-                    <div className="w-full md:mt-0">
-                      <div className="relative w-full">
-                        <Field
-                          name="synopsis"
-                          placeholder="* Short Description"
-                          className={`w-full pr-10 px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none resize-none ${
-                            errors.synopsis && touched.synopsis
-                              ? "border-red-500"
-                              : "border border-borderColor"
-                          }`}
-                        />
-
-                        <div className="absolute inset-y-0 right-3 flex items-center group cursor-pointer">
-                          <FiInfo className="h-5 w-5 text-gray-400" />
-
-                          <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
-                            A brief, engaging summary of your film (1–3
-                            sentences). This is the "logline" used in
-                            promotional spots to attract viewers.
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="h-1 mt-1 flex items-center">
-                        <ErrorMessage
-                          name="synopsis"
-                          component="div"
-                          className="text-red-500 pt-2 text-sm"
-                        />
-                      </div>
-                    </div>
-                    <div className="mt-4 md:mt-0">
-                      <Field
-                        name="synopsisOriginal"
-                        placeholder="* Original Language Description"
-                        className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
-                          errors.synopsisOriginal && touched.synopsisOriginal
-                            ? "border-red-500"
-                            : "border border-borderColor"
-                        }`}
-                      />
-                      {/* <div className="h-1 mt-1 flex items-center">
-                        <ErrorMessage
-                          name="synopsisOriginal"
-                          component="div"
-                          className="text-red-500 pt-2 text-sm"
-                        />
-                      </div> */}
                     </div>
                   </div>
                 </div>
@@ -873,15 +794,15 @@ const MovieSubmissionForm = () => {
 
                   {/* Upload Trailer */}
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
-                    <div className="flex items-center justify-center gap-2">
+                    <div className="flex items-center justify-center gap-2 relative">
                       <p className="text-xl font-normal text-center">
                         Film Trailer
                       </p>
 
-                      {/* Tooltip Icon */}
-                      <div className="absolute top-3 right-3 group cursor-pointer">
+                      {/* Tooltip Icon (relative to itself) */}
+                      <div className="ml-auto relative group cursor-pointer">
                         <FiInfo className="h-5 w-5 text-gray-400" />
-                        <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                        <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
                           Upload the official trailer for your film. This will
                           be hosted directly on the Showcase. (.mp4 format)
                         </div>
@@ -913,9 +834,7 @@ const MovieSubmissionForm = () => {
                         <div className="w-full bg-gray-800 rounded-full h-2 mt-3">
                           <div
                             className="bg-primary h-2 rounded-full transition-all duration-300"
-                            style={{
-                              width: `${trailerProgress || 0}%`,
-                            }}
+                            style={{ width: `${trailerProgress || 0}%` }}
                           />
                         </div>
                         <p className="text-sm mt-1 text-gray-300 text-center">
