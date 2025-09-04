@@ -774,7 +774,7 @@ const AdditionalInformation = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 mt-4 gap-x-4">
+                  <div className="grid mt-4 gap-x-4">
                     <label
                       htmlFor="firstTimeFilmMaker"
                       className="w-full bg-bgGray border border-borderColor text-paragraphColor rounded-md flex items-center focus:outline-none"
@@ -795,19 +795,6 @@ const AdditionalInformation = () => {
                       />
                       <span className="text-sm">Debut Film?</span>
                     </label>
-
-                    <div className="w-full">
-                      <Field
-                        name="rawCredits"
-                        placeholder="Raw Credits"
-                        className={`w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none ${
-                          !values?.firstTimeFilmMaker
-                            ? "opacity-50 cursor-not-allowed"
-                            : "border border-borderColor"
-                        }`}
-                        disabled={!values?.firstTimeFilmMaker}
-                      />
-                    </div>
                   </div>
 
                   {/* <div className="col-span-2 w-full mt-4">

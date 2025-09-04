@@ -659,7 +659,7 @@ const MovieSubmissionForm = () => {
                     </div>
 
                     <p className="text-xl font-normal text-center">
-                      Our main short film file (max 10GB)
+                      Main Film File (max 10GB)
                     </p>
 
                     <label className="mt-4">
