@@ -62,10 +62,13 @@ export default function VideoPlayer() {
   };
 
   const availableSubtitles = movie?.subtitlesFiles || [];
+  console.log({ availableSubtitles });
 
   const firstSubtitleLang =
     availableSubtitles.length > 0 &&
     languageNameToCode[availableSubtitles[0].language];
+
+  console.log({ firstSubtitleLang });
 
   const defaultOptions = {
     controls: [

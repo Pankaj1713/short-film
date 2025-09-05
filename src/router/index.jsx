@@ -7,7 +7,6 @@ import MakerLayout from "./authLayout/MakerLayout";
 import WatchMovies from "../Pages/home/components/watchMovie";
 import Notification from "../Pages/privateHome/Components/notification";
 import WatchMovie from "../Pages/makerDashboard/pages/watchMovie";
-import Earnings from "../Pages/makerDashboard/pages/earnings";
 import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
 import { useSelector } from "react-redux";
 import VideoPlayer from "../Components/common/videoPlayer";
@@ -86,7 +85,6 @@ const Router = () => {
           <Route element={<MakerLayout />}>
             <Route path={ROUTES.ADMIN_DASHBOARD} element={<MakerDashboard />} />
             <Route path={ROUTES.PUBLISHED_MOVIES} element={<Movies />} />
-            <Route path={ROUTES.EARNINGS} element={<Earnings />} />
             <Route path={ROUTES.WATCH_MOVIES} element={<WatchMovie />} />
 
             <Route

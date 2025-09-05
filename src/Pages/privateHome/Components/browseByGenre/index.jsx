@@ -26,7 +26,7 @@ const BrowseByGenre = () => {
     const getGenre = async () => {
       try {
         setLoading(true);
-        const res = await getAPI(`${APIS.GET_GENRES}?limit=5`);
+        const res = await getAPI(`${APIS.GET_GENRES}?limit=25`);
         const fetchedGenres = res?.data?.data || [];
         setGenre(fetchedGenres);
         setActiveTab(fetchedGenres?.[0]?.name);
@@ -63,7 +63,7 @@ const BrowseByGenre = () => {
 
   return (
     <div className="bg-black text-white p-6">
-      <div className="flex items-center justify-between mb-4 py-10 md:py-20">
+      <div className="flex items-center justify-between mb-4">
         <h2 className="text-3xl md:text-5xl font-bold font-bebas">
           BROWSE BY GENRE
         </h2>
@@ -98,7 +98,7 @@ const BrowseByGenre = () => {
                   setActiveTab(g.name);
                   setCategoryId(g._id);
                 }}
-                className={`pb-2 px-2 capitalize whitespace-nowrap text-xl font-semibold transition-colors duration-300  ${
+                className={`pb-2 px-2 md:px-6 capitalize whitespace-nowrap text-xl font-semibold transition-colors duration-300  ${
                   activeTab === g.name ? "text-white" : "text-paragraphColor"
                 }`}
               >

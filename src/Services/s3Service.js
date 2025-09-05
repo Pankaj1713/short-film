@@ -16,16 +16,37 @@ const s3Client = new S3Client({
   }),
 });
 
+// ✅ Convert .srt to .vtt
+async function convertSrtToVtt(file) {
+  const text = await file.text();
+
+  // Add WEBVTT header & convert commas to dots in timestamps
+  const vttContent =
+    "WEBVTT\n\n" + text.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
+
+  return new File([vttContent], file.name.replace(/\.srt$/i, ".vtt"), {
+    type: "text/vtt",
+  });
+}
+
 export async function uploadFileToS3(file, onProgress, onError) {
   try {
-    const sanitizedFileName = file.name.replace(/[^\w.\-]/g, "_");
+    let uploadFile = file;
+
+    // ✅ Convert .srt to .vtt before upload
+    if (file.name.toLowerCase().endsWith(".srt")) {
+      uploadFile = await convertSrtToVtt(file);
+    }
+
+    const sanitizedFileName = uploadFile.name.replace(/[^\w.\-]/g, "_");
+
     const upload = new Upload({
       client: s3Client,
       params: {
         Bucket: BUCKET_NAME,
         Key: `uploads/${sanitizedFileName}`,
-        Body: file,
-        ContentType: file.type || "application/octet-stream",
+        Body: uploadFile,
+        ContentType: uploadFile.type || "application/octet-stream",
         ChecksumAlgorithm: ChecksumAlgorithm.CRC32,
       },
       partSize: 5 * 1024 * 1024,
@@ -41,14 +62,16 @@ export async function uploadFileToS3(file, onProgress, onError) {
     });
 
     await upload.done();
+
     return {
       success: true,
       url: `${AWS_CDN_URL}/uploads/${sanitizedFileName}`,
     };
   } catch (err) {
     console.error("Upload failed:", err);
-    toast.error("Image upload failed. Please try again.");
+    toast.error("File upload failed. Please try again.");
     if (typeof onError === "function") onError(err);
+
     return {
       success: false,
       error: err?.message || "Unknown error during upload",

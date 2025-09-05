@@ -164,6 +164,7 @@ const AdditionalInformation = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -428,7 +429,7 @@ const AdditionalInformation = () => {
                                 arrayHelpers.push({ file: null, language: "" })
                               }
                             >
-                              + Add Subtitle
+                              + Add More
                             </Button>
                           </div>
                         )}

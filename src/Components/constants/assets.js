@@ -1,5 +1,5 @@
 export const IMAGES = {
-  LOGO: "/logo.svg",
+  LOGO: "/Logo.png",
   BANNER_IMAGE: "/images/heroSectionImage.png",
   BANNER_IMAGE1: "/images/heroSectionImage1.jpg",
   BANNER_IMAGE2: "/images/heroSectionImage2.jpg",

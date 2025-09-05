@@ -5,8 +5,6 @@ import { FaCirclePlay } from "react-icons/fa6";
 import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
 import { formatDuration } from "../../../../Utils/utils";
-import { getAPI } from "../../../../api/services";
-import { APIS } from "../../../../api/endPoints";
 
 const sliderVariants = {
   incoming: (direction) => ({
@@ -31,19 +29,11 @@ const sliderTransition = {
   ease: "easeInOut",
 };
 
-const HeroSection = () => {
+const HeroSection = ({ movies }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
-  const [movies, setMovies] = useState([]);
-  const navigate = useNavigate();
 
-  useEffect(() => {
-    const getData = async () => {
-      const res = await getAPI(APIS.HOME_LIST);
-      setMovies(res?.data?.banner || []);
-    };
-    getData();
-  }, []);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!movies?.length) return;

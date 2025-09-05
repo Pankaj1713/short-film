@@ -45,6 +45,8 @@ const AboutAuthor = () => {
     }
   }, [userId]);
 
+  console.log({ movie });
+
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">
       {/* <button
@@ -58,7 +60,11 @@ const AboutAuthor = () => {
         <div className="bg-[#1c1c1c] rounded-2xl p-6 w-full max-w-xs text-center shadow-lg">
           <div className="w-24 h-24 mx-auto mb-4">
             <img
-              src="/images/profileImage.png"
+              src={
+                movie?.userId.image
+                  ? movie?.userId.image
+                  : "/images/profileImage.png"
+              }
               alt="Jon Favreau"
               className="w-full h-full rounded-md object-cover"
             />
@@ -77,7 +83,7 @@ const AboutAuthor = () => {
             ABOUT {movie?.project?.directors?.map((director) => director.name)}
           </h2>
           <p className="text-paragraphColor text-sm leading-relaxed">
-            {movie?.project?.directors?.map((d) => d.bio)}
+            {movie?.userId.bio}
           </p>
         </div>
       </div>

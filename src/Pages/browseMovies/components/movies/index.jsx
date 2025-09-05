@@ -203,8 +203,8 @@ const Movies = ({ movie }) => {
         <div className="bg-bgGray rounded-3xl p-5 sm:p-6 md:p-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
           <img
             src={
-              movie?.project?.directors?.[0]?.image
-                ? movie.project.directors[0].image
+              movie?.userId?.image
+                ? movie?.userId?.image
                 : "images/profileImage.png"
             }
             alt="Profile"
