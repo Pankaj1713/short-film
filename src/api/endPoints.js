@@ -40,4 +40,6 @@ export const APIS = {
   NOTIFICATION: "/user/notifications",
   SAVE_MOVIE: "/home/save",
   GET_FAVOURITE_MOVIES: "/home/savedList",
+  CONNECT_STRIPE: "/user/connectStripe",
+  getBankDetails: "/user/getBankAccount",
 };

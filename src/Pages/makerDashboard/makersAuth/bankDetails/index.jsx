@@ -2,13 +2,13 @@ import React from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import { useLocation } from "react-router-dom";
 import * as Yup from "yup";
 import moment from "moment";
 import { toast } from "react-toastify";
 import { useStripe } from "@stripe/react-stripe-js";
-import { putAPI } from "../../../../api/services";
+import { getAPI, putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
+import Button from "../../../../Components/common/button";
 
 const validationSchema = Yup.object().shape({
   firstName: Yup.string().required("Required"),
@@ -39,9 +39,7 @@ const initialValues = {
 };
 
 const BankDetails = () => {
-  const location = useLocation();
   const stripe = useStripe();
-  const data = location?.state;
 
   const handleSubmit = async (values, { setSubmitting }) => {
     if (!stripe) {
@@ -93,10 +91,24 @@ const BankDetails = () => {
     }
   };
 
+  const connectStripe = async () => {
+    try {
+      const res = await getAPI(APIS.CONNECT_STRIPE);
+      window.location.href = res?.data?.url;
+    } catch (error) {
+      console.error("Connect to Stripe error:", error);
+    }
+  };
+
   return (
     <div className="bg-secondary px-4 py-10 md:py-20 text-white">
-      <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
-        Account Details
+      <div className="flex items-center justify-between">
+        <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
+          Account Details
+        </div>
+        <Button variant="primary" onClick={connectStripe}>
+          Connect
+        </Button>
       </div>
 
       <Formik
