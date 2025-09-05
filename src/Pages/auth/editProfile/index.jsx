@@ -27,7 +27,6 @@ const EditProfile = () => {
         if (value.length < 2) return true;
         return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/.test(value);
       }),
-    // bio: Yup.string().max(300, "Bio cannot exceed 300 characters").nullable(),
   });
 
   useEffect(() => {

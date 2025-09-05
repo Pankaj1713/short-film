@@ -13,27 +13,21 @@ import { updateUser } from "../../../../Store/slices/authSlice";
 import { useDispatch } from "react-redux";
 
 const EditProfile = () => {
-  const [profileData, setProfileData] = useState(null);
+  const [localProfileData, setLocalProfileData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [imagePreview, setImagePreview] = useState("");
-  const dispatch = useDispatch();
-
   const fileRef = useRef();
-
-  const initialValues = {
-    name: "",
-    email: "",
-    profileImage: null,
-  };
+  const dispatch = useDispatch();
 
   const validationSchema = Yup.object({
     name: Yup.string().required("Name is required"),
+    bio: Yup.string().required("Bio is required"),
     email: Yup.string()
       .required("Email is required")
       .test("valid-email", "Email is invalid", function (value) {
         if (!value) return false;
         if (value.length < 2) return true;
-        return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(value);
+        return /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/.test(value);
       }),
   });
 
@@ -42,7 +36,7 @@ const EditProfile = () => {
       setIsLoading(true);
       try {
         const response = await getAPI(APIS.PROFILE);
-        setProfileData(response?.data);
+        setLocalProfileData(response?.data);
       } catch (error) {
         console.error("Error fetching profile data:", error);
       } finally {
@@ -55,7 +49,7 @@ const EditProfile = () => {
 
   const handleSubmit = async (values, { setSubmitting }) => {
     try {
-      let imageUrl = profileData?.profileImage || "";
+      let imageUrl = localProfileData?.profileImage || "";
       const file = values.profileImage;
 
       if (file && typeof file === "object") {
@@ -64,7 +58,7 @@ const EditProfile = () => {
           imageUrl = uploadRes.url;
         } else {
           console.error("Image upload failed:", uploadRes.error);
-          alert("Image upload failed. Please try again.");
+          toast.error("Image upload failed. Please try again.");
           setSubmitting(false);
           return;
         }
@@ -72,8 +66,12 @@ const EditProfile = () => {
 
       const payload = {
         name: values.name,
-        image: imageUrl || profileData?.image,
+        // image: imageUrl || localProfileData?.image,
+        bio: values.bio,
       };
+      if (imageUrl) {
+        payload.image = imageUrl;
+      }
 
       await putAPI(APIS.EDIT_PROFILE, payload);
       toast.success("Profile updated successfully!");
@@ -82,6 +80,7 @@ const EditProfile = () => {
         updateUser({
           name: values.name,
           image: imageUrl,
+          bio: values.bio,
         })
       );
     } catch (error) {
@@ -109,7 +108,9 @@ const EditProfile = () => {
         <div className="flex flex-col gap-4 mb-6 items-center">
           <img
             src={
-              imagePreview || profileData?.image || "/images/profileImage.png"
+              imagePreview ||
+              localProfileData?.image ||
+              "/images/profileImage.png"
             }
             alt="Profile"
             className="w-24 h-24 rounded-full object-cover"
@@ -126,8 +127,9 @@ const EditProfile = () => {
         <Formik
           enableReinitialize
           initialValues={{
-            name: profileData?.name || "",
-            email: profileData?.email || "",
+            name: localProfileData?.name || "",
+            email: localProfileData?.email || "",
+            bio: localProfileData?.bio || "",
             profileImage: null,
           }}
           validationSchema={validationSchema}
@@ -149,11 +151,12 @@ const EditProfile = () => {
                 className="hidden"
               />
 
+              {/* Name */}
               <div>
-                <label className="block mb-1 font-medium">Name</label>
                 <Field
                   name="name"
                   type="text"
+                  placeholder="Name"
                   className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none ${
                     errors.name && touched.name ? "border border-red-500" : ""
                   }`}
@@ -167,14 +170,35 @@ const EditProfile = () => {
                 </div>
               </div>
 
+              {/* Email */}
               <div>
-                <label className="block mb-1 font-medium">Email</label>
                 <Field
                   name="email"
                   type="email"
-                  className="w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none cursor-not-allowed"
+                  placeholder="Email"
+                  className="w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none disabled:cursor-not-allowed"
                   disabled
                 />
+              </div>
+
+              {/* Bio */}
+              <div>
+                <Field
+                  as="textarea"
+                  name="bio"
+                  placeholder="Tell us about yourself..."
+                  rows="4"
+                  className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none resize-none ${
+                    errors.bio && touched.bio ? "border border-red-500" : ""
+                  }`}
+                />
+                <div className="h-5">
+                  <ErrorMessage
+                    name="bio"
+                    component="div"
+                    className="text-red-500 text-sm"
+                  />
+                </div>
               </div>
 
               <Button
