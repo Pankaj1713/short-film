@@ -9,7 +9,7 @@ export const ROUTES = {
   PRIVATE_HOME: "/home",
   BROWSE_MOVIES: "/browse",
   BROWSE_MOVIES_BY_ID: "/browse/:id",
-  ABOUT_AUTHOR: "/about-author",
+  ABOUT_AUTHOR: "/about-filmmaker",
   SHORT_FILMS: "/short-films",
   CATEGORIES: "/categories",
   CATEGORY_SLUG: "/categories/:slug",

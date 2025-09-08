@@ -35,6 +35,7 @@ const Movies = ({ movie }) => {
   }, [movie]);
 
   useEffect(() => {
+    if (!movie?.trailer?.url) return;
     const video = videoRef.current;
     let hls;
 
@@ -154,12 +155,15 @@ const Movies = ({ movie }) => {
             >
               <FaCirclePlay className="text-lg" /> Watch
             </button>
-            <button
-              className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
-              onClick={() => handleThumbnailClick(movie?.trailer?.url)}
-            >
-              Trailer
-            </button>
+            {movie?.trailer?.url && (
+              <button
+                className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
+                onClick={() => handleThumbnailClick(movie?.trailer?.url)}
+              >
+                Trailer
+              </button>
+            )}
+
             <button
               className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
               onClick={() => setOpenModal(true)}

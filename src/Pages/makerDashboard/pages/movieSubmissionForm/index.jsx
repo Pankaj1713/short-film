@@ -51,8 +51,6 @@ const validationSchema = Yup.object().shape({
 
       return actualFile.size <= MAX_FILE_SIZE;
     }),
-  // thumbnail: Yup.mixed().required("Thumbnail is required"),
-  // trailer: Yup.mixed().required("Trailer is required"),
   banner: Yup.mixed().required("Banner is required"),
   poster: Yup.mixed().required("Poster is required"),
 });
@@ -221,7 +219,7 @@ const MovieSubmissionForm = () => {
             },
             file.type,
             0.9
-          ); 
+          );
         };
 
         img.onerror = reject;
@@ -297,6 +295,50 @@ const MovieSubmissionForm = () => {
     }
   };
 
+  // const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
+  //   const file = e.target.files[0];
+  //   if (!file) return;
+
+  //   setUploadingIndex((prev) => ({ ...prev, [fieldName]: true }));
+  //   setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
+
+  //   try {
+  //     let resizedFile = file;
+
+  //     if (file.type.startsWith("image/")) {
+  //       if (fieldName === "poster") {
+  //         resizedFile = await resizeImage(file, 315, 380);
+  //         // resizedFile = await resizeImage(file, 500, 380);
+  //       } else if (fieldName === "banner") {
+  //         resizedFile = await resizeImage(file, 1280, 720);
+  //       }
+  //     }
+
+  //     const result = await uploadFileToS3(
+  //       resizedFile,
+  //       (progress) => {
+  //         setUploadProgress((prev) => ({
+  //           ...prev,
+  //           [fieldName]: progress,
+  //         }));
+  //       },
+  //       (err) => {
+  //         console.error("Upload error:", err);
+  //       }
+  //     );
+
+  //     if (result?.success && result?.url) {
+  //       setFieldValue(fieldName, result.url);
+  //     } else {
+  //       console.error("Upload failed:", result?.error || "Unknown error");
+  //     }
+  //   } catch (error) {
+  //     console.error("Upload error:", error);
+  //   } finally {
+  //     setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
+  //     setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
+  //   }
+  // };
   const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -305,19 +347,8 @@ const MovieSubmissionForm = () => {
     setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
 
     try {
-      let resizedFile = file;
-
-      if (file.type.startsWith("image/")) {
-        if (fieldName === "poster") {
-          resizedFile = await resizeImage(file, 315, 380);
-          // resizedFile = await resizeImage(file, 500, 380);
-        } else if (fieldName === "banner") {
-          resizedFile = await resizeImage(file, 1280, 720);
-        }
-      }
-
       const result = await uploadFileToS3(
-        resizedFile,
+        file,
         (progress) => {
           setUploadProgress((prev) => ({
             ...prev,
@@ -438,6 +469,7 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
+            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -880,7 +912,7 @@ const MovieSubmissionForm = () => {
                       <input
                         type="file"
                         className="hidden"
-                        accept=".mp4"
+                        accept=".mp4, .mov"
                         onChange={(e) =>
                           handleFile(
                             e,
@@ -923,7 +955,7 @@ const MovieSubmissionForm = () => {
                       )}
 
                     <p className="text-sm text-gray-300 mt-2">
-                      Supported format: .mp4
+                      Supported format: .mp4, .mov
                     </p>
                     <div className="h-1 mt-1 flex items-center">
                       <ErrorMessage
@@ -1215,7 +1247,7 @@ const MovieSubmissionForm = () => {
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <div className="flex items-center justify-center gap-2 relative">
                       <p className="text-xl font-normal text-center">
-                        Poster (1:2)
+                        Poster (2:1)
                       </p>
 
                       {/* Info Icon with Tooltip */}
@@ -1224,7 +1256,7 @@ const MovieSubmissionForm = () => {
                         <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
                           The vertical, portrait-style image (like a movie
                           poster) used in promotional grids and listings across
-                          the Showcase. (1:2 aspect ratio, .jpg/.png)
+                          the Showcase. (2:1 aspect ratio, .jpg/.png)
                         </div>
                       </div>
                     </div>
