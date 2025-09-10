@@ -35,6 +35,7 @@ const FavouriteMovies = ({ title }) => {
     getFavouriteMovies();
   }, [limit]);
 
+
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
       <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
@@ -54,15 +55,10 @@ const FavouriteMovies = ({ title }) => {
                 className="relative rounded-xl overflow-hidden cursor-pointer group"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
-                // onClick={() =>
-                //   navigate(ROUTES.BROWSE_MOVIES, {
-                //     state: { movie: movie?.uploadId },
-                //   })
-                // }
                 onClick={() => navigate(`/browse/${movie._id}`)}
               >
                 <img
-                  src={movie?.uploadId?.poster?.url}
+                  src={movie?.uploadId?.banner?.url}
                   alt={movie?.uploadId?.project?.title}
                   className="w-full h-64 object-cover"
                 />

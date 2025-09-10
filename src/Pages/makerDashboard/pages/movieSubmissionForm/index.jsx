@@ -469,7 +469,6 @@ const MovieSubmissionForm = () => {
           onSubmit={handleSubmit}
         >
           {({ setFieldValue, touched, errors, values, isSubmitting }) => {
-            console.log({ values });
             return (
               <Form className="space-y-6">
                 <div className="">
@@ -1247,7 +1246,7 @@ const MovieSubmissionForm = () => {
                   <div className="relative border-2 border-dashed border-gray-700 rounded-lg p-6 bg-black text-white flex flex-col items-center w-full">
                     <div className="flex items-center justify-center gap-2 relative">
                       <p className="text-xl font-normal text-center">
-                        Poster (2:1)
+                        Poster (2:3)
                       </p>
 
                       {/* Info Icon with Tooltip */}
@@ -1256,7 +1255,7 @@ const MovieSubmissionForm = () => {
                         <div className="absolute bottom-full mb-2 right-0 w-64 rounded-md bg-gray-800 text-white text-sm px-3 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
                           The vertical, portrait-style image (like a movie
                           poster) used in promotional grids and listings across
-                          the Showcase. (2:1 aspect ratio, .jpg/.png)
+                          the Showcase. (2:3 aspect ratio, .jpg/.png)
                         </div>
                       </div>
                     </div>

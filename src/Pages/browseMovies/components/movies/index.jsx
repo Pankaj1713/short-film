@@ -181,13 +181,14 @@ const Movies = ({ movie }) => {
               )}
             </button>
           </div>
-
           {/* Info */}
           <div className="mt-5 text-sm flex flex-wrap gap-4">
             <span className="border border-white/30 rounded-md px-2 capitalize">
-              {movie?.project?.flag?.label || "U / A 16+"}
+              {movie?.project?.flag?.length > 0
+                ? movie.project.flag.map((f) => f).join(", ")
+                : "U / A 16+"}
             </span>
-            <span>By {movie?.project?.directors?.map((d) => d.name)}</span>
+            <span>By {movie?.userId?.name}</span>
             <span>|</span>
             <span>{formatDuration(movie?.project?.duration)}</span>
           </div>
@@ -223,7 +224,7 @@ const Movies = ({ movie }) => {
               className="mb-2 cursor-pointer"
             >
               <h3 className="text-lg font-bold w-fit border-b mb-[1px]">
-                {movie?.project?.directors?.map((d) => d.name)}
+                {movie?.userId?.name}
               </h3>
             </div>
 

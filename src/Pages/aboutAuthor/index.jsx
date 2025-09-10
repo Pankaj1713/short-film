@@ -45,6 +45,7 @@ const AboutAuthor = () => {
     }
   }, [userId]);
 
+
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">
       {/* <button
@@ -67,9 +68,7 @@ const AboutAuthor = () => {
               className="w-full h-full rounded-md object-cover"
             />
           </div>
-          <h3 className="text-xl font-bold">
-            {movie?.project?.directors?.map((director) => director.name)}
-          </h3>
+          <h3 className="text-xl font-bold">{movie?.userId?.name}</h3>
           <p className="text-sm text-gray-400">
             {" "}
             Joined {moment(movie?.userId?.createdAt).format("YYYY")}
@@ -78,7 +77,7 @@ const AboutAuthor = () => {
 
         <div className="flex-1 text-center md:text-left">
           <h2 className="text-2xl md:text-3xl font-bold font-bebas mb-4">
-            ABOUT {movie?.project?.directors?.map((director) => director.name)}
+            ABOUT {movie?.userId?.name}
           </h2>
           <p className="text-paragraphColor text-sm leading-relaxed">
             {movie?.userId.bio}

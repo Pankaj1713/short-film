@@ -88,7 +88,7 @@ const CategorySlug = () => {
                 onClick={() => navigate(`/browse/${movie._id}`)}
               >
                 <img
-                  src={movie?.poster?.url}
+                  src={movie?.banner?.url}
                   alt={movie?.project?.title}
                   className="w-full h-64 object-cover"
                 />
