@@ -10,6 +10,7 @@ import { formatDuration } from "../../../../Utils/utils";
 import TipJarModal from "../../../../Components/common/modal/tipJarModal";
 import { putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
+import { useSelector } from "react-redux";
 
 const Movies = ({ movie }) => {
   const [showVideo, setShowVideo] = useState(false);
@@ -17,6 +18,9 @@ const Movies = ({ movie }) => {
   const [openModal, setOpenModal] = useState(false);
   const navigate = useNavigate();
   const videoRef = useRef(null);
+  const tipJarData = useSelector(
+    (state) => state?.profile?.data?.subscription?.subscriptionId?.tipJar
+  );
 
   const toggleModal = () => setOpenModal((prev) => !prev);
 
@@ -164,12 +168,15 @@ const Movies = ({ movie }) => {
               </button>
             )}
 
-            <button
-              className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
-              onClick={() => setOpenModal(true)}
-            >
-              Tip Jar
-            </button>
+            {tipJarData && (
+              <button
+                className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
+                onClick={() => setOpenModal(true)}
+              >
+                Tip Jar
+              </button>
+            )}
+
             <button
               className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30"
               onClick={handleSave}

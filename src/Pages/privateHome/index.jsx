@@ -17,10 +17,28 @@ import {
   setHomeLoading,
 } from "../../Store/slices/homeSlice";
 import Spinner from "../../Components/common/spinner";
+import { setProfileData } from "../../Store/slices/profileSlice";
 
 const PrivateHome = () => {
   const dispatch = useDispatch();
+  const [isLoading, setIsLoading] = React.useState(false);
   const loading = useSelector((state) => state.home.loading);
+
+  useEffect(() => {
+    const getProfileData = async () => {
+      setIsLoading(true);
+      try {
+        const response = await getAPI(APIS.PROFILE);
+        dispatch(setProfileData(response?.data));
+      } catch (error) {
+        console.error("Error fetching profile data:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    getProfileData();
+  }, []);
 
   useEffect(() => {
     const getData = async () => {

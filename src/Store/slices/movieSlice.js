@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-  formData: null, // will hold the movie submission form
+  formData: null,
   loading: false,
   error: null,
 };
@@ -18,7 +18,7 @@ const movieSlice = createSlice({
     updateMovieForm: (state, action) => {
       state.formData = {
         ...state.formData,
-        ...action.payload, // merge updated fields
+        ...action.payload,
       };
     },
     clearMovieForm: (state) => {
