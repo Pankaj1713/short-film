@@ -295,50 +295,6 @@ const MovieSubmissionForm = () => {
     }
   };
 
-  // const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
-  //   const file = e.target.files[0];
-  //   if (!file) return;
-
-  //   setUploadingIndex((prev) => ({ ...prev, [fieldName]: true }));
-  //   setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
-
-  //   try {
-  //     let resizedFile = file;
-
-  //     if (file.type.startsWith("image/")) {
-  //       if (fieldName === "poster") {
-  //         resizedFile = await resizeImage(file, 315, 380);
-  //         // resizedFile = await resizeImage(file, 500, 380);
-  //       } else if (fieldName === "banner") {
-  //         resizedFile = await resizeImage(file, 1280, 720);
-  //       }
-  //     }
-
-  //     const result = await uploadFileToS3(
-  //       resizedFile,
-  //       (progress) => {
-  //         setUploadProgress((prev) => ({
-  //           ...prev,
-  //           [fieldName]: progress,
-  //         }));
-  //       },
-  //       (err) => {
-  //         console.error("Upload error:", err);
-  //       }
-  //     );
-
-  //     if (result?.success && result?.url) {
-  //       setFieldValue(fieldName, result.url);
-  //     } else {
-  //       console.error("Upload failed:", result?.error || "Unknown error");
-  //     }
-  //   } catch (error) {
-  //     console.error("Upload error:", error);
-  //   } finally {
-  //     setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
-  //     setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
-  //   }
-  // };
   const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
     const file = e.target.files[0];
     if (!file) return;

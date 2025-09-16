@@ -1,5 +1,6 @@
 import React from "react";
 import { IMAGES } from "../../constants/assets";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -22,10 +23,10 @@ const Footer = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="#">Short Films</a>
+                  <Link to="/short-films">Short Films</Link>
                 </li>
                 <li>
-                  <a href="#">Subscription Plans</a>
+                  <Link to="/subscription">Subscription Plans</Link>
                 </li>
               </ul>
             </div>

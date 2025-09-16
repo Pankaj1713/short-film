@@ -30,9 +30,9 @@
 import React from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import PrivateHeader from "../../Components/layout/header/privateHeader";
-import { Footer } from "react-day-picker";
 import { useSelector } from "react-redux";
 import { ROUTES } from "../routes";
+import Footer from "../../Components/layout/footer/footer";
 
 const PrivateLayout = () => {
   const location = useLocation();
