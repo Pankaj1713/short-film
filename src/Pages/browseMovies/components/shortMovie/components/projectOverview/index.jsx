@@ -85,7 +85,7 @@ const ProjectOverview = ({ credits }) => {
                 {hasData(p.language) && (
                   <td className="py-8 px-8 w-1/2">
                     <div className="text-sm font-normal">Language</div>
-                    <div className="text-sm font-semibold text-white">
+                    <div className="text-sm font-semibold text-white capitalize">
                       {p.language}
                     </div>
                   </td>
