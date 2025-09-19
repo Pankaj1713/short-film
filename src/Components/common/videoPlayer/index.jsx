@@ -545,6 +545,12 @@ export default function VideoPlayer() {
                 default={idx === 0}
               />
             ))}
+          {/* <track
+            src="/subtitle.vtt"
+            kind="subtitles"
+            srclang="en"
+            label="English"
+          ></track> */}
         </video>
       </div>
     </div>
