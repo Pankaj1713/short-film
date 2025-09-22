@@ -2,7 +2,7 @@ import { useState } from "react";
 import * as Yup from "yup";
 import axios from "axios";
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import { Checkbox } from "@material-tailwind/react";
+import { Checkbox, IconButton } from "@material-tailwind/react";
 import PhoneInput from "react-phone-input-2";
 import Select from "react-select";
 import { useNavigate } from "react-router-dom";
@@ -23,14 +23,13 @@ import { uploadFileToS3 } from "../../../../Services/s3Service";
 import "react-datepicker/dist/react-datepicker.css";
 import "react-phone-input-2/lib/style.css";
 import { useDispatch, useSelector } from "react-redux";
-import { FiInfo } from "react-icons/fi";
+import { FiInfo, FiX } from "react-icons/fi";
 import {
   Dialog,
   DialogHeader,
   DialogBody,
   DialogFooter,
 } from "@material-tailwind/react";
-import { FaInfoCircle } from "react-icons/fa";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
 
@@ -1354,24 +1353,55 @@ const MovieSubmissionForm = () => {
           }}
         </Formik>
       </div>
-      <Dialog open={open} handler={handleOpen} size="sm" className="rounded-xl">
-        <DialogHeader className="text-lg md:text-xl font-semibold">
-          Important Information
+      <Dialog
+        open={open}
+        handler={handleOpen}
+        size="md"
+        className="rounded-2xl shadow-2xl"
+      >
+        {/* Header */}
+        <DialogHeader className="flex justify-between items-center border-b border-gray-200">
+          <span className="text-lg md:text-xl font-semibold text-gray-800">
+            Important Information
+          </span>
+          <IconButton
+            variant="text"
+            color="blue-gray"
+            onClick={handleOpen}
+            className="rounded-full"
+          >
+            <FiX className="h-5 w-5" />
+          </IconButton>
         </DialogHeader>
-        <DialogBody className="text-base text-gray-700">
+
+        {/* Body */}
+        <DialogBody className="text-base text-gray-700 leading-relaxed space-y-3">
           <p>
-            If you don’t have bank details filled, please complete them first
-            for revenue distribution. <br />
-            After movie submission, <strong>£3.99</strong> will be charged.
+            To receive revenue from your films, please ensure your{" "}
+            <span className="font-semibold text-blue-600">bank details</span>{" "}
+            are filled in first.
+          </p>
+          <p>
+            After each movie submission, a fee of{" "}
+            <span className="font-semibold text-red-600">£3.99</span> will be
+            charged.
           </p>
         </DialogBody>
-        <DialogFooter className="flex gap-3">
-          <Button variant="text" color="gray" onClick={handleOpen}>
+
+        {/* Footer */}
+        <DialogFooter className="flex justify-end gap-3 border-t border-gray-200 pt-4">
+          <Button
+            variant="outlined"
+            color="blue-gray"
+            onClick={handleOpen}
+            className="rounded-lg"
+          >
             Close
           </Button>
           <Button
             variant="gradient"
             color="blue"
+            className="rounded-lg"
             onClick={() => {
               handleOpen();
               navigate(ROUTES.BANK_DETAILS);

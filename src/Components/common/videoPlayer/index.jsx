@@ -5,27 +5,30 @@ import { APIS } from "../../../api/endPoints";
 import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa6";
 import Spinner from "../spinner";
+import { toast } from "react-toastify";
 
 export default function VideoPlayer() {
   const videoRef = useRef(null);
   const playerRef = useRef(null);
   const hlsRef = useRef(null);
-  const currentTimeRef = useRef(null);
   const { videoId } = useParams();
   const [profileData, setProfileData] = useState(null);
   const [videoLoading, setVideoLoading] = useState(true);
   const [plyrLoaded, setPlyrLoaded] = useState(false);
   const [showAds, setShowAds] = useState(null);
+  const [profile, setProfile] = useState(null);
 
   const location = useLocation();
   const movie = location.state?.movie;
   const poster = movie?.banner?.url;
   const navigate = useNavigate();
+  const MAX_FREE_TIME = 90;
 
   useEffect(() => {
     const getProfileData = async () => {
       try {
         const response = await getAPI(APIS.PROFILE);
+        setProfile(response?.data);
         setShowAds(response?.data?.subscription?.subscriptionId?.addsIncluded);
         setProfileData(
           response?.data?.subscription?.subscriptionId?.resolution
@@ -331,29 +334,65 @@ export default function VideoPlayer() {
 
   // Track progress every 5 seconds
   useEffect(() => {
-    const interval = setInterval(async () => {
-      try {
-        const player = playerRef.current;
-        if (!player) return;
+    if (!profile || !videoRef.current) return;
 
-        const newTime = Math.floor(player.currentTime);
-        const totalTime = Math.floor(player.duration);
+    const video = videoRef.current;
 
-        if (currentTimeRef.current !== newTime) {
-          currentTimeRef.current = newTime;
-          await putAPI(APIS.UPDATE_MOVIE_TIME, {
-            uploadId: movie._id,
-            timeStampInMin: Math.floor(newTime / 60),
-            isComplete: totalTime === newTime,
-          });
-        }
-      } catch (error) {
-        console.error("Error updating film time:", error);
+    const handleTimeUpdate = () => {
+      const currentMinutes = video.currentTime / 60;
+      const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
+
+      if (profile.watchTime + totalWatched >= MAX_FREE_TIME && profile.trial) {
+        video.pause();
+        toast.error(
+          "You have reached the 90-minute free viewing limit. Please subscribe to continue."
+        );
       }
-    }, 5000);
+    };
 
-    return () => clearInterval(interval);
-  }, [movie]);
+    const blockPlay = (e) => {
+      const currentMinutes = video.currentTime / 60;
+      const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
+
+      if (profile.watchTime + totalWatched >= MAX_FREE_TIME && profile.trial) {
+        e.preventDefault();
+        video.pause();
+      }
+    };
+
+    video.addEventListener("timeupdate", handleTimeUpdate);
+    video.addEventListener("play", blockPlay);
+
+    return () => {
+      video.removeEventListener("timeupdate", handleTimeUpdate);
+      video.removeEventListener("play", blockPlay);
+    };
+  }, [profile, movie]);
+
+  // useEffect(() => {
+  //   const interval = setInterval(async () => {
+  //     try {
+  //       const player = playerRef.current;
+  //       if (!player) return;
+
+  //       const newTime = Math.floor(player.currentTime);
+  //       const totalTime = Math.floor(player.duration);
+
+  //       if (currentTimeRef.current !== newTime) {
+  //         currentTimeRef.current = newTime;
+  //         await putAPI(APIS.UPDATE_MOVIE_TIME, {
+  //           uploadId: movie._id,
+  //           timeStampInMin: Math.floor(newTime / 60),
+  //           isComplete: totalTime === newTime,
+  //         });
+  //       }
+  //     } catch (error) {
+  //       console.error("Error updating film time:", error);
+  //     }
+  //   }, 5000);
+
+  //   return () => clearInterval(interval);
+  // }, [movie]);
 
   useEffect(() => {
     if (videoLoading) {

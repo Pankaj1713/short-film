@@ -3,17 +3,15 @@ import * as Yup from "yup";
 import { useState } from "react";
 import Button from "../../../../Components/common/button";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ROUTES } from "../../../../router/routes";
 import { FaCirclePlus, FaTrash } from "react-icons/fa6";
 import { toast } from "react-toastify";
 import { putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
-import { uploadFileToS3 } from "../../../../Services/s3Service";
 import DatePicker from "react-datepicker";
 import Select from "react-select";
 import { customStyles } from "../../../../Utils/utils";
 import PayMovieModal from "../../../../Components/common/modal/payMovieModal";
-import { Radio } from "@material-tailwind/react";
+import { Checkbox, Radio } from "@material-tailwind/react";
 
 const yesNoOptions = [
   { value: true, label: "Yes" },
@@ -46,10 +44,9 @@ const CreditsForm = () => {
       },
     ],
     distributionType: "exclusive",
+    agreement: false,
+    filmRightControl: false,
   });
-
-  const [uploadingIndex, setUploadingIndex] = useState({});
-  const [uploadProgress, setUploadProgress] = useState({});
 
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -129,7 +126,8 @@ const CreditsForm = () => {
         ),
         awards: convertAwards(values.screenings),
         distributors: convertDistributors(values.distributors),
-        // exclusive: values.distributionType === "exclusive" ? true : false,
+        agreement: values.agreement,
+        filmRightControl: values.filmRightControl,
       };
 
       const params = {
@@ -145,47 +143,6 @@ const CreditsForm = () => {
       // navigate(ROUTES.ADMIN_DASHBOARD);
     } catch (error) {
       console.error(error);
-    }
-  };
-  const handleFileUpload = async (
-    e,
-    item,
-    index,
-    values,
-    setFieldValue,
-    setUploadingIndex,
-    setUploadProgress,
-    uploadFileToS3
-  ) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    setUploadingIndex((prev) => ({ ...prev, [item.name]: true }));
-    setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
-
-    try {
-      const isVideo = file.type === "video/mp4";
-
-      if (isVideo) {
-        setFieldValue(item.name, file);
-      } else {
-        const result = await uploadFileToS3(file, (progress) => {
-          setUploadProgress((prev) => ({
-            ...prev,
-            [item.name]: progress,
-          }));
-        });
-
-        if (result.success) {
-          setFieldValue(item.name, result.url);
-        } else {
-          console.error("Upload failed:", result.error);
-        }
-      }
-    } catch (error) {
-      console.error("Upload error:", error);
-    } finally {
-      setUploadingIndex((prev) => ({ ...prev, [item.name]: false }));
     }
   };
 
@@ -559,30 +516,9 @@ const CreditsForm = () => {
               {renderScreeningsGroup(values, setFieldValue)}
               {renderDistributorsGroup(values, setFieldValue)}
 
-              <div className="flex items-center gap-x-6">
-                {/* Exclusive Option */}
-                <div className="flex items-center gap-2">
-                  <Radio
-                    name="distributionType"
-                    value="exclusive"
-                    color="amber"
-                    checked={values.distributionType === "exclusive"}
-                    onChange={() =>
-                      setFieldValue("distributionType", "exclusive")
-                    }
-                  />
-                  <a
-                    href="/exclusive"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-blue-600 hover:underline cursor-pointer"
-                  >
-                    Exclusive
-                  </a>
-                </div>
-
+              <div className="flex flex-col gap-4">
                 {/* Non Exclusive Option */}
-                <div className="flex items-center gap-2">
+                <div className="flex flex-col md:flex-row md:items-center md:gap-2">
                   <Radio
                     name="distributionType"
                     value="nonExclusive"
@@ -592,14 +528,86 @@ const CreditsForm = () => {
                       setFieldValue("distributionType", "nonExclusive")
                     }
                   />
-                  <a
-                    href="/non-exclusive"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium text-blue-600 hover:underline cursor-pointer"
-                  >
-                    Non Exclusive
-                  </a>
+                  <span className="mt-1 md:mt-0">
+                    Option 1:{" "}
+                    <a
+                      href="/non-exclusive"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-blue-600 hover:underline cursor-pointer underline"
+                    >
+                      Non-Exclusive
+                    </a>
+                    . Keep full control and publish elsewhere. Standard Impact
+                    Fund share.
+                  </span>
+                </div>
+
+                {/* Exclusive Option */}
+                <div className="flex flex-col md:flex-row md:items-center md:gap-2">
+                  <Radio
+                    name="distributionType"
+                    value="exclusive"
+                    color="amber"
+                    checked={values.distributionType === "exclusive"}
+                    onChange={() =>
+                      setFieldValue("distributionType", "exclusive")
+                    }
+                  />
+                  <span className="mt-1 md:mt-0">
+                    Option 2:{" "}
+                    <a
+                      href="/exclusive"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-blue-600 hover:underline cursor-pointer underline"
+                    >
+                      Exclusive
+                    </a>
+                    . Sole hosting rights while active on TSFS. Prioritised
+                    promotion and potentially higher Impact Fund share.
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <div>
+                  <Checkbox
+                    name="agreement"
+                    label="I confirm I have read and agree to the selected Agreement"
+                    color="amber"
+                    ripple={false}
+                    checked={values.agreement}
+                    onChange={() =>
+                      setFieldValue("agreement", !values.agreement)
+                    }
+                  />
+                  <ErrorMessage
+                    name="agreement"
+                    component="div"
+                    className="text-red-500 text-sm mt-1"
+                  />
+                </div>
+
+                <div>
+                  <Checkbox
+                    name="filmRightControl"
+                    label="I confirm I own or control the rights to my film and any included materials (music, images, performances)"
+                    color="amber"
+                    ripple={false}
+                    checked={values.filmRightControl}
+                    onChange={() =>
+                      setFieldValue(
+                        "filmRightControl",
+                        !values.filmRightControl
+                      )
+                    }
+                  />
+                  <ErrorMessage
+                    name="filmRightControl"
+                    component="div"
+                    className="text-red-500 text-sm mt-1"
+                  />
                 </div>
               </div>
 
@@ -616,7 +624,10 @@ const CreditsForm = () => {
                   type="submit"
                   variant="primary"
                   className="w-full"
-                  disabled={isSubmitting}
+                  disabled={
+                    isSubmitting ||
+                    !(values.agreement || values.filmRightControl)
+                  }
                 >
                   {isSubmitting ? "Submitting..." : "Submit"}
                 </Button>
