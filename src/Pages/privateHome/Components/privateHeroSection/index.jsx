@@ -8,24 +8,6 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { formatDuration } from "../../../../Utils/utils";
 
-// const sliderVariants = {
-//   incoming: (direction) => ({
-//     x: direction > 0 ? 200 : -200,
-//     scale: 0.9,
-//     opacity: 0,
-//   }),
-//   active: {
-//     x: 0,
-//     scale: 1,
-//     opacity: 1,
-//   },
-//   exit: (direction) => ({
-//     x: direction > 0 ? -200 : 200,
-//     scale: 0.9,
-//     opacity: 0,
-//   }),
-// };
-
 const sliderVariants = {
   incoming: () => ({
     scale: 1.2,
@@ -55,7 +37,7 @@ const PrivateHeroSection = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       handleNext();
-    }, 5000);
+    }, 50000);
 
     return () => clearInterval(interval);
   }, [currentIndex]);
@@ -106,7 +88,7 @@ const PrivateHeroSection = () => {
   );
 
   return (
-    <div className="relative w-full  h-[80vh] sm:h-screen overflow-hidden">
+    <div className="relative w-full h-[80vh] sm:h-screen overflow-hidden">
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
           key={currentIndex}
@@ -116,12 +98,12 @@ const PrivateHeroSection = () => {
           exit="exit"
           variants={sliderVariants}
           transition={sliderTransition}
-          className="absolute inset-0"
+          className="absolute inset-0 h-full w-full"
         >
           <img
             src={item.banner?.url || ""}
             alt="Film Banner"
-            className="w-full h-full object-cover"
+            className="w-full h-full"
           />
           <div className="absolute inset-0" />
         </motion.div>
