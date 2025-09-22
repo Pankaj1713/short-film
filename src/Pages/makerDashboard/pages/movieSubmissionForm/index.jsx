@@ -24,6 +24,13 @@ import "react-datepicker/dist/react-datepicker.css";
 import "react-phone-input-2/lib/style.css";
 import { useDispatch, useSelector } from "react-redux";
 import { FiInfo } from "react-icons/fi";
+import {
+  Dialog,
+  DialogHeader,
+  DialogBody,
+  DialogFooter,
+} from "@material-tailwind/react";
+import { FaInfoCircle } from "react-icons/fa";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024 * 1024;
 
@@ -69,8 +76,10 @@ const MovieSubmissionForm = () => {
   const [behindSceneProgress, setBehindSceneProgress] = useState(0);
 
   const email = useSelector((state) => state?.auth?.user?.email);
+  const [open, setOpen] = useState(false);
   const movieForm = useSelector((state) => state.movie.formData);
   const dispatch = useDispatch();
+  const handleOpen = () => setOpen(!open);
 
   const INITIAL_VALUES = {
     firstName: "",
@@ -414,9 +423,18 @@ const MovieSubmissionForm = () => {
 
   return (
     <div className="bg-secondary px-4 py-10 md:py-20 text-white">
-      <h2 className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
-        Submitter Information
-      </h2>
+      <div className="flex items-center gap-4">
+        <h2 className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
+          Submitter Information
+        </h2>
+
+        <button
+          onClick={handleOpen}
+          className="flex items-center gap-1 text-gray-500 hover:text-gray-700 pt-10 pb-3"
+        >
+          <FiInfo className="h-8 w-8" />
+        </button>
+      </div>
       <div>
         <Formik
           initialValues={INITIAL_VALUES}
@@ -1336,6 +1354,33 @@ const MovieSubmissionForm = () => {
           }}
         </Formik>
       </div>
+      <Dialog open={open} handler={handleOpen} size="sm" className="rounded-xl">
+        <DialogHeader className="text-lg md:text-xl font-semibold">
+          Important Information
+        </DialogHeader>
+        <DialogBody className="text-base text-gray-700">
+          <p>
+            If you don’t have bank details filled, please complete them first
+            for revenue distribution. <br />
+            After movie submission, <strong>£3.99</strong> will be charged.
+          </p>
+        </DialogBody>
+        <DialogFooter className="flex gap-3">
+          <Button variant="text" color="gray" onClick={handleOpen}>
+            Close
+          </Button>
+          <Button
+            variant="gradient"
+            color="blue"
+            onClick={() => {
+              handleOpen();
+              navigate(ROUTES.BANK_DETAILS);
+            }}
+          >
+            Go to Bank Details
+          </Button>
+        </DialogFooter>
+      </Dialog>
     </div>
   );
 };
