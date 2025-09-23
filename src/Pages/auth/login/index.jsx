@@ -45,6 +45,7 @@ const Login = () => {
   const from = location.state?.from?.pathname;
 
   const firebaseToken = useSelector((state) => state.auth.fcmToken);
+  const reduxToken = useSelector((state) => state.auth.user);
 
   const updateDeviceToken = async (userToken) => {
     try {
@@ -108,7 +109,7 @@ const Login = () => {
   const handleLogoutDevice = async (deviceToken) => {
     try {
       await axios.delete(`${BASE_URL}${APIS.DEVICE_LOGOUT}`, {
-        headers: { token: deviceToken },
+        headers: { token: token },
         data: { token: deviceToken },
       });
 
