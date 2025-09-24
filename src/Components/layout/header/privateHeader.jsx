@@ -5,7 +5,7 @@ import { IMAGES } from "../../constants/assets";
 import { ROUTES } from "../../../router/routes";
 import LogoutModal from "../../common/modal/logoutModal";
 import { useDispatch, useSelector } from "react-redux";
-import { logout, switchViewMode } from "../../../Store/slices/authSlice";
+import { logout } from "../../../Store/slices/authSlice";
 import {
   Menu,
   MenuHandler,
@@ -38,7 +38,7 @@ const PrivateHeader = () => {
   const currentPath = location.pathname;
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
-  const viewMode = useSelector((state) => state.auth.viewMode);
+  const userType = useSelector((state) => state.auth.user.userType);
 
   // useEffect(() => {
   //   if (viewMode !== "user" && !!viewMode) {
@@ -248,6 +248,14 @@ const PrivateHeader = () => {
               />
             </MenuHandler>
             <MenuList className="z-[9999]">
+              {userType !== "user" && (
+                <MenuItem
+                  onClick={() => handleNavigation(ROUTES.ADMIN_DASHBOARD)}
+                >
+                  Dashboard
+                </MenuItem>
+              )}
+
               <MenuItem
                 onClick={() => handleNavigation(ROUTES.FAVOURITE_MOVIES)}
               >

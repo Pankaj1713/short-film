@@ -12,7 +12,6 @@ import { use } from "react";
 const SubscriptionPlan = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [subscription, setSubscription] = useState(null);
-  const [showCardForm, setShowCardForm] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const stripe = useStripe();
@@ -58,20 +57,6 @@ const SubscriptionPlan = () => {
 
   const isExpired = subscription?.expire;
 
-  const handleCardSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!stripe || !elements) return;
-
-    const cardElement = elements.getElement(CardElement);
-
-    const { token, error } = await stripe.createToken(cardElement);
-
-    if (error) {
-      console.error("Stripe Error:", error.message);
-    }
-  };
-
   const handleSubscribe = async () => {
     setLoading(true);
     try {
@@ -113,7 +98,7 @@ const SubscriptionPlan = () => {
                     </div>
 
                     <div className="text-3xl md:text-5xl font-bold">
-                    £ {subscription.subscriptionId.amount}{" "}
+                      £ {subscription.subscriptionId.amount}{" "}
                       {subscription.subscriptionId.type === "yearly"
                         ? "/ year"
                         : subscription.subscriptionId.type === "monthly"
@@ -194,27 +179,6 @@ const SubscriptionPlan = () => {
             >
               {loading ? "Updating..." : "Update Payment Method"}
             </Button>
-          </div>
-
-          {/* Add Bank/Card Section */}
-          <div className="mt-6 bg-bgGray p-5 rounded-xl">
-            <h2 className="text-xl font-semibold mb-3">
-              Add Card for Payments
-            </h2>
-            {!showCardForm ? (
-              <Button onClick={() => setShowCardForm(true)} variant="secondary">
-                Add Card
-              </Button>
-            ) : (
-              <form onSubmit={handleCardSubmit} className="max-w-md">
-                <div className="p-3 rounded bg-white text-black mb-4">
-                  <CardElement />
-                </div>
-                <Button type="submit" variant="primary">
-                  Save Card
-                </Button>
-              </form>
-            )}
           </div>
         </div>
       )}

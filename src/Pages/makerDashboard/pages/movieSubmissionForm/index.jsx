@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as Yup from "yup";
 import axios from "axios";
 import { Formik, Form, Field, ErrorMessage } from "formik";
@@ -150,93 +150,13 @@ const MovieSubmissionForm = () => {
     return url?.split("/").pop() || "";
   };
 
-  // const resizeImage = (file, targetWidth, targetHeight) =>
-  //   new Promise((resolve, reject) => {
-  //     const reader = new FileReader();
-
-  //     reader.onload = (event) => {
-  //       const img = new Image();
-
-  //       img.onload = () => {
-  //         const canvas = document.createElement("canvas");
-  //         canvas.width = targetWidth;
-  //         canvas.height = targetHeight;
-  //         const ctx = canvas.getContext("2d");
-
-  //         ctx.fillStyle = "white";
-  //         ctx.fillRect(0, 0, targetWidth, targetHeight);
-
-  //         const sourceRatio = img.width / img.height;
-  //         const targetRatio = targetWidth / targetHeight;
-
-  //         let drawWidth, drawHeight, dx, dy;
-
-  //         if (sourceRatio > targetRatio) {
-  //           drawWidth = targetWidth;
-  //           drawHeight = targetWidth / sourceRatio;
-  //           dx = 0;
-  //           dy = (targetHeight - drawHeight) / 2;
-  //         } else {
-  //           drawHeight = targetHeight;
-  //           drawWidth = targetHeight * sourceRatio;
-  //           dx = (targetWidth - drawWidth) / 2;
-  //           dy = 0;
-  //         }
-
-  //         ctx.drawImage(img, dx, dy, drawWidth, drawHeight);
-
-  //         canvas.toBlob((blob) => {
-  //           if (!blob) return reject(new Error("Canvas toBlob failed"));
-  //           const resizedFile = new File([blob], file.name, {
-  //             type: file.type,
-  //           });
-  //           resolve(resizedFile);
-  //         }, file.type);
-  //       };
-
-  //       img.onerror = reject;
-  //       img.src = event.target.result;
-  //     };
-
-  //     reader.onerror = reject;
-  //     reader.readAsDataURL(file);
-  //   });
-
-  const resizeImage = (file, targetWidth, targetHeight) =>
-    new Promise((resolve, reject) => {
-      const reader = new FileReader();
-
-      reader.onload = (event) => {
-        const img = new Image();
-
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          canvas.width = targetWidth;
-          canvas.height = targetHeight;
-          const ctx = canvas.getContext("2d");
-
-          ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
-
-          canvas.toBlob(
-            (blob) => {
-              if (!blob) return reject(new Error("Canvas toBlob failed"));
-              const resizedFile = new File([blob], file.name, {
-                type: file.type,
-              });
-              resolve(resizedFile);
-            },
-            file.type,
-            0.9
-          );
-        };
-
-        img.onerror = reject;
-        img.src = event.target.result;
-      };
-
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
+  useEffect(() => {
+    const modalShown = localStorage.getItem("importantInfoModalShown");
+    if (!modalShown) {
+      setOpen(true); // open modal automatically
+      localStorage.setItem("importantInfoModalShown", "true");
+    }
+  }, []);
 
   const createVideo = async (title) => {
     const response = await axios.post(
