@@ -4,7 +4,6 @@ import movieReducer from "./slices/movieSlice";
 import profileReducer from "./slices/profileSlice";
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage";
-import { thunk } from "redux-thunk";
 import homeReducer from "./slices/homeSlice";
 
 const persistConfig = {
@@ -45,7 +44,7 @@ const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: false,
-    }).concat(thunk),
+    }),
 });
 
 export const persistor = persistStore(store);

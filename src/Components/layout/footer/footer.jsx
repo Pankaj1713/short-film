@@ -28,6 +28,14 @@ const Footer = () => {
                 <li>
                   <Link to="/subscription">Subscription Plans</Link>
                 </li>
+                <li>
+                  <a
+                    href="https://theshortfilmshow.com/content-submission-policy-summary/"
+                    target="_blank"
+                  >
+                    Content Submission
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
@@ -49,6 +57,15 @@ const Footer = () => {
                     Privacy Policy
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="https://theshortfilmshow.com/cookie-policy/"
+                    target="_blank"
+                  >
+                    Cookies Policy
+                  </a>
+                </li>
+                
               </ul>
             </div>
             <div>

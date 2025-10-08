@@ -534,6 +534,53 @@ export default function VideoPlayer() {
     };
   }, [videoId, profileData, plyrLoaded, movie]);
 
+  // Dynamically inject social meta tags for thumbnail sharing
+  useEffect(() => {
+    const currentUrl = window.location.href;
+    const title = movie?.title || "Watch Short Film";
+    const description = movie?.description || "Watch this film on The Short Film Showcase.";
+    const image = poster || movie?.thumbnail?.url || movie?.bannerImage?.url || "";
+
+    const setMeta = ({ attr, key, value }) => {
+      let el = document.head.querySelector(`${attr}="${key}"`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", value);
+      return el;
+    };
+
+    const created = [];
+    try {
+      created.push(setMeta({ attr: "property", key: "og:title", value: title }));
+      created.push(setMeta({ attr: "property", key: "og:description", value: description }));
+      created.push(setMeta({ attr: "property", key: "og:type", value: "video.other" }));
+      created.push(setMeta({ attr: "property", key: "og:url", value: currentUrl }));
+      if (image) {
+        created.push(setMeta({ attr: "property", key: "og:image", value: image }));
+        created.push(setMeta({ attr: "name", key: "twitter:image", value: image }));
+        // Generic thumbnail tag used by some platforms
+        created.push(setMeta({ attr: "name", key: "thumbnail", value: image }));
+      }
+      created.push(setMeta({ attr: "name", key: "twitter:card", value: image ? "summary_large_image" : "summary" }));
+      created.push(setMeta({ attr: "name", key: "twitter:title", value: title }));
+      created.push(setMeta({ attr: "name", key: "twitter:description", value: description }));
+    } catch (e) {
+      // no-op
+    }
+
+    return () => {
+      // Clean up only the tags we created in this run
+      created.forEach((el) => {
+        if (el && el.parentNode) {
+          el.parentNode.removeChild(el);
+        }
+      });
+    };
+  }, [poster, movie]);
+
   return (
     <div
       className="relative h-screen w-full bg-black"
