@@ -10,6 +10,7 @@ import WatchMovie from "../Pages/makerDashboard/pages/watchMovie";
 import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
 import { useSelector } from "react-redux";
 import VideoPlayer from "../Components/common/videoPlayer";
+import MetadataTest from "../Components/common/metadataTest";
 import SearchFilms from "../Pages/privateHome/Components/searchFilms";
 import Movies from "../Pages/makerDashboard/pages/movies";
 import BankDetails from "../Pages/makerDashboard/makersAuth/bankDetails";
@@ -131,6 +132,7 @@ const Router = () => {
               path={ROUTES.FAVOURITE_MOVIES}
               element={<FavouriteMovies />}
             />
+            <Route path={ROUTES.METADATA_TEST} element={<MetadataTest />} />
           </Route>
           <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
 

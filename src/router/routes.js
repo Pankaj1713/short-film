@@ -38,4 +38,5 @@ export const ROUTES = {
   FAVOURITE_MOVIES: "/favourite-movies",
   EXCLUSIVE: "/exclusive",
   NON_EXCLUSIVE: "/non-exclusive",
+  METADATA_TEST: "/metadata-test",
 };
