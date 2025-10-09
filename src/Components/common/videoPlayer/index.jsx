@@ -12,7 +12,7 @@ import {
   generateVideoThumbnail,
   createVideoMetadata 
 } from "../../../Utils/hlsMetadata";
-// import { useDynamicMetaTags } from "../DynamicMetaTags";
+import { useDynamicMetaTags } from "../../../Utils/dynamicMetaTags";
 import { useMovieContext } from "../../../Context/MovieContext";
 
 export default function VideoPlayer() {
@@ -35,10 +35,8 @@ export default function VideoPlayer() {
   const MAX_FREE_TIME = 90;
   const { updateMovie, clearMovie } = useMovieContext();
 
-  // Use dynamic meta tags with movie data
-  // const currentMetadata = useDynamicMetaTags({ movie });
+  const currentMetadata = useDynamicMetaTags({ movie });
 
-  // Update movie context when movie changes
   useEffect(() => {
     if (movie) {
       updateMovie(movie);
@@ -46,7 +44,6 @@ export default function VideoPlayer() {
       clearMovie();
     }
     
-    // Cleanup when component unmounts
     return () => {
       clearMovie();
     };
@@ -68,7 +65,7 @@ export default function VideoPlayer() {
     getProfileData();
   }, []);
 
-  // Extract metadata from URL when no movie data is available
+
   useEffect(() => {
     const extractMetadata = async () => {
       if (!movie && videoId) {

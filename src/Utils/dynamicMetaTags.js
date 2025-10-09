@@ -1,7 +1,31 @@
+import React from 'react';
+
 /**
- * Dynamic Meta Tags Handler
- * Handles dynamic meta tag generation based on current route and content
+ * Truncate text to a reasonable length for meta descriptions
+ * @param {string} text - Text to truncate
+ * @param {number} maxLength - Maximum length (default: 160)
+ * @returns {string} - Truncated text
  */
+const truncateDescription = (text, maxLength = 160) => {
+  if (!text) return '';
+  if (text.length <= maxLength) return text;
+  
+  // Find the last complete sentence within the limit
+  const truncated = text.substring(0, maxLength);
+  const lastSentenceEnd = Math.max(
+    truncated.lastIndexOf('.'),
+    truncated.lastIndexOf('!'),
+    truncated.lastIndexOf('?')
+  );
+  
+  if (lastSentenceEnd > maxLength * 0.7) {
+    return text.substring(0, lastSentenceEnd + 1);
+  }
+  
+  // If no good sentence break, truncate at word boundary
+  const lastSpace = truncated.lastIndexOf(' ');
+  return text.substring(0, lastSpace) + '...';
+};
 
 /**
  * Get current page URL
@@ -34,6 +58,8 @@ export const getCurrentPath = () => {
 export const generatePageMetadata = (pathname, pageData = {}) => {
   const baseUrl = 'https://theshortfilmshowcase.com';
   const currentUrl = getCurrentUrl();
+
+  console.log("pageData", pageData);
   
   // Default metadata
   let metadata = {
@@ -50,10 +76,11 @@ export const generatePageMetadata = (pathname, pageData = {}) => {
     // Video player page
     const videoId = pathname.split('/player/')[1];
     if (videoId && pageData.movie) {
+      console.log("----video player pageData.movie----", pageData.movie);
       metadata = {
-        title: `${pageData.movie.title || 'Short Film'} - The Short Film Show`,
-        description: pageData.movie.description || `Watch this exclusive short film on The Short Film Showcase. Experience premium quality streaming and discover amazing stories from talented filmmakers worldwide.`,
-        image: pageData.movie.banner?.url || pageData.movie.thumbnail?.url || `${baseUrl}/Logo.png`,
+        title: `${pageData.movie.project?.title || 'Short Film'} - The Short Film Show`,
+        description: truncateDescription(pageData.movie.project?.synopsis) || `Watch this exclusive short film on The Short Film Showcase. Experience premium quality streaming and discover amazing stories from talented filmmakers worldwide.`,
+        image: pageData.movie.banner?.url || pageData.movie.thumbnail?.url || pageData.movie.poster?.url || `${baseUrl}/Logo.png`,
         url: currentUrl,
         type: 'video.other',
         siteName: 'The Short Film Show'
@@ -81,9 +108,10 @@ export const generatePageMetadata = (pathname, pageData = {}) => {
     // Browse page with specific movie
     const movieId = pathname.split('/browse/')[1];
     if (pageData.movie) {
+      console.log("----pageData.movie----",pageData.movie);
       metadata = {
-        title: `${pageData.movie.title || 'Browse Short Films'} - The Short Film Show`,
-        description: pageData.movie.description || `Discover and watch ${pageData.movie.title || 'this amazing short film'} on The Short Film Showcase. Free, curated and updated weekly.`,
+        title: `${pageData.movie.project?.title || 'Browse Short Films'} - The Short Film Show`,
+        description: truncateDescription(pageData.movie.project?.synopsis) || `Discover and watch ${pageData.movie.project?.title || 'this amazing short film'} on The Short Film Showcase. Free, curated and updated weekly.`,
         image: pageData.movie.banner?.url || pageData.movie.thumbnail?.url || `${baseUrl}/Logo.png`,
         url: currentUrl,
         type: 'website',
@@ -168,7 +196,8 @@ export const updateMetaTags = (metadata) => {
       if (!value) return; // Skip empty values
       
       try {
-        let element = document.head.querySelector(`${attr}="${key}"`);
+        // Use proper CSS selector syntax
+        let element = document.head.querySelector(`meta[${attr}="${key}"]`);
         if (!element) {
           element = document.createElement('meta');
           element.setAttribute(attr, key);
@@ -235,10 +264,14 @@ export const useDynamicMetaTags = (pageData = {}) => {
   const [metadata, setMetadata] = React.useState(null);
 
   React.useEffect(() => {
-    const pathname = getCurrentPath();
-    const newMetadata = generatePageMetadata(pathname, pageData);
-    updateMetaTags(newMetadata);
-    setMetadata(newMetadata);
+    try {
+      const pathname = getCurrentPath();
+      const newMetadata = generatePageMetadata(pathname, pageData);
+      updateMetaTags(newMetadata);
+      setMetadata(newMetadata);
+    } catch (error) {
+      console.error('Error in useDynamicMetaTags:', error);
+    }
   }, [pageData]);
 
   return metadata;

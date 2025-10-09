@@ -12,7 +12,6 @@ import { useSelector } from "react-redux";
 import VideoPlayer from "../Components/common/videoPlayer";
 import MetadataTest from "../Components/common/metadataTest";
 import MetaTagsTest from "../Components/common/metaTagsTest";
-import SimpleMetaTags from "../Components/common/SimpleMetaTags";
 import { MovieProvider } from "../Context/MovieContext";
 import SearchFilms from "../Pages/privateHome/Components/searchFilms";
 import Movies from "../Pages/makerDashboard/pages/movies";
@@ -66,7 +65,6 @@ const Router = () => {
   return (
     <BrowserRouter>
       <MovieProvider>
-        <SimpleMetaTags />
         <Suspense
         fallback={
           <div className="min-h-screen flex justify-center items-center bg-black text-white">

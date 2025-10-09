@@ -8,6 +8,7 @@ import { generatePageMetadata, updateMetaTags } from '../../../Utils/dynamicMeta
  */
 export default function DynamicMetaTags({ pageData = {} }) {
   const [isReady, setIsReady] = useState(false);
+  console.log("Dynaic",pageData);
   const location = useLocation();
 
   useEffect(() => {

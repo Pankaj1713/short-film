@@ -7,6 +7,7 @@ import { APIS } from "../../api/endPoints";
 import { getAPI } from "../../api/services";
 import Spinner from "../../Components/common/spinner";
 import { useMovieContext } from "../../Context/MovieContext";
+import { useDynamicMetaTags } from "../../Components/common/DynamicMetaTags";
 
 const BrowseMovies = () => {
     const [selectedMovie, setSelectedMovie] = useState(null);
@@ -14,11 +15,7 @@ const BrowseMovies = () => {
     const { updateMovie, clearMovie } = useMovieContext();
 
     const { id } = useParams();
-
-    console.log("Browse Movies");
-
-    // Use dynamic meta tags with movie data
-    // useDynamicMetaTags({ movie: selectedMovie });
+    useDynamicMetaTags({ movie: selectedMovie });
 
     useEffect(() => {
         const getMovies = async () => {
@@ -37,16 +34,12 @@ const BrowseMovies = () => {
             getMovies();
         }
     }, [id]);
-
-    // Update movie context when selectedMovie changes
     useEffect(() => {
         if (selectedMovie) {
             updateMovie(selectedMovie);
         } else {
             clearMovie();
         }
-        
-        // Cleanup when component unmounts
         return () => {
             clearMovie();
         };
