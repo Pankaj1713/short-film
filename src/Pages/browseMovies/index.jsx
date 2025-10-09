@@ -45,8 +45,6 @@ const BrowseMovies = () => {
         };
     }, [selectedMovie, updateMovie, clearMovie]);
 
-    console.log("SelectedMovie", selectedMovie);
-
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);

@@ -1,14 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { generatePageMetadata, updateMetaTags } from '../../../Utils/dynamicMetaTags';
-
-/**
- * Dynamic Meta Tags Component
- * Automatically updates meta tags based on current route and page data
- */
 export default function DynamicMetaTags({ pageData = {} }) {
   const [isReady, setIsReady] = useState(false);
-  console.log("Dynaic",pageData);
   const location = useLocation();
 
   useEffect(() => {

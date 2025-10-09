@@ -59,7 +59,6 @@ export const generatePageMetadata = (pathname, pageData = {}) => {
   const baseUrl = 'https://theshortfilmshowcase.com';
   const currentUrl = getCurrentUrl();
 
-  console.log("pageData", pageData);
   
   // Default metadata
   let metadata = {
@@ -76,7 +75,6 @@ export const generatePageMetadata = (pathname, pageData = {}) => {
     // Video player page
     const videoId = pathname.split('/player/')[1];
     if (videoId && pageData.movie) {
-      console.log("----video player pageData.movie----", pageData.movie);
       metadata = {
         title: `${pageData.movie.project?.title || 'Short Film'} - The Short Film Show`,
         description: truncateDescription(pageData.movie.project?.synopsis) || `Watch this exclusive short film on The Short Film Showcase. Experience premium quality streaming and discover amazing stories from talented filmmakers worldwide.`,
@@ -108,7 +106,6 @@ export const generatePageMetadata = (pathname, pageData = {}) => {
     // Browse page with specific movie
     const movieId = pathname.split('/browse/')[1];
     if (pageData.movie) {
-      console.log("----pageData.movie----",pageData.movie);
       metadata = {
         title: `${pageData.movie.project?.title || 'Browse Short Films'} - The Short Film Show`,
         description: truncateDescription(pageData.movie.project?.synopsis) || `Discover and watch ${pageData.movie.project?.title || 'this amazing short film'} on The Short Film Showcase. Free, curated and updated weekly.`,
@@ -263,6 +260,11 @@ export const initializeMetaTags = (pageData = {}) => {
 export const useDynamicMetaTags = (pageData = {}) => {
   const [metadata, setMetadata] = React.useState(null);
 
+  // Create a stable reference for the movie ID to prevent infinite loops
+  const movieId = pageData?.movie?._id || pageData?.movie?.id || null;
+  const movieTitle = pageData?.movie?.project?.title || null;
+  const movieImage = pageData?.movie?.banner?.url || pageData?.movie?.thumbnail?.url || pageData?.movie?.poster?.url || null;
+
   React.useEffect(() => {
     try {
       const pathname = getCurrentPath();
@@ -272,7 +274,7 @@ export const useDynamicMetaTags = (pageData = {}) => {
     } catch (error) {
       console.error('Error in useDynamicMetaTags:', error);
     }
-  }, [pageData]);
+  }, [movieId, movieTitle, movieImage]); // Use stable primitive values instead of the entire object
 
   return metadata;
 };
