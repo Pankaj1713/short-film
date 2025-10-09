@@ -11,6 +11,9 @@ import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
 import { useSelector } from "react-redux";
 import VideoPlayer from "../Components/common/videoPlayer";
 import MetadataTest from "../Components/common/metadataTest";
+import MetaTagsTest from "../Components/common/metaTagsTest";
+import SimpleMetaTags from "../Components/common/SimpleMetaTags";
+import { MovieProvider } from "../Context/MovieContext";
 import SearchFilms from "../Pages/privateHome/Components/searchFilms";
 import Movies from "../Pages/makerDashboard/pages/movies";
 import BankDetails from "../Pages/makerDashboard/makersAuth/bankDetails";
@@ -62,7 +65,9 @@ const Router = () => {
   const viewMode = useSelector((state) => state.auth.viewMode);
   return (
     <BrowserRouter>
-      <Suspense
+      <MovieProvider>
+        <SimpleMetaTags />
+        <Suspense
         fallback={
           <div className="min-h-screen flex justify-center items-center bg-black text-white">
             <Spinner />
@@ -133,12 +138,14 @@ const Router = () => {
               element={<FavouriteMovies />}
             />
             <Route path={ROUTES.METADATA_TEST} element={<MetadataTest />} />
+            <Route path={ROUTES.META_TAGS_TEST} element={<MetaTagsTest />} />
           </Route>
           <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
 
           <Route path="*" element={<AuthRedirect />} replace />
         </Routes>
       </Suspense>
+      </MovieProvider>
     </BrowserRouter>
   );
 };

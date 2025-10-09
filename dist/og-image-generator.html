@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG Image Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        .og-image {
+            width: 1200px;
+            height: 630px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            background: #f6ae1b;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 48px;
+            font-weight: bold;
+            color: #000;
+        }
+        
+        h1 {
+            font-size: 64px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            color: #f6ae1b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .subtitle {
+            font-size: 32px;
+            font-weight: 400;
+            margin: 0 0 30px 0;
+            color: #ffffff;
+            opacity: 0.9;
+        }
+        
+        .description {
+            font-size: 24px;
+            font-weight: 300;
+            margin: 0;
+            color: #cccccc;
+            max-width: 800px;
+            line-height: 1.4;
+        }
+        
+        .background-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(246, 174, 27, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(246, 174, 27, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(246, 174, 27, 0.05) 0%, transparent 50%);
+            z-index: 1;
+        }
+        
+        .film-strip {
+            position: absolute;
+            top: 50%;
+            left: -100px;
+            width: 200px;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                #f6ae1b 0px,
+                #f6ae1b 20px,
+                transparent 20px,
+                transparent 40px
+            );
+            transform: translateY(-50%) rotate(15deg);
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .film-strip:nth-child(2) {
+            left: auto;
+            right: -100px;
+            transform: translateY(-50%) rotate(-15deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="og-image">
+        <div class="background-pattern"></div>
+        <div class="film-strip"></div>
+        <div class="film-strip"></div>
+        <div class="content">
+            <div class="logo">🎬</div>
+            <h1>The Short Film Show</h1>
+            <div class="subtitle">Discover brilliant short films</div>
+            <div class="description">Free, curated and updated weekly. Watch dramas, comedies, docs and more.</div>
+        </div>
+    </div>
+    
+    <script>
+        // Instructions for generating the image
+        console.log('To generate the OG image:');
+        console.log('1. Open this file in a browser');
+        console.log('2. Use browser dev tools to set viewport to 1200x630');
+        console.log('3. Take a screenshot of the .og-image element');
+        console.log('4. Save as og-image.jpg in the public folder');
+    </script>
+</body>
+</html>

@@ -39,4 +39,5 @@ export const ROUTES = {
   EXCLUSIVE: "/exclusive",
   NON_EXCLUSIVE: "/non-exclusive",
   METADATA_TEST: "/metadata-test",
+  META_TAGS_TEST: "/meta-tags-test",
 };
