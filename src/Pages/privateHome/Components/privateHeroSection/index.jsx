@@ -37,7 +37,7 @@ const PrivateHeroSection = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       handleNext();
-    }, 50000);
+    }, 5000);
 
     return () => clearInterval(interval);
   }, [currentIndex]);
