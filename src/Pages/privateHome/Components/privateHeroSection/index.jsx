@@ -103,7 +103,7 @@ const PrivateHeroSection = () => {
           <img
             src={item.banner?.url || ""}
             alt="Film Banner"
-            className="w-full h-full"
+            className="w-full h-full object-cover md:object-fill"
           />
           <div className="absolute inset-0" />
         </motion.div>
@@ -126,7 +126,6 @@ const PrivateHeroSection = () => {
               <span>|</span>
             </>
           )}
-          {/* Directors */}
           {item.project?.directors && item.project.directors.length > 0 && (
             <>
               <span>

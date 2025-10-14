@@ -55,7 +55,7 @@ const FavouriteMovies = ({ title }) => {
                 className="relative rounded-xl overflow-hidden cursor-pointer group"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.3 }}
-                onClick={() => navigate(`/browse/${movie._id}`)}
+                onClick={() => navigate(`/browse/${movie.uploadId?._id}`)}
               >
                 <img
                   src={movie?.uploadId?.banner?.url}

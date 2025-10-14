@@ -2,27 +2,53 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { getAPI, putAPI } from "../../../api/services";
 import { APIS } from "../../../api/endPoints";
-import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa6";
 import Spinner from "../spinner";
-import { toast } from "react-toastify";
+import {
+  extractMetadataFromUrl,
+  checkThumbnailExists,
+  generateVideoThumbnail,
+  createVideoMetadata,
+} from "../../../Utils/hlsMetadata";
+import { useDynamicMetaTags } from "../../../Utils/dynamicMetaTags";
+import { useMovieContext } from "../../../Context/MovieContext";
+import SubscriptionLimitModal from "../modal/subscriptionLimitModal";
 
 export default function VideoPlayer() {
   const videoRef = useRef(null);
   const playerRef = useRef(null);
   const hlsRef = useRef(null);
+  const currentTimeRef = useRef(0);
   const { videoId } = useParams();
   const [profileData, setProfileData] = useState(null);
   const [videoLoading, setVideoLoading] = useState(true);
   const [plyrLoaded, setPlyrLoaded] = useState(false);
   const [showAds, setShowAds] = useState(null);
   const [profile, setProfile] = useState(null);
+  const [extractedMetadata, setExtractedMetadata] = useState(null);
+  const [videoThumbnail, setVideoThumbnail] = useState(null);
+  const [showModal, setShowModal] = useState(false);
 
   const location = useLocation();
   const movie = location.state?.movie;
   const poster = movie?.banner?.url;
   const navigate = useNavigate();
-  const MAX_FREE_TIME = 90;
+  const MAX_FREE_TIME = 30;
+  const { updateMovie, clearMovie } = useMovieContext();
+
+  const currentMetadata = useDynamicMetaTags({ movie });
+
+  useEffect(() => {
+    if (movie) {
+      updateMovie(movie);
+    } else {
+      clearMovie();
+    }
+
+    return () => {
+      clearMovie();
+    };
+  }, [movie, updateMovie, clearMovie]);
 
   useEffect(() => {
     const getProfileData = async () => {
@@ -39,6 +65,25 @@ export default function VideoPlayer() {
     };
     getProfileData();
   }, []);
+
+  useEffect(() => {
+    const extractMetadata = async () => {
+      if (!movie && videoId) {
+        try {
+          const metadata = await createVideoMetadata(videoId, movie);
+          setExtractedMetadata(metadata);
+
+          if (metadata.thumbnail) {
+            setVideoThumbnail(metadata.thumbnail);
+          }
+        } catch (error) {
+          console.error("Error extracting metadata:", error);
+        }
+      }
+    };
+
+    extractMetadata();
+  }, [movie, videoId]);
 
   useEffect(() => {
     const playerWrapper = document.querySelector(".plyr");
@@ -332,6 +377,36 @@ export default function VideoPlayer() {
     };
   }, [plyrLoaded]);
 
+  useEffect(() => {
+    if (!profile || !videoRef.current) return;
+
+    const video = videoRef.current;
+
+    const handleTimeUpdate = (e) => {
+      if (profile.watchTime >= MAX_FREE_TIME && profile.trial) {
+        e.preventDefault();
+        video.pause();
+        setShowModal(true);
+      }
+    };
+
+    const blockPlay = (e) => {
+      if (profile.watchTime >= MAX_FREE_TIME && profile.trial) {
+        e.preventDefault();
+        video.pause();
+        setShowModal(true);
+      }
+    };
+
+    video.addEventListener("timeupdate", handleTimeUpdate);
+    video.addEventListener("play", blockPlay);
+
+    return () => {
+      video.removeEventListener("timeupdate", handleTimeUpdate);
+      video.removeEventListener("play", blockPlay);
+    };
+  }, [profile, movie]);
+
   // Track progress every 5 seconds
   useEffect(() => {
     if (!profile || !videoRef.current) return;
@@ -343,10 +418,8 @@ export default function VideoPlayer() {
       const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
 
       if (profile.watchTime + totalWatched >= MAX_FREE_TIME && profile.trial) {
+        e.preventDefault();
         video.pause();
-        toast.error(
-          "You have reached the 90-minute free viewing limit. Please subscribe to continue."
-        );
       }
     };
 
@@ -354,7 +427,7 @@ export default function VideoPlayer() {
       const currentMinutes = video.currentTime / 60;
       const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
 
-      if (profile.watchTime + totalWatched >= MAX_FREE_TIME && profile.trial) {
+      if (profile.watchTime >= MAX_FREE_TIME && profile.trial) {
         e.preventDefault();
         video.pause();
       }
@@ -369,30 +442,31 @@ export default function VideoPlayer() {
     };
   }, [profile, movie]);
 
-  // useEffect(() => {
-  //   const interval = setInterval(async () => {
-  //     try {
-  //       const player = playerRef.current;
-  //       if (!player) return;
+  useEffect(() => {
+    const interval = setInterval(async () => {
+      try {
+        const player = playerRef.current;
+        if (!player) return;
 
-  //       const newTime = Math.floor(player.currentTime);
-  //       const totalTime = Math.floor(player.duration);
+        const newTime = Math.floor(player.currentTime);
+        const totalTime = Math.floor(player.duration);
 
-  //       if (currentTimeRef.current !== newTime) {
-  //         currentTimeRef.current = newTime;
-  //         await putAPI(APIS.UPDATE_MOVIE_TIME, {
-  //           uploadId: movie._id,
-  //           timeStampInMin: Math.floor(newTime / 60),
-  //           isComplete: totalTime === newTime,
-  //         });
-  //       }
-  //     } catch (error) {
-  //       console.error("Error updating film time:", error);
-  //     }
-  //   }, 5000);
+        if (currentTimeRef.current !== newTime) {
+          currentTimeRef.current = newTime;
+          await putAPI(APIS.UPDATE_MOVIE_TIME, {
+            uploadId: movie._id,
+            timeStampInMin: Math.floor(newTime / 60) + 1,
+            isComplete: totalTime === newTime,
+          });
+        }
+      } catch (error) {
+        console.error("Error updating film time:", error);
+      }
+    }, 60000);
 
-  //   return () => clearInterval(interval);
-  // }, [movie]);
+
+    return () => clearInterval(interval);
+  }, [movie]);
 
   useEffect(() => {
     if (videoLoading) {
@@ -479,8 +553,23 @@ export default function VideoPlayer() {
           });
         });
 
-        video.addEventListener("loadeddata", () => {
+        video.addEventListener("loadeddata", async () => {
           setVideoLoading(false);
+
+          // Generate thumbnail if no movie data and no extracted thumbnail
+          if (!movie && !videoThumbnail && video.videoWidth > 0) {
+            try {
+              const thumbnail = await generateVideoThumbnail(video, {
+                width: 320,
+                height: 180,
+                quality: 0.8,
+                timeOffset: 5, // Capture frame at 5 seconds
+              });
+              setVideoThumbnail(thumbnail);
+            } catch (error) {
+              console.error("Error generating thumbnail:", error);
+            }
+          }
         });
 
         hlsRef.current.on(Hls.Events.LEVEL_SWITCHED, (_, data) => {
@@ -521,8 +610,23 @@ export default function VideoPlayer() {
       playerRef.current.play().catch((err) => {
         console.warn("Autoplay failed:", err);
       });
-      video.addEventListener("loadeddata", () => {
+      video.addEventListener("loadeddata", async () => {
         setVideoLoading(false);
+
+        // Generate thumbnail if no movie data and no extracted thumbnail
+        if (!movie && !videoThumbnail && video.videoWidth > 0) {
+          try {
+            const thumbnail = await generateVideoThumbnail(video, {
+              width: 320,
+              height: 180,
+              quality: 0.8,
+              timeOffset: 5, // Capture frame at 5 seconds
+            });
+            setVideoThumbnail(thumbnail);
+          } catch (error) {
+            console.error("Error generating thumbnail:", error);
+          }
+        }
       });
     }
 
@@ -533,6 +637,260 @@ export default function VideoPlayer() {
       hlsRef.current = null;
     };
   }, [videoId, profileData, plyrLoaded, movie]);
+
+  // Dynamically inject comprehensive social meta tags for each video
+  useEffect(() => {
+    const currentUrl = window.location.href;
+    const title =
+      movie?.title || extractedMetadata?.title || "Exclusive Short Film";
+    const description =
+      movie?.description ||
+      extractedMetadata?.description ||
+      "Watch this exclusive short film on The Short Film Showcase.";
+    const image =
+      poster ||
+      movie?.thumbnail?.url ||
+      movie?.bannerImage?.url ||
+      extractedMetadata?.thumbnail ||
+      videoThumbnail ||
+      "";
+    const siteName = extractedMetadata?.siteName || "The Short Film Showcase";
+    const videoId = extractedMetadata?.videoId || movie?._id || "unknown";
+    const setMeta = ({ attr, key, value }) => {
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", value);
+      return el;
+    };
+
+    const created = [];
+    try {
+      // Update page title dynamically
+      document.title = `${title} | ${siteName}`;
+
+      // Open Graph meta tags
+      created.push(
+        setMeta({ attr: "property", key: "og:title", value: title })
+      );
+      created.push(
+        setMeta({
+          attr: "property",
+          key: "og:description",
+          value: description,
+        })
+      );
+      created.push(
+        setMeta({
+          attr: "property",
+          key: "og:type",
+          value: "video.other",
+        })
+      );
+      created.push(
+        setMeta({ attr: "property", key: "og:url", value: currentUrl })
+      );
+      created.push(
+        setMeta({
+          attr: "property",
+          key: "og:site_name",
+          value: siteName,
+        })
+      );
+      created.push(
+        setMeta({ attr: "property", key: "og:locale", value: "en_US" })
+      );
+
+      // Video-specific Open Graph tags
+      created.push(
+        setMeta({
+          attr: "property",
+          key: "video:duration",
+          value: movie?.duration || "",
+        })
+      );
+      created.push(
+        setMeta({
+          attr: "property",
+          key: "video:release_date",
+          value: movie?.createdAt || "",
+        })
+      );
+      created.push(
+        setMeta({
+          attr: "property",
+          key: "video:tag",
+          value: movie?.genre || "short film",
+        })
+      );
+
+      // Image meta tags
+      if (image) {
+        created.push(
+          setMeta({ attr: "property", key: "og:image", value: image })
+        );
+        created.push(
+          setMeta({
+            attr: "property",
+            key: "og:image:width",
+            value: "1200",
+          })
+        );
+        created.push(
+          setMeta({
+            attr: "property",
+            key: "og:image:height",
+            value: "630",
+          })
+        );
+        created.push(
+          setMeta({
+            attr: "property",
+            key: "og:image:type",
+            value: "image/jpeg",
+          })
+        );
+        created.push(
+          setMeta({
+            attr: "property",
+            key: "og:image:alt",
+            value: `${title} - Thumbnail`,
+          })
+        );
+
+        // Twitter Card meta tags
+        created.push(
+          setMeta({
+            attr: "name",
+            key: "twitter:image",
+            value: image,
+          })
+        );
+        created.push(
+          setMeta({
+            attr: "name",
+            key: "twitter:image:alt",
+            value: `${title} - Thumbnail`,
+          })
+        );
+
+        // Generic thumbnail tag used by some platforms
+        created.push(setMeta({ attr: "name", key: "thumbnail", value: image }));
+        created.push(setMeta({ attr: "name", key: "image", value: image }));
+      }
+
+      // Twitter Card meta tags
+      created.push(
+        setMeta({
+          attr: "name",
+          key: "twitter:card",
+          value: image ? "summary_large_image" : "summary",
+        })
+      );
+      created.push(
+        setMeta({ attr: "name", key: "twitter:title", value: title })
+      );
+      created.push(
+        setMeta({
+          attr: "name",
+          key: "twitter:description",
+          value: description,
+        })
+      );
+      created.push(
+        setMeta({
+          attr: "name",
+          key: "twitter:site",
+          value: "@shortfilmshow",
+        })
+      );
+      created.push(
+        setMeta({
+          attr: "name",
+          key: "twitter:creator",
+          value: "@shortfilmshow",
+        })
+      );
+
+      // Additional meta tags for better SEO and sharing
+      created.push(
+        setMeta({
+          attr: "name",
+          key: "description",
+          value: description,
+        })
+      );
+      created.push(
+        setMeta({
+          attr: "name",
+          key: "keywords",
+          value: `short film, ${
+            movie?.genre || "cinema"
+          }, ${videoId}, streaming, ${siteName}`,
+        })
+      );
+      created.push(setMeta({ attr: "name", key: "author", value: siteName }));
+      created.push(
+        setMeta({ attr: "name", key: "robots", value: "index, follow" })
+      );
+
+      // Video-specific meta tags
+      created.push(setMeta({ attr: "name", key: "video-id", value: videoId }));
+      created.push(
+        setMeta({ attr: "name", key: "content-type", value: "video" })
+      );
+      created.push(
+        setMeta({
+          attr: "name",
+          key: "streaming-url",
+          value: currentUrl,
+        })
+      );
+
+      // Schema.org structured data
+      const schemaData = {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        name: title,
+        description: description,
+        thumbnailUrl: image,
+        uploadDate: movie?.createdAt || new Date().toISOString(),
+        contentUrl: currentUrl,
+        embedUrl: currentUrl,
+        publisher: {
+          "@type": "Organization",
+          name: siteName,
+          url: "https://theshortfilmshowcase.com",
+        },
+      };
+
+      // Add schema.org structured data
+      let schemaScript = document.head.querySelector(
+        'script[type="application/ld+json"]'
+      );
+      if (!schemaScript) {
+        schemaScript = document.createElement("script");
+        schemaScript.type = "application/ld+json";
+        document.head.appendChild(schemaScript);
+        created.push(schemaScript);
+      }
+      schemaScript.textContent = JSON.stringify(schemaData);
+    } catch (e) {
+      console.error("Error setting meta tags:", e);
+    }
+
+    return () => {
+      // Clean up only the tags we created in this run
+      created.forEach((el) => {
+        if (el && el.parentNode) {
+          el.parentNode.removeChild(el);
+        }
+      });
+    };
+  }, [poster, movie, extractedMetadata, videoThumbnail]);
 
   return (
     <div
@@ -568,7 +926,7 @@ export default function VideoPlayer() {
           playsInline
           className="w-full max-h-full object-contain"
           autoPlay
-          poster={poster}
+          poster={poster || videoThumbnail}
         >
           {availableSubtitles &&
             availableSubtitles.map((subtitle, idx) => (
@@ -584,6 +942,10 @@ export default function VideoPlayer() {
                 default={idx === 0}
               />
             ))}
+          <SubscriptionLimitModal
+            open={showModal}
+            onClose={() => setShowModal(false)}
+          />
           {/* <track
             src="/subtitle.vtt"
             kind="subtitles"

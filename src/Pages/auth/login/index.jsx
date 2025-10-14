@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import axios from "axios";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
@@ -12,7 +12,7 @@ import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { postAPI } from "../../../api/services";
 import { APIS } from "../../../api/endPoints";
 import { useDispatch, useSelector } from "react-redux";
-import { login, switchViewMode } from "../../../Store/slices/authSlice";
+import { login } from "../../../Store/slices/authSlice";
 import Spinner from "../../../Components/common/spinner";
 import { toast } from "react-toastify";
 
@@ -36,17 +36,18 @@ const Login = () => {
   const [devices, setDevices] = useState([]);
   const [token, setToken] = useState("");
   const [step, setStep] = useState("login");
-  const [loginValues, setLoginValues] = useState(null);
+
+  const loginValuesRef = useRef(null);
+  const userDataRef = useRef(null);
 
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const from = location.state?.from?.pathname;
-
   const firebaseToken = useSelector((state) => state.auth.fcmToken);
-  const reduxToken = useSelector((state) => state.auth.user);
 
+  // 🔹 Update Device Token in Backend
   const updateDeviceToken = async (userToken) => {
     try {
       if (firebaseToken) {
@@ -66,21 +67,24 @@ const Login = () => {
       }
     } catch (err) {
       console.error("Failed to update device token", err);
-      // toast.error(err?.response?.data?.message);
     }
   };
 
+  // 🔹 Handle Login
   const handleSubmit = async (values) => {
     const payload = { email: values.email, password: values.password };
-    setLoginValues(payload);
+    loginValuesRef.current = payload;
+
     try {
       const res = await postAPI(APIS.LOGIN, payload);
       if (res?.data?.verify === false) {
         toast.info(res?.message || "Please verify your account before login");
         return;
       }
+
       const userToken = res?.data?.token;
       const userData = res?.data;
+      userDataRef.current = userData;
       setToken(userToken);
 
       await updateDeviceToken(userToken);
@@ -89,50 +93,43 @@ const Login = () => {
         headers: { token: userToken },
       });
 
-      const { devicesLimitExceed, devices } = response?.data?.data;
+      const { devicesLimitExceed, devices } = response?.data?.data || {};
 
       if (devicesLimitExceed) {
         setDevices(devices);
         setStep("device-list");
       } else {
         dispatch(login(userData));
-        // dispatch(switchViewMode("user"));
-        navigate(from, { replace: true });
-        // navigate(ROUTES.PRIVATE_HOME);
+        navigate(from || ROUTES.PRIVATE_HOME, { replace: true });
       }
     } catch (error) {
       console.error("Login or Get Devices failed", error);
-      // toast.error(error?.response?.data?.message);
     }
   };
 
+  // 🔹 Handle Device Logout (when user removes a device)
   const handleLogoutDevice = async (deviceToken) => {
     try {
+      // Logout the selected device
       await axios.delete(`${BASE_URL}${APIS.DEVICE_LOGOUT}`, {
         headers: { token: token },
         data: { token: deviceToken },
       });
 
-      const updatedDevices = devices.filter((d) => d.token !== deviceToken);
-      setDevices(updatedDevices);
+      // Refresh devices after logout
+      const res = await axios.get(`${BASE_URL}${APIS.GET_DEVICES}`, {
+        headers: { token },
+      });
 
-      if (token) {
-        const res = await axios.get(`${BASE_URL}${APIS.GET_DEVICES}`, {
-          headers: { token },
-        });
+      const { devicesLimitExceed, devices } = res?.data?.data || {};
+      setDevices(devices || []);
 
-        const { devicesLimitExceed } = res?.data?.data;
-
-        if (!devicesLimitExceed && loginValues) {
-          const loginRes = await postAPI(APIS.LOGIN, loginValues);
-          const newUserToken = loginRes?.data?.token;
-          await updateDeviceToken(newUserToken);
-          dispatch(login(loginRes.data));
-          // dispatch(switchViewMode("user"));
-          navigate(from, { replace: true });
-          // navigate(ROUTES.PRIVATE_HOME);
-          return;
-        }
+      // ✅ If limit is no longer exceeded → reuse old login data and redirect
+      if (!devicesLimitExceed && userDataRef.current) {
+        await updateDeviceToken(token);
+        dispatch(login(userDataRef.current));
+        navigate(from || ROUTES.PRIVATE_HOME, { replace: true });
+        return;
       }
     } catch (error) {
       console.error("Device logout failed", error);
@@ -163,6 +160,7 @@ const Login = () => {
         >
           {({ isSubmitting, errors, touched }) => (
             <Form>
+              {/* Email Field */}
               <div className="mb-4">
                 <Field
                   type="email"
@@ -183,6 +181,7 @@ const Login = () => {
                 </div>
               </div>
 
+              {/* Password Field */}
               <div className="mb-4 relative">
                 <Field
                   type={showPassword ? "text" : "password"}
@@ -214,6 +213,7 @@ const Login = () => {
                 </div>
               </div>
 
+              {/* Submit Button */}
               <Button
                 className="w-full flex justify-center items-center min-h-[38px] min-w-[80px]"
                 type="submit"
@@ -229,6 +229,7 @@ const Login = () => {
           )}
         </Formik>
 
+        {/* Forgot Password Link */}
         <div className="text-center mt-4">
           <Link
             to={ROUTES.FORGOT_PASSWORD}
@@ -238,6 +239,7 @@ const Login = () => {
           </Link>
         </div>
 
+        {/* Device List Step */}
         {step === "device-list" && devices?.length > 0 && (
           <div className="mt-6 bg-black text-white rounded-md p-4 space-y-4">
             <h3 className="text-xl font-semibold text-center">
@@ -258,7 +260,6 @@ const Login = () => {
                   </p>
                 </div>
                 <Button
-                  // className="bg-red-500 text-white"
                   variant="primary"
                   onClick={() => handleLogoutDevice(device.token)}
                 >

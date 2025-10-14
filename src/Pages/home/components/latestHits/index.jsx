@@ -15,7 +15,7 @@ const LatestHits = () => {
           </div>
           <div className="text-base md:text-xl text-paragraphColor leading-relaxed mt-2">
             Stay on the cutting edge of entertainment! The Short Film Show
-            features the newest movies and TV shows, ensuring you never miss out
+            features the newest Short Films and TV shows, ensuring you never miss out
             on the hits everyone is talking about.
           </div>
         </div>

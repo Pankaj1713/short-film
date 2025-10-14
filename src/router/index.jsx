@@ -10,9 +10,11 @@ import WatchMovie from "../Pages/makerDashboard/pages/watchMovie";
 import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
 import { useSelector } from "react-redux";
 import VideoPlayer from "../Components/common/videoPlayer";
+import MetadataTest from "../Components/common/metadataTest";
+import MetaTagsTest from "../Components/common/metaTagsTest";
+import { MovieProvider } from "../Context/MovieContext";
 import SearchFilms from "../Pages/privateHome/Components/searchFilms";
 import Movies from "../Pages/makerDashboard/pages/movies";
-import BankDetails from "../Pages/makerDashboard/makersAuth/bankDetails";
 import StripeSuccessPage from "../Components/stripeSuccess";
 import ProtectedRoute from "./authLayout/ProtectedRoute";
 import FavouriteMovies from "../Pages/favouriteMovies";
@@ -27,7 +29,6 @@ const Signup = lazy(() => import("../Pages/auth/signup"));
 const ForgotPassword = lazy(() => import("../Pages/auth/forgotPassword"));
 const Otp = lazy(() => import("../Pages/auth/otp"));
 const ResetPassword = lazy(() => import("../Pages/auth/resetPassword"));
-const PricePlans = lazy(() => import("../Pages/pricePlans"));
 const UpgradePlans = lazy(() => import("../Pages/auth/upgradePlan"));
 
 const PrivateHome = lazy(() => import("../Pages/privateHome"));
@@ -61,82 +62,96 @@ const Router = () => {
   const viewMode = useSelector((state) => state.auth.viewMode);
   return (
     <BrowserRouter>
-      <Suspense
-        fallback={
-          <div className="min-h-screen flex justify-center items-center bg-black text-white">
-            <Spinner />
-          </div>
-        }
-      >
-        <Routes key={viewMode}>
-          <Route path={ROUTES.HOME} element={<PublicLayout />}>
-            <Route index element={<Home />} />
-            <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
-          </Route>
+      <MovieProvider>
+        <Suspense
+          fallback={
+            <div className="min-h-screen flex justify-center items-center bg-black text-white">
+              <Spinner />
+            </div>
+          }
+        >
+          <Routes key={viewMode}>
+            <Route path={ROUTES.HOME} element={<PublicLayout />}>
+              <Route index element={<Home />} />
+              <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
+            </Route>
 
-          <Route element={<ProtectedRoute />}>
-            <Route path={ROUTES.LOGIN} element={<Login />} />
-            <Route path={ROUTES.REGISTER} element={<Signup />} />
-            <Route path={ROUTES.FORGOT_PASSWORD} element={<ForgotPassword />} />
-            <Route path={ROUTES.OTP} element={<Otp />} />
-            <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
-          </Route>
+            <Route element={<ProtectedRoute />}>
+              <Route path={ROUTES.LOGIN} element={<Login />} />
+              <Route path={ROUTES.REGISTER} element={<Signup />} />
+              <Route
+                path={ROUTES.FORGOT_PASSWORD}
+                element={<ForgotPassword />}
+              />
+              <Route path={ROUTES.OTP} element={<Otp />} />
+              <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
+            </Route>
 
-          <Route element={<MakerLayout />}>
-            <Route path={ROUTES.ADMIN_DASHBOARD} element={<MakerDashboard />} />
-            <Route path={ROUTES.PUBLISHED_MOVIES} element={<Movies />} />
-            <Route path={ROUTES.WATCH_MOVIES} element={<WatchMovie />} />
+            <Route element={<MakerLayout />}>
+              <Route
+                path={ROUTES.ADMIN_DASHBOARD}
+                element={<MakerDashboard />}
+              />
+              <Route path={ROUTES.PUBLISHED_MOVIES} element={<Movies />} />
+              <Route path={ROUTES.WATCH_MOVIES} element={<WatchMovie />} />
 
-            <Route
-              path={ROUTES.MOVIE_SUBMISSION}
-              element={<MovieSubmissionForm />}
-            />
-            <Route
-              path={ROUTES.ADDITIONAL_INFORMATION}
-              element={<AdditionalInformation />}
-            />
-            <Route path={ROUTES.CREDITS_FORM} element={<CreditsForm />} />
-            <Route path={ROUTES.MAKER_PASSWORD} element={<MakerPassword />} />
-            <Route path={ROUTES.MAKER_PROFILE} element={<EditMakerProfile />} />
-            <Route
-              path={ROUTES.MAKER_NOTIFICATION}
-              element={<MakerNotification />}
-            />
-            <Route path={ROUTES.BANK_DETAILS} element={<BankDetails />} />
-          </Route>
+              <Route
+                path={ROUTES.MOVIE_SUBMISSION}
+                element={<MovieSubmissionForm />}
+              />
+              <Route
+                path={ROUTES.ADDITIONAL_INFORMATION}
+                element={<AdditionalInformation />}
+              />
+              <Route path={ROUTES.CREDITS_FORM} element={<CreditsForm />} />
+              <Route path={ROUTES.MAKER_PASSWORD} element={<MakerPassword />} />
+              {/* <Route
+                path={ROUTES.MAKER_PROFILE}
+                element={<EditMakerProfile />}
+              /> */}
+              <Route
+                path={ROUTES.MAKER_NOTIFICATION}
+                element={<MakerNotification />}
+              />
+            </Route>
 
-          <Route element={<PrivateLayout />}>
-            <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
-            <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
-            <Route
-              path={ROUTES.BROWSE_MOVIES_BY_ID}
-              element={<BrowseMovies />}
-            />
-            <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
-            <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
-            <Route path={ROUTES.CATEGORIES} element={<Categories />} />
-            <Route path={ROUTES.CATEGORY_SLUG} element={<CategorySlug />} />
-            <Route path={ROUTES.CHANGE_PASSWORD} element={<ChangePassword />} />
-            <Route path={ROUTES.EDIT_PROFILE} element={<EditProfile />} />
-            <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />
-            <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
-            <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
-            <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
-            <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
-            <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
-            <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
-            <Route path={ROUTES.EXCLUSIVE} element={<Exclusive />} />
-            <Route path={ROUTES.NON_EXCLUSIVE} element={<NonExclusive />} />
-            <Route
-              path={ROUTES.FAVOURITE_MOVIES}
-              element={<FavouriteMovies />}
-            />
-          </Route>
-          <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
+            <Route element={<PrivateLayout />}>
+              <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
+              <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
+              <Route
+                path={ROUTES.BROWSE_MOVIES_BY_ID}
+                element={<BrowseMovies />}
+              />
+              <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
+              <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
+              <Route path={ROUTES.CATEGORIES} element={<Categories />} />
+              <Route path={ROUTES.CATEGORY_SLUG} element={<CategorySlug />} />
+              <Route
+                path={ROUTES.CHANGE_PASSWORD}
+                element={<ChangePassword />}
+              />
+              <Route path={ROUTES.EDIT_PROFILE} element={<EditProfile />} />
+              <Route path={ROUTES.SUBSCRIPTION} element={<Subscription />} />
+              <Route path={ROUTES.CONTACT_US} element={<ContactUs />} />
+              <Route path={ROUTES.NOTIFICATION} element={<Notification />} />
+              <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
+              <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
+              <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
+              <Route path={ROUTES.EXCLUSIVE} element={<Exclusive />} />
+              <Route path={ROUTES.NON_EXCLUSIVE} element={<NonExclusive />} />
+              <Route
+                path={ROUTES.FAVOURITE_MOVIES}
+                element={<FavouriteMovies />}
+              />
+              <Route path={ROUTES.METADATA_TEST} element={<MetadataTest />} />
+              <Route path={ROUTES.META_TAGS_TEST} element={<MetaTagsTest />} />
+            </Route>
+            <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
 
-          <Route path="*" element={<AuthRedirect />} replace />
-        </Routes>
-      </Suspense>
+            <Route path="*" element={<AuthRedirect />} replace />
+          </Routes>
+        </Suspense>
+      </MovieProvider>
     </BrowserRouter>
   );
 };

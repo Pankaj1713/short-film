@@ -211,13 +211,14 @@ const Movies = ({ movie }) => {
         <h2 className="uppercase text-2xl sm:text-3xl md:text-5xl font-bebas mb-6">
           Meet the Filmmaker
         </h2>
+  
 
-        <div className="bg-bgGray rounded-3xl p-5 sm:p-6 md:p-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
+      <div className="bg-bgGray rounded-3xl p-5 sm:p-6 md:p-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
           <img
             src={
               movie?.userId?.image
                 ? movie?.userId?.image
-                : "images/profileImage.png"
+                : "/images/profileImage.png"
             }
             alt="Profile"
             className="w-20 h-20 rounded-md object-cover"

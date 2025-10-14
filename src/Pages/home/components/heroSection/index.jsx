@@ -81,7 +81,7 @@ const HeroSection = ({ movies }) => {
           <img
             src={item.banner?.url || ""}
             alt="Film Banner"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover md:object-fill"
           />
           <div className="absolute inset-0" />
         </motion.div>

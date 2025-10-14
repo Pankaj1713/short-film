@@ -9,6 +9,7 @@ import moment from "moment";
 import PublishedMovies from "../publishedMovies";
 import Button from "../../../../Components/common/button";
 import { formatDuration } from "../../../../Utils/utils";
+import { FiInfo } from "react-icons/fi";
 
 const Dashboard = () => {
   const [data, setData] = useState();
@@ -66,6 +67,15 @@ const Dashboard = () => {
     fetchViewedMovies();
   }, []);
 
+  const connectStripe = async () => {
+    try {
+      const res = await getAPI(APIS.CONNECT_STRIPE);
+      window.location.href = res?.data?.url;
+    } catch (error) {
+      console.error("Connect to Stripe error:", error);
+    }
+  };
+
   return (
     <div className="pt-10">
       {loading ? (
@@ -78,13 +88,30 @@ const Dashboard = () => {
             <div className="text-3xl md:text-5xl uppercase font-bebas">
               Dashboard
             </div>
-            <Button
-              variant="primary"
-              type="button"
-              onClick={() => navigate(ROUTES.MOVIE_SUBMISSION)}
-            >
-              Upload Film
-            </Button>
+            <div className="flex gap-x-4 items-center">
+              <Button
+                variant="primary"
+                onClick={connectStripe}
+                className="flex items-center gap-x-2"
+              >
+                Connect
+                <div className="relative group">
+                  <FiInfo className="h-5 w-5" />
+                  <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-64 text-center text-sm text-white bg-gray-800 rounded-md px-3 py-2 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10">
+                    To receive revenue from your films through the Filmmaker
+                    Impact Fund, please add your bank details.
+                  </span>
+                </div>
+              </Button>
+
+              <Button
+                variant="primary"
+                type="button"
+                onClick={() => navigate(ROUTES.MOVIE_SUBMISSION)}
+              >
+                Upload Film
+              </Button>
+            </div>
           </div>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div className="bg-bgGray p-10 rounded-2xl">

@@ -24,11 +24,20 @@
 // export default MakerLayout;
 
 import React from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import Footer from "../../Components/layout/footer/footer";
 import MakerHeader from "../../Components/layout/header/makerHeader";
+import { ROUTES } from "../routes";
 
 const MakerLayout = () => {
+  const { token, user } = useSelector((state) => state.auth);
+
+  // Redirect to login if not authenticated
+  if (!token || !user) {
+    return <Navigate to={ROUTES.LOGIN} replace />;
+  }
+
   return (
     <div>
       <MakerHeader />

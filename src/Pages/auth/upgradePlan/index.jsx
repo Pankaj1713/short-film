@@ -59,7 +59,6 @@ const UpgradePlans = ({ title }) => {
       }
     } catch (error) {
       console.error("Upgrade error:", error);
-      toast.error(error?.response?.data?.message || "Something went wrong");
     } finally {
       setLoadingPlanId(null);
     }
