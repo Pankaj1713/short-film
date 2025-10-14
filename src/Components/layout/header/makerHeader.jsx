@@ -36,6 +36,18 @@ const MakerHeader = () => {
   const viewMode = useSelector((state) => state.auth.viewMode);
 
   const profileImage = useSelector((state) => state.auth.user?.image);
+  const user = useSelector((state) => state.auth.user);
+  const token = useSelector((state) => state.auth.token);
+  
+  // Debug: Log user data to see what's available
+  console.log("MakerHeader - User data:", user);
+  console.log("MakerHeader - Profile image:", profileImage);
+  console.log("MakerHeader - Token:", token);
+  
+  // Don't render if user is not authenticated
+  if (!token || !user) {
+    return null;
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -146,8 +158,8 @@ const MakerHeader = () => {
           <Menu placement="bottom-end">
             <MenuHandler>
               <Avatar
-                src={profileImage || "/images/profileImage.png"}
-                alt="User"
+                src={profileImage || user?.image || "/images/profileImage.png"}
+                alt={user?.name || "User"}
                 size="sm"
                 className="border border-gray-300 cursor-pointer"
               />
@@ -254,9 +266,8 @@ const MakerHeader = () => {
               onClick={() => navigate(ROUTES.MAKER_NOTIFICATION)}
             />
             <img
-              src={profileImage || "/images/profileImage.png"}
-              // src="/images/profileImage.png"
-              alt="User"
+              src={profileImage || user?.image || "/images/profileImage.png"}
+              alt={user?.name || "User"}
               className="h-8 w-8 rounded-full border border-gray-300"
             />
           </div>

@@ -126,7 +126,6 @@ const PrivateHeroSection = () => {
               <span>|</span>
             </>
           )}
-          {/* Directors */}
           {item.project?.directors && item.project.directors.length > 0 && (
             <>
               <span>

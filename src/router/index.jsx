@@ -76,6 +76,7 @@ const Router = () => {
           <Route path={ROUTES.HOME} element={<PublicLayout />}>
             <Route index element={<Home />} />
             <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
+            <Route path={ROUTES.BROWSE_MOVIES_BY_ID} element={<BrowseMovies />} />
           </Route>
 
           <Route element={<ProtectedRoute />}>
@@ -112,10 +113,6 @@ const Router = () => {
           <Route element={<PrivateLayout />}>
             <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
             <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
-            <Route
-              path={ROUTES.BROWSE_MOVIES_BY_ID}
-              element={<BrowseMovies />}
-            />
             <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
             <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
             <Route path={ROUTES.CATEGORIES} element={<Categories />} />

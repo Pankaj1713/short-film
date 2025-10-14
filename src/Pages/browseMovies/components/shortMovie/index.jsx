@@ -91,7 +91,6 @@ const ShortMovie = ({ selectedMovie }) => {
           <TabPanel value={activeTab} className="p-0 mt-4 sm:mt-10">
             {selectedMovie?.behindTheScene && activeTab === "0" ? (
               isVideo ? (
-                // 🎥 If BTS is video
                 isVideoVisible ? (
                   <motion.div
                     key="video-player"
@@ -125,7 +124,6 @@ const ShortMovie = ({ selectedMovie }) => {
                   </div>
                 )
               ) : (
-                // 🖼️ If BTS is images
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                   {selectedMovie?.behindTheScene?.map((img) => (
                     <div
