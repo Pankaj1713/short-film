@@ -5,7 +5,6 @@ export const ROUTES = {
   FORGOT_PASSWORD: "/forgot-password",
   OTP: "/otp",
   RESET_PASSWORD: "/reset-password",
-  PRICE_PLANS: "/plans",
   PRIVATE_HOME: "/home",
   BROWSE_MOVIES: "/browse",
   BROWSE_MOVIES_BY_ID: "/browse/:id",

@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { generatePageMetadata, updateMetaTags } from '../../../Utils/dynamicMetaTags';
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import {
+  generatePageMetadata,
+  updateMetaTags,
+} from "../../../Utils/dynamicMetaTags";
 export default function DynamicMetaTags({ pageData = {} }) {
   const [isReady, setIsReady] = useState(false);
   const location = useLocation();
@@ -20,11 +23,11 @@ export default function DynamicMetaTags({ pageData = {} }) {
     try {
       // Generate metadata based on current route and page data
       const metadata = generatePageMetadata(location.pathname, pageData);
-      
+
       // Update meta tags
       updateMetaTags(metadata);
     } catch (error) {
-      console.error('Error updating meta tags:', error);
+      console.error("Error updating meta tags:", error);
     }
   }, [isReady, location.pathname, pageData]);
 
@@ -44,10 +47,14 @@ export const useDynamicMetaTags = (pageData = {}) => {
   useEffect(() => {
     try {
       const newMetadata = generatePageMetadata(location.pathname, pageData);
-      updateMetaTags(newMetadata);
-      setMetadata(newMetadata);
+
+      setMetadata((prev) => {
+        const changed = JSON.stringify(prev) !== JSON.stringify(newMetadata);
+        if (changed) updateMetaTags(newMetadata);
+        return changed ? newMetadata : prev;
+      });
     } catch (error) {
-      console.error('Error in useDynamicMetaTags:', error);
+      console.error("Error in useDynamicMetaTags:", error);
     }
   }, [location.pathname, pageData]);
 

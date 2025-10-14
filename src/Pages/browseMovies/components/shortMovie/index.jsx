@@ -20,24 +20,25 @@ const ShortMovie = ({ selectedMovie }) => {
   const videoRef = useRef(null);
   const navigate = useNavigate();
 
-  const categories = [
-    ...(selectedMovie?.behindTheScene?.length
-      ? [{ label: "Behind The Scene", value: "0" }]
-      : []),
-    {
-      label: "Credits",
-      value: selectedMovie?.behindTheScene?.length ? "1" : "0",
-    },
-    {
-      label: "Project Overview",
-      value: selectedMovie?.behindTheScene?.length ? "2" : "1",
-    },
-    {
-      label: "Screenings/Awards",
-      value: selectedMovie?.behindTheScene?.length ? "3" : "2",
-    },
-  ];
+  const isVideo = selectedMovie?.behindTheScene?.[0]?.type === "video";
 
+  // Build categories with dynamic indexing
+  const categories = [];
+  let index = 0;
+
+  if (selectedMovie?.behindTheScene?.length) {
+    categories.push({ label: "Behind The Scene", value: index.toString() });
+    index++;
+  }
+
+  categories.push({ label: "Credits", value: index.toString() });
+  index++;
+  categories.push({ label: "Project Overview", value: index.toString() });
+  index++;
+  categories.push({ label: "Screenings/Awards", value: index.toString() });
+  index++;
+
+  // Ensure activeTab is always valid
   useEffect(() => {
     const validValues = categories.map((cat) => cat.value);
     if (!validValues.includes(activeTab)) {
@@ -52,7 +53,76 @@ const ShortMovie = ({ selectedMovie }) => {
     }
   };
 
-  const isVideo = selectedMovie?.behindTheScene?.[0]?.type === "video";
+  // Map tab values to components dynamically
+  const tabComponents = {};
+  let componentIndex = 0;
+
+  if (selectedMovie?.behindTheScene?.length) {
+    tabComponents[componentIndex.toString()] = isVideo ? (
+      isVideoVisible ? (
+        <motion.div
+          key="video-player"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{
+            opacity: { duration: 0.5 },
+            scale: { duration: 0.5 },
+          }}
+          onAnimationComplete={() => videoRef.current?.requestFullscreen()}
+        />
+      ) : (
+        <div className="flex">
+          <div className="relative w-full aspect-video rounded-xl overflow-hidden">
+            <div
+              className="w-full h-full grayscale bg-black/80 cursor-pointer relative"
+              onClick={handleThumbnailClick}
+            >
+              <img
+                src={selectedMovie?.banner?.url}
+                alt="Thumbnail"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <FaPlay className="text-white text-3xl sm:text-4xl" />
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    ) : (
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        {selectedMovie.behindTheScene.map((img) => (
+          <div
+            key={img._id}
+            className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg"
+            onClick={() => setSelectedImage(img.url)}
+          >
+            <img
+              src={img.url}
+              alt={img.name}
+              className="w-full h-40 object-cover transform group-hover:scale-110 transition-transform duration-300"
+            />
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+              <FaSearchPlus className="text-white text-xl" />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+    componentIndex++;
+  }
+
+  tabComponents[componentIndex.toString()] = (
+    <CreditsGrid credits={selectedMovie} />
+  );
+  componentIndex++;
+  tabComponents[componentIndex.toString()] = (
+    <ProjectOverview credits={selectedMovie} />
+  );
+  componentIndex++;
+  tabComponents[componentIndex.toString()] = (
+    <Screenings screenings={selectedMovie} />
+  );
 
   return (
     <div className="bg-black text-white px-4 py-6 md:px-10">
@@ -89,67 +159,7 @@ const ShortMovie = ({ selectedMovie }) => {
 
         <TabsBody>
           <TabPanel value={activeTab} className="p-0 mt-4 sm:mt-10">
-            {selectedMovie?.behindTheScene && activeTab === "0" ? (
-              isVideo ? (
-                isVideoVisible ? (
-                  <motion.div
-                    key="video-player"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{
-                      opacity: { duration: 0.5 },
-                      scale: { duration: 0.5 },
-                    }}
-                    onAnimationComplete={() =>
-                      videoRef.current?.requestFullscreen()
-                    }
-                  />
-                ) : (
-                  <div className="flex">
-                    <div className="relative w-full aspect-video rounded-xl overflow-hidden">
-                      <div
-                        className="w-full h-full grayscale bg-black/80 cursor-pointer relative"
-                        onClick={handleThumbnailClick}
-                      >
-                        <img
-                          src={selectedMovie?.banner?.url}
-                          alt="Thumbnail"
-                          className="w-full h-full object-cover"
-                        />
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <FaPlay className="text-white text-3xl sm:text-4xl" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                  {selectedMovie?.behindTheScene?.map((img) => (
-                    <div
-                      key={img._id}
-                      className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg"
-                      onClick={() => setSelectedImage(img.url)}
-                    >
-                      <img
-                        src={img.url}
-                        alt={img.name}
-                        className="w-full h-40 object-cover transform group-hover:scale-110 transition-transform duration-300"
-                      />
-                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                        <FaSearchPlus className="text-white text-xl" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )
-            ) : activeTab === (selectedMovie?.behindTheScene ? "1" : "0") ? (
-              <CreditsGrid credits={selectedMovie} />
-            ) : activeTab === (selectedMovie?.behindTheScene ? "2" : "1") ? (
-              <ProjectOverview credits={selectedMovie} />
-            ) : activeTab === (selectedMovie?.behindTheScene ? "3" : "2") ? (
-              <Screenings screenings={selectedMovie} />
-            ) : null}
+            {tabComponents[activeTab] || null}
           </TabPanel>
         </TabsBody>
       </Tabs>

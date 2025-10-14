@@ -45,7 +45,6 @@ const AboutAuthor = () => {
     }
   }, [userId]);
 
-
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">
       {/* <button
@@ -86,7 +85,7 @@ const AboutAuthor = () => {
       </div>
       <div className="px-4 py-20 bg-black text-white">
         <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
-          Films by {movie?.project?.directors?.map((director) => director.name)}
+          Films by {movie?.userId?.name}
         </h2>
         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
           {movies.map((movie, index) => (

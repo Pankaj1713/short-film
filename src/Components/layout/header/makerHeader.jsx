@@ -38,12 +38,9 @@ const MakerHeader = () => {
   const profileImage = useSelector((state) => state.auth.user?.image);
   const user = useSelector((state) => state.auth.user);
   const token = useSelector((state) => state.auth.token);
-  
-  // Debug: Log user data to see what's available
-  console.log("MakerHeader - User data:", user);
-  console.log("MakerHeader - Profile image:", profileImage);
-  console.log("MakerHeader - Token:", token);
-  
+
+  // Debug: Log user data toK
+
   // Don't render if user is not authenticated
   if (!token || !user) {
     return null;
@@ -185,7 +182,7 @@ const MakerHeader = () => {
                 </span>
               </Link> */}
               <MenuItem onClick={() => navigate(ROUTES.ADMIN_DASHBOARD)}>
-                Explore Dashboard
+                Dashboard
               </MenuItem>
               <MenuItem onClick={() => navigate(ROUTES.MAKER_PROFILE)}>
                 Edit Profile
@@ -285,7 +282,7 @@ const MakerHeader = () => {
                 handleMenuClick();
               }}
             >
-              Explore Dashboard
+              Dashboard
             </Link>
             <span
               className="cursor-pointer hover:text-primary"

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import PrivateHeroSection from "./Components/privateHeroSection";
 import TrendingSection from "../home/components/trendingSection";
 import NewReleases from "./Components/newReleases";
@@ -21,8 +21,9 @@ import { setProfileData } from "../../Store/slices/profileSlice";
 
 const PrivateHome = () => {
   const dispatch = useDispatch();
-  const [isLoading, setIsLoading] = React.useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const loading = useSelector((state) => state.home.loading);
+  const homeData = useSelector((state) => state.home.homeData);
 
   useEffect(() => {
     const getProfileData = async () => {
@@ -42,7 +43,9 @@ const PrivateHome = () => {
 
   useEffect(() => {
     const getData = async () => {
-      dispatch(setHomeLoading());
+      if (homeData === null) {
+        dispatch(setHomeLoading());
+      }
       try {
         const res = await getAPI(APIS.HOME_LIST);
         dispatch(setHomeData(res?.data));

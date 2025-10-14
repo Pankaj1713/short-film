@@ -1,11 +1,11 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useCallback } from "react";
 
 const MovieContext = createContext();
 
 export const useMovieContext = () => {
   const context = useContext(MovieContext);
   if (!context) {
-    throw new Error('useMovieContext must be used within a MovieProvider');
+    throw new Error("useMovieContext must be used within a MovieProvider");
   }
   return context;
 };
@@ -13,13 +13,13 @@ export const useMovieContext = () => {
 export const MovieProvider = ({ children }) => {
   const [currentMovie, setCurrentMovie] = useState(null);
 
-  const updateMovie = (movie) => {
+  const updateMovie = useCallback((movie) => {
     setCurrentMovie(movie);
-  };
+  }, []);
 
-  const clearMovie = () => {
+  const clearMovie = useCallback(() => {
     setCurrentMovie(null);
-  };
+  }, []);
 
   return (
     <MovieContext.Provider value={{ currentMovie, updateMovie, clearMovie }}>
