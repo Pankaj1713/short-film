@@ -2,10 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { getAPI, putAPI } from "../../../api/services";
 import { APIS } from "../../../api/endPoints";
-import { motion } from "framer-motion";
 import { FaArrowLeft } from "react-icons/fa6";
 import Spinner from "../spinner";
-import { toast } from "react-toastify";
 import {
   extractMetadataFromUrl,
   checkThumbnailExists,
@@ -384,21 +382,16 @@ export default function VideoPlayer() {
 
     const video = videoRef.current;
 
-    const handleTimeUpdate = () => {
-      const currentMinutes = video.currentTime / 60;
-      const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
-
-      if (profile.watchTime + totalWatched >= MAX_FREE_TIME) {
+    const handleTimeUpdate = (e) => {
+      if (profile.watchTime >= MAX_FREE_TIME && profile.trial) {
+        e.preventDefault();
         video.pause();
         setShowModal(true);
       }
     };
 
     const blockPlay = (e) => {
-      const currentMinutes = video.currentTime / 60;
-      const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
-
-      if (profile.watchTime + totalWatched >= MAX_FREE_TIME) {
+      if (profile.watchTime >= MAX_FREE_TIME && profile.trial) {
         e.preventDefault();
         video.pause();
         setShowModal(true);
@@ -424,9 +417,9 @@ export default function VideoPlayer() {
       const currentMinutes = video.currentTime / 60;
       const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
 
-      if (profile.watchTime + totalWatched >= MAX_FREE_TIME) {
+      if (profile.watchTime + totalWatched >= MAX_FREE_TIME && profile.trial) {
+        e.preventDefault();
         video.pause();
-        setShowModal(true);
       }
     };
 
@@ -434,7 +427,7 @@ export default function VideoPlayer() {
       const currentMinutes = video.currentTime / 60;
       const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
 
-      if (profile.watchTime + totalWatched >= MAX_FREE_TIME) {
+      if (profile.watchTime >= MAX_FREE_TIME && profile.trial) {
         e.preventDefault();
         video.pause();
       }
@@ -451,7 +444,6 @@ export default function VideoPlayer() {
 
   useEffect(() => {
     const interval = setInterval(async () => {
-      console.log("Watching");
       try {
         const player = playerRef.current;
         if (!player) return;
@@ -472,7 +464,6 @@ export default function VideoPlayer() {
       }
     }, 60000);
 
-    console.log("Watch time");
 
     return () => clearInterval(interval);
   }, [movie]);
@@ -665,9 +656,8 @@ export default function VideoPlayer() {
       "";
     const siteName = extractedMetadata?.siteName || "The Short Film Showcase";
     const videoId = extractedMetadata?.videoId || movie?._id || "unknown";
-
     const setMeta = ({ attr, key, value }) => {
-      let el = document.head.querySelector(`${attr}="${key}"`);
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`);
       if (!el) {
         el = document.createElement("meta");
         el.setAttribute(attr, key);

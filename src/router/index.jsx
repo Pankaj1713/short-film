@@ -15,7 +15,6 @@ import MetaTagsTest from "../Components/common/metaTagsTest";
 import { MovieProvider } from "../Context/MovieContext";
 import SearchFilms from "../Pages/privateHome/Components/searchFilms";
 import Movies from "../Pages/makerDashboard/pages/movies";
-import BankDetails from "../Pages/makerDashboard/makersAuth/bankDetails";
 import StripeSuccessPage from "../Components/stripeSuccess";
 import ProtectedRoute from "./authLayout/ProtectedRoute";
 import FavouriteMovies from "../Pages/favouriteMovies";
@@ -30,7 +29,6 @@ const Signup = lazy(() => import("../Pages/auth/signup"));
 const ForgotPassword = lazy(() => import("../Pages/auth/forgotPassword"));
 const Otp = lazy(() => import("../Pages/auth/otp"));
 const ResetPassword = lazy(() => import("../Pages/auth/resetPassword"));
-const PricePlans = lazy(() => import("../Pages/pricePlans"));
 const UpgradePlans = lazy(() => import("../Pages/auth/upgradePlan"));
 
 const PrivateHome = lazy(() => import("../Pages/privateHome"));
@@ -107,15 +105,14 @@ const Router = () => {
               />
               <Route path={ROUTES.CREDITS_FORM} element={<CreditsForm />} />
               <Route path={ROUTES.MAKER_PASSWORD} element={<MakerPassword />} />
-              <Route
+              {/* <Route
                 path={ROUTES.MAKER_PROFILE}
                 element={<EditMakerProfile />}
-              />
+              /> */}
               <Route
                 path={ROUTES.MAKER_NOTIFICATION}
                 element={<MakerNotification />}
               />
-              <Route path={ROUTES.BANK_DETAILS} element={<BankDetails />} />
             </Route>
 
             <Route element={<PrivateLayout />}>
@@ -140,7 +137,6 @@ const Router = () => {
               <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
               <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
               <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
-              <Route path={ROUTES.PRICE_PLANS} element={<PricePlans />} />
               <Route path={ROUTES.EXCLUSIVE} element={<Exclusive />} />
               <Route path={ROUTES.NON_EXCLUSIVE} element={<NonExclusive />} />
               <Route

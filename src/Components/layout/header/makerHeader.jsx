@@ -77,6 +77,12 @@ const MakerHeader = () => {
     // navigate(newMode === "user" ? ROUTES.PRIVATE_HOME : ROUTES.ADMIN_DASHBOARD);
     navigate(ROUTES.PRIVATE_HOME);
   };
+  const handleNavigation = (path) => {
+    setTimeout(() => {
+      navigate(path);
+    }, 200);
+    setMenuOpen(false);
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -104,44 +110,9 @@ const MakerHeader = () => {
         />
 
         <div className="hidden md:flex items-center space-x-6 text-white">
-          {/* <Link to={ROUTES.ADMIN_DASHBOARD}>
-            <span
-              className={`font-medium transition-colors duration-200 ${
-                currentPath === ROUTES.ADMIN_DASHBOARD
-                  ? "border-white"
-                  : "border-transparent hover:text-primary"
-              }`}
-            >
-              Explore Dashboard
-            </span>
-          </Link> */}
           <Button variant="primary" onClick={handleSwitch}>
             Explore Films
           </Button>
-
-          {/* <Link to={ROUTES.PUBLISHED_MOVIES}>
-            <span
-              className={`font-medium transition-colors duration-200 border-b ${
-                currentPath === ROUTES.PUBLISHED_MOVIES
-                  ? "border-white"
-                  : "border-transparent hover:text-primary"
-              }`}
-            >
-              Movies
-            </span>
-          </Link> */}
-
-          {/* <Link to={ROUTES.EARNINGS}>
-            <span
-              className={`font-medium transition-colors duration-200 border-b ${
-                currentPath === ROUTES.EARNINGS
-                  ? "border-white"
-                  : "border-transparent hover:text-primary"
-              }`}
-            >
-              Earnings
-            </span>
-          </Link> */}
 
           <FaSearch
             className="cursor-pointer hover:text-primary"
@@ -162,36 +133,25 @@ const MakerHeader = () => {
               />
             </MenuHandler>
             <MenuList className="z-[9999]">
-              {/* <MenuItem
-                onClick={() => {
-                  navigate(ROUTES.ADMIN_DASHBOARD);
-                  handleMenuClick();
-                }}
-              >
-                Dashboard
-              </MenuItem> */}
-              {/* <Link to={ROUTES.ADMIN_DASHBOARD}>
-                <span
-                  className={`font-medium transition-colors duration-200 ${
-                    currentPath === ROUTES.ADMIN_DASHBOARD
-                      ? "border-white"
-                      : "border-transparent hover:text-primary"
-                  }`}
-                >
-                  Explore Dashboard
-                </span>
-              </Link> */}
               <MenuItem onClick={() => navigate(ROUTES.ADMIN_DASHBOARD)}>
                 Dashboard
               </MenuItem>
-              <MenuItem onClick={() => navigate(ROUTES.MAKER_PROFILE)}>
+              <MenuItem
+                onClick={() => handleNavigation(ROUTES.FAVOURITE_MOVIES)}
+              >
+                Favourite Films
+              </MenuItem>
+              <MenuItem onClick={() => navigate(ROUTES.EDIT_PROFILE)}>
                 Edit Profile
               </MenuItem>
               <MenuItem onClick={() => navigate(ROUTES.MAKER_PASSWORD)}>
                 Change Password
               </MenuItem>
-              <MenuItem onClick={() => navigate(ROUTES.BANK_DETAILS)}>
-                Account Details
+              <MenuItem onClick={() => handleNavigation(ROUTES.SUBSCRIPTION)}>
+                Subscription Payments
+              </MenuItem>
+              <MenuItem onClick={() => handleNavigation(ROUTES.CONTACT_US)}>
+                Contact Us
               </MenuItem>
               <MenuItem
                 className="text-red-500 hover:text-red-700"
@@ -222,34 +182,6 @@ const MakerHeader = () => {
         } overflow-hidden`}
       >
         <div className="flex flex-col space-y-4 py-4 bg-secondary rounded-md px-4 w-full">
-          {/* <Link
-            to={ROUTES.PUBLISHED_MOVIES}
-            className={`hover:text-primary border-b w-fit ${
-              currentPath === ROUTES.PUBLISHED_MOVIES
-                ? "border-white"
-                : "border-transparent"
-            }`}
-            onClick={() => {
-              navigate(ROUTES.PUBLISHED_MOVIES);
-              handleMenuClick();
-            }}
-          >
-            Movies
-          </Link> */}
-          {/* <Link
-            to={ROUTES.EARNINGS}
-            className={`hover:text-primary border-b w-fit ${
-              currentPath === ROUTES.EARNINGS
-                ? "border-white"
-                : "border-transparent"
-            }`}
-            onClick={() => {
-              navigate(ROUTES.EARNINGS);
-              handleMenuClick();
-            }}
-          >
-            Earnings
-          </Link> */}
           <Button variant="primary" onClick={handleSwitch}>
             Explore Films
           </Button>
@@ -287,7 +219,7 @@ const MakerHeader = () => {
             <span
               className="cursor-pointer hover:text-primary"
               onClick={() => {
-                navigate(ROUTES.MAKER_PROFILE);
+                navigate(ROUTES.EDIT_PROFILE);
                 handleMenuClick();
               }}
             >
