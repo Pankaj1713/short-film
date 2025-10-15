@@ -12,6 +12,8 @@ import { useNavigate } from "react-router-dom";
 import CreditsGrid from "./components/creditsSection";
 import ProjectOverview from "./components/projectOverview";
 import Screenings from "./components/screeningSection";
+import { useSelector } from "react-redux";
+import { Lock } from "lucide-react";
 
 const ShortMovie = ({ selectedMovie }) => {
   const [activeTab, setActiveTab] = useState("0");
@@ -19,6 +21,7 @@ const ShortMovie = ({ selectedMovie }) => {
   const [selectedImage, setSelectedImage] = useState(null);
   const videoRef = useRef(null);
   const navigate = useNavigate();
+  const profileData = useSelector((state) => state.profile.data);
 
   const isVideo = selectedMovie?.behindTheScene?.[0]?.type === "video";
 
@@ -57,9 +60,64 @@ const ShortMovie = ({ selectedMovie }) => {
   const tabComponents = {};
   let componentIndex = 0;
 
+  // if (selectedMovie?.behindTheScene?.length) {
+  //   tabComponents[componentIndex.toString()] = isVideo ? (
+  //     isVideoVisible ? (
+  //       <motion.div
+  //         key="video-player"
+  //         initial={{ opacity: 0, scale: 0.9 }}
+  //         animate={{ opacity: 1, scale: 1 }}
+  //         transition={{
+  //           opacity: { duration: 0.5 },
+  //           scale: { duration: 0.5 },
+  //         }}
+  //         onAnimationComplete={() => videoRef.current?.requestFullscreen()}
+  //       />
+  //     ) : (
+  //       <div className="flex">
+  //         <div className="relative w-full aspect-video rounded-xl overflow-hidden">
+  //           <div
+  //             className="w-full h-full grayscale bg-black/80 cursor-pointer relative"
+  //             onClick={handleThumbnailClick}
+  //           >
+  //             <img
+  //               src={selectedMovie?.banner?.url}
+  //               alt="Thumbnail"
+  //               className="w-full h-full object-cover"
+  //             />
+  //             <div className="absolute inset-0 flex items-center justify-center">
+  //               <FaPlay className="text-white text-3xl sm:text-4xl" />
+  //             </div>
+  //           </div>
+  //         </div>
+  //       </div>
+  //     )
+  //   ) : (
+  //     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+  //       {selectedMovie.behindTheScene.map((img) => (
+  //         <div
+  //           key={img._id}
+  //           className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg"
+  //           onClick={() => setSelectedImage(img.url)}
+  //         >
+  //           <img
+  //             src={img.url}
+  //             alt={img.name}
+  //             className="w-full h-40 object-cover transform group-hover:scale-110 transition-transform duration-300"
+  //           />
+  //           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+  //             <FaSearchPlus className="text-white text-xl" />
+  //           </div>
+  //         </div>
+  //       ))}
+  //     </div>
+  //   );
+  //   componentIndex++;
+  // }
   if (selectedMovie?.behindTheScene?.length) {
-    tabComponents[componentIndex.toString()] = isVideo ? (
-      isVideoVisible ? (
+    const isTrial = profileData?.trial; // you need to get profileData from redux or props
+    tabComponents[componentIndex.toString()] =
+      isVideoVisible && !isTrial ? (
         <motion.div
           key="video-player"
           initial={{ opacity: 0, scale: 0.9 }}
@@ -71,44 +129,43 @@ const ShortMovie = ({ selectedMovie }) => {
           onAnimationComplete={() => videoRef.current?.requestFullscreen()}
         />
       ) : (
-        <div className="flex">
-          <div className="relative w-full aspect-video rounded-xl overflow-hidden">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          {selectedMovie.behindTheScene.map((img) => (
             <div
-              className="w-full h-full grayscale bg-black/80 cursor-pointer relative"
-              onClick={handleThumbnailClick}
+              key={img._id}
+              className={`relative group overflow-hidden rounded-lg shadow-lg ${
+                isTrial ? "cursor-not-allowed" : "cursor-pointer"
+              }`}
+              onClick={() => !isTrial && setSelectedImage(img.url)}
             >
               <img
-                src={selectedMovie?.banner?.url}
-                alt="Thumbnail"
-                className="w-full h-full object-cover"
+                src={img.url}
+                alt={img.name}
+                className={`w-full h-40 object-cover transform transition-transform duration-300 ${
+                  !isTrial ? "group-hover:scale-110" : "blur-sm brightness-50"
+                }`}
               />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <FaPlay className="text-white text-3xl sm:text-4xl" />
-              </div>
+
+              {/* Hover zoom / search icon for non-trial users */}
+              {!isTrial && (
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                  <FaSearchPlus className="text-white text-xl" />
+                </div>
+              )}
+
+              {/* Trial lock overlay */}
+              {isTrial && (
+                <div className="absolute inset-0 bg-gray-800/70 backdrop-blur-sm flex flex-col items-center justify-center text-center gap-2 z-20">
+                  <Lock className="w-10 h-10 text-gray-300 mb-2" />
+                  <p className="text-gray-200 font-semibold text-sm uppercase tracking-wide">
+                    Subscribe to Unlock
+                  </p>
+                </div>
+              )}
             </div>
-          </div>
+          ))}
         </div>
-      )
-    ) : (
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-        {selectedMovie.behindTheScene.map((img) => (
-          <div
-            key={img._id}
-            className="relative group cursor-pointer overflow-hidden rounded-lg shadow-lg"
-            onClick={() => setSelectedImage(img.url)}
-          >
-            <img
-              src={img.url}
-              alt={img.name}
-              className="w-full h-40 object-cover transform group-hover:scale-110 transition-transform duration-300"
-            />
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-              <FaSearchPlus className="text-white text-xl" />
-            </div>
-          </div>
-        ))}
-      </div>
-    );
+      );
     componentIndex++;
   }
 

@@ -7,7 +7,6 @@ import SponsoredFilms from "./Components/sponsoredFilms";
 import BehindTheScenes from "./Components/behindTheScenes";
 import BrowseByGenre from "./Components/browseByGenre";
 import FestivalSpotlights from "./Components/festivalSpotlights";
-import ExploreFilms from "./Components/exploreFilms";
 import { getAPI } from "../../api/services";
 import { APIS } from "../../api/endPoints";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,20 +20,16 @@ import { setProfileData } from "../../Store/slices/profileSlice";
 
 const PrivateHome = () => {
   const dispatch = useDispatch();
-  const [isLoading, setIsLoading] = useState(false);
   const loading = useSelector((state) => state.home.loading);
   const homeData = useSelector((state) => state.home.homeData);
 
   useEffect(() => {
     const getProfileData = async () => {
-      setIsLoading(true);
       try {
         const response = await getAPI(APIS.PROFILE);
         dispatch(setProfileData(response?.data));
       } catch (error) {
         console.error("Error fetching profile data:", error);
-      } finally {
-        setIsLoading(false);
       }
     };
 
@@ -72,7 +67,6 @@ const PrivateHome = () => {
           <FestivalSpotlights />
           <BehindTheScenes />
           <BrowseByGenre />
-          {/* <ExploreFilms /> */}
         </>
       )}
     </div>

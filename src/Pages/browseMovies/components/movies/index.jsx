@@ -11,6 +11,7 @@ import TipJarModal from "../../../../Components/common/modal/tipJarModal";
 import { putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { useSelector } from "react-redux";
+import { Lock } from "lucide-react";
 
 const Movies = ({ movie }) => {
   const [showVideo, setShowVideo] = useState(false);
@@ -18,9 +19,7 @@ const Movies = ({ movie }) => {
   const [openModal, setOpenModal] = useState(false);
   const navigate = useNavigate();
   const videoRef = useRef(null);
-  const tipJarData = useSelector(
-    (state) => state?.profile?.data?.subscription?.subscriptionId?.tipJar
-  );
+  const profileData = useSelector((state) => state.profile.data);
 
   const toggleModal = () => setOpenModal((prev) => !prev);
 
@@ -167,24 +166,47 @@ const Movies = ({ movie }) => {
                 Trailer
               </button>
             )}
-
-            {tipJarData && (
-              <button
-                className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
-                onClick={() => setOpenModal(true)}
-              >
-                Tip Jar
-              </button>
-            )}
+            {/* <button
+              className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
+              onClick={() => setOpenModal(true)}
+            >
+              {movie?.tip ? "Tipped! (Tip again?)" : "Tip Jar"}
+            </button> */}
+            <button
+              className={`px-5 py-2 border rounded-md transition text-sm flex items-center gap-2
+             ${
+               profileData?.trial
+                 ? "bg-gray-800/70 border-gray-700 text-gray-300 backdrop-blur-sm hover:bg-gray-800"
+                 : "bg-white/20 hover:bg-white/30 border-white/30 text-white"
+             }
+           `}
+              onClick={() => {
+                if (profileData?.trial) {
+                  navigate(ROUTES.UPGRADE_PLAN);
+                } else {
+                  setOpenModal(true);
+                }
+              }}
+            >
+              {profileData?.trial ? (
+                <>
+                  <Lock size={16} /> Tip Jar
+                </>
+              ) : movie?.tip ? (
+                "Tipped! (Tip again?)"
+              ) : (
+                "Tip Jar"
+              )}
+            </button>
 
             <button
-              className="p-3 rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30"
+              className="flex items-center justify-center w-[42px] h-[38px] rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30"
               onClick={handleSave}
             >
               {liked ? (
-                <FaHeart className="text-red-500" />
+                <FaHeart className="text-red-500 text-base" />
               ) : (
-                <FaRegHeart className="text-white" />
+                <FaRegHeart className="text-white text-base" />
               )}
             </button>
           </div>
@@ -211,9 +233,8 @@ const Movies = ({ movie }) => {
         <h2 className="uppercase text-2xl sm:text-3xl md:text-5xl font-bebas mb-6">
           Meet the Filmmaker
         </h2>
-  
 
-      <div className="bg-bgGray rounded-3xl p-5 sm:p-6 md:p-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
+        <div className="bg-bgGray rounded-3xl p-5 sm:p-6 md:p-10 flex flex-col sm:flex-row gap-4 sm:gap-6">
           <img
             src={
               movie?.userId?.image

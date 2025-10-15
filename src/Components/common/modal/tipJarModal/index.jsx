@@ -13,7 +13,7 @@ import { postAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { toast } from "react-toastify";
 
-const TipJarModal = ({ open, handleOpen, userId, movieData }) => {
+const TipJarModal = ({ open, handleOpen, userId }) => {
   const [isCustomActive, setIsCustomActive] = useState(false);
   const amounts = [1, 2, 3, 4];
 
@@ -36,13 +36,12 @@ const TipJarModal = ({ open, handleOpen, userId, movieData }) => {
 
   const handlePayNow = async (values, { setSubmitting }) => {
     const payload = {
-      userId: userId,
+      userId,
       amount: values.amount,
       redirectUrl: "https://theshortfilmshowcase.com/success",
     };
     try {
       const res = await postAPI(APIS.TIP_JAR, payload);
-
       const redirectLink = res?.data?.url;
 
       if (redirectLink) {
@@ -50,7 +49,6 @@ const TipJarModal = ({ open, handleOpen, userId, movieData }) => {
       } else {
         toast.error("Redirection link not found");
       }
-
       handleOpen();
     } catch (error) {
       console.error("Payment failed:", error);
@@ -66,18 +64,6 @@ const TipJarModal = ({ open, handleOpen, userId, movieData }) => {
       size="sm"
       className="bg-[#111] p-6 rounded-2xl text-white"
     >
-      <DialogHeader className="justify-center">
-        <div className="flex flex-col items-center space-y-4 w-full">
-          <div className="bg-primary p-4 rounded-full">
-            <FaPoundSign className="h-10 w-10 text-black" />
-          </div>
-          <h2 className="uppercase text-2xl sm:text-3xl md:text-5xl text-white font-bebas mb-6">
-            Tip Jar
-          </h2>
-          <p className="text-paragraphColor text-base">Tip the filmmaker</p>
-        </div>
-      </DialogHeader>
-
       <Formik
         initialValues={{ amount: "" }}
         validationSchema={validationSchema}
@@ -85,6 +71,26 @@ const TipJarModal = ({ open, handleOpen, userId, movieData }) => {
       >
         {({ setFieldValue, values, errors, touched, isSubmitting }) => (
           <Form>
+            <DialogHeader className="justify-center">
+              <div className="flex flex-col items-center space-y-4 w-full">
+                <div className="bg-primary p-4 rounded-full">
+                  <FaPoundSign className="h-10 w-10 text-black" />
+                </div>
+                <h2 className="uppercase text-2xl sm:text-3xl md:text-5xl text-white font-bebas mb-2">
+                  Tip Jar
+                </h2>
+                <p className="text-paragraphColor text-base">
+                  Tip the filmmaker
+                </p>
+
+                {values.amount && (
+                  <p className="text-sm text-white/80 mt-2">
+                    Tip £{values.amount}! 90% goes directly to the filmmaker.
+                  </p>
+                )}
+              </div>
+            </DialogHeader>
+
             <DialogBody>
               <div className="flex flex-wrap gap-3 justify-center my-4">
                 {amounts.map((amount) => (
@@ -143,7 +149,7 @@ const TipJarModal = ({ open, handleOpen, userId, movieData }) => {
                 variant="primary"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Paying..." : " Pay Now"}
+                {isSubmitting ? "Paying..." : "Pay Now"}
               </Button>
             </DialogFooter>
           </Form>
