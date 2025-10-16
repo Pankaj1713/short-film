@@ -248,7 +248,7 @@ const Movies = ({ movie }) => {
           <div className="flex-1">
             <div
               onClick={() =>
-                navigate(ROUTES.ABOUT_AUTHOR, { state: { movie } })
+                navigate(`${ROUTES.ABOUT_AUTHOR}/${movie?.userId?._id}`)
               }
               className="mb-2 cursor-pointer"
             >

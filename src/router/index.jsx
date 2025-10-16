@@ -123,6 +123,7 @@ const Router = () => {
                 element={<BrowseMovies />}
               />
               <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
+              <Route path={ROUTES.ABOUT_AUTHOR_ID} element={<AboutAuthor />} />
               <Route path={ROUTES.SHORT_FILMS} element={<ShortFilms />} />
               <Route path={ROUTES.CATEGORIES} element={<Categories />} />
               <Route path={ROUTES.CATEGORY_SLUG} element={<CategorySlug />} />

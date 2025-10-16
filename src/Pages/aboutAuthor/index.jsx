@@ -1,33 +1,31 @@
-import { IoArrowBackOutline } from "react-icons/io5";
-import { useLocation, useNavigate } from "react-router-dom";
-import { ROUTES } from "../../router/routes";
+import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { APIS } from "../../api/endPoints";
 import { getAPI } from "../../api/services";
 import moment from "moment";
 import { formatDuration } from "../../Utils/utils";
+import Spinner from "../../Components/common/spinner";
 
 const LIMIT = 10;
 const AboutAuthor = () => {
   const [movies, setMovies] = useState([]);
+  const [movie, setMovie] = useState([]);
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const [isFetching, setIsFetching] = useState(false);
-  const location = useLocation();
-  const movie = location?.state?.movie;
   const navigate = useNavigate();
-
-  const userId = movie?.userId?._id;
+  const { id } = useParams();
 
   const fetchMovies = useCallback(async () => {
-    if (!userId || isFetching || !hasMore) return;
+    if (!id || isFetching || !hasMore) return;
 
     setIsFetching(true);
     try {
-      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=10&userId=${userId}`;
+      const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=10&userId=${id}`;
       const res = await getAPI(url);
       const newMovies = res?.data?.data || [];
+      setMovie(res?.data?.data[0]);
 
       setMovies((prev) => [...prev, ...newMovies]);
 
@@ -37,30 +35,30 @@ const AboutAuthor = () => {
     } finally {
       setIsFetching(false);
     }
-  }, [page, userId, isFetching, hasMore]);
+  }, [page, id, isFetching, hasMore]);
 
   useEffect(() => {
-    if (userId) {
+    if (id) {
       fetchMovies();
     }
-  }, [userId]);
+  }, [id]);
+  if (isFetching) {
+    return (
+      <div className="min-h-screen flex justify-center items-center bg-black">
+        <Spinner />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">
-      {/* <button
-        className="text-white text-2xl mb-6 md:mb-10"
-        onClick={() => navigate(ROUTES.BROWSE_MOVIES, { state: movie })}
-      >
-        <IoArrowBackOutline />
-      </button> */}
-
       <div className="flex flex-col md:flex-row items-center md:items-start gap-10">
         <div className="bg-[#1c1c1c] rounded-2xl p-6 w-full max-w-xs text-center shadow-lg">
           <div className="w-24 h-24 mx-auto mb-4">
             <img
               src={
-                movie?.userId.image
-                  ? movie?.userId.image
+                movie?.userId?.image
+                  ? movie?.userId?.image
                   : "/images/profileImage.png"
               }
               alt="Jon Favreau"
@@ -79,7 +77,7 @@ const AboutAuthor = () => {
             ABOUT {movie?.userId?.name}
           </h2>
           <p className="text-paragraphColor text-sm leading-relaxed">
-            {movie?.userId.bio}
+            {movie?.userId?.bio || "No bio available"}
           </p>
         </div>
       </div>

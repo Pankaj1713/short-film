@@ -19,6 +19,7 @@ const Dashboard = () => {
   const [mostViewed, setMostViewed] = useState([]);
   const [leastViewed, setLeastViewed] = useState([]);
   const [draftData, setDraftData] = useState([]);
+  const [stripeLoading, setStripeLoading] = useState(false);
 
   const navigate = useNavigate();
 
@@ -68,11 +69,14 @@ const Dashboard = () => {
   }, []);
 
   const connectStripe = async () => {
+    setStripeLoading(true);
     try {
       const res = await getAPI(APIS.CONNECT_STRIPE);
       window.location.href = res?.data?.url;
     } catch (error) {
       console.error("Connect to Stripe error:", error);
+    } finally {
+      setStripeLoading(false);
     }
   };
 
@@ -94,7 +98,7 @@ const Dashboard = () => {
                 onClick={connectStripe}
                 className="flex items-center gap-x-2"
               >
-                Connect
+                {stripeLoading ? "Connecting..." : "Connect"}
                 <div className="relative group">
                   <FiInfo className="h-5 w-5" />
                   <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-64 text-center text-sm text-white bg-gray-800 rounded-md px-3 py-2 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10">
