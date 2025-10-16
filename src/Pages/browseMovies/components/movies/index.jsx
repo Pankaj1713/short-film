@@ -191,7 +191,7 @@ const Movies = ({ movie }) => {
                 // onClick={() => handleThumbnailClick(movie?.trailer?.url)}
                 onClick={() =>
                   handleAuthAction(() =>
-                    handleThumbnailClick(movie?.file?.url, movie)
+                    handleThumbnailClick(movie?.trailer?.url, movie)
                   )
                 }
               >

@@ -53,14 +53,16 @@ const AboutAuthor = () => {
     }
   }, [id]);
 
+  if (isFetching) {
+    return (
+      <div className="absolute inset-0 flex justify-center items-center bg-black z-30">
+        <Spinner />
+      </div>
+    );
+  }
+
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">
-      {isFetching && (
-        <div className="absolute inset-0 flex justify-center items-center bg-black/80 z-30">
-          <Spinner />
-        </div>
-      )}
-
       <div className="flex flex-col md:flex-row items-center md:items-start gap-10">
         <div className="bg-[#1c1c1c] rounded-2xl p-6 w-full max-w-xs text-center shadow-lg">
           <div className="w-24 h-24 mx-auto mb-4">
