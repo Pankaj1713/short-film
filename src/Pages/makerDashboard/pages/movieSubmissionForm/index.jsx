@@ -99,53 +99,6 @@ const MovieSubmissionForm = () => {
     agreeTerms: false,
   };
 
-  const handleFileUpload = async (
-    e,
-    item,
-    index,
-    values,
-    setFieldValue,
-    setUploadingIndex,
-    setUploadProgress,
-    uploadFileToS3
-  ) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    setUploadingIndex((prev) => ({ ...prev, [item.name]: true }));
-    setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
-
-    let result = null;
-
-    try {
-      const isVideo = file.type === "video/mp4";
-      if (!isVideo) {
-        result = await uploadFileToS3(file, (progress) => {
-          setUploadProgress((prev) => ({
-            ...prev,
-            [item.name]: progress,
-          }));
-        });
-        if (result?.url) {
-          setFieldValue(item.name, result.url);
-        } else {
-          console.error("Upload failed:", result?.error || "Unknown error");
-        }
-      } else {
-        setFieldValue(item.name, file);
-      }
-
-      if (result?.success) {
-        setFieldValue(item.name, result.url);
-      }
-    } catch (error) {
-      console.error("Upload error:", error);
-    } finally {
-      setUploadingIndex((prev) => ({ ...prev, [item.name]: false }));
-      setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
-    }
-  };
-
   const getFileNameFromUrl = (url) => {
     return url?.split("/").pop() || "";
   };
@@ -223,7 +176,13 @@ const MovieSubmissionForm = () => {
     }
   };
 
-  const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
+  const handleSingleImageUpload = async (
+    e,
+    fieldName,
+    setFieldValue,
+    filmId,
+    filmName
+  ) => {
     const file = e.target.files[0];
     if (!file) return;
 
@@ -231,29 +190,149 @@ const MovieSubmissionForm = () => {
     setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
 
     try {
-      const result = await uploadFileToS3(
-        file,
-        (progress) => {
+      const result = await uploadFileToS3(file, {
+        filmId,
+        filmName,
+        assetType: "Artwork", // folder inside the film folder
+        descriptor: fieldName, // e.g. banner, thumbnail
+        onProgress: (progress) =>
           setUploadProgress((prev) => ({
             ...prev,
             [fieldName]: progress,
-          }));
-        },
-        (err) => {
-          console.error("Upload error:", err);
-        }
-      );
+          })),
+        onError: (err) => console.error("Upload error:", err),
+      });
 
       if (result?.success && result?.url) {
         setFieldValue(fieldName, result.url);
-      } else {
-        console.error("Upload failed:", result?.error || "Unknown error");
       }
     } catch (error) {
       console.error("Upload error:", error);
     } finally {
       setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
       setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
+    }
+  };
+
+  // const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
+  //   const file = e.target.files[0];
+  //   if (!file) return;
+
+  //   setUploadingIndex((prev) => ({ ...prev, [fieldName]: true }));
+  //   setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
+
+  //   try {
+  //     const result = await uploadFileToS3(
+  //       file,
+  //       (progress) => {
+  //         setUploadProgress((prev) => ({
+  //           ...prev,
+  //           [fieldName]: progress,
+  //         }));
+  //       },
+  //       (err) => {
+  //         console.error("Upload error:", err);
+  //       }
+  //     );
+
+  //     if (result?.success && result?.url) {
+  //       setFieldValue(fieldName, result.url);
+  //     } else {
+  //       console.error("Upload failed:", result?.error || "Unknown error");
+  //     }
+  //   } catch (error) {
+  //     console.error("Upload error:", error);
+  //   } finally {
+  //     setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
+  //     setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
+  //   }
+  // };
+  // const handleFileUpload = async (
+  //   e,
+  //   item,
+  //   index,
+  //   values,
+  //   setFieldValue,
+  //   setUploadingIndex,
+  //   setUploadProgress,
+  //   uploadFileToS3
+  // ) => {
+  //   const file = e.target.files[0];
+  //   if (!file) return;
+
+  //   setUploadingIndex((prev) => ({ ...prev, [item.name]: true }));
+  //   setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
+
+  //   let result = null;
+
+  //   try {
+  //     const isVideo = file.type === "video/mp4";
+  //     if (!isVideo) {
+  //       result = await uploadFileToS3(file, (progress) => {
+  //         setUploadProgress((prev) => ({
+  //           ...prev,
+  //           [item.name]: progress,
+  //         }));
+  //       });
+  //       if (result?.url) {
+  //         setFieldValue(item.name, result.url);
+  //       } else {
+  //         console.error("Upload failed:", result?.error || "Unknown error");
+  //       }
+  //     } else {
+  //       setFieldValue(item.name, file);
+  //     }
+
+  //     if (result?.success) {
+  //       setFieldValue(item.name, result.url);
+  //     }
+  //   } catch (error) {
+  //     console.error("Upload error:", error);
+  //   } finally {
+  //     setUploadingIndex((prev) => ({ ...prev, [item.name]: false }));
+  //     setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
+  //   }
+  // };
+  const handleFileUpload = async (
+    e,
+    item,
+    index,
+    values,
+    setFieldValue,
+    setUploadingIndex,
+    setUploadProgress,
+    uploadFileToS3,
+    filmId,
+    filmName
+  ) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploadingIndex((prev) => ({ ...prev, [item.name]: true }));
+    setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
+
+    try {
+      const result = await uploadFileToS3(file, {
+        filmId,
+        filmName,
+        assetType: item.assetType || "Artwork", // or Trailer, Subtitles, etc.
+        descriptor: item.name,
+        onProgress: (progress) =>
+          setUploadProgress((prev) => ({
+            ...prev,
+            [item.name]: progress,
+          })),
+        onError: (err) => console.error("Upload error:", err),
+      });
+
+      if (result?.success && result?.url) {
+        setFieldValue(item.name, result.url);
+      }
+    } catch (error) {
+      console.error("Upload error:", error);
+    } finally {
+      setUploadingIndex((prev) => ({ ...prev, [item.name]: false }));
+      setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
     }
   };
 
@@ -699,7 +778,7 @@ const MovieSubmissionForm = () => {
                     </p>
 
                     <label className="mt-4">
-                      <input
+                      {/* <input
                         type="file"
                         className="hidden"
                         accept=".jpg,.png,image/jpeg,image/png"
@@ -715,8 +794,35 @@ const MovieSubmissionForm = () => {
                             uploadFileToS3
                           )
                         }
+                      /> */}
+                      <input
+                        type="file"
+                        className="hidden"
+                        accept=".jpg,.png,image/jpeg,image/png"
+                        onChange={(e) =>
+                          handleFileUpload(
+                            e,
+                            { name: "thumbnail", assetType: "Artwork" },
+                            1,
+                            values,
+                            setFieldValue,
+                            setUploadingIndex,
+                            setUploadProgress,
+                            uploadFileToS3,
+                            values.projectTitle,
+                            "Inception"
+                          )
+                        }
+                        disabled={!values.projectTitle}
                       />
-                      <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+
+                      <div
+                        className={`bg-primary text-white font-medium py-2 px-6 rounded-md text-center transition-all ${
+                          values.projectTitle
+                            ? "cursor-pointer hover:bg-yellow-700"
+                            : "opacity-50 cursor-not-allowed pointer-events-none"
+                        }`}
+                      >
                         Upload
                       </div>
                     </label>
@@ -1066,10 +1172,24 @@ const MovieSubmissionForm = () => {
                         className="hidden"
                         accept=".jpg,.png,image/jpeg,image/png"
                         onChange={(e) =>
-                          handleSingleImageUpload(e, "banner", setFieldValue)
+                          handleSingleImageUpload(
+                            e,
+                            "banner",
+                            setFieldValue,
+                            values.projectTitle,
+                            "Inception"
+                          )
                         }
+                        disabled={!values.projectTitle}
                       />
-                      <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+
+                      <div
+                        className={`bg-primary text-white font-medium py-2 px-6 rounded-md text-center transition-all ${
+                          values.projectTitle
+                            ? "cursor-pointer hover:bg-yellow-700"
+                            : "opacity-50 cursor-not-allowed pointer-events-none"
+                        }`}
+                      >
                         Upload
                       </div>
                     </label>
@@ -1154,15 +1274,37 @@ const MovieSubmissionForm = () => {
                     </div>
 
                     <label className="mt-4">
-                      <input
+                      {/* <input
                         type="file"
                         className="hidden"
                         accept=".jpg,.png,image/jpeg,image/png"
                         onChange={(e) =>
                           handleSingleImageUpload(e, "poster", setFieldValue)
                         }
+                      /> */}
+                      <input
+                        type="file"
+                        className="hidden"
+                        accept=".jpg,.png,image/jpeg,image/png"
+                        onChange={(e) =>
+                          handleSingleImageUpload(
+                            e,
+                            "poster",
+                            setFieldValue,
+                            values.projectTitle,
+                            "Inception"
+                          )
+                        }
+                        disabled={!values.projectTitle}
                       />
-                      <div className="bg-primary text-white font-medium py-2 px-6 rounded-md cursor-pointer hover:bg-yellow-700 transition-all text-center">
+
+                      <div
+                        className={`bg-primary text-white font-medium py-2 px-6 rounded-md text-center transition-all ${
+                          values.projectTitle
+                            ? "cursor-pointer hover:bg-yellow-700"
+                            : "opacity-50 cursor-not-allowed pointer-events-none"
+                        }`}
+                      >
                         Upload
                       </div>
                     </label>
