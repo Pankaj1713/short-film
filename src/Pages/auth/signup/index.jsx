@@ -10,8 +10,6 @@ import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { useLocation, useNavigate } from "react-router-dom";
 import { postAPI } from "../../../api/services";
 import { APIS } from "../../../api/endPoints";
-import { useDispatch } from "react-redux";
-import { login } from "../../../Store/slices/authSlice";
 import Spinner from "../../../Components/common/spinner";
 import { toast } from "react-toastify";
 
@@ -44,13 +42,10 @@ const initialValues = {
 const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const dispatch = useDispatch();
-
   const location = useLocation();
-  const queryParams = new URLSearchParams(location.search);
-  const userType = queryParams.get("type");
-
   const navigate = useNavigate();
+
+  const from = location.state?.from?.pathname;
 
   const handleSubmit = async (values, { setSubmitting }) => {
     try {
@@ -62,10 +57,9 @@ const Signup = () => {
       };
       const res = await postAPI(APIS.SIGNUP, payload);
       if (res) {
-        // dispatch(login(userData));
-        // navigate(ROUTES.PRICE_PLANS, { state: res?.data });
         toast.success(res.message);
-        navigate(ROUTES.LOGIN);
+        // navigate(ROUTES.LOGIN);
+        navigate(from || ROUTES.LOGIN, { replace: true });
       }
     } catch (error) {
       console.error("Sign Up Error:", error);

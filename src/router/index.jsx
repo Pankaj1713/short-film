@@ -20,6 +20,7 @@ import ProtectedRoute from "./authLayout/ProtectedRoute";
 import FavouriteMovies from "../Pages/favouriteMovies";
 import Exclusive from "../Pages/makerDashboard/exclusive";
 import NonExclusive from "../Pages/makerDashboard/nonExclusive";
+import BrowseLayout from "./authLayout/BrowseLayout";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -74,6 +75,16 @@ const Router = () => {
             <Route path={ROUTES.HOME} element={<PublicLayout />}>
               <Route index element={<Home />} />
               <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
+            </Route>
+
+            <Route element={<BrowseLayout />}>
+              <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
+              <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
+              <Route path={ROUTES.ABOUT_AUTHOR_ID} element={<AboutAuthor />} />
+              <Route
+                path={ROUTES.BROWSE_MOVIES_BY_ID}
+                element={<BrowseMovies />}
+              />
             </Route>
 
             <Route element={<ProtectedRoute />}>

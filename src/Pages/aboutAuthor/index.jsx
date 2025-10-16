@@ -6,6 +6,9 @@ import { getAPI } from "../../api/services";
 import moment from "moment";
 import { formatDuration } from "../../Utils/utils";
 import Spinner from "../../Components/common/spinner";
+import { useSelector } from "react-redux";
+import Button from "../../Components/common/button";
+import { ROUTES } from "../../router/routes";
 
 const LIMIT = 10;
 const AboutAuthor = () => {
@@ -15,7 +18,14 @@ const AboutAuthor = () => {
   const [hasMore, setHasMore] = useState(true);
   const [isFetching, setIsFetching] = useState(false);
   const navigate = useNavigate();
+  const [showFullBio, setShowFullBio] = useState(false);
+  const bioText = movie?.userId?.bio || "No bio available";
+  const MAX_CHARS = 700;
   const { id } = useParams();
+  const isLongBio = bioText.length > MAX_CHARS;
+  const displayedBio = showFullBio
+    ? bioText
+    : bioText.slice(0, MAX_CHARS) + (isLongBio ? "..." : "");
 
   const fetchMovies = useCallback(async () => {
     if (!id || isFetching || !hasMore) return;
@@ -42,16 +52,15 @@ const AboutAuthor = () => {
       fetchMovies();
     }
   }, [id]);
-  if (isFetching) {
-    return (
-      <div className="min-h-screen flex justify-center items-center bg-black">
-        <Spinner />
-      </div>
-    );
-  }
 
   return (
     <div className="bg-secondary text-white min-h-screen px-4 pt-20 md:px-12 md:pt-32">
+      {isFetching && (
+        <div className="absolute inset-0 flex justify-center items-center bg-black/80 z-30">
+          <Spinner />
+        </div>
+      )}
+
       <div className="flex flex-col md:flex-row items-center md:items-start gap-10">
         <div className="bg-[#1c1c1c] rounded-2xl p-6 w-full max-w-xs text-center shadow-lg">
           <div className="w-24 h-24 mx-auto mb-4">
@@ -76,9 +85,18 @@ const AboutAuthor = () => {
           <h2 className="text-2xl md:text-3xl font-bold font-bebas mb-4">
             ABOUT {movie?.userId?.name}
           </h2>
-          <p className="text-paragraphColor text-sm leading-relaxed">
-            {movie?.userId?.bio || "No bio available"}
+          <p className="text-paragraphColor text-sm leading-relaxed mb-2">
+            {displayedBio}
           </p>
+
+          {isLongBio && (
+            <button
+              onClick={() => setShowFullBio((prev) => !prev)}
+              className="text-primary underline text-sm font-medium hover:text-yellow-400 transition-colors"
+            >
+              {showFullBio ? "Show Less" : "Read More"}
+            </button>
+          )}
         </div>
       </div>
       <div className="px-4 py-20 bg-black text-white">

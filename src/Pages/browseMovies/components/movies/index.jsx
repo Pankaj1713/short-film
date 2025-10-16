@@ -12,6 +12,7 @@ import { putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { useSelector } from "react-redux";
 import { Lock } from "lucide-react";
+import { toast } from "react-toastify";
 
 const Movies = ({ movie }) => {
   const [showVideo, setShowVideo] = useState(false);
@@ -20,8 +21,16 @@ const Movies = ({ movie }) => {
   const navigate = useNavigate();
   const videoRef = useRef(null);
   const profileData = useSelector((state) => state.profile.data);
+  const token = useSelector((state) => state.auth.token);
 
   const toggleModal = () => setOpenModal((prev) => !prev);
+  const [showFullBio, setShowFullBio] = useState(false);
+  const bioText = movie?.userId?.bio || "No bio available";
+  const MAX_CHARS = 700;
+  const isLongBio = bioText.length > MAX_CHARS;
+  const displayedBio = showFullBio
+    ? bioText
+    : bioText.slice(0, MAX_CHARS) + (isLongBio ? "..." : "");
 
   const handleThumbnailClick = (videoUrl, movie) => {
     navigate(`/player/${encodeURIComponent(videoUrl)}`, {
@@ -102,6 +111,19 @@ const Movies = ({ movie }) => {
     }
   };
 
+  const handleAuthAction = (callback) => {
+    if (!token) {
+      navigate(ROUTES.LOGIN, {
+        state: {
+          from: { pathname: location.pathname, search: location.search },
+        },
+      });
+      toast.info("Please login to continue");
+    } else {
+      callback();
+    }
+  };
+
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}
@@ -154,14 +176,24 @@ const Movies = ({ movie }) => {
           <div className="mt-5 sm:mt-6 flex flex-wrap gap-3 sm:gap-4 items-center">
             <button
               className="flex items-center gap-2 px-5 py-2 bg-primary text-white font-semibold rounded-md hover:bg-secondary transition text-sm"
-              onClick={() => handleThumbnailClick(movie?.file?.url, movie)}
+              // onClick={() => handleThumbnailClick(movie?.file?.url, movie)}
+              onClick={() =>
+                handleAuthAction(() =>
+                  handleThumbnailClick(movie?.file?.url, movie)
+                )
+              }
             >
               <FaCirclePlay className="text-lg" /> Watch
             </button>
             {movie?.trailer?.url && (
               <button
                 className="px-5 py-2 bg-white/20 hover:bg-white/30 border border-white/30 rounded-md transition backdrop-blur-md text-sm"
-                onClick={() => handleThumbnailClick(movie?.trailer?.url)}
+                // onClick={() => handleThumbnailClick(movie?.trailer?.url)}
+                onClick={() =>
+                  handleAuthAction(() =>
+                    handleThumbnailClick(movie?.file?.url, movie)
+                  )
+                }
               >
                 Trailer
               </button>
@@ -180,13 +212,22 @@ const Movies = ({ movie }) => {
                  : "bg-white/20 hover:bg-white/30 border-white/30 text-white"
              }
            `}
-              onClick={() => {
-                if (profileData?.trial) {
-                  navigate(ROUTES.UPGRADE_PLAN);
-                } else {
-                  setOpenModal(true);
-                }
-              }}
+              onClick={() =>
+                handleAuthAction(() => {
+                  if (profileData?.trial) {
+                    navigate(ROUTES.UPGRADE_PLAN);
+                  } else {
+                    setOpenModal(true);
+                  }
+                })
+              }
+              // onClick={() => {
+              //   if (profileData?.trial) {
+              //     navigate(ROUTES.UPGRADE_PLAN);
+              //   } else {
+              //     setOpenModal(true);
+              //   }
+              // }}
             >
               {profileData?.trial ? (
                 <>
@@ -201,7 +242,8 @@ const Movies = ({ movie }) => {
 
             <button
               className="flex items-center justify-center w-[42px] h-[38px] rounded-md bg-white/20 hover:bg-white/30 transition border border-white/30"
-              onClick={handleSave}
+              // onClick={handleSave}
+              onClick={() => handleAuthAction(handleSave)}
             >
               {liked ? (
                 <FaHeart className="text-red-500 text-base" />
@@ -257,9 +299,18 @@ const Movies = ({ movie }) => {
               </h3>
             </div>
 
-            <p className="text-sm leading-relaxed text-paragraphColor">
-              {movie?.userId?.bio ? movie.userId.bio : "No Bio"}
+            <p className="text-paragraphColor text-sm leading-relaxed mb-2">
+              {displayedBio}
             </p>
+
+            {isLongBio && (
+              <button
+                onClick={() => setShowFullBio((prev) => !prev)}
+                className="text-primary underline text-sm font-medium hover:text-yellow-400 transition-colors"
+              >
+                {showFullBio ? "Show Less" : "Read More"}
+              </button>
+            )}
           </div>
         </div>
       </div>
