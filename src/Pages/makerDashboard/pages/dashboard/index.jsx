@@ -126,7 +126,7 @@ const Dashboard = () => {
             </div>
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
-                <div className="text-2xl">Total Views</div>
+                <div className="text-2xl">Total Views in minutes</div>
                 <div className="text-3xl md:">{data?.totalViews ?? "N/A"}</div>
               </div>
             </div>
