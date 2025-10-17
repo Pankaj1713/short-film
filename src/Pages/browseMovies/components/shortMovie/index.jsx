@@ -115,7 +115,7 @@ const ShortMovie = ({ selectedMovie }) => {
   //   componentIndex++;
   // }
   if (selectedMovie?.behindTheScene?.length) {
-    const isTrial = profileData?.trial; // you need to get profileData from redux or props
+    const isTrial = profileData?.subscription?.trial; // you need to get profileData from redux or props
     tabComponents[componentIndex.toString()] =
       isVideoVisible && !isTrial ? (
         <motion.div

@@ -22,7 +22,7 @@ export default function BehindTheScenes() {
 
       <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
         {behindTheScenes?.map((movie, index) => {
-          const isTrial = profileData?.trial;
+          const isTrial = profileData?.subscription?.trial;
 
           return (
             <motion.div
