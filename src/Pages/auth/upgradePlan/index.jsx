@@ -54,6 +54,7 @@ const UpgradePlans = ({ title }) => {
           toast.success("Subscription upgraded successfully");
           fetchPlansAndProfile();
         }
+        window.location.reload();
       } else {
         toast.error("Subscription failed");
       }
@@ -189,22 +190,24 @@ const UpgradePlans = ({ title }) => {
                 </ul>
               </div>
 
-              <Button
-                variant="secondary"
-                disabled={isCurrentPlan || isProcessing}
-                onClick={() => !isCurrentPlan && handlePlanSelect(plan)}
-                className={`w-full ${
-                  isCurrentPlan || isProcessing
-                    ? "opacity-50 cursor-not-allowed white"
-                    : ""
-                }`}
-              >
-                {isCurrentPlan
-                  ? "Current Plan"
-                  : isProcessing
-                  ? "Processing..."
-                  : "Proceed to Payment"}
-              </Button>
+              {plan.name !== "free" && (
+                <Button
+                  variant="secondary"
+                  disabled={isCurrentPlan || isProcessing}
+                  onClick={() => !isCurrentPlan && handlePlanSelect(plan)}
+                  className={`w-full ${
+                    isCurrentPlan || isProcessing
+                      ? "opacity-50 cursor-not-allowed white"
+                      : ""
+                  }`}
+                >
+                  {isCurrentPlan
+                    ? "Current Plan"
+                    : isProcessing
+                    ? "Processing..."
+                    : "Proceed to Payment"}
+                </Button>
+              )}
             </motion.div>
           );
         })}

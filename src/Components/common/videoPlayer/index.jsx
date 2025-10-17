@@ -457,7 +457,7 @@ export default function VideoPlayer() {
           await putAPI(APIS.UPDATE_MOVIE_TIME, {
             uploadId: movie._id,
             timeStampInMin: Math.floor(newTime / 60) + 1,
-            isComplete: totalTime === newTime,
+            isComplete: totalTime <= newTime,
           });
         }
       } catch (error) {

@@ -98,7 +98,7 @@ const Dashboard = () => {
                 onClick={connectStripe}
                 className="flex items-center gap-x-2"
               >
-                {stripeLoading ? "Connecting..." : "Connect"}
+                {stripeLoading ? "Connecting..." : "Payout"}
                 <div className="relative group">
                   <FiInfo className="h-5 w-5" />
                   <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-64 text-center text-sm text-white bg-gray-800 rounded-md px-3 py-2 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10">
