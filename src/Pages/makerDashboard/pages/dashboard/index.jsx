@@ -10,6 +10,13 @@ import PublishedMovies from "../publishedMovies";
 import Button from "../../../../Components/common/button";
 import { formatDuration } from "../../../../Utils/utils";
 import { FiInfo } from "react-icons/fi";
+import { useSelector } from "react-redux";
+import {
+  Dialog,
+  DialogHeader,
+  DialogBody,
+  DialogFooter,
+} from "@material-tailwind/react";
 
 const Dashboard = () => {
   const [data, setData] = useState();
@@ -20,7 +27,8 @@ const Dashboard = () => {
   const [leastViewed, setLeastViewed] = useState([]);
   const [draftData, setDraftData] = useState([]);
   const [stripeLoading, setStripeLoading] = useState(false);
-
+  const [openBankModal, setOpenBankModal] = useState(false);
+  const profileData = useSelector((state) => state.profile.data);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -80,6 +88,13 @@ const Dashboard = () => {
     }
   };
 
+  useEffect(() => {
+    // Open bank modal if connectAccountStatus is false
+    if (profileData && profileData.connectAccountStatus === false) {
+      setOpenBankModal(true);
+    }
+  }, [profileData]);
+
   return (
     <div className="pt-10">
       {loading ? (
@@ -100,7 +115,7 @@ const Dashboard = () => {
               >
                 {stripeLoading ? "Connecting..." : "Payout"}
                 <div className="relative group">
-                  <FiInfo className="h-5 w-5" />
+                  <FiInfo />
                   <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 w-64 text-center text-sm text-white bg-gray-800 rounded-md px-3 py-2 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10">
                     To receive revenue from your films through the Filmmaker
                     Impact Fund, please add your bank details.
@@ -127,6 +142,12 @@ const Dashboard = () => {
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
                 <div className="text-2xl">Total Views in minutes</div>
+                <div className="text-3xl md:">{data?.minutes ?? "N/A"}</div>
+              </div>
+            </div>
+            <div className="bg-bgGray p-10 rounded-2xl">
+              <div className="flex flex-col items-center">
+                <div className="text-2xl">Total Viewers</div>
                 <div className="text-3xl md:">{data?.totalViews ?? "N/A"}</div>
               </div>
             </div>
@@ -330,6 +351,27 @@ const Dashboard = () => {
           )}
         </>
       )}
+      <Dialog open={openBankModal} handler={() => setOpenBankModal(false)}>
+        <DialogHeader>Complete Your Bank Details</DialogHeader>
+        <DialogBody divider>
+          <p>
+            To receive revenue from your films through the Filmmaker Impact
+            Fund, please add your bank details.
+          </p>
+        </DialogBody>
+        <DialogFooter>
+          <Button
+            variant="secondary"
+            onClick={() => setOpenBankModal(false)}
+            className="mr-2"
+          >
+            Cancel
+          </Button>
+          <Button variant="primary" onClick={connectStripe}>
+            Payout
+          </Button>
+        </DialogFooter>
+      </Dialog>
     </div>
   );
 };

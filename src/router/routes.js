@@ -32,9 +32,10 @@ export const ROUTES = {
   SEARCH: "/search",
   UPGRADE_PLAN: "/upgrade-plan",
   SUCCESS: "/success",
-  FAVOURITE_MOVIES: "/favourite-movies",
+  FAVOURITE_MOVIES: "/favourite-films",
   EXCLUSIVE: "/exclusive",
   NON_EXCLUSIVE: "/non-exclusive",
   METADATA_TEST: "/metadata-test",
   META_TAGS_TEST: "/meta-tags-test",
+  CONNECT_SUCCESS: "/connect-success",
 };

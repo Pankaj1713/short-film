@@ -21,6 +21,7 @@ import FavouriteMovies from "../Pages/favouriteMovies";
 import Exclusive from "../Pages/makerDashboard/exclusive";
 import NonExclusive from "../Pages/makerDashboard/nonExclusive";
 import BrowseLayout from "./authLayout/BrowseLayout";
+import ConnectSuccess from "../Components/connectSuccess";
 
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
@@ -159,6 +160,7 @@ const Router = () => {
               <Route path={ROUTES.META_TAGS_TEST} element={<MetaTagsTest />} />
             </Route>
             <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
+            <Route path={ROUTES.CONNECT_SUCCESS} element={<ConnectSuccess />} />
 
             <Route path="*" element={<AuthRedirect />} replace />
           </Routes>

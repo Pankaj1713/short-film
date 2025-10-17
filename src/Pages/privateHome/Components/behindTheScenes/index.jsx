@@ -5,6 +5,7 @@ import { ROUTES } from "../../../../router/routes";
 import moment from "moment/moment";
 import { formatDuration } from "../../../../Utils/utils";
 import { Lock } from "lucide-react";
+import { toast } from "react-toastify";
 
 export default function BehindTheScenes() {
   const navigate = useNavigate();
@@ -27,13 +28,16 @@ export default function BehindTheScenes() {
           return (
             <motion.div
               key={index}
-              className={`relative rounded-xl overflow-hidden group ${
-                isTrial ? "cursor-not-allowed" : "cursor-pointer"
-              }`}
+              className="relative rounded-xl overflow-hidden group cursor-pointer"
               whileHover={!isTrial ? { scale: 1.05 } : {}}
               transition={{ duration: 0.3 }}
               onClick={() => {
-                if (!isTrial) navigate(`/browse/${movie._id}`);
+                if (isTrial) {
+                  toast.info("Please login to continue");
+                  navigate(ROUTES.UPGRADE_PLAN);
+                } else {
+                  navigate(`/browse/${movie._id}`);
+                }
               }}
             >
               {/* Poster Image */}
