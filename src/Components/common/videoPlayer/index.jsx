@@ -441,6 +441,7 @@ export default function VideoPlayer() {
       video.removeEventListener("play", blockPlay);
     };
   }, [profile, movie]);
+  
 
   useEffect(() => {
     const interval = setInterval(async () => {
