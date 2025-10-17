@@ -1,9 +1,12 @@
 import React from "react";
 import Button from "../common/button";
+import { useNavigate } from "react-router-dom";
+import { ROUTES } from "../../router/routes";
 
 const ConnectSuccess = () => {
+  const navigate = useNavigate();
   const handleCloseTab = () => {
-    window.close();
+    navigate(ROUTES.ADMIN_DASHBOARD);
   };
 
   return (
