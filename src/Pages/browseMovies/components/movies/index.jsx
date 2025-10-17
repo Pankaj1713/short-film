@@ -207,14 +207,14 @@ const Movies = ({ movie }) => {
             <button
               className={`px-5 py-2 border rounded-md transition text-sm flex items-center gap-2
              ${
-               profileData?.trial
+               profileData?.subscription?.trial
                  ? "bg-gray-800/70 border-gray-700 text-gray-300 backdrop-blur-sm hover:bg-gray-800"
                  : "bg-white/20 hover:bg-white/30 border-white/30 text-white"
              }
            `}
               onClick={() =>
                 handleAuthAction(() => {
-                  if (profileData?.trial) {
+                  if (profileData?.subscription?.trial) {
                     navigate(ROUTES.UPGRADE_PLAN);
                   } else {
                     setOpenModal(true);
@@ -222,14 +222,14 @@ const Movies = ({ movie }) => {
                 })
               }
               // onClick={() => {
-              //   if (profileData?.trial) {
+              //   if (profileData?.subscription?.trial) {
               //     navigate(ROUTES.UPGRADE_PLAN);
               //   } else {
               //     setOpenModal(true);
               //   }
               // }}
             >
-              {profileData?.trial ? (
+              {profileData?.subscription?.trial ? (
                 <>
                   <Lock size={16} /> Tip Jar
                 </>
