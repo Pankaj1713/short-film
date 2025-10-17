@@ -17,7 +17,7 @@ import {
 } from "../../../../Utils/utils";
 import { genderOptions } from "../../../../Utils/enums";
 import { ROUTES } from "../../../../router/routes";
-import { postAPI } from "../../../../api/services";
+import { getAPI, postAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
 import "react-datepicker/dist/react-datepicker.css";
@@ -78,6 +78,7 @@ const MovieSubmissionForm = () => {
   const [open, setOpen] = useState(false);
   const movieForm = useSelector((state) => state.movie.formData);
   const dispatch = useDispatch();
+  const [stripeLoading, setStripeLoading] = useState(false);
   const handleOpen = () => setOpen(!open);
 
   const INITIAL_VALUES = {
@@ -400,7 +401,6 @@ const MovieSubmissionForm = () => {
 
         steps: 1,
       };
-      // dispatch(setMovieForm(payload));
 
       const res = await postAPI(APIS.UPLOAD_MOVIE, payload);
       const uploadId = res?.data?._id;
@@ -416,6 +416,18 @@ const MovieSubmissionForm = () => {
     } catch (error) {
       console.error("Upload error:", error);
       toast.error("Failed to upload movie.");
+    }
+  };
+
+  const connectStripe = async () => {
+    setStripeLoading(true);
+    try {
+      const res = await getAPI(APIS.CONNECT_STRIPE);
+      window.location.href = res?.data?.url;
+    } catch (error) {
+      console.error("Connect to Stripe error:", error);
+    } finally {
+      setStripeLoading(false);
     }
   };
 
@@ -1465,11 +1477,10 @@ const MovieSubmissionForm = () => {
             color="blue"
             className="rounded-lg"
             onClick={() => {
-              handleOpen();
-              navigate(ROUTES.BANK_DETAILS);
+              connectStripe();
             }}
           >
-            Go to Bank Details
+            {stripeLoading ? "Connecting..." : "Go to Bank Details"}
           </Button>
         </DialogFooter>
       </Dialog>
