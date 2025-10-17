@@ -26,7 +26,6 @@ export const APIS = {
   UPDATE_MOVIE_TIME: "/home/view",
   BANK_DETAILS: "/user/addBankAccount",
   BUY_SUBSCRIPTION: "/user/buy",
-  GET_SUBSCRIPTION: "/user/manageSubscription",
   UPGRADE_SUBSCRIPTION: "/user/updatePlan",
   GET_MOVIE_BASED_ON_ID: "/home/getLinks",
   GET_DEVICES: "/user/getDevices",
