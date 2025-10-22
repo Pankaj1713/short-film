@@ -18,7 +18,7 @@ const Screenings = ({ screenings }) => {
           className="rounded-2xl bg-bgGray text-white p-6 w-full max-w-md"
         >
           <div className="text-lg font-semibold mb-2">
-            {screening.name || "Unknown Festival"}
+            {screening.name || "Unknown Screening"}
           </div>
           <div className="text-sm text-gray-400">{screening.city}</div>
           <div className="text-sm text-gray-400">{screening.country}</div>

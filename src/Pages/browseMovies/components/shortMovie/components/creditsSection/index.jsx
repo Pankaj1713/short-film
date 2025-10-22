@@ -8,7 +8,7 @@ const CreditsGrid = ({ credits }) => {
               <td className="py-8 px-8 w-1/2">
                 <div className="text-sm font-normal">Director</div>
                 <div className="text-sm font-semibold text-white capitalize">
-                  {credits?.project?.directors && "--"}
+                  {credits?.project?.directors && "N/A"}
                 </div>
               </td>
 
