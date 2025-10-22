@@ -33,7 +33,7 @@ export default function BehindTheScenes() {
               transition={{ duration: 0.3 }}
               onClick={() => {
                 if (isTrial) {
-                  toast.info("Please login to continue");
+                  toast.info("Please upgrade your plan to continue");
                   navigate(ROUTES.UPGRADE_PLAN);
                 } else {
                   navigate(`/browse/${movie._id}`);

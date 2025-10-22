@@ -1,4 +1,5 @@
 const CreditsGrid = ({ credits }) => {
+  console.log({ credits });
   return (
     <div className="overflow-hidden rounded-2xl bg-bgGray">
       <table className="w-full text-sm md:text-base text-left border-collapse">
@@ -9,6 +10,8 @@ const CreditsGrid = ({ credits }) => {
                 <div className="text-sm font-normal">Director</div>
                 <div className="text-sm font-semibold text-white capitalize">
                   {credits?.project?.directors && "N/A"}
+                  {/* {item?.project?.directors?.map((d) => d.name).join(", ") ||
+                    "N/A"} */}
                 </div>
               </td>
 
