@@ -139,7 +139,7 @@ export default function VideoPlayer() {
     ads: {
       enabled: true,
       tagUrl:
-        "https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip=[IP]&wPlayer=[WPLAYER]&hPlayer=[HPLAYER]&gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT_534]&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa=[COPPA]&ua=[UA]&lmt=[LMT]&dnt=[DNT]&language=[LANGUAGE]&content_id=[CONTENT_ID]&content_title=[CONTENT_TITLE]&content_len=[CONTENT_LEN]&content_context=[CONTENT_CONTEXT]&keywords=[KEYWORDS]",
+        "https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip={{IP}}&gdpr={{GDPR}}&gdpr_consent={{GDPR_CONSENT_534}}&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa={{COPPA}}&wPlayer={{PLAYER_WIDTH}}&hPlayer={{PLAYER_HEIGHT}}",
     },
   };
 

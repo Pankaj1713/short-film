@@ -54,7 +54,7 @@ const UpgradePlans = ({ title }) => {
           toast.success("Subscription upgraded successfully");
           fetchPlansAndProfile();
         }
-        window.location.reload();
+        // window.location.reload();
       } else {
         toast.error("Subscription failed");
       }
