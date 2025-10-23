@@ -1,5 +1,4 @@
 const CreditsGrid = ({ credits }) => {
-  console.log({ credits });
   return (
     <div className="overflow-hidden rounded-2xl bg-bgGray">
       <table className="w-full text-sm md:text-base text-left border-collapse">
@@ -9,9 +8,12 @@ const CreditsGrid = ({ credits }) => {
               <td className="py-8 px-8 w-1/2">
                 <div className="text-sm font-normal">Director</div>
                 <div className="text-sm font-semibold text-white capitalize">
-                  {credits?.project?.directors && "N/A"}
-                  {/* {item?.project?.directors?.map((d) => d.name).join(", ") ||
-                    "N/A"} */}
+                  {/* {credits?.project?.directors && "N/A"} */}
+                  <div>
+                    {credits?.project?.directors?.length > 0
+                      ? credits.project.directors.map((d) => d.name).join(", ")
+                      : "N/A"}
+                  </div>
                 </div>
               </td>
 

@@ -78,15 +78,6 @@ const CreditsForm = () => {
 
   const handleSubmit = async (values) => {
     try {
-      function convertToFullNameArray(arr) {
-        return (arr || []).map((person) => ({
-          name: [person.firstName, person.lastName]
-            .filter(Boolean)
-            .join(" ")
-            .trim(),
-        }));
-      }
-
       function convertDistributors(arr) {
         return (arr || []).map((d) => ({
           type: d.type || "",
@@ -108,7 +99,9 @@ const CreditsForm = () => {
 
       const updatedProject = {
         ...data.project,
-        directors: convertToFullNameArray(values.directors),
+        directors: values?.directors?.map(
+          (person) => person.firstName + person.lastName
+        ),
         writers: values?.writers?.map(
           (person) => person.firstName + person.lastName
         ),

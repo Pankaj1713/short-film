@@ -136,13 +136,11 @@ export default function VideoPlayer() {
       language: firstSubtitleLang,
     },
     seekTime: 10,
-    ...(showAds && {
-      ads: {
-        enabled: true,
-        tagUrl:
-          "https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip=[IP]&wPlayer=[WPLAYER]&hPlayer=[HPLAYER]&gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT_534]&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa=[COPPA]&ua=[UA]&lmt=[LMT]&dnt=[DNT]&language=[LANGUAGE]&content_id=[CONTENT_ID]&content_title=[CONTENT_TITLE]&content_len=[CONTENT_LEN]&content_context=[CONTENT_CONTEXT]&keywords=[KEYWORDS]",
-      },
-    }),
+    ads: {
+      enabled: true,
+      tagUrl:
+        "https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip=[IP]&wPlayer=[WPLAYER]&hPlayer=[HPLAYER]&gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT_534]&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa=[COPPA]&ua=[UA]&lmt=[LMT]&dnt=[DNT]&language=[LANGUAGE]&content_id=[CONTENT_ID]&content_title=[CONTENT_TITLE]&content_len=[CONTENT_LEN]&content_context=[CONTENT_CONTEXT]&keywords=[KEYWORDS]",
+    },
   };
 
   useEffect(() => {
@@ -441,7 +439,6 @@ export default function VideoPlayer() {
       video.removeEventListener("play", blockPlay);
     };
   }, [profile, movie]);
-  
 
   useEffect(() => {
     const interval = setInterval(async () => {
@@ -464,7 +461,6 @@ export default function VideoPlayer() {
         console.error("Error updating film time:", error);
       }
     }, 60000);
-
 
     return () => clearInterval(interval);
   }, [movie]);
