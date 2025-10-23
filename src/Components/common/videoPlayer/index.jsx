@@ -18,7 +18,6 @@ export default function VideoPlayer() {
   const videoRef = useRef(null);
   const playerRef = useRef(null);
   const hlsRef = useRef(null);
-  const currentTimeRef = useRef(0);
   const { videoId } = useParams();
   const [profileData, setProfileData] = useState(null);
   const [videoLoading, setVideoLoading] = useState(true);
@@ -110,6 +109,7 @@ export default function VideoPlayer() {
   };
 
   const availableSubtitles = movie?.subtitlesFiles || [];
+  console.log({ availableSubtitles });
 
   const firstSubtitleLang =
     availableSubtitles.length > 0 &&
@@ -381,7 +381,7 @@ export default function VideoPlayer() {
     const video = videoRef.current;
 
     const handleTimeUpdate = (e) => {
-      if (profile.watchTime >= MAX_FREE_TIME && profile.trial) {
+      if (profile.watchTime >= MAX_FREE_TIME && profile?.subscription?.trial) {
         e.preventDefault();
         video.pause();
         setShowModal(true);
@@ -389,7 +389,7 @@ export default function VideoPlayer() {
     };
 
     const blockPlay = (e) => {
-      if (profile.watchTime >= MAX_FREE_TIME && profile.trial) {
+      if (profile.watchTime >= MAX_FREE_TIME && profile?.subscription?.trial) {
         e.preventDefault();
         video.pause();
         setShowModal(true);
@@ -415,7 +415,10 @@ export default function VideoPlayer() {
       const currentMinutes = video.currentTime / 60;
       const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
 
-      if (profile.watchTime + totalWatched >= MAX_FREE_TIME && profile.trial) {
+      if (
+        profile.watchTime + totalWatched >= MAX_FREE_TIME &&
+        profile?.subscription?.trial
+      ) {
         e.preventDefault();
         video.pause();
       }
@@ -425,7 +428,7 @@ export default function VideoPlayer() {
       const currentMinutes = video.currentTime / 60;
       const totalWatched = (movie?.minutesCovered || 0) + currentMinutes;
 
-      if (profile.watchTime >= MAX_FREE_TIME && profile.trial) {
+      if (profile.watchTime >= MAX_FREE_TIME && profile?.subscription?.trial) {
         e.preventDefault();
         video.pause();
       }
@@ -440,29 +443,60 @@ export default function VideoPlayer() {
     };
   }, [profile, movie]);
 
+  // useEffect(() => {
+  //   const interval = setInterval(async () => {
+  //     try {
+  //       const player = playerRef.current;
+  //       if (!player) return;
+
+  //       const newTime = Math.floor(player.currentTime);
+  //       const totalTime = Math.floor(player.duration);
+
+  //       if (currentTimeRef.current !== newTime) {
+  //         currentTimeRef.current = newTime;
+  //         await putAPI(APIS.UPDATE_MOVIE_TIME, {
+  //           uploadId: movie._id,
+  //           timeStampInMin: Math.floor(newTime / 60) + 1,
+  //           isComplete: totalTime <= newTime,
+  //         });
+  //       }
+  //     } catch (error) {
+  //       console.error("Error updating film time:", error);
+  //     }
+  //   }, 60000);
+
+  //   return () => clearInterval(interval);
+  // }, [movie]);
+
   useEffect(() => {
-    const interval = setInterval(async () => {
+    const handleBeforeUnload = async () => {
       try {
-        const player = playerRef.current;
-        if (!player) return;
+        const video = videoRef.current;
+        if (!video || !movie?._id) return;
 
-        const newTime = Math.floor(player.currentTime);
-        const totalTime = Math.floor(player.duration);
+        const currentTime = Math.floor(video.currentTime);
+        const totalDuration = Math.floor(video.duration);
 
-        if (currentTimeRef.current !== newTime) {
-          currentTimeRef.current = newTime;
-          await putAPI(APIS.UPDATE_MOVIE_TIME, {
-            uploadId: movie._id,
-            timeStampInMin: Math.floor(newTime / 60) + 1,
-            isComplete: totalTime <= newTime,
-          });
-        }
+        await putAPI(APIS.UPDATE_MOVIE_TIME, {
+          uploadId: movie._id,
+          timeStampInMin: Math.ceil(currentTime / 60),
+          isComplete: currentTime >= totalDuration - 1,
+        });
+
+        console.log("Watch time updated before unload:", currentTime);
       } catch (error) {
-        console.error("Error updating film time:", error);
+        console.error("Error updating movie watch time:", error);
       }
-    }, 60000);
+    };
 
-    return () => clearInterval(interval);
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    window.addEventListener("popstate", handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+      window.removeEventListener("popstate", handleBeforeUnload);
+    };
   }, [movie]);
 
   useEffect(() => {
@@ -925,6 +959,20 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster || videoThumbnail}
         >
+          {/* {availableSubtitles &&
+            availableSubtitles.map((subtitle, idx) => (
+              <track
+                key={subtitle.language + idx}
+                kind="captions"
+                label={subtitle.language}
+                srcLang={
+                  languageNameToCode[subtitle.language] ||
+                  subtitle.language?.slice(0, 2).toLowerCase()
+                }
+                src={subtitle.url}
+                default={idx === 0}
+              />
+            ))} */}
           {availableSubtitles &&
             availableSubtitles.map((subtitle, idx) => (
               <track
@@ -939,12 +987,13 @@ export default function VideoPlayer() {
                 default={idx === 0}
               />
             ))}
+
           <SubscriptionLimitModal
             open={showModal}
             onClose={() => setShowModal(false)}
           />
           {/* <track
-            src="/subtitle.vtt"
+            src="https://theshortfilmshowcase-website.b-cdn.net/uploads/FL-0009_Lieutenant_at_Arms_1.vtt"
             kind="subtitles"
             srclang="en"
             label="English"

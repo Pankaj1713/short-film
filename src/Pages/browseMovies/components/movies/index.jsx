@@ -215,7 +215,7 @@ const Movies = ({ movie }) => {
               onClick={() =>
                 handleAuthAction(() => {
                   if (profileData?.subscription?.trial) {
-                    toast.info("Please login to continue");
+                    toast.info("Please upgrade your plan to continue");
                     navigate(ROUTES.UPGRADE_PLAN);
                   } else {
                     setOpenModal(true);
