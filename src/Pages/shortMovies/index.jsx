@@ -116,6 +116,8 @@ const ShortFilms = () => {
     setSelectedLanguages([]);
     setSelectedCountries([]);
     setDurationRange(0);
+    setIsSponsored(false);
+    setIsEditorChoice(false);
   };
 
   const renderTags = (items, selectedItems, setItems) => (
@@ -282,51 +284,63 @@ const ShortFilms = () => {
 
         {/* Movie Grid */}
         <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
-          {isFetching
-            ? Array.from({ length: 8 }).map((_, i) => (
-                <MovieCardSkeleton key={i} />
-              ))
-            : movies.map((movie, index) => (
-                <div
-                  key={index}
-                  className="relative rounded-xl overflow-hidden group shadow-lg cursor-pointer"
-                  onClick={() => navigate(`/browse/${movie._id}`)}
-                >
-                  <img
-                    src={movie?.banner?.url}
-                    alt={movie?.project?.title}
-                    className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition duration-300"></div>
-                  <div className="absolute bottom-4 left-4 right-4 z-10">
-                    {movie?.project?.genres?.length > 0 ? (
-                      movie?.project?.genres
-                        ?.slice(0, 1)
-                        ?.map((genre, index) =>
-                          genre?.logo ? (
-                            <img
-                              key={index}
-                              src={genre.logo}
-                              alt={genre.name || `Genre ${index + 1}`}
-                              className="h-12 w-30 object-contain rounded"
-                            />
-                          ) : null
-                        )
-                    ) : (
-                      <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
-                        N/A
-                      </p>
-                    )}
-                    <h3 className="text-lg font-bold leading-tight">
-                      {movie?.project?.title}
-                    </h3>
-                    <p className="text-xs text-white">
-                      {moment(movie?.project?.releaseDate).format("MMM YYYY")} •{" "}
-                      {formatDuration(movie?.project?.duration)}
+          {isFetching ? (
+            Array.from({ length: 8 }).map((_, i) => (
+              <MovieCardSkeleton key={i} />
+            ))
+          ) : movies.length === 0 ? (
+            <div className="col-span-full flex flex-col items-center justify-center text-center py-16">
+              <h3 className="text-xl font-semibold text-gray-300 mb-2">
+                No Movies Found
+              </h3>
+              <p className="text-gray-500 max-w-md">
+                Try adjusting your filters or check back later for new short
+                films.
+              </p>
+            </div>
+          ) : (
+            movies?.map((movie, index) => (
+              <div
+                key={index}
+                className="relative rounded-xl overflow-hidden group shadow-lg cursor-pointer"
+                onClick={() => navigate(`/browse/${movie._id}`)}
+              >
+                <img
+                  src={movie?.banner?.url}
+                  alt={movie?.project?.title}
+                  className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition duration-300"></div>
+                <div className="absolute bottom-4 left-4 right-4 z-10">
+                  {movie?.project?.genres?.length > 0 ? (
+                    movie?.project?.genres
+                      ?.slice(0, 1)
+                      ?.map((genre, index) =>
+                        genre?.logo ? (
+                          <img
+                            key={index}
+                            src={genre.logo}
+                            alt={genre.name || `Genre ${index + 1}`}
+                            className="h-12 w-30 object-contain rounded"
+                          />
+                        ) : null
+                      )
+                  ) : (
+                    <p className="text-sm text-white w-fit capitalize p-2 px-6 bg-gray-500 rounded-md text-center">
+                      N/A
                     </p>
-                  </div>
+                  )}
+                  <h3 className="text-lg font-bold leading-tight">
+                    {movie?.project?.title}
+                  </h3>
+                  <p className="text-xs text-white">
+                    {moment(movie?.project?.releaseDate).format("MMM YYYY")} •{" "}
+                    {formatDuration(movie?.project?.duration)}
+                  </p>
                 </div>
-              ))}
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>

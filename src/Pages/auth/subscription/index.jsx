@@ -14,8 +14,6 @@ const SubscriptionPlan = () => {
   const [subscription, setSubscription] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  const stripe = useStripe();
-  const elements = useElements();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -38,7 +36,7 @@ const SubscriptionPlan = () => {
     if (!subscription?.expiresAt || !subscription?.subscriptionId?.type)
       return null;
 
-    const startDate = moment.unix(subscription.expiresAt);
+    const startDate = moment(subscription.expiresAt);
     let nextDate;
 
     if (subscription.subscriptionId.type === "monthly") {

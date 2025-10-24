@@ -51,7 +51,12 @@ const EditProfile = () => {
       const file = values.profileImage;
 
       if (file && typeof file === "object") {
-        const uploadRes = await uploadFileToS3(file);
+        const uploadRes = await uploadFileToS3(file, {
+          filmId: "profile",
+          filmName: "profileImage",
+          assetType: "Artwork",
+          descriptor: "profileImage",
+        });
         if (uploadRes?.success) {
           imageUrl = uploadRes.url;
         } else {
@@ -64,7 +69,7 @@ const EditProfile = () => {
 
       const payload = {
         name: values.name,
-        // image: imageUrl || localProfileData?.image,
+        image: imageUrl || localProfileData?.image,
         bio: values.bio,
       };
       if (imageUrl) {
@@ -133,82 +138,84 @@ const EditProfile = () => {
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
-          {({ setFieldValue, touched, errors, isSubmitting }) => (
-            <Form className="space-y-4">
-              <input
-                ref={fileRef}
-                type="file"
-                accept="image/*"
-                onChange={(e) => {
-                  const file = e.currentTarget.files[0];
-                  if (file) {
-                    setFieldValue("profileImage", file);
-                    setImagePreview(URL.createObjectURL(file));
-                  }
-                }}
-                className="hidden"
-              />
-
-              {/* Name */}
-              <div>
-                <Field
-                  name="name"
-                  type="text"
-                  placeholder="Name"
-                  className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none ${
-                    errors.name && touched.name ? "border border-red-500" : ""
-                  }`}
+          {({ setFieldValue, touched, errors, isSubmitting }) => {
+            return (
+              <Form className="space-y-4">
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.currentTarget.files[0];
+                    if (file) {
+                      setFieldValue("profileImage", file);
+                      setImagePreview(URL.createObjectURL(file));
+                    }
+                  }}
+                  className="hidden"
                 />
-                <div className="h-5">
-                  <ErrorMessage
+
+                {/* Name */}
+                <div>
+                  <Field
                     name="name"
-                    component="div"
-                    className="text-red-500 text-sm"
+                    type="text"
+                    placeholder="Name"
+                    className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none ${
+                      errors.name && touched.name ? "border border-red-500" : ""
+                    }`}
+                  />
+                  <div className="h-5">
+                    <ErrorMessage
+                      name="name"
+                      component="div"
+                      className="text-red-500 text-sm"
+                    />
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div>
+                  <Field
+                    name="email"
+                    type="email"
+                    placeholder="Email"
+                    className="w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none disabled:cursor-not-allowed"
+                    disabled
                   />
                 </div>
-              </div>
 
-              {/* Email */}
-              <div>
-                <Field
-                  name="email"
-                  type="email"
-                  placeholder="Email"
-                  className="w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none disabled:cursor-not-allowed"
-                  disabled
-                />
-              </div>
-
-              {/* Bio */}
-              <div>
-                <Field
-                  as="textarea"
-                  name="bio"
-                  placeholder="Tell us about yourself..."
-                  rows="4"
-                  className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none resize-none ${
-                    errors.bio && touched.bio ? "border border-red-500" : ""
-                  }`}
-                />
-                <div className="h-5">
-                  <ErrorMessage
+                {/* Bio */}
+                <div>
+                  <Field
+                    as="textarea"
                     name="bio"
-                    component="div"
-                    className="text-red-500 text-sm"
+                    placeholder="Tell us about yourself..."
+                    rows="4"
+                    className={`w-full bg-[#1c1c1c] text-white p-3 rounded-md outline-none resize-none ${
+                      errors.bio && touched.bio ? "border border-red-500" : ""
+                    }`}
                   />
+                  <div className="h-5">
+                    <ErrorMessage
+                      name="bio"
+                      component="div"
+                      className="text-red-500 text-sm"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <Button
-                variant="primary"
-                className="w-full"
-                type="submit"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "Saving..." : "Save Changes"}
-              </Button>
-            </Form>
-          )}
+                <Button
+                  variant="primary"
+                  className="w-full"
+                  type="submit"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Saving..." : "Save Changes"}
+                </Button>
+              </Form>
+            );
+          }}
         </Formik>
       </div>
     </div>

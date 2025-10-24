@@ -18,7 +18,7 @@ import { getAPI, putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import DatePicker from "react-datepicker";
 import { countryOptions } from "../../../../Utils/countryOptions";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { uploadFileToS3 } from "../../../../Services/s3Service";
 import { FiInfo } from "react-icons/fi";
@@ -42,11 +42,10 @@ const AdditionalInformation = () => {
   const location = useLocation();
   const data = location?.state;
 
-  // Check if data is available, if not redirect back
   useEffect(() => {
     if (!data || !data.project) {
       toast.error("No project data found. Redirecting back...");
-      navigate(-1); // Go back to previous page
+      navigate(-1);
     }
   }, [data, navigate]);
 

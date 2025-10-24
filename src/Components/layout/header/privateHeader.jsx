@@ -26,6 +26,7 @@ const PrivateHeader = () => {
   const [openSearchModal, setOpenSearchModal] = useState(false);
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [previousPath, setPreviousPath] = useState(null);
   const searchContainerRef = useRef(null);
 
   const toggleModal = () => setOpenLogoutModal((prev) => !prev);
@@ -102,11 +103,6 @@ const PrivateHeader = () => {
     setShowSearchInput(true);
   };
 
-  const handleCloseSearch = () => {
-    setSearchTerm("");
-    navigate("/home", { replace: true });
-  };
-
   // const handleInputChange = (e) => {
   //   const term = e.target.value;
   //   setSearchTerm(term);
@@ -118,10 +114,14 @@ const PrivateHeader = () => {
     setSearchTerm(term);
 
     if (term.trim()) {
+      if (!previousPath) setPreviousPath(location.pathname);
       navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
-    } else {
-      navigate("/home", { replace: true });
     }
+  };
+
+  const handleCloseSearch = () => {
+    setSearchTerm("");
+    navigate(previousPath || "/home", { replace: true });
   };
 
   useEffect(() => {

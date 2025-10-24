@@ -15,21 +15,28 @@ const LatestHits = () => {
           </div>
           <div className="text-base md:text-xl text-paragraphColor leading-relaxed mt-2">
             Stay on the cutting edge of entertainment! The Short Film Show
-            features the newest Short Films and TV shows, ensuring you never miss out
-            on the hits everyone is talking about.
+            features the newest Short Films and TV shows, ensuring you never
+            miss out on the hits everyone is talking about.
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-          <Button variant="primary">Join Now</Button>
           <Button
+            variant="primary"
+            onClick={() => {
+              navigate(ROUTES.LOGIN);
+            }}
+          >
+            Watch Now
+          </Button>
+          {/* <Button
             onClick={() => {
               navigate(ROUTES.LOGIN);
             }}
             variant="secondary"
           >
             Submit
-          </Button>
+          </Button> */}
         </div>
       </div>
 

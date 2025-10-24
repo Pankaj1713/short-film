@@ -109,11 +109,10 @@ export default function VideoPlayer() {
   };
 
   const availableSubtitles = movie?.subtitlesFiles || [];
-  console.log({ availableSubtitles });
 
   const firstSubtitleLang =
     availableSubtitles.length > 0 &&
-    languageNameToCode[availableSubtitles[0].language];
+    languageNameToCode[availableSubtitles[0]?.language];
 
   const defaultOptions = {
     controls: [
@@ -127,7 +126,6 @@ export default function VideoPlayer() {
       "duration",
       "mute",
       "volume",
-      "captions",
       "settings",
       "fullscreen",
     ],
@@ -136,11 +134,13 @@ export default function VideoPlayer() {
       language: firstSubtitleLang,
     },
     seekTime: 10,
-    ads: {
-      enabled: true,
-      tagUrl:
-        "https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip={{IP}}&gdpr={{GDPR}}&gdpr_consent={{GDPR_CONSENT_534}}&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa={{COPPA}}&wPlayer={{PLAYER_WIDTH}}&hPlayer={{PLAYER_HEIGHT}}",
-    },
+    ...(showAds && {
+      ads: {
+        enabled: true,
+        tagUrl:
+          "https://n1.smartyads.com/?c=v&m=api&res=xml&placementId=8657&host=theshortfilmshowcase.com&ip=[IP]&wPlayer=[WPLAYER]&hPlayer=[HPLAYER]&gdpr=[GDPR]&gdpr_consent=[GDPR_CONSENT_534]&gpp=${GPP_STRING_534}&gpp_sid=${GPP_SID}&coppa=[COPPA]&ua=[UA]&lmt=[LMT]&dnt=[DNT]&language=[LANGUAGE]&content_id=[CONTENT_ID]&content_title=[CONTENT_TITLE]&content_len=[CONTENT_LEN]&content_context=[CONTENT_CONTEXT]&keywords=[KEYWORDS]",
+      },
+    }),
   };
 
   useEffect(() => {
@@ -443,31 +443,6 @@ export default function VideoPlayer() {
     };
   }, [profile, movie]);
 
-  // useEffect(() => {
-  //   const interval = setInterval(async () => {
-  //     try {
-  //       const player = playerRef.current;
-  //       if (!player) return;
-
-  //       const newTime = Math.floor(player.currentTime);
-  //       const totalTime = Math.floor(player.duration);
-
-  //       if (currentTimeRef.current !== newTime) {
-  //         currentTimeRef.current = newTime;
-  //         await putAPI(APIS.UPDATE_MOVIE_TIME, {
-  //           uploadId: movie._id,
-  //           timeStampInMin: Math.floor(newTime / 60) + 1,
-  //           isComplete: totalTime <= newTime,
-  //         });
-  //       }
-  //     } catch (error) {
-  //       console.error("Error updating film time:", error);
-  //     }
-  //   }, 60000);
-
-  //   return () => clearInterval(interval);
-  // }, [movie]);
-
   useEffect(() => {
     const handleBeforeUnload = async () => {
       try {
@@ -483,7 +458,6 @@ export default function VideoPlayer() {
           isComplete: currentTime >= totalDuration - 1,
         });
 
-        console.log("Watch time updated before unload:", currentTime);
       } catch (error) {
         console.error("Error updating movie watch time:", error);
       }
@@ -923,6 +897,29 @@ export default function VideoPlayer() {
     };
   }, [poster, movie, extractedMetadata, videoThumbnail]);
 
+  const handleGoBack = () => {
+    try {
+      navigate(-1);
+
+      setTimeout(async () => {
+        const video = videoRef.current;
+        if (!video || !movie?._id) return;
+
+        const currentTime = Math.floor(video.currentTime);
+        const totalDuration = Math.floor(video.duration);
+
+        await putAPI(APIS.UPDATE_MOVIE_TIME, {
+          uploadId: movie._id,
+          timeStampInMin: Math.ceil(currentTime / 60),
+          isComplete: currentTime >= totalDuration - 1,
+        });
+
+      }, 0);
+    } catch (error) {
+      console.error("Error updating movie watch time after navigation:", error);
+    }
+  };
+
   return (
     <div
       className="relative h-screen w-full bg-black"
@@ -934,7 +931,7 @@ export default function VideoPlayer() {
     >
       {/* Back button */}
       <button
-        onClick={() => navigate(-1)}
+        onClick={handleGoBack}
         className="absolute top-4 left-4 z-50 text-[#f6ae1b] hover:bg-opacity-80 transition"
       >
         <FaArrowLeft size={40} />
@@ -959,28 +956,14 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster || videoThumbnail}
         >
-          {/* {availableSubtitles &&
-            availableSubtitles.map((subtitle, idx) => (
-              <track
-                key={subtitle.language + idx}
-                kind="captions"
-                label={subtitle.language}
-                srcLang={
-                  languageNameToCode[subtitle.language] ||
-                  subtitle.language?.slice(0, 2).toLowerCase()
-                }
-                src={subtitle.url}
-                default={idx === 0}
-              />
-            ))} */}
           {availableSubtitles &&
             availableSubtitles.map((subtitle, idx) => (
               <track
-                key={subtitle.language + idx}
+                key={subtitle?.language + idx}
                 kind="captions"
-                label={subtitle.language}
+                label={subtitle?.language}
                 srcLang={
-                  languageNameToCode[subtitle.language] ||
+                  languageNameToCode[subtitle?.language] ||
                   subtitle.language?.slice(0, 2).toLowerCase()
                 }
                 src={subtitle.url}
@@ -988,10 +971,6 @@ export default function VideoPlayer() {
               />
             ))}
 
-          <SubscriptionLimitModal
-            open={showModal}
-            onClose={() => setShowModal(false)}
-          />
           {/* <track
             src="https://theshortfilmshowcase-website.b-cdn.net/uploads/FL-0009_Lieutenant_at_Arms_1.vtt"
             kind="subtitles"
@@ -999,6 +978,10 @@ export default function VideoPlayer() {
             label="English"
           ></track> */}
         </video>
+        <SubscriptionLimitModal
+          open={showModal}
+          onClose={() => setShowModal(false)}
+        />
       </div>
     </div>
   );
