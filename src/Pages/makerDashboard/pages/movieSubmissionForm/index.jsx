@@ -1451,36 +1451,26 @@ const MovieSubmissionForm = () => {
         {/* Body */}
         <DialogBody className="text-base text-gray-700 leading-relaxed space-y-3">
           <p>
-            To receive revenue from your films, please ensure your{" "}
-            <span className="font-semibold text-blue-600">bank details</span>{" "}
-            are filled in first.
-          </p>
-          <p>
-            After each movie submission, a fee of{" "}
-            <span className="font-semibold text-red-600">£3.99</span> will be
-            charged.
+            A <span className="font-semibold text-primary">£3.99</span>{" "}
+            submission fee will be charged when you submit. This supports the
+            Short Film Show ecosystem and helps keep the showcase fair and
+            sustainable.
           </p>
         </DialogBody>
 
         {/* Footer */}
         <DialogFooter className="flex justify-end gap-3 border-t border-gray-200 pt-4">
-          <Button
-            variant="outlined"
-            color="blue-gray"
-            onClick={handleOpen}
-            className="rounded-lg"
-          >
+          <Button variant="secondary" onClick={handleOpen}>
             Close
           </Button>
           <Button
-            variant="gradient"
+            variant="primary"
             color="blue"
-            className="rounded-lg"
             onClick={() => {
               connectStripe();
             }}
           >
-            {stripeLoading ? "Connecting..." : "Go to Bank Details"}
+            {stripeLoading ? "Connecting..." : "Payout"}
           </Button>
         </DialogFooter>
       </Dialog>
