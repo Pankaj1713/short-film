@@ -4,6 +4,7 @@ import Router from "./router";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import NotificationSetup from "./Firebase/NotificationSetup";
+import Button from "./Components/common/button";
 // import SimpleMetaTags from "./Components/common/SimpleMetaTags";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
@@ -26,41 +27,22 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            minHeight: "100vh",
-            padding: "20px",
-            textAlign: "center",
-            backgroundColor: "#000",
-            color: "#fff",
-            fontFamily:
-              '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-          }}
-        >
-          <h1 style={{ color: "#f6ae1b", marginBottom: "20px" }}>
+        <div className="flex flex-col items-center justify-center min-h-screen px-6 text-center bg-black text-white font-sans">
+          <h1 className="text-3xl sm:text-4xl font-bold text-primary mb-4">
             The Short Film Show
           </h1>
-          <p style={{ marginBottom: "20px" }}>
-            Something went wrong. Please refresh the page.
+
+          <p className="text-base sm:text-lg text-gray-300 max-w-md mb-6">
+            Something went wrong. Please refresh the page or try again later.
           </p>
-          <button
+
+          <Button
+            variant="primary"
             onClick={() => window.location.reload()}
-            style={{
-              backgroundColor: "#f6ae1b",
-              color: "#000",
-              border: "none",
-              padding: "12px 24px",
-              borderRadius: "8px",
-              cursor: "pointer",
-              fontWeight: "bold",
-            }}
+            className="px-8 py-3"
           >
             Refresh Page
-          </button>
+          </Button>
         </div>
       );
     }
@@ -141,45 +123,44 @@ const InAppBrowserHandler = ({ children }) => {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">
-        <button
-          onClick={() => {
-            const url = window.location.href;
-            if (navigator.share) {
-              navigator.share({ url });
-            } else {
-              navigator.clipboard.writeText(url);
-              alert("Link copied to clipboard!");
-            }
-          }}
-          style={{
-            backgroundColor: "#f6ae1b",
-            color: "#000",
-            border: "none",
-            padding: "12px 24px",
-            borderRadius: "8px",
-            cursor: "pointer",
-            fontWeight: "bold",
-            marginRight: "10px",
-          }}
-        >
-          Share Link
-        </button>
-        <button
-          onClick={() => window.location.reload()}
-          style={{
-            backgroundColor: "transparent",
-            color: "#f6ae1b",
-            border: "2px solid #f6ae1b",
-            padding: "10px 22px",
-            borderRadius: "8px",
-            cursor: "pointer",
-            fontWeight: "bold",
-          }}
-        >
-          Try Again
-        </button>
+          <button
+            onClick={() => {
+              const url = window.location.href;
+              if (navigator.share) {
+                navigator.share({ url });
+              } else {
+                navigator.clipboard.writeText(url);
+                alert("Link copied to clipboard!");
+              }
+            }}
+            style={{
+              backgroundColor: "#f6ae1b",
+              color: "#000",
+              border: "none",
+              padding: "12px 24px",
+              borderRadius: "8px",
+              cursor: "pointer",
+              fontWeight: "bold",
+              marginRight: "10px",
+            }}
+          >
+            Share Link
+          </button>
+          <button
+            onClick={() => window.location.reload()}
+            style={{
+              backgroundColor: "transparent",
+              color: "#f6ae1b",
+              border: "2px solid #f6ae1b",
+              padding: "10px 22px",
+              borderRadius: "8px",
+              cursor: "pointer",
+              fontWeight: "bold",
+            }}
+          >
+            Try Again
+          </button>
         </div>
-       
       </div>
     );
   }
