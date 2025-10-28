@@ -3,6 +3,8 @@ import { FaThumbsUp, FaCommentDots, FaBell, FaTimes } from "react-icons/fa";
 import { getAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { formatShortTime } from "../../../../Utils/utils";
+import { motion } from "framer-motion";
+import { FaBellSlash } from "react-icons/fa";
 
 const MakerNotification = () => {
   const [notifications, setNotifications] = useState([]);
@@ -102,7 +104,21 @@ const MakerNotification = () => {
         {/* Notification List */}
         <div className="space-y-4">
           {notifications.length === 0 && !loading && (
-            <p className="text-center text-gray-400">No notifications found</p>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.3 }}
+              className="flex flex-col items-center justify-center text-center py-20 bg-bgGray rounded-2xl shadow-md border border-borderColor"
+            >
+              <FaBellSlash className="text-6xl text-primary mb-4" />
+              <h3 className="text-2xl font-semibold text-white mb-2">
+                No Notifications Yet
+              </h3>
+              <p className="text-paragraphColor max-w-md mb-6 text-sm md:text-base">
+                You're all caught up! We'll notify you when there’s something
+                new.
+              </p>
+            </motion.div>
           )}
 
           {notifications.map((notif, index) => {

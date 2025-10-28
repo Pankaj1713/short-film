@@ -2,28 +2,17 @@ import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ROUTES } from "./routes";
 import Spinner from "../Components/common/spinner";
-import AuthRedirect from "./authLayout/AuthRedirect";
-import MakerLayout from "./authLayout/MakerLayout";
-import WatchMovies from "../Pages/home/components/watchMovie";
-import Notification from "../Pages/privateHome/Components/notification";
-import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
 import { useSelector } from "react-redux";
-import VideoPlayer from "../Components/common/videoPlayer";
-import MetadataTest from "../Components/common/metadataTest";
-import MetaTagsTest from "../Components/common/metaTagsTest";
 import { MovieProvider } from "../Context/MovieContext";
-import SearchFilms from "../Pages/privateHome/Components/searchFilms";
-import Movies from "../Pages/makerDashboard/pages/movies";
-import StripeSuccessPage from "../Components/stripeSuccess";
-import ProtectedRoute from "./authLayout/ProtectedRoute";
-import FavouriteMovies from "../Pages/favouriteMovies";
-import Exclusive from "../Pages/makerDashboard/exclusive";
-import NonExclusive from "../Pages/makerDashboard/nonExclusive";
-import BrowseLayout from "./authLayout/BrowseLayout";
-import ConnectSuccess from "../Components/connectSuccess";
 
+// Lazy imports
+const AuthRedirect = lazy(() => import("./authLayout/AuthRedirect"));
+const MakerLayout = lazy(() => import("./authLayout/MakerLayout"));
+const BrowseLayout = lazy(() => import("./authLayout/BrowseLayout"));
+const ProtectedRoute = lazy(() => import("./authLayout/ProtectedRoute"));
 const PublicLayout = lazy(() => import("./authLayout/publicLayout"));
 const PrivateLayout = lazy(() => import("./authLayout/privateLayout"));
+
 const Home = lazy(() => import("../Pages/home"));
 const Login = lazy(() => import("../Pages/auth/login"));
 const Signup = lazy(() => import("../Pages/auth/signup"));
@@ -31,6 +20,10 @@ const ForgotPassword = lazy(() => import("../Pages/auth/forgotPassword"));
 const Otp = lazy(() => import("../Pages/auth/otp"));
 const ResetPassword = lazy(() => import("../Pages/auth/resetPassword"));
 const UpgradePlans = lazy(() => import("../Pages/auth/upgradePlan"));
+const ChangePassword = lazy(() => import("../Pages/auth/changePassword"));
+const EditProfile = lazy(() => import("../Pages/auth/editProfile"));
+const Subscription = lazy(() => import("../Pages/auth/subscription"));
+const ContactUs = lazy(() => import("../Pages/auth/contactUs"));
 
 const PrivateHome = lazy(() => import("../Pages/privateHome"));
 const BrowseMovies = lazy(() => import("../Pages/browseMovies"));
@@ -38,11 +31,11 @@ const AboutAuthor = lazy(() => import("../Pages/aboutAuthor"));
 const ShortFilms = lazy(() => import("../Pages/shortMovies"));
 const Categories = lazy(() => import("../Pages/categories"));
 const CategorySlug = lazy(() => import("../Pages/categories/categorySlug"));
-const ChangePassword = lazy(() => import("../Pages/auth/changePassword"));
-const EditProfile = lazy(() => import("../Pages/auth/editProfile"));
-const Subscription = lazy(() => import("../Pages/auth/subscription"));
-const ContactUs = lazy(() => import("../Pages/auth/contactUs"));
+
 const MakerDashboard = lazy(() => import("../Pages/makerDashboard"));
+const Movies = lazy(() => import("../Pages/makerDashboard/pages/movies"));
+const Exclusive = lazy(() => import("../Pages/makerDashboard/exclusive"));
+const NonExclusive = lazy(() => import("../Pages/makerDashboard/nonExclusive"));
 const MakerPassword = lazy(() =>
   import("../Pages/makerDashboard/makersAuth/makerPassword")
 );
@@ -55,9 +48,28 @@ const AdditionalInformation = lazy(() =>
 const MovieSubmissionForm = lazy(() =>
   import("../Pages/makerDashboard/pages/movieSubmissionForm")
 );
+const MakerNotification = lazy(() =>
+  import("../Pages/makerDashboard/pages/makerNotification")
+);
+
+const WatchMovies = lazy(() => import("../Pages/home/components/watchMovie"));
+const Notification = lazy(() =>
+  import("../Pages/privateHome/Components/notification")
+);
+const SearchFilms = lazy(() =>
+  import("../Pages/privateHome/Components/searchFilms")
+);
+const FavouriteMovies = lazy(() => import("../Pages/favouriteMovies"));
+
+const StripeSuccessPage = lazy(() => import("../Components/stripeSuccess"));
+const ConnectSuccess = lazy(() => import("../Components/connectSuccess"));
+const VideoPlayer = lazy(() => import("../Components/common/videoPlayer"));
+const MetadataTest = lazy(() => import("../Components/common/metadataTest"));
+const MetaTagsTest = lazy(() => import("../Components/common/metaTagsTest"));
 
 const Router = () => {
   const viewMode = useSelector((state) => state.auth.viewMode);
+
   return (
     <BrowserRouter>
       <MovieProvider>
@@ -69,11 +81,13 @@ const Router = () => {
           }
         >
           <Routes key={viewMode}>
+            {/* 🌐 Public Routes */}
             <Route path={ROUTES.HOME} element={<PublicLayout />}>
               <Route index element={<Home />} />
               <Route path={ROUTES.WATCH_MOVIE} element={<WatchMovies />} />
             </Route>
 
+            {/* 🎬 Browse Routes */}
             <Route element={<BrowseLayout />}>
               <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
               <Route path={ROUTES.ABOUT_AUTHOR} element={<AboutAuthor />} />
@@ -84,6 +98,7 @@ const Router = () => {
               />
             </Route>
 
+            {/* 🔒 Auth Routes */}
             <Route element={<ProtectedRoute />}>
               <Route path={ROUTES.LOGIN} element={<Login />} />
               <Route path={ROUTES.REGISTER} element={<Signup />} />
@@ -95,13 +110,13 @@ const Router = () => {
               <Route path={ROUTES.RESET_PASSWORD} element={<ResetPassword />} />
             </Route>
 
+            {/* 🎥 Maker Routes */}
             <Route element={<MakerLayout />}>
               <Route
                 path={ROUTES.ADMIN_DASHBOARD}
                 element={<MakerDashboard />}
               />
               <Route path={ROUTES.PUBLISHED_MOVIES} element={<Movies />} />
-
               <Route
                 path={ROUTES.MOVIE_SUBMISSION}
                 element={<MovieSubmissionForm />}
@@ -116,8 +131,11 @@ const Router = () => {
                 path={ROUTES.MAKER_NOTIFICATION}
                 element={<MakerNotification />}
               />
+              <Route path={ROUTES.EXCLUSIVE} element={<Exclusive />} />
+              <Route path={ROUTES.NON_EXCLUSIVE} element={<NonExclusive />} />
             </Route>
 
+            {/* 🏠 Private User Routes */}
             <Route element={<PrivateLayout />}>
               <Route path={ROUTES.PRIVATE_HOME} element={<PrivateHome />} />
               <Route path={ROUTES.BROWSE_MOVIES} element={<BrowseMovies />} />
@@ -141,8 +159,6 @@ const Router = () => {
               <Route path={ROUTES.SEARCH} element={<SearchFilms />} />
               <Route path={ROUTES.UPGRADE_PLAN} element={<UpgradePlans />} />
               <Route path={ROUTES.VIDEO_PLAYER} element={<VideoPlayer />} />
-              <Route path={ROUTES.EXCLUSIVE} element={<Exclusive />} />
-              <Route path={ROUTES.NON_EXCLUSIVE} element={<NonExclusive />} />
               <Route
                 path={ROUTES.FAVOURITE_MOVIES}
                 element={<FavouriteMovies />}
@@ -150,9 +166,12 @@ const Router = () => {
               <Route path={ROUTES.METADATA_TEST} element={<MetadataTest />} />
               <Route path={ROUTES.META_TAGS_TEST} element={<MetaTagsTest />} />
             </Route>
+
+            {/* ✅ Success Pages */}
             <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
             <Route path={ROUTES.CONNECT_SUCCESS} element={<ConnectSuccess />} />
 
+            {/* 🚨 Catch-all Redirect */}
             <Route path="*" element={<AuthRedirect />} replace />
           </Routes>
         </Suspense>

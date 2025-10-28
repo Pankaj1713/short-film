@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FaSlidersH } from "react-icons/fa";
+import { FaSlidersH, FaFilm } from "react-icons/fa";
 import { getAPI } from "../../api/services";
 import { APIS } from "../../api/endPoints";
 import countries from "i18n-iso-countries";
@@ -11,6 +11,8 @@ import { formatDuration } from "../../Utils/utils";
 import { Checkbox } from "@material-tailwind/react";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../router/routes";
+import { motion } from "framer-motion";
+import Button from "../../Components/common/button";
 
 const MovieCardSkeleton = () => (
   <div className="relative rounded-xl overflow-hidden bg-[#202020] animate-pulse shadow-lg">
@@ -123,7 +125,6 @@ const ShortFilms = () => {
   const renderTags = (items, selectedItems, setItems) => (
     <div className="flex gap-2 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
       {items.map((item) => {
-        // Use _id for ID, name for label
         const id = item._id || item;
         const label = item.name || item;
         const isSelected = selectedItems.includes(id);
@@ -153,8 +154,8 @@ const ShortFilms = () => {
 
   return (
     <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
-      <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
-        ALL SHORT FILMS
+      <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3 tracking-wide">
+        All Short Films
       </div>
 
       <div className="flex flex-col md:flex-row gap-6 items-start">
@@ -178,14 +179,11 @@ const ShortFilms = () => {
               Genre
             </summary>
             <div className="flex flex-wrap gap-2">
-              {renderTags(
-                genres, // ✅ Pass the whole genre objects!
-                selectedGenres, // array of selected IDs
-                setSelectedGenres
-              )}
+              {renderTags(genres, selectedGenres, setSelectedGenres)}
             </div>
           </details>
 
+          {/* Language */}
           <details open className="px-2 py-2 border-b border-borderColor">
             <summary className="cursor-pointer text-base font-medium text-white mb-2">
               Language
@@ -199,6 +197,7 @@ const ShortFilms = () => {
             </div>
           </details>
 
+          {/* Country */}
           <details open className="px-2 py-2 border-b border-borderColor">
             <summary className="cursor-pointer text-base font-medium text-white mb-2">
               Country of Origin
@@ -234,14 +233,13 @@ const ShortFilms = () => {
             </div>
           </details>
 
-          {/* Placeholder Filters */}
+          {/* Collection */}
           <details open className="px-2 py-2 border-b border-borderColor">
             <summary className="cursor-pointer text-base font-medium text-white mb-2">
               Collection
             </summary>
 
             <div className="flex flex-col gap-3 mt-2 ml-1">
-              {/* Editor's Choice */}
               <div className="flex items-center gap-3">
                 <Checkbox
                   id="editorChoice"
@@ -260,7 +258,6 @@ const ShortFilms = () => {
                 </label>
               </div>
 
-              {/* Sponsored */}
               <div className="flex items-center gap-3">
                 <Checkbox
                   id="sponsored"
@@ -289,25 +286,46 @@ const ShortFilms = () => {
               <MovieCardSkeleton key={i} />
             ))
           ) : movies.length === 0 ? (
-            <div className="col-span-full flex flex-col items-center justify-center text-center py-16">
-              <h3 className="text-xl font-semibold text-gray-300 mb-2">
-                No Movies Found
-              </h3>
-              <p className="text-gray-500 max-w-md">
-                Try adjusting your filters or check back later for new short
-                films.
-              </p>
-            </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="col-span-full flex flex-col items-center justify-center text-center py-20 text-gray-400 space-y-6"
+            >
+              <div className="relative">
+                <div className="absolute -inset-2 bg-primary/30 blur-3xl rounded-full"></div>
+                <FaFilm className="relative text-6xl text-primary" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-semibold text-white mb-2">
+                  No Movies Found
+                </h2>
+                <p className="text-gray-400 max-w-md mx-auto">
+                  Try adjusting your filters or check back later for new short
+                  films.
+                </p>
+              </div>
+              <Button
+                variant="primary"
+                className="mt-4"
+                onClick={() => navigate(ROUTES.HOME)}
+              >
+                Go Back Home
+              </Button>
+            </motion.div>
           ) : (
             movies?.map((movie, index) => (
-              <div
+              <motion.div
                 key={index}
                 className="relative rounded-xl overflow-hidden group shadow-lg cursor-pointer"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.3 }}
                 onClick={() => navigate(`/browse/${movie._id}`)}
               >
                 <img
                   src={movie?.banner?.url}
                   alt={movie?.project?.title}
+                  loading="lazy"
                   className="w-full h-60 object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-black/50 group-hover:bg-black/60 transition duration-300"></div>
@@ -321,7 +339,8 @@ const ShortFilms = () => {
                             key={index}
                             src={genre.logo}
                             alt={genre.name || `Genre ${index + 1}`}
-                            className="h-12 w-30 object-contain rounded"
+                            loading="lazy"
+                            className="h-10 w-auto object-contain mb-2"
                           />
                         ) : null
                       )
@@ -333,12 +352,12 @@ const ShortFilms = () => {
                   <h3 className="text-lg font-bold leading-tight">
                     {movie?.project?.title}
                   </h3>
-                  <p className="text-xs text-white">
+                  <p className="text-xs text-gray-300">
                     {moment(movie?.project?.releaseDate).format("MMM YYYY")} •{" "}
                     {formatDuration(movie?.project?.duration)}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))
           )}
         </div>

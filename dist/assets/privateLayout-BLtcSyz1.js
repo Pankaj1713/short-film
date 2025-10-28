@@ -1,1 +1,0 @@
-import{b as r,a as n,j as t,N as i,R as u,P as c,O as x,F as j}from"./index-CeBl7oQ5.js";const d=()=>{const e=r();if(!n(a=>{var s;return(s=a==null?void 0:a.auth)==null?void 0:s.token}))return t.jsx(i,{to:u.LOGIN,replace:!0,state:{from:e}});const o=e.pathname.startsWith("/player/");return t.jsxs("div",{children:[!o&&t.jsx(c,{}),t.jsx(x,{}),!o&&t.jsx(j,{})]})};export{d as default};

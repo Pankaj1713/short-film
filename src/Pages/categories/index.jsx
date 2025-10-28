@@ -90,7 +90,12 @@ const Categories = () => {
                 navigate(ROUTES.CATEGORY_SLUG.replace(":slug", cat._id))
               }
             >
-              <img src={cat?.logo} alt={cat.name} />
+              <img
+                src={cat?.logo}
+                alt={cat.name}
+                loading="lazy"
+                className="w-full h-auto transition-transform duration-300 hover:scale-105"
+              />
             </div>
           );
         })}
