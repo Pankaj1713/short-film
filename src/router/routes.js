@@ -27,7 +27,6 @@ export const ROUTES = {
   WATCH_MOVIE: "/watch-movie",
   NOTIFICATION: "/notification",
   MAKER_NOTIFICATION: "/notifications",
-  WATCH_MOVIES: "/watch",
   VIDEO_PLAYER: "/player/:videoId",
   SEARCH: "/search",
   UPGRADE_PLAN: "/upgrade-plan",

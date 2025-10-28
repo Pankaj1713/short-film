@@ -47,6 +47,7 @@ const Dashboard = () => {
     }
   };
 
+
   useEffect(() => {
     const fetchViewedMovies = async () => {
       setIsLoading(true);
@@ -132,6 +133,7 @@ const Dashboard = () => {
               </Button>
             </div>
           </div>
+
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div className="bg-bgGray p-10 rounded-2xl">
               <div className="flex flex-col items-center">
@@ -161,6 +163,65 @@ const Dashboard = () => {
             </div>
           </div>
 
+          {data?.movieEarnings?.length > 0 && (
+            <div className="bg-black text-white pt-10 rounded-2xl">
+              <h2 className="text-3xl md:text-5xl font-bebas mb-8">
+                Movie Earnings
+              </h2>
+
+              <div className="overflow-x-auto">
+                <table className="min-w-full border-collapse">
+                  <thead>
+                    <tr className="text-left border-b border-borderColor text-gray-400">
+                      <th className="py-3 px-4 text-sm font-medium">Title</th>
+                      <th className="py-3 px-4 text-sm font-medium text-right">
+                        Earning (£)
+                      </th>
+                      <th className="py-3 px-4 text-sm font-medium text-right">
+                        Tips (£)
+                      </th>
+                      <th className="py-3 px-4 text-sm font-medium text-center">
+                        Tip Jar
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.movieEarnings.map((movie, index) => (
+                      <motion.tr
+                        key={movie.movieId}
+                        className={`border-b border-borderColor hover:bg-bgGray transition-all duration-200 ${
+                          index % 2 === 0 ? "bg-transparent" : "bg-[#111]"
+                        }`}
+                        whileHover={{ scale: 1.01 }}
+                      >
+                        <td className="py-4 px-4 font-semibold">
+                          {movie.title}
+                        </td>
+                        <td className="py-4 px-4 text-right font-semibold text-primary">
+                          £{movie.amount.toFixed(2)}
+                        </td>
+                        <td className="py-4 px-4 text-right text-green-400">
+                          £{movie.tipAmount.toFixed(2)}
+                        </td>
+                        <td className="py-4 px-4 text-center">
+                          {movie.tipJarIncluded ? (
+                            <span className="bg-green-600/20 text-green-400 px-3 py-1 rounded-full text-xs font-semibold">
+                              Included
+                            </span>
+                          ) : (
+                            <span className="bg-red-600/20 text-red-400 px-3 py-1 rounded-full text-xs font-semibold">
+                              Excluded
+                            </span>
+                          )}
+                        </td>
+                      </motion.tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
           <div className="py-10 bg-black text-white">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
               Most viewed films
@@ -174,9 +235,7 @@ const Dashboard = () => {
                       className="relative rounded-xl overflow-hidden cursor-pointer group"
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.3 }}
-                      onClick={() =>
-                        navigate(ROUTES.WATCH_MOVIES, { state: movie })
-                      }
+                      onClick={() => navigate(`/browse/${movie._id}`)}
                     >
                       <img
                         src={movie?.banner?.url}
@@ -238,9 +297,7 @@ const Dashboard = () => {
                     className="relative rounded-xl overflow-hidden cursor-pointer group"
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.3 }}
-                    onClick={() =>
-                      navigate(ROUTES.WATCH_MOVIES, { state: movie })
-                    }
+                    onClick={() => navigate(`/browse/${movie._id}`)}
                   >
                     <img
                       src={movie?.banner?.url}

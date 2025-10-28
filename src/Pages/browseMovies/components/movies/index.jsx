@@ -124,7 +124,6 @@ const Movies = ({ movie }) => {
     }
   };
 
-  console.log({ movie });
 
   return (
     <div className="bg-secondary text-white">

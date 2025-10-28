@@ -6,7 +6,6 @@ import AuthRedirect from "./authLayout/AuthRedirect";
 import MakerLayout from "./authLayout/MakerLayout";
 import WatchMovies from "../Pages/home/components/watchMovie";
 import Notification from "../Pages/privateHome/Components/notification";
-import WatchMovie from "../Pages/makerDashboard/pages/watchMovie";
 import MakerNotification from "../Pages/makerDashboard/pages/makerNotification";
 import { useSelector } from "react-redux";
 import VideoPlayer from "../Components/common/videoPlayer";
@@ -44,9 +43,6 @@ const EditProfile = lazy(() => import("../Pages/auth/editProfile"));
 const Subscription = lazy(() => import("../Pages/auth/subscription"));
 const ContactUs = lazy(() => import("../Pages/auth/contactUs"));
 const MakerDashboard = lazy(() => import("../Pages/makerDashboard"));
-const EditMakerProfile = lazy(() =>
-  import("../Pages/makerDashboard/makersAuth/makerProfile")
-);
 const MakerPassword = lazy(() =>
   import("../Pages/makerDashboard/makersAuth/makerPassword")
 );
@@ -105,7 +101,6 @@ const Router = () => {
                 element={<MakerDashboard />}
               />
               <Route path={ROUTES.PUBLISHED_MOVIES} element={<Movies />} />
-              <Route path={ROUTES.WATCH_MOVIES} element={<WatchMovie />} />
 
               <Route
                 path={ROUTES.MOVIE_SUBMISSION}
@@ -117,10 +112,6 @@ const Router = () => {
               />
               <Route path={ROUTES.CREDITS_FORM} element={<CreditsForm />} />
               <Route path={ROUTES.MAKER_PASSWORD} element={<MakerPassword />} />
-              {/* <Route
-                path={ROUTES.MAKER_PROFILE}
-                element={<EditMakerProfile />}
-              /> */}
               <Route
                 path={ROUTES.MAKER_NOTIFICATION}
                 element={<MakerNotification />}

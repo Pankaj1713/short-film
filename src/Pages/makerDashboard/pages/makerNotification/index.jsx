@@ -111,7 +111,7 @@ const MakerNotification = () => {
               <div
                 ref={isLast ? lastNotificationRef : null}
                 key={notif._id || notif.id}
-                className="flex items-center justify-between p-4 bg-white rounded-lg shadow-md hover:bg-gray-100 transition-colors"
+                className="flex items-center justify-between p-4 bg-bgGray rounded-lg shadow-md hover:bg-gray-100 transition-colors"
               >
                 <div className="flex items-center space-x-4">
                   <img

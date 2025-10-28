@@ -30,14 +30,6 @@ const authSlice = createSlice({
       state.user = { ...state.user, ...action.payload };
     },
 
-    switchViewMode: (state, action) => {
-      if (action.payload) {
-        state.viewMode = action.payload;
-      } else {
-        state.viewMode = state.viewMode === "user" ? "filmmaker" : "user";
-      }
-    },
-
     addSearchHistory: (state, action) => {
       const newItem = action.payload;
       state.searchHistory = [
@@ -61,7 +53,6 @@ export const {
   login,
   logout,
   updateUser,
-  switchViewMode,
   addSearchHistory,
   removeSearchHistory,
   setFcmToken,

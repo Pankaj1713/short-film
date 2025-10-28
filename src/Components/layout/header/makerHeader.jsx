@@ -5,7 +5,7 @@ import { IMAGES } from "../../constants/assets";
 import { ROUTES } from "../../../router/routes";
 import LogoutModal from "../../common/modal/logoutModal";
 import { useDispatch, useSelector } from "react-redux";
-import { logout, switchViewMode } from "../../../Store/slices/authSlice";
+import { logout } from "../../../Store/slices/authSlice";
 import { useLocation } from "react-router-dom";
 import {
   Menu,
@@ -24,6 +24,7 @@ const MakerHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [openLogoutModal, setOpenLogoutModal] = useState(false);
   const [openSearchModal, setOpenSearchModal] = useState(false);
+  const [notificationsCount, setNotificationsCount] = useState([]);
 
   const toggleModal = () => setOpenLogoutModal((prev) => !prev);
 
@@ -72,9 +73,6 @@ const MakerHeader = () => {
   };
 
   const handleSwitch = () => {
-    // const newMode = viewMode === "user" ? "filmmaker" : "user";
-    // dispatch(switchViewMode(newMode));
-    // navigate(newMode === "user" ? ROUTES.PRIVATE_HOME : ROUTES.ADMIN_DASHBOARD);
     navigate(ROUTES.PRIVATE_HOME);
   };
   const handleNavigation = (path) => {
@@ -93,6 +91,22 @@ const MakerHeader = () => {
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const fetchNotifications = async () => {
+    try {
+      const response = await getAPI(APIS.NOTIFICATION);
+
+      const newData = response?.data?.totalRecords || [];
+
+      setNotificationsCount(newData);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchNotifications();
   }, []);
 
   return (
@@ -118,10 +132,21 @@ const MakerHeader = () => {
             className="cursor-pointer hover:text-primary"
             onClick={() => setOpenSearchModal(true)}
           />
-          <FaBell
+          {/* <FaBell
             className="cursor-pointer hover:text-primary"
             onClick={() => navigate(ROUTES.MAKER_NOTIFICATION)}
-          />
+          /> */}
+          <div
+            className="relative cursor-pointer"
+            onClick={() => navigate(ROUTES.MAKER_NOTIFICATION)}
+          >
+            <FaBell className="hover:text-primary" size={18} />
+            {notificationsCount > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-semibold rounded-full h-4 w-4 flex items-center justify-center">
+                {notificationsCount > 9 ? "9+" : notificationsCount}
+              </span>
+            )}
+          </div>
 
           <Menu placement="bottom-end">
             <MenuHandler>
@@ -190,10 +215,21 @@ const MakerHeader = () => {
               className="cursor-pointer hover:text-primary"
               onClick={() => setOpenSearchModal(true)}
             />
-            <FaBell
+            {/* <FaBell
               className="cursor-pointer hover:text-primary"
               onClick={() => navigate(ROUTES.MAKER_NOTIFICATION)}
-            />
+            /> */}
+            <div
+              className="relative cursor-pointer"
+              onClick={() => navigate(ROUTES.MAKER_NOTIFICATION)}
+            >
+              <FaBell className="hover:text-primary" size={18} />
+              {notificationsCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-semibold rounded-full h-4 w-4 flex items-center justify-center">
+                  {notificationsCount > 9 ? "9+" : notificationsCount}
+                </span>
+              )}
+            </div>
             <img
               src={profileImage || user?.image || "/images/profileImage.png"}
               alt={user?.name || "User"}

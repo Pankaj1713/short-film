@@ -27,6 +27,7 @@ const PrivateHeader = () => {
   const [showSearchInput, setShowSearchInput] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [previousPath, setPreviousPath] = useState(null);
+  const [notificationsCount, setNotificationsCount] = useState([]);
   const searchContainerRef = useRef(null);
 
   const toggleModal = () => setOpenLogoutModal((prev) => !prev);
@@ -135,6 +136,23 @@ const PrivateHeader = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const fetchNotifications = async () => {
+    try {
+      const response = await getAPI(APIS.NOTIFICATION);
+
+      const newData = response?.data?.totalRecords || [];
+
+      setNotificationsCount(newData);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchNotifications();
+  }, []);
+
+
   return (
     <div
       className={`fixed top-0 left-0 w-full z-50 px-4 py-4 text-white transition-all duration-300 ${
@@ -224,10 +242,21 @@ const PrivateHeader = () => {
             </AnimatePresence>
           </div>
 
-          <FaBell
+          {/* <FaBell
             className="cursor-pointer hover:text-primary"
             onClick={() => navigate(ROUTES.NOTIFICATION)}
-          />
+          /> */}
+          <div
+            className="relative cursor-pointer"
+            onClick={() => navigate(ROUTES.NOTIFICATION)}
+          >
+            <FaBell className="hover:text-primary" size={18} />
+            {notificationsCount > 0 && (
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-semibold rounded-full h-4 w-4 flex items-center justify-center">
+                {notificationsCount > 9 ? "9+" : notificationsCount}
+              </span>
+            )}
+          </div>
 
           {/* Profile Dropdown */}
           <Menu placement="bottom-end">
@@ -328,10 +357,22 @@ const PrivateHeader = () => {
               Upload a Short Film
             </Button>
             <div className="flex items-center space-x-4">
-              <FaBell
+              {/* <FaBell
                 className="cursor-pointer hover:text-primary"
                 onClick={() => navigate(ROUTES.NOTIFICATION)}
-              />
+              /> */}
+              <div
+                className="relative cursor-pointer"
+                onClick={() => navigate(ROUTES.NOTIFICATION)}
+              >
+                <FaBell className="hover:text-primary" size={18} />
+                {notificationsCount > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[10px] font-semibold rounded-full h-4 w-4 flex items-center justify-center">
+                    {notificationsCount > 9 ? "9+" : notificationsCount}
+                  </span>
+                )}
+              </div>
+
               <img
                 src={profileImage || "/images/profileImage.png"}
                 alt="User"
