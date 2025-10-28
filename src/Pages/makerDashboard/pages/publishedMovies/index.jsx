@@ -5,6 +5,8 @@ import { ROUTES } from "../../../../router/routes";
 import moment from "moment";
 import Spinner from "../../../../Components/common/spinner";
 import { formatDuration } from "../../../../Utils/utils";
+import { FaFilm } from "react-icons/fa";
+import Button from "../../../../Components/common/button";
 
 const PublishedMovies = ({ uploadsData, isLoading }) => {
   const navigate = useNavigate();
@@ -72,8 +74,21 @@ const PublishedMovies = ({ uploadsData, isLoading }) => {
               ))}
             </div>
           ) : (
-            <div className="text-center text-gray-500 text-lg py-10">
-              No films found.
+            <div className="flex flex-col items-center justify-center text-center py-16 bg-bgGray rounded-2xl">
+              <FaFilm className="text-5xl text-primary mb-4" />
+              <h3 className="text-xl font-semibold text-gray-300 mb-3">
+                No Movies Found
+              </h3>
+              <p className="text-gray-500 max-w-md mb-6">
+                Try uploading your first film or explore new genres to get
+                started.
+              </p>
+              <Button
+                variant="primary"
+                onClick={() => navigate(ROUTES.CATEGORIES)}
+              >
+                Explore All Genres
+              </Button>
             </div>
           )}
         </div>

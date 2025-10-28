@@ -17,6 +17,7 @@ import {
   DialogBody,
   DialogFooter,
 } from "@material-tailwind/react";
+import { FaFilm } from "react-icons/fa";
 
 const Dashboard = () => {
   const [data, setData] = useState();
@@ -46,7 +47,6 @@ const Dashboard = () => {
       setLoading(false);
     }
   };
-
 
   useEffect(() => {
     const fetchViewedMovies = async () => {
@@ -277,8 +277,21 @@ const Dashboard = () => {
                 })}
               </div>
             ) : (
-              <div className="text-center text-gray-500 text-lg py-10">
-                No film found.
+              <div className="flex flex-col items-center justify-center text-center py-16 bg-bgGray rounded-2xl">
+                <FaFilm className="text-5xl text-primary mb-4" />
+                <h3 className="text-xl font-semibold text-gray-300 mb-3">
+                  No Movies Found
+                </h3>
+                <p className="text-gray-500 max-w-md mb-6">
+                  Try uploading your first film or explore new genres to get
+                  started.
+                </p>
+                <Button
+                  variant="primary"
+                  onClick={() => navigate(ROUTES.CATEGORIES)}
+                >
+                  Explore All Genres
+                </Button>
               </div>
             )}
           </div>
@@ -337,8 +350,24 @@ const Dashboard = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-center text-gray-500 text-lg py-10">
-                No film found.
+              // <div className="text-center text-gray-500 text-lg py-10">
+              //   No film found.
+              // </div>
+              <div className="flex flex-col items-center justify-center text-center py-16 bg-bgGray rounded-2xl">
+                <FaFilm className="text-5xl text-primary mb-4" />
+                <h3 className="text-xl font-semibold text-gray-300 mb-3">
+                  No Movies Found
+                </h3>
+                <p className="text-gray-500 max-w-md mb-6">
+                  Try uploading your first film or explore new genres to get
+                  started.
+                </p>
+                <Button
+                  variant="primary"
+                  onClick={() => navigate(ROUTES.CATEGORIES)}
+                >
+                  Explore All Genres
+                </Button>
               </div>
             )}
           </div>
