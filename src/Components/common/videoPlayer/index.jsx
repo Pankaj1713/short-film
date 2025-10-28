@@ -444,32 +444,47 @@ export default function VideoPlayer() {
   }, [profile, movie]);
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !movie?._id) return;
+
     const handleBeforeUnload = async () => {
       try {
-        const video = videoRef.current;
-        if (!video || !movie?._id) return;
-
         const currentTime = Math.floor(video.currentTime);
         const totalDuration = Math.floor(video.duration);
+        console.log({ currentTime, totalDuration });
 
         await putAPI(APIS.UPDATE_MOVIE_TIME, {
           uploadId: movie._id,
           timeStampInMin: Math.ceil(currentTime / 60),
           isComplete: currentTime >= totalDuration - 1,
         });
-
       } catch (error) {
         console.error("Error updating movie watch time:", error);
       }
     };
 
-    window.addEventListener("beforeunload", handleBeforeUnload);
+    const handleVideoEnd = async () => {
+      try {
+        await putAPI(APIS.UPDATE_MOVIE_TIME, {
+          uploadId: movie._id,
+          timeStampInMin: Math.ceil(video.duration / 60),
+          isComplete: true,
+        });
+        console.log("✅ Video completed — API updated successfully");
+      } catch (error) {
+        console.error("Error updating movie completion:", error);
+      }
+    };
 
+    // Add listeners
+    window.addEventListener("beforeunload", handleBeforeUnload);
     window.addEventListener("popstate", handleBeforeUnload);
+    video.addEventListener("ended", handleVideoEnd);
 
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
       window.removeEventListener("popstate", handleBeforeUnload);
+      video.removeEventListener("ended", handleVideoEnd);
     };
   }, [movie]);
 
@@ -913,7 +928,6 @@ export default function VideoPlayer() {
           timeStampInMin: Math.ceil(currentTime / 60),
           isComplete: currentTime >= totalDuration - 1,
         });
-
       }, 0);
     } catch (error) {
       console.error("Error updating movie watch time after navigation:", error);
