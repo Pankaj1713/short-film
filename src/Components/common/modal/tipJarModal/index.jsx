@@ -13,7 +13,7 @@ import { postAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import { toast } from "react-toastify";
 
-const TipJarModal = ({ open, handleOpen, userId }) => {
+const TipJarModal = ({ open, handleOpen, userId, uploadId }) => {
   const [isCustomActive, setIsCustomActive] = useState(false);
   const amounts = [1, 2, 3, 4];
 
@@ -37,6 +37,7 @@ const TipJarModal = ({ open, handleOpen, userId }) => {
   const handlePayNow = async (values, { setSubmitting }) => {
     const payload = {
       userId,
+      uploadId,
       amount: values.amount,
       redirectUrl: "https://theshortfilmshowcase.com/success",
     };

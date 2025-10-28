@@ -124,6 +124,8 @@ const Movies = ({ movie }) => {
     }
   };
 
+  console.log({ movie });
+
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}
@@ -323,6 +325,7 @@ const Movies = ({ movie }) => {
         userId={
           typeof movie?.userId === "string" ? movie?.userId : movie?.userId?._id
         }
+        uploadId={movie?._id}
         movieData={movie}
       />
     </div>
