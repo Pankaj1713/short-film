@@ -451,7 +451,6 @@ export default function VideoPlayer() {
       try {
         const currentTime = Math.floor(video.currentTime);
         const totalDuration = Math.floor(video.duration);
-        console.log({ currentTime, totalDuration });
 
         await putAPI(APIS.UPDATE_MOVIE_TIME, {
           uploadId: movie._id,
