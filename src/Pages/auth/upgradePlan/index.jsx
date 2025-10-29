@@ -285,6 +285,7 @@ const UpgradePlans = ({ title }) => {
       // window.location.reload();
     }
   };
+  
 
   const handleCancelSubscription = async () => {
     setLoadingPlanId("cancel");
