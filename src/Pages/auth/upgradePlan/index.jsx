@@ -282,6 +282,7 @@ const UpgradePlans = ({ title }) => {
       console.error("Upgrade error:", error);
     } finally {
       setLoadingPlanId(null);
+      window.location.reload();
     }
   };
 
