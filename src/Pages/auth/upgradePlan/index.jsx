@@ -274,7 +274,6 @@ const UpgradePlans = ({ title }) => {
           toast.success("Subscription upgraded successfully");
           fetchPlansAndProfile();
         }
-        // window.location.reload();
       } else {
         toast.error("Subscription failed");
       }
@@ -282,7 +281,6 @@ const UpgradePlans = ({ title }) => {
       console.error("Upgrade error:", error);
     } finally {
       setLoadingPlanId(null);
-      window.location.reload();
     }
   };
 
