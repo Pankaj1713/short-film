@@ -63,7 +63,7 @@ const PricingPlans = ({ title }) => {
       </div>
 
       {/* Plan Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 md:grid-cols-2 gap-6 mt-10">
+      <div className="grid grid-cols-1 lg:grid-cols-3 md:grid-cols-2 gap-6 mt-10">
         {plans.map((plan, index) => {
           return (
             <motion.div
