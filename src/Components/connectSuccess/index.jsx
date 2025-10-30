@@ -19,8 +19,8 @@ const ConnectSuccess = () => {
           Account Onboard Submitted
         </h1>
         <p className="text-gray-500 text-sm mb-6">
-          We’ve sent your details to Stripe. It may take a few minutes for your
-          account status to be fully updated.
+          Your information is in review Typically takes 2–3 business days. Time
+          spent in review won't count towards your deadline.
         </p>
         <Button variant="primary" onClick={handleCloseTab}>
           Back
