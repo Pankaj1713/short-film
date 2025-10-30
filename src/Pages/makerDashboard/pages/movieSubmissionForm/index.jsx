@@ -46,7 +46,7 @@ const validationSchema = Yup.object().shape({
   birthdate: Yup.string().required("Required"),
   projectTitle: Yup.string().required("Required"),
   synopsis: Yup.string().required("Required"),
-  agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
+  // agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
   movieFile: Yup.mixed()
     .required("Film file is required")
     .test("fileSize", "The file is too large. Max size is 10GB", (value) => {
@@ -97,7 +97,7 @@ const MovieSubmissionForm = () => {
     behindScene: null,
     banner: null,
     poster: null,
-    agreeTerms: false,
+    // agreeTerms: false,
   };
 
   const getFileNameFromUrl = (url) => {
@@ -215,85 +215,6 @@ const MovieSubmissionForm = () => {
     }
   };
 
-  // const handleSingleImageUpload = async (e, fieldName, setFieldValue) => {
-  //   const file = e.target.files[0];
-  //   if (!file) return;
-
-  //   setUploadingIndex((prev) => ({ ...prev, [fieldName]: true }));
-  //   setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
-
-  //   try {
-  //     const result = await uploadFileToS3(
-  //       file,
-  //       (progress) => {
-  //         setUploadProgress((prev) => ({
-  //           ...prev,
-  //           [fieldName]: progress,
-  //         }));
-  //       },
-  //       (err) => {
-  //         console.error("Upload error:", err);
-  //       }
-  //     );
-
-  //     if (result?.success && result?.url) {
-  //       setFieldValue(fieldName, result.url);
-  //     } else {
-  //       console.error("Upload failed:", result?.error || "Unknown error");
-  //     }
-  //   } catch (error) {
-  //     console.error("Upload error:", error);
-  //   } finally {
-  //     setUploadingIndex((prev) => ({ ...prev, [fieldName]: false }));
-  //     setUploadProgress((prev) => ({ ...prev, [fieldName]: 0 }));
-  //   }
-  // };
-  // const handleFileUpload = async (
-  //   e,
-  //   item,
-  //   index,
-  //   values,
-  //   setFieldValue,
-  //   setUploadingIndex,
-  //   setUploadProgress,
-  //   uploadFileToS3
-  // ) => {
-  //   const file = e.target.files[0];
-  //   if (!file) return;
-
-  //   setUploadingIndex((prev) => ({ ...prev, [item.name]: true }));
-  //   setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
-
-  //   let result = null;
-
-  //   try {
-  //     const isVideo = file.type === "video/mp4";
-  //     if (!isVideo) {
-  //       result = await uploadFileToS3(file, (progress) => {
-  //         setUploadProgress((prev) => ({
-  //           ...prev,
-  //           [item.name]: progress,
-  //         }));
-  //       });
-  //       if (result?.url) {
-  //         setFieldValue(item.name, result.url);
-  //       } else {
-  //         console.error("Upload failed:", result?.error || "Unknown error");
-  //       }
-  //     } else {
-  //       setFieldValue(item.name, file);
-  //     }
-
-  //     if (result?.success) {
-  //       setFieldValue(item.name, result.url);
-  //     }
-  //   } catch (error) {
-  //     console.error("Upload error:", error);
-  //   } finally {
-  //     setUploadingIndex((prev) => ({ ...prev, [item.name]: false }));
-  //     setUploadProgress((prev) => ({ ...prev, [item.name]: 0 }));
-  //   }
-  // };
   const handleFileUpload = async (
     e,
     item,
@@ -393,7 +314,7 @@ const MovieSubmissionForm = () => {
               }))
             : {
                 name: values.behindScene.name,
-                url: values.behindScene.hlsUrl, // use video streaming URL
+                url: values.behindScene.hlsUrl,
                 thumbnailUrl: values.behindScene.thumbnailUrl,
                 type: "video",
               }
@@ -1383,7 +1304,7 @@ const MovieSubmissionForm = () => {
                   </div>
                 </div>
 
-                <div className="">
+                {/* <div className="">
                   <Checkbox
                     name="agreeTerms"
                     label="I agree to the Terms and Conditions, including the guidelines for uploading and sharing films on this platform."
@@ -1402,7 +1323,7 @@ const MovieSubmissionForm = () => {
                       className="text-red-500 text-sm"
                     />
                   </div>
-                </div>
+                </div> */}
 
                 <div className="flex justify-between gap-4">
                   <Button
@@ -1417,7 +1338,7 @@ const MovieSubmissionForm = () => {
                     type="submit"
                     variant="primary"
                     className="w-full disabled:opacity-50 disabled:cursor-not-allowed"
-                    disabled={!values.agreeTerms || isSubmitting}
+                    // disabled={!values.agreeTerms || isSubmitting}
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </Button>

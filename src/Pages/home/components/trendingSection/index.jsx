@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { trendingMovies } from "../../../../Utils/enums";
-import { ROUTES } from "../../../../router/routes";
 
 const TrendingSection = () => {
   const navigate = useNavigate();
@@ -44,9 +43,15 @@ const TrendingSection = () => {
                   whileHover={{ scale: 1.1 }}
                   onClick={() => navigate(`/browse/${movie._id}`)}
                 >
+                  {/* <img
+                    src={movie?.poster?.url}
+                    alt={movie?.project?.title}
+                    className="w-full h-64 object-fill rounded-lg cursor-pointer"
+                  /> */}
                   <img
                     src={movie?.poster?.url}
                     alt={movie?.project?.title}
+                    loading="lazy"
                     className="w-full h-64 object-fill rounded-lg cursor-pointer"
                   />
                 </motion.div>
