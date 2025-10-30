@@ -10,7 +10,6 @@ import PublishedMovies from "../publishedMovies";
 import Button from "../../../../Components/common/button";
 import { formatDuration } from "../../../../Utils/utils";
 import { FiInfo } from "react-icons/fi";
-import { useSelector } from "react-redux";
 import {
   Dialog,
   DialogHeader,
@@ -29,7 +28,8 @@ const Dashboard = () => {
   const [draftData, setDraftData] = useState([]);
   const [stripeLoading, setStripeLoading] = useState(false);
   const [openBankModal, setOpenBankModal] = useState(false);
-  const profileData = useSelector((state) => state.profile.data);
+  const [loader, setLoader] = useState(false);
+  const [localProfileData, setLocalProfileData] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -47,6 +47,22 @@ const Dashboard = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const getProfileData = async () => {
+      setLoader(true);
+      try {
+        const response = await getAPI(APIS.PROFILE);
+        setLocalProfileData(response?.data);
+      } catch (error) {
+        console.error("Error fetching profile data:", error);
+      } finally {
+        setLoader(false);
+      }
+    };
+
+    getProfileData();
+  }, []);
 
   useEffect(() => {
     const fetchViewedMovies = async () => {
@@ -91,10 +107,10 @@ const Dashboard = () => {
 
   useEffect(() => {
     // Open bank modal if connectAccountStatus is false
-    if (profileData && profileData.connectAccountStatus === false) {
+    if (localProfileData && localProfileData?.connectAccountStatus === false) {
       setOpenBankModal(true);
     }
-  }, [profileData]);
+  }, [localProfileData]);
 
   return (
     <div className="pt-10">
