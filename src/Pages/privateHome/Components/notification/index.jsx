@@ -126,7 +126,7 @@ const Notification = () => {
               <div
                 ref={isLast ? lastNotificationRef : null}
                 key={notif._id || notif.id}
-                className="flex items-center justify-between p-4 bg-bgGray rounded-lg shadow-md hover:bg-gray-100 transition-colors"
+                className="flex items-center justify-between p-4 bg-bgGray rounded-lg shadow-md transition-colors"
               >
                 <div className="flex items-center space-x-4">
                   <img
@@ -135,12 +135,12 @@ const Notification = () => {
                     className="w-10 h-10 rounded-full object-cover"
                   />
                   <div>
-                    <p className="text-sm text-gray-700">
+                    <p className="text-sm text-white">
                       <strong className="font-semibold">{notif.message}</strong>
                     </p>
                   </div>
                 </div>
-                <div className="text-xs text-gray-500">
+                <div className="text-xs text-white">
                   {formatShortTime(notif.createdAt)}
                 </div>
               </div>
