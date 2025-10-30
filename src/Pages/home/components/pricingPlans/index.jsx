@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import { RxCross2 } from "react-icons/rx";
 import { FaCheck } from "react-icons/fa6";
 import { motion } from "framer-motion";
-import { Spinner } from "@material-tailwind/react";
 import { getAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
+import Spinner from "../../../../Components/common/spinner";
 
 const PricingPlans = ({ title }) => {
   const [plans, setPlans] = useState([]);
