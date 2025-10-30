@@ -97,6 +97,7 @@ const Dashboard = () => {
     setStripeLoading(true);
     try {
       const res = await getAPI(APIS.CONNECT_STRIPE);
+      localStorage.setItem("bankModalShown", "true");
       window.location.href = res?.data?.url;
     } catch (error) {
       console.error("Connect to Stripe error:", error);
@@ -106,8 +107,11 @@ const Dashboard = () => {
   };
 
   useEffect(() => {
-    // Open bank modal if connectAccountStatus is false
-    if (localProfileData && localProfileData?.connectAccountStatus === false) {
+    if (
+      localProfileData &&
+      localProfileData?.connectAccountStatus === false &&
+      !localStorage.getItem("bankModalShown")
+    ) {
       setOpenBankModal(true);
     }
   }, [localProfileData]);
