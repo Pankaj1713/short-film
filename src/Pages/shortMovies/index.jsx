@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../router/routes";
 import { motion } from "framer-motion";
 import Button from "../../Components/common/button";
+import { toast } from "react-toastify";
 
 const MovieCardSkeleton = () => (
   <div className="relative rounded-xl overflow-hidden bg-[#202020] animate-pulse shadow-lg">
@@ -119,6 +120,7 @@ const ShortFilms = () => {
     setIsEditorChoice(false);
   };
 
+
   const renderTags = (items, selectedItems, setItems) => (
     <div className="flex gap-2 overflow-x-auto no-scrollbar whitespace-nowrap pb-1">
       {items.map((item) => {
@@ -224,7 +226,15 @@ const ShortFilms = () => {
                 max={60}
                 step={5}
                 value={durationRange}
-                onChange={(e) => setDurationRange(Number(e.target.value))}
+                // onChange={(e) => setDurationRange(Number(e.target.value))}
+                onChange={(e) => {
+                  const val = Number(e.target.value);
+                  if (val === 0) {
+                    setDurationRange(5);
+                    return;
+                  }
+                  setDurationRange(val);
+                }}
                 className="w-full accent-primary"
               />
             </div>
