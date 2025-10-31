@@ -300,7 +300,7 @@ const Dashboard = () => {
               <div className="flex flex-col items-center justify-center text-center py-16 bg-bgGray rounded-2xl">
                 <FaFilm className="text-5xl text-primary mb-4" />
                 <h3 className="text-xl font-semibold text-gray-300 mb-3">
-                  No Movies Found
+                  No shortfilm Found
                 </h3>
                 <p className="text-gray-500 max-w-md mb-6">
                   Try uploading your first film or explore new genres to get
@@ -376,7 +376,7 @@ const Dashboard = () => {
               <div className="flex flex-col items-center justify-center text-center py-16 bg-bgGray rounded-2xl">
                 <FaFilm className="text-5xl text-primary mb-4" />
                 <h3 className="text-xl font-semibold text-gray-300 mb-3">
-                  No Movies Found
+                  No shortfilm Found
                 </h3>
                 <p className="text-gray-500 max-w-md mb-6">
                   Try uploading your first film or explore new genres to get

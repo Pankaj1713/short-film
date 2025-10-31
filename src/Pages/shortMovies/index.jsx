@@ -35,7 +35,7 @@ const ShortFilms = () => {
   const [isFetching, setIsFetching] = useState(false);
   const [isEditorChoice, setIsEditorChoice] = useState(false);
   const [isSponsored, setIsSponsored] = useState(false);
-  const [durationRange, setDurationRange] = useState(0);
+  const [durationRange, setDurationRange] = useState(15);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -43,7 +43,7 @@ const ShortFilms = () => {
       try {
         setIsFetching(true);
 
-        let url = `${APIS.MOVIES_LIST_DATA}?page=0&limit=10`;
+        let url = `${APIS.MOVIES_LIST_DATA}?page=0&limit=30&duration=${durationRange}`;
 
         if (selectedCountries?.length) {
           url += `&country=${selectedCountries.join(",")}`;
@@ -57,9 +57,6 @@ const ShortFilms = () => {
           } else {
             url += selectedGenres.map((id) => `&category=${id}`).join("");
           }
-        }
-        if (durationRange > 0) {
-          url += `&duration=${durationRange}`;
         }
 
         if (isSponsored) {
@@ -117,7 +114,7 @@ const ShortFilms = () => {
     setSelectedGenres([]);
     setSelectedLanguages([]);
     setSelectedCountries([]);
-    setDurationRange(0);
+    setDurationRange(15);
     setIsSponsored(false);
     setIsEditorChoice(false);
   };
@@ -225,7 +222,7 @@ const ShortFilms = () => {
                 type="range"
                 min={0}
                 max={60}
-                step={15}
+                step={5}
                 value={durationRange}
                 onChange={(e) => setDurationRange(Number(e.target.value))}
                 className="w-full accent-primary"
@@ -298,7 +295,7 @@ const ShortFilms = () => {
               </div>
               <div>
                 <h2 className="text-2xl font-semibold text-white mb-2">
-                  No Movies Found
+                  No shortfilm Found
                 </h2>
                 <p className="text-gray-400 max-w-md mx-auto">
                   Try adjusting your filters or check back later for new short

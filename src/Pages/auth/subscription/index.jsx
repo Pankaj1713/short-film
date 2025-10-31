@@ -7,7 +7,6 @@ import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../router/routes";
 import Spinner from "../../../Components/common/spinner";
-import { use } from "react";
 
 const SubscriptionPlan = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -31,6 +30,7 @@ const SubscriptionPlan = () => {
 
     getsetSubscriptionData();
   }, []);
+
 
   const getNextDueDate = () => {
     if (!subscription?.expiresAt || !subscription?.subscriptionId?.type)
@@ -104,19 +104,29 @@ const SubscriptionPlan = () => {
                         : ""}
                     </div>
 
-                    <div className="mt-2 font-medium">
-                      {!!isExpired ? (
-                        <span className="text-red-500">
-                          Your plan has expired
-                        </span>
-                      ) : (
-                        <span className="text-paragraphColor">
-                          {subscription?.trial
-                            ? ""
-                            : `Next due date: ${getNextDueDate() || "—"}`}
-                        </span>
-                      )}
-                    </div>
+                    {!subscription?.canceled && (
+                      <div className="mt-2 font-medium">
+                        {!!isExpired ? (
+                          <span className="text-red-500">
+                            Your plan has expired
+                          </span>
+                        ) : (
+                          <span className="text-paragraphColor">
+                            {subscription?.trial
+                              ? ""
+                              : `Next due date: ${getNextDueDate() || "—"}`}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {subscription?.canceled && (
+                      <div className="text-paragraphColor">
+                        {`Your current plan ends on ${moment(
+                          subscription?.expiresAt
+                        ).format("DD MMM YYYY")}`}
+                      </div>
+                    )}
                   </>
                 ) : (
                   <>

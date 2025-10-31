@@ -26,7 +26,6 @@ export const ROUTES = {
   MAKER_PASSWORD: "/maker-password",
   WATCH_MOVIE: "/watch-movie",
   NOTIFICATION: "/notification",
-  MAKER_NOTIFICATION: "/notifications",
   VIDEO_PLAYER: "/player/:videoId",
   SEARCH: "/search",
   UPGRADE_PLAN: "/upgrade-plan",

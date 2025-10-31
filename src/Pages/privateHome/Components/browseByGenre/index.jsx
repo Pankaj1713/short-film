@@ -154,7 +154,7 @@ const BrowseByGenre = () => {
                     >
                       <FaFilm className="text-5xl text-primary mb-4" />
                       <h3 className="text-2xl font-semibold text-white mb-2">
-                        No Movies Found
+                        No shortfilm Found
                       </h3>
                       <p className="text-paragraphColor max-w-md mb-6 text-sm md:text-base">
                         Try selecting another genre or check back later for new

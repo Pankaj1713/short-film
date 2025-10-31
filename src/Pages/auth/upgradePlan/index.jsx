@@ -7,6 +7,7 @@ import Spinner from "../../../Components/common/spinner";
 import { APIS } from "../../../api/endPoints";
 import { getAPI, postAPI, putAPI, deleteAPI } from "../../../api/services";
 import { toast } from "react-toastify";
+import moment from "moment";
 
 const UpgradePlans = ({ title }) => {
   const [plans, setPlans] = useState([]);
@@ -15,6 +16,12 @@ const UpgradePlans = ({ title }) => {
   const [activeTab, setActiveTab] = useState("monthly");
   const [loading, setLoading] = useState(true);
   const [showCancelModal, setShowCancelModal] = useState(false);
+  const [showBlockedModal, setShowBlockedModal] = useState(false);
+
+  const isCancelled = profile?.subscription?.canceled;
+  const cancelValidTill = moment(profile?.subscription?.expiresAt).format(
+    "DD MMM YYYY"
+  );
 
   useEffect(() => {
     fetchPlansAndProfile();
@@ -38,6 +45,10 @@ const UpgradePlans = ({ title }) => {
   };
 
   const handlePlanSelect = async (plan) => {
+    if (isCancelled) {
+      setShowBlockedModal(true);
+      return;
+    }
     setLoadingPlanId(plan._id);
     try {
       const isTrial = profile?.subscription?.trial;
@@ -65,46 +76,6 @@ const UpgradePlans = ({ title }) => {
       setLoadingPlanId(null);
     }
   };
-
-  // const handlePlanSelect = async (plan) => {
-  //   setLoadingPlanId(plan._id);
-  //   try {
-  //     const isTrial = profile?.subscription?.trial;
-  //     const payload = { subscriptionId: plan._id };
-
-  //     const response = isTrial
-  //       ? await postAPI(APIS.BUY_SUBSCRIPTION, payload)
-  //       : await putAPI(APIS.UPGRADE_SUBSCRIPTION, payload);
-
-  //     if (response?.data?.redirectionLink) {
-  //       // Redirect to Stripe Checkout
-  //       window.location.href = response.data.redirectionLink;
-  //     } else if (response?.statusCode === 200) {
-  //       toast.success("Subscription upgrade initiated...");
-
-  //       // Poll backend every 3 seconds until plan updates or timeout after 30 seconds
-  //       let attempts = 0;
-  //       const pollInterval = setInterval(async () => {
-  //         attempts++;
-  //         const profileResponse = await getAPI(APIS.PROFILE);
-  //         const updatedSubscription =
-  //           profileResponse?.data?.subscription?.subscriptionId?._id;
-
-  //         if (updatedSubscription === plan._id || attempts > 10) {
-  //           clearInterval(pollInterval);
-  //           setProfile(profileResponse.data);
-  //           toast.success("Subscription upgraded successfully!");
-  //         }
-  //       }, 3000);
-  //     } else {
-  //       toast.error("Subscription failed");
-  //     }
-  //   } catch (error) {
-  //     console.error("Upgrade error:", error);
-  //   } finally {
-  //     setLoadingPlanId(null);
-  //   }
-  // };
 
   const handleCancelSubscription = async () => {
     setLoadingPlanId("cancel");
@@ -274,7 +245,7 @@ const UpgradePlans = ({ title }) => {
                   </Button>
 
                   {/* Cancel Button for Current Plan */}
-                  {isCurrentPlan && (
+                  {isCurrentPlan && !isCancelled && (
                     <Button
                       variant="danger"
                       className="mt-3 w-full"
@@ -306,8 +277,7 @@ const UpgradePlans = ({ title }) => {
               Cancel Subscription
             </h3>
             <p className="text-gray-300 mb-6">
-              Are you sure you want to cancel your subscription? You’ll lose
-              access immediately.
+              Are you sure you want to cancel your subscription?
             </p>
 
             <div className="flex justify-center gap-4">
@@ -327,6 +297,40 @@ const UpgradePlans = ({ title }) => {
                 {loadingPlanId === "cancel" ? "Cancelling..." : "Yes"}
               </Button>
             </div>
+          </motion.div>
+        </div>
+      )}
+
+      {showBlockedModal && (
+        <div className="fixed inset-0 bg-black/70 flex justify-center items-center z-50">
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.3 }}
+            className="bg-[#1f1f1f] rounded-2xl p-6 w-11/12 max-w-md text-center shadow-xl"
+          >
+            <h3 className="text-xl font-semibold mb-4 text-white">
+              Subscription Change Restricted
+            </h3>
+
+            <p className="text-gray-300 mb-6">
+              Your plan can only be changed after{" "}
+              <span className="text-primary font-semibold">
+                {new Date(cancelValidTill).toLocaleDateString()}
+              </span>
+              .
+              <br />
+              Until then, you can continue enjoying the benefits of your
+              existing plan.
+            </p>
+
+            <Button
+              variant="secondary"
+              onClick={() => setShowBlockedModal(false)}
+              className="w-full"
+            >
+              OK
+            </Button>
           </motion.div>
         </div>
       )}

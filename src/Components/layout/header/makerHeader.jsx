@@ -138,7 +138,7 @@ const MakerHeader = () => {
           /> */}
           <div
             className="relative cursor-pointer"
-            onClick={() => navigate(ROUTES.MAKER_NOTIFICATION)}
+            onClick={() => navigate(ROUTES.NOTIFICATION)}
           >
             <FaBell className="hover:text-primary" size={18} />
             {notificationsCount > 0 && (

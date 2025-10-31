@@ -48,9 +48,6 @@ const AdditionalInformation = lazy(() =>
 const MovieSubmissionForm = lazy(() =>
   import("../Pages/makerDashboard/pages/movieSubmissionForm")
 );
-const MakerNotification = lazy(() =>
-  import("../Pages/makerDashboard/pages/makerNotification")
-);
 
 const WatchMovies = lazy(() => import("../Pages/home/components/watchMovie"));
 const Notification = lazy(() =>
@@ -127,10 +124,6 @@ const Router = () => {
               />
               <Route path={ROUTES.CREDITS_FORM} element={<CreditsForm />} />
               <Route path={ROUTES.MAKER_PASSWORD} element={<MakerPassword />} />
-              <Route
-                path={ROUTES.MAKER_NOTIFICATION}
-                element={<MakerNotification />}
-              />
               <Route path={ROUTES.EXCLUSIVE} element={<Exclusive />} />
               <Route path={ROUTES.NON_EXCLUSIVE} element={<NonExclusive />} />
             </Route>

@@ -229,7 +229,7 @@ const AdditionalInformation = () => {
                       <div className="relative">
                         <Select
                           options={flagOptions}
-                          placeholder="Flag(s)"
+                          placeholder="Flag(s) (optional)"
                           value={flagOptions.filter((option) =>
                             values.flag.includes(option.value)
                           )}

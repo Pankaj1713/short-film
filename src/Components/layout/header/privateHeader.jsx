@@ -140,7 +140,7 @@ const PrivateHeader = () => {
     try {
       const response = await getAPI(APIS.NOTIFICATION);
 
-      const newData = response?.data?.totalRecords || [];
+      const newData = response?.data?.notificationCount || [];
 
       setNotificationsCount(newData);
     } catch (error) {
@@ -151,7 +151,6 @@ const PrivateHeader = () => {
   useEffect(() => {
     fetchNotifications();
   }, []);
-
 
   return (
     <div
