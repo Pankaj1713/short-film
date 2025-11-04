@@ -507,6 +507,7 @@ export default function VideoPlayer() {
     const source = decodeURIComponent(videoId);
     const Hls = window.Hls;
 
+
     const updateQuality = (newQuality) => {
       if (hlsRef.current) {
         if (newQuality === 0) {
@@ -969,7 +970,7 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster || videoThumbnail}
         >
-          {availableSubtitles &&
+          {/* {availableSubtitles &&
             availableSubtitles.map((subtitle, idx) => (
               <track
                 key={subtitle?.language + idx}
@@ -982,14 +983,14 @@ export default function VideoPlayer() {
                 src={subtitle.url}
                 default={idx === 0}
               />
-            ))}
+            ))} */}
 
-          {/* <track
+          <track
             src="https://theshortfilmshowcase-website.b-cdn.net/uploads/FL-0009_Lieutenant_at_Arms_1.vtt"
             kind="subtitles"
             srclang="en"
             label="English"
-          ></track> */}
+          ></track>
         </video>
         <SubscriptionLimitModal
           open={showModal}

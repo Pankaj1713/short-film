@@ -15,6 +15,16 @@ export default function BehindTheScenes() {
   );
   const profileData = useSelector((state) => state.profile.data);
 
+  if (behindTheScenes?.length === 0) {
+    return null;
+  }
+
+  const handleThumbnailClick = (videoUrl, movie) => {
+    navigate(`/player/${encodeURIComponent(videoUrl)}`, {
+      state: { movie },
+    });
+  };
+
   return (
     <div className="bg-black text-white p-6">
       <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
@@ -37,6 +47,7 @@ export default function BehindTheScenes() {
                   navigate(ROUTES.UPGRADE_PLAN);
                 } else {
                   navigate(`/browse/${movie._id}`);
+                  // handleThumbnailClick(movie?.file?.url, movie);
                 }
               }}
             >

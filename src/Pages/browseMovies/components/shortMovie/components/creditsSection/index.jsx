@@ -11,7 +11,7 @@ const CreditsGrid = ({ credits }) => {
                   {/* {credits?.project?.directors && "N/A"} */}
                   <div>
                     {credits?.project?.directors?.length > 0
-                      ? credits.project.directors.map((d) => d.name).join(", ")
+                      ? credits.project.directors.map((d) => d).join(", ")
                       : "N/A"}
                   </div>
                 </div>

@@ -60,7 +60,7 @@ const BrowseByGenre = () => {
     if (categoryId) fetchMoviesByCategory();
   }, [categoryId]);
 
-  if (genre?.length === 0) return null;
+  if (genre?.length === 0 && genreMovies?.length === 0) return null;
 
   return (
     <div className="bg-black text-white p-6 md:p-10 rounded-2xl">
