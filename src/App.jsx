@@ -94,6 +94,7 @@ const BetaTestingPopup = () => {
           variant="primary"
           onClick={handleClose}
           className="w-full sm:w-auto"
+          type="button"
         >
           Got It
         </Button>
@@ -112,7 +113,7 @@ function App() {
         <Elements stripe={stripePromise}>
           <Router />
           <NotificationSetup />
-          <BetaTestingPopup /> {/* ✅ Popup always shows on load */}
+          <BetaTestingPopup /> 
         </Elements>
       </ThemeProvider>
     </ErrorBoundary>
