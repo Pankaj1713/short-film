@@ -711,23 +711,6 @@ const MovieSubmissionForm = () => {
                     </p>
 
                     <label className="mt-4">
-                      {/* <input
-                        type="file"
-                        className="hidden"
-                        accept=".jpg,.png,image/jpeg,image/png"
-                        onChange={(e) =>
-                          handleFileUpload(
-                            e,
-                            { name: "thumbnail" },
-                            1,
-                            values,
-                            setFieldValue,
-                            setUploadingIndex,
-                            setUploadProgress,
-                            uploadFileToS3
-                          )
-                        }
-                      /> */}
                       <input
                         type="file"
                         className="hidden"
@@ -982,11 +965,24 @@ const MovieSubmissionForm = () => {
 
                             for (const file of files) {
                               try {
-                                const res = await uploadFileToS3(file);
+                                const res = await uploadFileToS3(file, {
+                                  filmId: values.projectTitle,
+                                  filmName: values.projectTitle || "Untitled",
+                                  assetType: "BehindTheScenes",
+                                  descriptor: file.name.split(".")[0],
+                                  onProgress: (progress) =>
+                                    setBehindSceneProgress(
+                                      Math.round(progress)
+                                    ),
+                                  onError: (err) =>
+                                    console.error("Image upload failed:", err),
+                                });
+
                                 uploadedFiles.push({
                                   url: res.url,
                                   name: file.name,
                                 });
+
                                 setBehindSceneProgress(
                                   Math.round(
                                     (uploadedFiles.length /
