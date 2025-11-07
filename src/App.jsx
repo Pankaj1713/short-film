@@ -11,6 +11,7 @@ import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import NotificationSetup from "./Firebase/NotificationSetup";
 import Button from "./Components/common/button";
+import OnlineStatusWrapper from "./Components/common/OnlineStatusWrapper/OnlineStatusWrapper";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
@@ -111,9 +112,14 @@ function App() {
     <ErrorBoundary>
       <ThemeProvider>
         <Elements stripe={stripePromise}>
-          <Router />
+          {/* <Router />
           <NotificationSetup />
-          <BetaTestingPopup /> 
+          <BetaTestingPopup />  */}
+          <OnlineStatusWrapper>
+            <Router />
+            <NotificationSetup />
+            <BetaTestingPopup />
+          </OnlineStatusWrapper>
         </Elements>
       </ThemeProvider>
     </ErrorBoundary>
