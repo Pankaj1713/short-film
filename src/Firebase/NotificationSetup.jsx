@@ -2,7 +2,6 @@
 import React, { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { setFcmToken } from "../Store/slices/authSlice";
-import { isInAppBrowser } from "../Utils/utils";
 
 const NotificationSetup = () => {
   const dispatch = useDispatch();
@@ -10,7 +9,11 @@ const NotificationSetup = () => {
   useEffect(() => {
     const setupFCM = async () => {
       try {
-        // 🔍 Detect in-app browsers like Instagram, Facebook, etc.
+        const isInAppBrowser = () => {
+          if (typeof window === "undefined") return false;
+          const ua = navigator.userAgent || navigator.vendor || window.opera;
+          return /Instagram|FBAN|FBAV|Messenger|Line|Snapchat|TikTok/i.test(ua);
+        };
         if (isInAppBrowser()) {
           console.log(
             "Push notifications are not supported in the Instagram browser. Please open this site in Safari or Chrome."

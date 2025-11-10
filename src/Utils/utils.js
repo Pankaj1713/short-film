@@ -170,9 +170,3 @@ export const formatShortTime = (date) => {
 export const LIBRARY_ID = import.meta.env.VITE_BUNNY_LIBRARY_ID;
 export const ACCESS_KEY = import.meta.env.VITE_BUNNY_KEY;
 export const DASH_BUNNY_PULL_ZONE = import.meta.env.VITE_BUNNY_PULL_ZONE;
-
-export const isInAppBrowser = () => {
-  if (typeof window === "undefined") return false;
-  const ua = navigator.userAgent || navigator.vendor || window.opera;
-  return /Instagram|FBAN|FBAV|Messenger|Line|Snapchat|TikTok/i.test(ua);
-};
