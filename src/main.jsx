@@ -19,13 +19,13 @@ const toastConfig = {
   transition: Zoom,
 };
 
-// if ("serviceWorker" in navigator) {
-//   navigator.serviceWorker
-//     .register("/firebase-messaging-sw.js")
-//     .then((registration) => {
-//     })
-//     .catch((err) => console.error("Service Worker registration failed:", err));
-// }
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("/firebase-messaging-sw.js")
+    .then((registration) => {
+    })
+    .catch((err) => console.error("Service Worker registration failed:", err));
+}
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   // <StrictMode>

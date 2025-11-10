@@ -117,7 +117,7 @@ function App() {
           <BetaTestingPopup />  */}
           <OnlineStatusWrapper>
             <Router />
-            <NotificationSetup />
+            {/* <NotificationSetup /> */}
             <BetaTestingPopup />
           </OnlineStatusWrapper>
         </Elements>
