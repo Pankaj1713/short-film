@@ -1,98 +1,68 @@
+"use client";
 import React, { useEffect } from "react";
-import { messaging, getToken, onMessage } from "./firebase";
-import { VAPID_KEY } from "./firebaseConfig";
 import { useDispatch } from "react-redux";
 import { setFcmToken } from "../Store/slices/authSlice";
+// import { isInAppBrowser } from "../utils/isInAppBrowser";
+// import { toast } from "sonner"; // or "react-hot-toast" if you use that
+import { isInAppBrowser } from "../Utils/utils";
+import { toast } from "react-toastify";
 
 const NotificationSetup = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    const isInAppBrowser = () => {
-      const ua = navigator.userAgent || navigator.vendor || window.opera;
-      return /Instagram|FBAN|FBAV|Line|Messenger/i.test(ua);
-    };
-
-    if (isInAppBrowser()) {
-      console.log(
-        "Running inside Instagram or in-app browser — skipping FCM setup."
-      );
-      return;
-    }
-
-    const requestPermission = async () => {
+    const setupFCM = async () => {
       try {
-        const permission = await Notification.requestPermission();
-        if (permission === "granted") {
-          const token = await getToken(messaging, { vapidKey: VAPID_KEY });
-          if (token) {
-            dispatch(setFcmToken(token));
-          }
-        } else {
-          console.warn("Permission not granted for notifications");
+        // 🔍 Detect in-app browsers like Instagram, Facebook, etc.
+        if (isInAppBrowser()) {
+          toast.info(
+            "Push notifications are not supported in the Instagram browser. Please open this site in Safari or Chrome.",
+            { duration: 4000 }
+          );
+          return;
         }
+
+        // 🧩 Check if Notification API is supported
+        if (!("Notification" in window)) {
+          toast.error("Your browser does not support notifications.", {
+            duration: 4000,
+          });
+          return;
+        }
+
+        // 🔐 Ask permission
+        const permission = await Notification.requestPermission();
+        if (permission !== "granted") {
+          toast.warning("Notification permission denied.", { duration: 4000 });
+          return;
+        }
+
+        // 🧠 Lazy-load Firebase messaging only when safe
+        const { messaging, getToken, onMessage } = await import("./firebase");
+        const { VAPID_KEY } = await import("./firebaseConfig");
+
+        const token = await getToken(messaging, { vapidKey: VAPID_KEY });
+        if (token) {
+          dispatch(setFcmToken(token));
+          toast.success("Notification setup complete!", { duration: 3000 });
+        }
+
+        // 📨 Handle foreground messages
+        onMessage(messaging, (payload) => {
+          toast(`${payload.notification.title}: ${payload.notification.body}`, {
+            duration: 4000,
+          });
+        });
       } catch (err) {
         console.error("Error during FCM setup:", err);
+        toast.error("Error initializing notifications.", { duration: 4000 });
       }
     };
 
-    requestPermission();
-
-    onMessage(messaging, (payload) => {
-      alert(payload.notification.title + ": " + payload.notification.body);
-    });
+    setupFCM();
   }, [dispatch]);
 
   return null;
 };
 
 export default NotificationSetup;
-
-// import React, { useEffect } from "react";
-// import { messaging, getToken, onMessage } from "./firebase";
-// import { VAPID_KEY } from "./firebaseConfig";
-// import { useDispatch } from "react-redux";
-// import { setFcmToken } from "../Store/slices/authSlice";
-
-// const NotificationSetup = () => {
-//   const dispatch = useDispatch();
-
-//   useEffect(() => {
-//     // Detect Instagram on iOS (in-app browser)
-//     const isIOSInstagram =
-//       /instagram/i.test(navigator.userAgent) &&
-//       /iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-//     // Detect if Notification API is available
-//     const isNotificationSupported = "Notification" in window;
-
-//     if (isIOSInstagram || !isNotificationSupported) {
-//       console.warn("Notifications are disabled in this browser environment.");
-//       return; // ⛔ Skip the rest to prevent crash
-//     }
-
-//     const requestPermission = async () => {
-//       try {
-//         const permission = await Notification.requestPermission();
-//         if (permission === "granted") {
-//           const token = await getToken(messaging, { vapidKey: VAPID_KEY });
-//           dispatch(setFcmToken(token));
-//         } else {
-//           console.warn("Permission not granted for notifications");
-//         }
-//       } catch (err) {
-//         console.error("Notification setup error:", err);
-//       }
-//     };
-
-//     requestPermission();
-
-//     onMessage(messaging, (payload) => {
-//       alert(payload.notification.title + ": " + payload.notification.body);
-//     });
-//   }, [dispatch]);
-
-//   return null;
-// };
-
-// export default NotificationSetup;
