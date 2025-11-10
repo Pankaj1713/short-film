@@ -61,7 +61,7 @@ const EditProfile = () => {
           imageUrl = uploadRes.url;
         } else {
           console.error("Image upload failed:", uploadRes.error);
-          toast.error("Image upload failed. Please try again.");
+          // toast.error("Image upload failed. Please try again.");
           setSubmitting(false);
           return;
         }
