@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import * as Yup from "yup";
 import axios from "axios";
 import { Formik, Form, Field, ErrorMessage } from "formik";
-import { Checkbox, IconButton } from "@material-tailwind/react";
+import { IconButton } from "@material-tailwind/react";
 import PhoneInput from "react-phone-input-2";
 import Select from "react-select";
 import { useNavigate } from "react-router-dom";
@@ -46,7 +46,6 @@ const validationSchema = Yup.object().shape({
   birthdate: Yup.string().required("Required"),
   projectTitle: Yup.string().required("Required"),
   synopsis: Yup.string().required("Required"),
-  // agreeTerms: Yup.boolean().oneOf([true], "You must accept the terms"),
   movieFile: Yup.mixed()
     .required("Film file is required")
     .test("fileSize", "The file is too large. Max size is 10GB", (value) => {
@@ -97,7 +96,6 @@ const MovieSubmissionForm = () => {
     behindScene: null,
     banner: null,
     poster: null,
-    // agreeTerms: false,
   };
 
   const getFileNameFromUrl = (url) => {
@@ -417,30 +415,6 @@ const MovieSubmissionForm = () => {
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 mt-4 mb-4 gap-x-4">
-                    {/* <div className="w-full">
-                      <DatePicker
-                        selected={values.birthdate}
-                        onChange={(date) => setFieldValue("birthdate", date)}
-                        placeholderText="* Date of Birth"
-                        className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
-                          errors.birthdate && touched.birthdate
-                            ? "border-red-500"
-                            : "border border-borderColor"
-                        }`}
-                        wrapperClassName="w-full"
-                        showYearDropdown
-                        dropdownMode="select"
-                        maxDate={new Date()}
-                      />
-                      <div className="h-1 mt-1 flex items-center">
-                        <ErrorMessage
-                          name="birthdate"
-                          component="div"
-                          className="text-red-500 pt-2 text-sm"
-                        />
-                      </div>
-                    </div> */}
-
                     <div className="w-full relative">
                       <div className="relative w-full">
                         <DatePicker
@@ -1300,27 +1274,6 @@ const MovieSubmissionForm = () => {
                   </div>
                 </div>
 
-                {/* <div className="">
-                  <Checkbox
-                    name="agreeTerms"
-                    label="I agree to the Terms and Conditions, including the guidelines for uploading and sharing films on this platform."
-                    color="amber"
-                    crossOrigin={undefined}
-                    ripple={false}
-                    checked={values.agreeTerms}
-                    onChange={() =>
-                      setFieldValue("agreeTerms", !values.agreeTerms)
-                    }
-                  />
-                  <div className="h-5 mt-1 flex items-center">
-                    <ErrorMessage
-                      name="agreeTerms"
-                      component="div"
-                      className="text-red-500 text-sm"
-                    />
-                  </div>
-                </div> */}
-
                 <div className="flex justify-between gap-4">
                   <Button
                     type="button"
@@ -1334,7 +1287,6 @@ const MovieSubmissionForm = () => {
                     type="submit"
                     variant="primary"
                     className="w-full disabled:opacity-50 disabled:cursor-not-allowed"
-                    // disabled={!values.agreeTerms || isSubmitting}
                   >
                     {isSubmitting ? "Submitting..." : "Submit"}
                   </Button>

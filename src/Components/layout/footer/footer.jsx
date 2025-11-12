@@ -18,7 +18,10 @@ const Footer = () => {
               <h3 className="font-semibold text-lg mb-2">Company</h3>
               <ul className="space-y-1 text-paragraphColor">
                 <li>
-                  <a href="https://theshortfilmshow.com/about/" target="_blank">
+                  <a
+                    href="https://help.theshortfilmshow.com/about/"
+                    target="_blank"
+                  >
                     About us
                   </a>
                 </li>
@@ -30,7 +33,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="https://help.theshortfilmshow.com/breach-notification"
+                    href="https://help.theshortfilmshow.com/copyright-infringement-notification-form/"
                     target="_blank"
                   >
                     Breach Notification
@@ -68,7 +71,7 @@ const Footer = () => {
 
                 <li>
                   <a
-                    href="https://theshortfilmshow.com/website-terms-of-use/"
+                    href="https://help.theshortfilmshow.com/website-terms-of-use/"
                     target="_blank"
                   >
                     Terms & Conditions
@@ -76,7 +79,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="https://theshortfilmshow.com/privacy-policy/"
+                    href="https://help.theshortfilmshow.com/privacy-policy/"
                     target="_blank"
                   >
                     Privacy Policy
@@ -84,7 +87,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <a
-                    href="https://theshortfilmshow.com/cookie-policy/"
+                    href="https://help.theshortfilmshow.com/cookie-policy/"
                     target="_blank"
                   >
                     Cookies Policy
@@ -97,14 +100,17 @@ const Footer = () => {
               <ul className="space-y-1 text-paragraphColor">
                 <li>
                   <a
-                    href="https://theshortfilmshow.com/contact-us/"
+                    href="https://help.theshortfilmshow.com/contact-us/"
                     target="_blank"
                   >
                     Contact Us
                   </a>
                 </li>
                 <li>
-                  <a href="https://theshortfilmshow.com/faq/" target="_blank">
+                  <a
+                    href="https://help.theshortfilmshow.com/faq/"
+                    target="_blank"
+                  >
                     FAQs
                   </a>
                 </li>
