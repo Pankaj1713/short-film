@@ -12,6 +12,7 @@ import { Elements } from "@stripe/react-stripe-js";
 import NotificationSetup from "./Firebase/NotificationSetup";
 import Button from "./Components/common/button";
 import OnlineStatusWrapper from "./Components/common/OnlineStatusWrapper/OnlineStatusWrapper";
+import { HelmetProvider } from "react-helmet-async";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
@@ -110,18 +111,16 @@ const BetaTestingPopup = () => {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider>
-        <Elements stripe={stripePromise}>
-          {/* <Router />
-          <NotificationSetup />
-          <BetaTestingPopup />  */}
-          <OnlineStatusWrapper>
-            <Router />
-            {/* <NotificationSetup /> */}
-            <BetaTestingPopup />
-          </OnlineStatusWrapper>
-        </Elements>
-      </ThemeProvider>
+      <HelmetProvider>
+        <ThemeProvider>
+          <Elements stripe={stripePromise}>
+            <OnlineStatusWrapper>
+              <Router />
+              <BetaTestingPopup />
+            </OnlineStatusWrapper>
+          </Elements>
+        </ThemeProvider>
+      </HelmetProvider>
     </ErrorBoundary>
   );
 }
