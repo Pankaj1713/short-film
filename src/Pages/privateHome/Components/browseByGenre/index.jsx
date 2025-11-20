@@ -123,7 +123,7 @@ const BrowseByGenre = () => {
                         key={i}
                         className="relative flex-shrink-0 w-60 md:w-72 rounded-xl overflow-hidden group shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer"
                         onClick={() =>
-                          navigate(`${ROUTES.BROWSE}/${movie._id}`)
+                          navigate(`${ROUTES.BROWSE_MOVIES}/${movie._id}`)
                         }
                       >
                         <img
