@@ -594,11 +594,11 @@ export default function VideoPlayer() {
     }
   };
 
-  const subtitle = availableSubtitles[0];
-  const langCode =
-    languageNameToCode[subtitle?.language] ||
-    subtitle.language?.slice(0, 2).toLowerCase() ||
-    "en";
+  const subtitle = availableSubtitles?.[0] || null;
+  const langCode = subtitle
+    ? languageNameToCode[subtitle.language] ||
+      subtitle.language?.slice(0, 2).toLowerCase()
+    : null;
 
   return (
     <div
@@ -658,12 +658,15 @@ export default function VideoPlayer() {
                 />
               );
             })} */}
-          <track
-            kind="subtitles"
-            label={subtitle.language}
-            srcLang={langCode}
-            src={subtitle.url}
-          />
+
+          {subtitle && langCode && (
+            <track
+              kind="subtitles"
+              label={subtitle.language}
+              srclang={langCode}
+              src={subtitle.url}
+            />
+          )}
         </video>
         <SubscriptionLimitModal
           open={showModal}
