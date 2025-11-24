@@ -62,31 +62,11 @@ export default function VideoPlayer() {
     Portuguese: "pt",
     Arabic: "ar",
     Chinese: "zh",
-    French: "fr",
-    German: "de",
-    Italian: "it",
-    Japanese: "ja",
-    Korean: "ko",
-    Russian: "ru",
-    Turkish: "tr",
-    Polish: "pl",
-    Dutch: "nl",
-    Swedish: "sv",
-    Norwegian: "no",
-    Danish: "da",
-    Finnish: "fi",
-    Greek: "el",
   };
 
   const availableSubtitles = movie?.subtitlesFiles || [];
 
   const firstSubtitleLang = languageNameToCode[availableSubtitles[0]?.language];
-
-  console.log({
-    availableSubtitles,
-    firstSubtitleLang,
-  });
-
   const defaultOptions = {
     controls: [
       "restart",
@@ -100,7 +80,6 @@ export default function VideoPlayer() {
       "mute",
       "volume",
       "settings",
-      "captions",
       "fullscreen",
     ],
     captions: {
@@ -443,7 +422,6 @@ export default function VideoPlayer() {
           timeStampInMin: Math.ceil(video.duration / 60),
           isComplete: true,
         });
-        console.log("✅ Video completed — API updated successfully");
       } catch (error) {
         console.error("Error updating movie completion:", error);
       }
@@ -527,23 +505,10 @@ export default function VideoPlayer() {
         playerRef.current.on("ready", () => {
           setTimeout(() => {
             const tracks = video.textTracks;
-            console.log("[v0] Text tracks loaded:", tracks.length);
 
             if (tracks && tracks.length > 0) {
               for (let i = 0; i < tracks.length; i++) {
                 const track = tracks[i];
-                console.log({ track });
-                console.log(
-                  "[v0] Track",
-                  i,
-                  "- Kind:",
-                  track.kind,
-                  "Label:",
-                  track.label,
-                  "Lang:",
-                  track.language
-                );
-
                 if (track.kind === "captions" || track.kind === "subtitles") {
                   track.mode = i === 0 ? "showing" : "hidden";
                 }
@@ -629,6 +594,12 @@ export default function VideoPlayer() {
     }
   };
 
+  const subtitle = availableSubtitles[0];
+  const langCode =
+    languageNameToCode[subtitle?.language] ||
+    subtitle.language?.slice(0, 2).toLowerCase() ||
+    "en";
+
   return (
     <div
       className="relative h-screen w-full bg-black"
@@ -665,7 +636,7 @@ export default function VideoPlayer() {
           autoPlay
           poster={poster}
         >
-          {availableSubtitles &&
+          {/* {availableSubtitles &&
             availableSubtitles.map((subtitle, idx) => {
               const langCode =
                 languageNameToCode[subtitle?.language] ||
@@ -686,7 +657,13 @@ export default function VideoPlayer() {
                   default={idx === 0}
                 />
               );
-            })}
+            })} */}
+          <track
+            kind="subtitles"
+            label={subtitle.language}
+            srcLang={langCode}
+            src={subtitle.url}
+          />
         </video>
         <SubscriptionLimitModal
           open={showModal}

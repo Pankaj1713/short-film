@@ -41,7 +41,7 @@ const NotificationSetup = () => {
         const token = await getToken(messaging, { vapidKey: VAPID_KEY });
         if (token) {
           dispatch(setFcmToken(token));
-          console.log("FCM Token set successfully:", token);
+          // console.log("FCM Token set successfully:", token);
         }
 
         // 📨 Handle foreground messages
