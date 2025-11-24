@@ -5,7 +5,7 @@ import store from "../Store/store";
 
 const unauthorizedCodes = [401];
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+export const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 // Create Axios Instance
 const AxiosInstance = axios.create({

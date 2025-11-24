@@ -17,6 +17,7 @@ import {
 } from "../../Store/slices/homeSlice";
 import Spinner from "../../Components/common/spinner";
 import { setProfileData } from "../../Store/slices/profileSlice";
+import { Helmet } from "react-helmet-async";
 
 const PrivateHome = () => {
   const dispatch = useDispatch();
@@ -59,6 +60,10 @@ const PrivateHome = () => {
         </div>
       ) : (
         <>
+          <Helmet>
+            <title>The Short Film Show</title>
+            <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+          </Helmet>
           <PrivateHeroSection />
           <TrendingSection />
           <NewReleases />

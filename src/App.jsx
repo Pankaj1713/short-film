@@ -116,6 +116,7 @@ function App() {
           <Elements stripe={stripePromise}>
             <OnlineStatusWrapper>
               <Router />
+              <NotificationSetup />
               <BetaTestingPopup />
             </OnlineStatusWrapper>
           </Elements>

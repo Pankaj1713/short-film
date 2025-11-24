@@ -23,6 +23,16 @@ const UpgradePlans = ({ title }) => {
     "DD MMM YYYY"
   );
 
+  // Rank Logic
+  const planRanks = {
+    free: 1,
+    adfree: 2,
+    showcaseplus: 3,
+  };
+
+  const currentPlanName = profile?.subscription?.subscriptionId?.name;
+  const currentPlanRank = planRanks[currentPlanName] || 0;
+
   useEffect(() => {
     fetchPlansAndProfile();
   }, [activeTab]);
@@ -99,8 +109,6 @@ const UpgradePlans = ({ title }) => {
     }
   };
 
-  // const currentPlanId = profile?.subscription?.subscriptionId?._id;
-
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-screen bg-black">
@@ -144,6 +152,18 @@ const UpgradePlans = ({ title }) => {
             profile?.subscription?.subscriptionId?._id === plan._id;
           const isProcessing = loadingPlanId === plan._id;
 
+          // Decide Upgrade / Downgrade
+          const selectedPlanRank = planRanks[plan.name];
+          let actionLabel = "Proceed to Payment";
+
+          if (isCurrentPlan) {
+            actionLabel = "Current Plan";
+          } else if (selectedPlanRank > currentPlanRank) {
+            actionLabel = "Upgrade";
+          } else if (selectedPlanRank < currentPlanRank) {
+            actionLabel = "Downgrade";
+          }
+
           return (
             <motion.div
               key={plan._id}
@@ -162,7 +182,6 @@ const UpgradePlans = ({ title }) => {
                 <p className="text-3xl font-extrabold mt-1">£ {plan.amount}</p>
 
                 <ul className="mt-6 space-y-3 text-base text-left">
-                  {/* Static fields */}
                   <li className="flex justify-between items-center px-1">
                     <span className="w-3/4">{plan.description}</span>
                     <FaCheck className="text-green-500 text-lg" />
@@ -213,7 +232,7 @@ const UpgradePlans = ({ title }) => {
                         <span className="w-3/4">
                           {key
                             .replace(/([A-Z])/g, " $1")
-                            .replace(/^./, (str) => str.toUpperCase())}{" "}
+                            .replace(/^./, (str) => str.toUpperCase())}
                         </span>
                         {value ? (
                           <FaCheck className="text-green-500 text-lg" />
@@ -237,14 +256,9 @@ const UpgradePlans = ({ title }) => {
                         : ""
                     }`}
                   >
-                    {isCurrentPlan
-                      ? "Current Plan"
-                      : isProcessing
-                      ? "Processing..."
-                      : "Proceed to Payment"}
+                    {isProcessing ? "Processing..." : actionLabel}
                   </Button>
 
-                  {/* Cancel Button for Current Plan */}
                   {isCurrentPlan && !isCancelled && (
                     <Button
                       variant="danger"
@@ -318,10 +332,8 @@ const UpgradePlans = ({ title }) => {
               <span className="text-primary font-semibold">
                 {new Date(cancelValidTill).toLocaleDateString()}
               </span>
-              .
-              <br />
-              Until then, you can continue enjoying the benefits of your
-              existing plan.
+              . <br />
+              Until then, you can continue enjoying your existing plan.
             </p>
 
             <Button
