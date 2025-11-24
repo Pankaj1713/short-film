@@ -8,7 +8,7 @@ import {
 import React, { useEffect, useRef, useState } from "react";
 import { FaPlay, FaSearchPlus } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { Lock } from "lucide-react";
 import CreditsGrid from "./components/creditsSection";
@@ -30,6 +30,14 @@ const ShortMovie = ({ selectedMovie }) => {
   // 🧩 Build dynamic categories
   const categories = [];
   let index = 0;
+
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.state?.scrollToBTS) {
+      setActiveTab("0");
+    }
+  }, [location.state]);
 
   if (selectedMovie?.behindTheScene?.length) {
     categories.push({ label: "Behind The Scene", value: index.toString() });

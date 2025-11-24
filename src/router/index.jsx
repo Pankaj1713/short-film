@@ -59,6 +59,9 @@ const FavouriteMovies = lazy(() => import("../Pages/favouriteMovies"));
 
 const StripeSuccessPage = lazy(() => import("../Components/stripeSuccess"));
 const ConnectSuccess = lazy(() => import("../Components/connectSuccess"));
+const FilmSubmissionSuccess = lazy(() =>
+  import("../Components/submittedSuccess")
+);
 const VideoPlayer = lazy(() => import("../Components/common/videoPlayer"));
 const MetadataTest = lazy(() => import("../Components/common/metadataTest"));
 const MetaTagsTest = lazy(() => import("../Components/common/metaTagsTest"));
@@ -152,6 +155,10 @@ const Router = () => {
           {/* ✅ Success Pages */}
           <Route path={ROUTES.SUCCESS} element={<StripeSuccessPage />} />
           <Route path={ROUTES.CONNECT_SUCCESS} element={<ConnectSuccess />} />
+          <Route
+            path={ROUTES.SUBMITTED_SUCCESS}
+            element={<FilmSubmissionSuccess />}
+          />
 
           {/* 🚨 Catch-all Redirect */}
           <Route path="*" element={<AuthRedirect />} replace />

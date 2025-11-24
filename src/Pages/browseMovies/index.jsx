@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Movies from "./components/movies";
 import ShortMovie from "./components/shortMovie";
 import RelatedFilms from "./components/relatedFilms";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { APIS } from "../../api/endPoints";
 import { getAPI } from "../../api/services";
 import Spinner from "../../Components/common/spinner";
@@ -13,6 +13,17 @@ const BrowseMovies = () => {
   const [loading, setLoading] = useState(false);
 
   const { id } = useParams();
+
+  const location = useLocation();
+  const btsRef = useRef(null);
+
+  useEffect(() => {
+    if (location.state?.scrollToBTS && btsRef.current) {
+      setTimeout(() => {
+        btsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 400); // wait for tabs mount
+    }
+  }, [location.state]);
 
   useEffect(() => {
     const getMovies = async () => {
@@ -58,7 +69,7 @@ const BrowseMovies = () => {
 
       <div className="bg-secondary text-white relative">
         <Movies movie={selectedMovie} />
-        <ShortMovie selectedMovie={selectedMovie} />
+        <ShortMovie selectedMovie={selectedMovie} ref={btsRef} />
         <RelatedFilms selectedMovie={selectedMovie} />
       </div>
     </>

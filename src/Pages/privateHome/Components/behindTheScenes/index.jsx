@@ -46,8 +46,10 @@ export default function BehindTheScenes() {
                   toast.info("Please upgrade your plan to continue");
                   navigate(ROUTES.UPGRADE_PLAN);
                 } else {
-                  navigate(`/browse/${movie._id}`);
-                  // handleThumbnailClick(movie?.file?.url, movie);
+                  // navigate(`/browse/${movie._id}`);
+                  navigate(`/browse/${movie._id}`, {
+                    state: { scrollToBTS: true },
+                  });
                 }
               }}
             >

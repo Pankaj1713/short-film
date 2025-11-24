@@ -1,40 +1,46 @@
-import { useSelector } from "react-redux";
-import { Navigate } from "react-router-dom";
-import { ROUTES } from "../routes";
-
-const AuthRedirect = () => {
-  const { token, user } = useSelector((state) => state.auth);
-
-  if (!token || !user) return <Navigate to={ROUTES.LOGIN} replace />;
-
-  // if (user?.userType === "filmmaker")
-  //   return <Navigate to={ROUTES.ADMIN_DASHBOARD} replace />;
-  // return <Navigate to={ROUTES.PRIVATE_HOME} replace />;
-};
-
-export default AuthRedirect;
-
-// import React from "react";
-// import { Link } from "react-router-dom";
+// import { useSelector } from "react-redux";
+// import { Navigate } from "react-router-dom";
+// import { ROUTES } from "../routes";
 
 // const AuthRedirect = () => {
-//   return (
-//     <div className="flex items-center justify-center h-screen bg-gray-100 px-4">
-//       <div className="text-center">
-//         <h1 className="text-9xl font-bold text-gray-800">404</h1>
-//         <p className="text-2xl mt-4 text-gray-600">Oops! Page not found.</p>
-//         <p className="text-gray-500 mt-2">
-//           The page you’re looking for doesn’t exist or has been moved.
-//         </p>
-//         <Link
-//           to="/"
-//           className="mt-6 inline-block bg-primary text-white px-6 py-3 rounded-lg shadow hover:bg-blue-700 transition"
-//         >
-//           Go Home
-//         </Link>
-//       </div>
-//     </div>
-//   );
+//   const { token, user } = useSelector((state) => state.auth);
+
+//   if (!token || !user) return <Navigate to={ROUTES.LOGIN} replace />;
+
+//   // if (user?.userType === "filmmaker")
+//   //   return <Navigate to={ROUTES.ADMIN_DASHBOARD} replace />;
+//   // return <Navigate to={ROUTES.PRIVATE_HOME} replace />;
 // };
 
 // export default AuthRedirect;
+
+import React from "react";
+import { Link } from "react-router-dom";
+import { FaExclamationTriangle } from "react-icons/fa";
+
+const AuthRedirect = () => {
+  return (
+    <div className="min-h-screen flex flex-col justify-center items-center bg-black px-4">
+      <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md text-center animate-fadeIn">
+        <FaExclamationTriangle className="text-yellow-500 text-6xl mx-auto mb-4" />
+
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">
+          Page Not Found
+        </h1>
+
+        <p className="text-gray-500 text-sm mb-6">
+          The page you’re looking for doesn’t exist or may have been moved.
+        </p>
+
+        <Link
+          to="/"
+          className="inline-block bg-primary text-white px-6 py-3 rounded-lg shadow hover:bg-primary/90 transition"
+        >
+          Go Home
+        </Link>
+      </div>
+    </div>
+  );
+};
+
+export default AuthRedirect;

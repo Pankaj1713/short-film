@@ -36,4 +36,5 @@ export const ROUTES = {
   METADATA_TEST: "/metadata-test",
   META_TAGS_TEST: "/meta-tags-test",
   CONNECT_SUCCESS: "/connect-success",
+  SUBMITTED_SUCCESS: "/submitted-success",
 };
