@@ -391,9 +391,10 @@ const AdditionalInformation = () => {
                                             try {
                                               const result =
                                                 await uploadFileToS3(file, {
-                                                  filmId: filmData?.filmId,
-                                                  filmName: filmData?.filmName,
-                                                  assetType: "Subtitles",
+                                                  filmId: data?.project?.title,
+                                                  filmName: "Inception",
+                                                  assetType:
+                                                    "Artwork/Subtitles", // will become Artwork/Subtitles/
                                                   descriptor:
                                                     sub.language ||
                                                     `subtitle_${index}`,

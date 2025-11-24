@@ -5,7 +5,7 @@ import {
   Tab,
   TabPanel,
 } from "@material-tailwind/react";
-import React, { useEffect, useRef, useState } from "react";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { FaPlay, FaSearchPlus } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -17,7 +17,7 @@ import Screenings from "./components/screeningSection";
 import { toast } from "react-toastify";
 import { ROUTES } from "../../../../router/routes";
 
-const ShortMovie = ({ selectedMovie }) => {
+const ShortMovie = forwardRef(({ selectedMovie, forceBTS }, ref) => {
   const [activeTab, setActiveTab] = useState("0");
   const [isVideoVisible, setIsVideoVisible] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -34,10 +34,10 @@ const ShortMovie = ({ selectedMovie }) => {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.state?.scrollToBTS) {
+    if (forceBTS) {
       setActiveTab("0");
     }
-  }, [location.state]);
+  }, [forceBTS]);
 
   if (selectedMovie?.behindTheScene?.length) {
     categories.push({ label: "Behind The Scene", value: index.toString() });
@@ -76,7 +76,7 @@ const ShortMovie = ({ selectedMovie }) => {
   };
 
   return (
-    <div className="bg-black text-white px-4 py-6 md:px-10">
+    <div ref={ref} className="bg-black text-white px-4 py-6 md:px-10">
       <div className="mb-4">
         <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-bebas">
           About the Film
@@ -254,6 +254,6 @@ const ShortMovie = ({ selectedMovie }) => {
       )}
     </div>
   );
-};
+});
 
 export default ShortMovie;

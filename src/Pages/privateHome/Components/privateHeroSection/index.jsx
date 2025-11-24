@@ -128,9 +128,6 @@ const PrivateHeroSection = () => {
           )}
           {item.project?.directors && item.project.directors.length > 0 && (
             <>
-              {/* <span>
-                By {item?.project?.directors?.map((d) => d.name).join(", ")}
-              </span> */}
               <span>By {item?.userId?.name}</span>
               <span>|</span>
             </>

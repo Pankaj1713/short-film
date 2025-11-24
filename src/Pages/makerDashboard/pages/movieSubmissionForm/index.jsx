@@ -235,7 +235,7 @@ const MovieSubmissionForm = () => {
       const result = await uploadFileToS3(file, {
         filmId,
         filmName,
-        assetType: item.assetType || "Artwork", // or Trailer, Subtitles, etc.
+        assetType: "Artwork", // or Trailer, Subtitles, etc.
         descriptor: item.name,
         onProgress: (progress) =>
           setUploadProgress((prev) => ({
@@ -941,9 +941,10 @@ const MovieSubmissionForm = () => {
                               try {
                                 const res = await uploadFileToS3(file, {
                                   filmId: values.projectTitle,
-                                  filmName: values.projectTitle || "Untitled",
-                                  assetType: "BehindTheScenes",
+                                  filmName: "Inception",
+                                  assetType: "Artwork/BehindTheScene",
                                   descriptor: file.name.split(".")[0],
+
                                   onProgress: (progress) =>
                                     setBehindSceneProgress(
                                       Math.round(progress)

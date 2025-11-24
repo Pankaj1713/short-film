@@ -19,12 +19,6 @@ export default function BehindTheScenes() {
     return null;
   }
 
-  const handleThumbnailClick = (videoUrl, movie) => {
-    navigate(`/player/${encodeURIComponent(videoUrl)}`, {
-      state: { movie },
-    });
-  };
-
   return (
     <div className="bg-black text-white p-6">
       <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
@@ -46,7 +40,6 @@ export default function BehindTheScenes() {
                   toast.info("Please upgrade your plan to continue");
                   navigate(ROUTES.UPGRADE_PLAN);
                 } else {
-                  // navigate(`/browse/${movie._id}`);
                   navigate(`/browse/${movie._id}`, {
                     state: { scrollToBTS: true },
                   });

@@ -18,10 +18,6 @@ const TrendingSection = () => {
       },
     })) || [];
 
-  if (trending?.length === 0) {
-    return null;
-  }
-
   return (
     <div className="px-10 py-10 md:py-28 text-white">
       <h2 className="text-3xl md:text-5xl mb-6 font-bebas">Trending Now</h2>
@@ -43,11 +39,6 @@ const TrendingSection = () => {
                   whileHover={{ scale: 1.1 }}
                   onClick={() => navigate(`/browse/${movie._id}`)}
                 >
-                  {/* <img
-                    src={movie?.poster?.url}
-                    alt={movie?.project?.title}
-                    className="w-full h-64 object-fill rounded-lg cursor-pointer"
-                  /> */}
                   <img
                     src={movie?.poster?.url}
                     alt={movie?.project?.title}

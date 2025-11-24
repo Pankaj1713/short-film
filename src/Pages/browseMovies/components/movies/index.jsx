@@ -124,7 +124,6 @@ const Movies = ({ movie }) => {
     }
   };
 
-
   return (
     <div className="bg-secondary text-white">
       {/* Banner Section */}

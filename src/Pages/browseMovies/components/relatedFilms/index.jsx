@@ -63,9 +63,9 @@ export default function RelatedFilms({ selectedMovie }) {
     [isFetching, hasMore]
   );
 
-  const handleThumbnailClick = (movie) => {
-    navigate(`/player/${encodeURIComponent(movie)}`);
-  };
+  if (movies.length === 0 && !isFetching) {
+    return null;
+  }
 
   return (
     <div className="px-4 md:px-12 py-8 bg-black text-white">
@@ -99,7 +99,11 @@ export default function RelatedFilms({ selectedMovie }) {
                   className="relative rounded-xl overflow-hidden cursor-pointer group"
                   whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.3 }}
-                  onClick={() => handleThumbnailClick(movie?.file?.url)}
+                  onClick={() =>
+                    navigate(`/browse/${movie._id}`, {
+                      state: { fromRelated: true },
+                    })
+                  }
                 >
                   <img
                     src={movie?.banner?.url}
