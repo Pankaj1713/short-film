@@ -47,7 +47,7 @@ const BrowseMovies = () => {
   const pageTitle = selectedMovie?.project?.title
     ? `${selectedMovie.project.title} – The Short Film Show`
     : "The Short Film Show";
-
+  console.log({ selectedMovie });
   return (
     <>
       <Helmet>
