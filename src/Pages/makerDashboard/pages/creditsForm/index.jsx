@@ -4,10 +4,10 @@ import { useState } from "react";
 import Button from "../../../../Components/common/button";
 import { useLocation, useNavigate } from "react-router-dom";
 import { FaCirclePlus, FaTrash } from "react-icons/fa6";
-import { toast } from "react-toastify";
 import { putAPI } from "../../../../api/services";
 import { APIS } from "../../../../api/endPoints";
 import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 import Select from "react-select";
 import { customStyles } from "../../../../Utils/utils";
 import PayMovieModal from "../../../../Components/common/modal/payMovieModal";
@@ -18,36 +18,31 @@ const yesNoOptions = [
   { value: false, label: "No" },
 ];
 
-const CreditsForm = () => {
-  const [formFields, setFormFields] = useState({
-    directors: [{ firstName: "", lastName: "" }],
-    writers: [{ firstName: "", lastName: "" }],
-    producers: [{ firstName: "", lastName: "" }],
-    keyCast: [{ firstName: "", lastName: "" }],
-    otherCredits: [{ firstName: "", lastName: "" }],
-    rawCredits: [{ firstName: "", lastName: "" }],
-    screenings: [
-      {
-        eventName: "",
-        premiere: "",
-        cityName: "",
-        country: "",
-        screeningDate: null,
-        awards: "",
-      },
-    ],
-    distributors: [
-      {
-        type: "",
-        country: "",
-        mediaRights: "",
-      },
-    ],
-    distributionType: "exclusive",
-    agreement: false,
-    filmRightControl: false,
-  });
+const INITIAL_VALUES = {
+  directors: [{ firstName: "", lastName: "" }],
+  writers: [{ firstName: "", lastName: "" }],
+  producers: [{ firstName: "", lastName: "" }],
+  keyCast: [{ firstName: "", lastName: "" }],
+  otherCredits: [{ firstName: "", lastName: "" }],
+  rawCredits: [{ firstName: "", lastName: "" }],
+  screenings: [
+    {
+      eventName: "",
+      premiere: "",
+      cityName: "",
+      country: "",
+      screeningDate: null,
+      awards: "",
+      selection: null,
+    },
+  ],
+  distributors: [{ type: "", country: "", mediaRights: "" }],
+  distributionType: "exclusive",
+  agreement: false,
+  filmRightControl: false,
+};
 
+const CreditsForm = () => {
   const [modalOpen, setModalOpen] = useState(false);
 
   const toggleModal = () => setModalOpen((prev) => !prev);
@@ -61,20 +56,20 @@ const CreditsForm = () => {
     lastName: Yup.string().required("Last name is required"),
   });
 
-  const validationSchema = Yup.object().shape({
-    directors: Yup.array()
-      .of(personSchema)
-      .min(1, "At least one director is required"),
-    writers: Yup.array()
-      .of(personSchema)
-      .min(1, "At least one writer is required"),
-    producers: Yup.array()
-      .of(personSchema)
-      .min(1, "At least one producer is required"),
-    keyCast: Yup.array()
-      .of(personSchema)
-      .min(1, "At least one cast member is required"),
-  });
+  // const validationSchema = Yup.object().shape({
+  //   directors: Yup.array()
+  //     .of(personSchema)
+  //     .min(1, "At least one director is required"),
+  //   writers: Yup.array()
+  //     .of(personSchema)
+  //     .min(1, "At least one writer is required"),
+  //   producers: Yup.array()
+  //     .of(personSchema)
+  //     .min(1, "At least one producer is required"),
+  //   keyCast: Yup.array()
+  //     .of(personSchema)
+  //     .min(1, "At least one cast member is required"),
+  // });
 
   const handleSubmit = async (values) => {
     try {
@@ -93,7 +88,8 @@ const CreditsForm = () => {
           city: a.cityName || "",
           country: a.country || "",
           date: a.screeningDate ? new Date(a.screeningDate).toISOString() : "",
-          selection: a.selection === "Yes",
+          // selection stored as boolean in form
+          selection: !!a.selection,
         }));
       }
 
@@ -125,29 +121,25 @@ const CreditsForm = () => {
 
       const params = {
         ...data,
-        exclusive: values.distributionType === "exclusive" ? true : false,
+        exclusive: values.distributionType === "exclusive",
         project: updatedProject,
       };
 
       const url = `${APIS.UPDATE_MOVIE}/?_id=${data?._id}`;
       await putAPI(url, params);
-      // // toast.success("Form submitted successfully");
       toggleModal();
-      // navigate(ROUTES.ADMIN_DASHBOARD);
     } catch (error) {
       console.error(error);
     }
   };
 
-  const addField = (type, setFieldValue) => {
-    const updated = [...formFields[type], { firstName: "", lastName: "" }];
-    setFormFields((prev) => ({ ...prev, [type]: updated }));
+  const addField = (type, values, setFieldValue) => {
+    const updated = [...values[type], { firstName: "", lastName: "" }];
     setFieldValue(type, updated);
   };
 
-  const removeField = (type, indexToRemove, setFieldValue) => {
-    const updated = formFields[type].filter((_, i) => i !== indexToRemove);
-    setFormFields((prev) => ({ ...prev, [type]: updated }));
+  const removeField = (type, index, values, setFieldValue) => {
+    const updated = values[type].filter((_, i) => i !== index);
     setFieldValue(type, updated);
   };
 
@@ -158,34 +150,35 @@ const CreditsForm = () => {
         <Button
           type="button"
           className="flex items-center gap-x-2"
-          onClick={() => addField("directors", setFieldValue)}
+          onClick={() => addField("directors", values, setFieldValue)}
         >
           Add More <FaCirclePlus />
         </Button>
       </div>
 
-      {formFields.directors.map((_, index) => (
+      {values.directors.map((item, index) => (
         <div key={index} className="mt-4 rounded-lg">
           {index > 0 && (
             <div className="flex justify-end mb-2">
               <Button
                 type="button"
                 className="flex items-center gap-x-2"
-                onClick={() => removeField("directors", index, setFieldValue)}
+                onClick={() =>
+                  removeField("directors", index, values, setFieldValue)
+                }
               >
                 Remove <FaTrash />
               </Button>
             </div>
           )}
 
-          {/* First/Last Name */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
             <div className="w-full">
               <Field
                 name={`directors[${index}].firstName`}
                 placeholder="First Name"
                 className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
-                value={values.directors[index]?.firstName || ""}
+                value={item.firstName}
                 onChange={(e) => {
                   const updated = [...values.directors];
                   updated[index].firstName = e.target.value;
@@ -204,7 +197,7 @@ const CreditsForm = () => {
                 name={`directors[${index}].lastName`}
                 placeholder="Last Name"
                 className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
-                value={values.directors[index]?.lastName || ""}
+                value={item.lastName}
                 onChange={(e) => {
                   const updated = [...values.directors];
                   updated[index].lastName = e.target.value;
@@ -230,20 +223,20 @@ const CreditsForm = () => {
         <Button
           type="button"
           className="flex items-center gap-x-2"
-          onClick={() => addField(type, setFieldValue)}
+          onClick={() => addField(type, values, setFieldValue)}
         >
           Add More <FaCirclePlus />
         </Button>
       </div>
 
-      {formFields[type].map((_, index) => (
+      {values[type].map((item, index) => (
         <div key={index} className="mt-4">
           {index > 0 && (
             <div className="flex justify-end mb-2">
               <Button
                 type="button"
                 className="flex items-center gap-x-2"
-                onClick={() => removeField(type, index, setFieldValue)}
+                onClick={() => removeField(type, index, values, setFieldValue)}
               >
                 Remove <FaTrash />
               </Button>
@@ -255,12 +248,12 @@ const CreditsForm = () => {
                 name={`${type}[${index}].firstName`}
                 placeholder="First Name"
                 className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
+                value={item.firstName}
                 onChange={(e) => {
                   const updated = [...values[type]];
                   updated[index].firstName = e.target.value;
                   setFieldValue(type, updated);
                 }}
-                value={values[type][index]?.firstName || ""}
               />
               <ErrorMessage
                 name={`${type}[${index}].firstName`}
@@ -273,12 +266,12 @@ const CreditsForm = () => {
                 name={`${type}[${index}].lastName`}
                 placeholder="Last Name"
                 className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
+                value={item.lastName}
                 onChange={(e) => {
                   const updated = [...values[type]];
                   updated[index].lastName = e.target.value;
                   setFieldValue(type, updated);
                 }}
-                value={values[type][index]?.lastName || ""}
               />
               <ErrorMessage
                 name={`${type}[${index}].lastName`}
@@ -358,7 +351,7 @@ const CreditsForm = () => {
           className="flex items-center gap-x-2"
           onClick={() => {
             const updated = [
-              ...formFields.screenings,
+              ...values.screenings,
               {
                 eventName: "",
                 premiere: "",
@@ -366,9 +359,9 @@ const CreditsForm = () => {
                 country: "",
                 screeningDate: null,
                 awards: "",
+                selection: null,
               },
             ];
-            setFormFields((prev) => ({ ...prev, screenings: updated }));
             setFieldValue("screenings", updated);
           }}
         >
@@ -376,7 +369,7 @@ const CreditsForm = () => {
         </Button>
       </div>
 
-      {formFields.screenings.map((_, index) => (
+      {values.screenings.map((item, index) => (
         <div key={index} className="mt-4 rounded-lg">
           {index > 0 && (
             <div className="flex justify-end mb-2">
@@ -384,10 +377,9 @@ const CreditsForm = () => {
                 type="button"
                 className="flex items-center gap-x-2"
                 onClick={() => {
-                  const updated = formFields.screenings.filter(
+                  const updated = values.screenings.filter(
                     (_, i) => i !== index
                   );
-                  setFormFields((prev) => ({ ...prev, screenings: updated }));
                   setFieldValue("screenings", updated);
                 }}
               >
@@ -401,7 +393,7 @@ const CreditsForm = () => {
               name={`screenings[${index}].eventName`}
               placeholder="Event Name"
               className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
-              value={values.screenings[index]?.eventName || ""}
+              value={item.eventName || ""}
               onChange={(e) => {
                 const updated = [...values.screenings];
                 updated[index].eventName = e.target.value;
@@ -412,7 +404,7 @@ const CreditsForm = () => {
               name={`screenings[${index}].premiere`}
               placeholder="Premiere"
               className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
-              value={values.screenings[index]?.premiere || ""}
+              value={item.premiere || ""}
               onChange={(e) => {
                 const updated = [...values.screenings];
                 updated[index].premiere = e.target.value;
@@ -423,7 +415,7 @@ const CreditsForm = () => {
               name={`screenings[${index}].cityName`}
               placeholder="City Name"
               className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
-              value={values.screenings[index]?.cityName || ""}
+              value={item.cityName || ""}
               onChange={(e) => {
                 const updated = [...values.screenings];
                 updated[index].cityName = e.target.value;
@@ -434,7 +426,7 @@ const CreditsForm = () => {
               name={`screenings[${index}].country`}
               placeholder="Country"
               className="w-full px-4 py-2 bg-bgGray border border-borderColor text-paragraphColor rounded-md focus:outline-none"
-              value={values.screenings[index]?.country || ""}
+              value={item.country || ""}
               onChange={(e) => {
                 const updated = [...values.screenings];
                 updated[index].country = e.target.value;
@@ -443,28 +435,24 @@ const CreditsForm = () => {
             />
             <div>
               <DatePicker
-                selected={values.screenings[index]?.screeningDate}
+                selected={item.screeningDate}
                 onChange={(date) => {
                   const updated = [...values.screenings];
                   updated[index].screeningDate = date;
                   setFieldValue("screenings", updated);
                 }}
                 placeholderText="Screening Date"
-                className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none ${
-                  // Optionally validate later
-                  "border border-borderColor"
-                }`}
+                className={`w-full px-4 py-2 bg-bgGray text-paragraphColor rounded-md border focus:outline-none border-borderColor`}
                 wrapperClassName="w-full"
                 showYearDropdown
                 dropdownMode="select"
-                minDate={new Date()}
               />
             </div>
             <Select
               options={yesNoOptions}
               placeholder="Awards/Selection"
               value={yesNoOptions.find(
-                (option) => option.value === values.screenings[index]?.selection
+                (option) => option.value === item.selection
               )}
               onChange={(selectedOption) => {
                 const updated = [...values.screenings];
@@ -487,9 +475,9 @@ const CreditsForm = () => {
         Credits
       </div>
       <Formik
-        initialValues={formFields}
+        initialValues={INITIAL_VALUES}
         enableReinitialize
-        validationSchema={validationSchema}
+        // validationSchema={validationSchema}
         onSubmit={handleSubmit}
       >
         {({ values, setFieldValue, isSubmitting }) => {
