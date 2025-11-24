@@ -28,8 +28,11 @@ export default function RelatedFilms({ selectedMovie }) {
       const url = `${APIS.MOVIES_LIST_DATA}?page=${page}&limit=${LIMIT}&${categoryParams}`;
       const res = await getAPI(url);
       const newMovies = res?.data?.data || [];
+      const filteredMovies = newMovies.filter(
+        (m) => m._id !== selectedMovie?._id
+      );
 
-      setMovies((prev) => [...prev, ...newMovies]);
+      setMovies((prev) => [...prev, ...filteredMovies]);
       if (newMovies?.length < LIMIT) setHasMore(false);
     } catch (error) {
       console.error("Error fetching films:", error);
