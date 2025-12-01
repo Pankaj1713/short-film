@@ -272,7 +272,7 @@ const Movies = ({ movie }) => {
       </div>
 
       {/* Filmmaker Bio */}
-      <div className="py-10 px-6 sm:px-10 md:px-20">
+      <div className="py-10 px-6 sm:px-10 md:px-10">
         <h2 className="uppercase text-2xl sm:text-3xl md:text-5xl font-bebas mb-6">
           Meet the Filmmaker
         </h2>

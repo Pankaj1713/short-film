@@ -411,8 +411,6 @@ const Dashboard = () => {
                         });
                       } else if (movie.steps === 2) {
                         navigate(ROUTES.CREDITS_FORM, { state: movie });
-                      } else {
-                        navigate(ROUTES.WATCH_MOVIES, { state: movie });
                       }
                     }}
                   >

@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { FaCirclePause, FaCirclePlay } from "react-icons/fa6";
-import { ROUTES } from "../../../../router/routes";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { formatDuration } from "../../../../Utils/utils";
@@ -139,6 +138,7 @@ const PrivateHeroSection = () => {
           {/* Stars */}
           <span className="flex items-center gap-1">
             {[...Array(5)]?.map((_, i) => {
+              console.log({ item });
               const ratingRaw = item?.project?.rating ?? 0;
               const rating =
                 typeof ratingRaw === "string" || typeof ratingRaw === "number"
@@ -177,9 +177,6 @@ const PrivateHeroSection = () => {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           className="mt-6 px-6 py-3 bg-primary text-white font-semibold rounded-lg w-1/2 flex items-center justify-center gap-2"
-          // onClick={() =>
-          //   navigate(ROUTES.BROWSE_MOVIES, { state: { movie: item } })
-          // }
           onClick={() => navigate(`/browse/${item._id}`)}
         >
           {minutesCovered > 0 ? <FaCirclePause /> : <FaCirclePlay />}

@@ -85,7 +85,7 @@ const Notification = () => {
   }, [debouncedSearch, page]);
 
   return (
-    <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
+    <div className="bg-secondary min-h-screen text-white px-4 md:px-10 pt-16 md:pt-24">
       <div className="w-full max-w-2xl mx-auto">
         <h1 className="text-2xl font-semibold text-gray-800 mb-6">
           Notifications

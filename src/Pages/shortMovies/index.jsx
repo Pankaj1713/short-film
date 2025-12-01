@@ -717,7 +717,7 @@ const ShortFilms = () => {
   );
 
   return (
-    <div className="bg-secondary min-h-screen text-white px-4 md:px-12 pt-16 md:pt-24">
+    <div className="bg-secondary min-h-screen text-white px-4 md:px-10 pt-16 md:pt-24">
       <div className="flex justify-between items-center pt-10 pb-3">
         <div className="text-3xl md:text-5xl uppercase font-bebas tracking-wide">
           All Short Films
