@@ -381,6 +381,21 @@ const PrivateHeader = () => {
 
             {/* Profile Options in Mobile */}
             <div className="flex flex-col text-white space-y-2 pt-4 border-t border-gray-500">
+              {userType !== "user" && (
+                <span
+                  className="cursor-pointer hover:text-primary"
+                  onClick={() => handleNavigation(ROUTES.ADMIN_DASHBOARD)}
+                >
+                  Dashboard
+                </span>
+              )}
+
+              <span
+                className="cursor-pointer hover:text-primary"
+                onClick={() => handleNavigation(ROUTES.FAVOURITE_MOVIES)}
+              >
+                Favourite Films
+              </span>
               <span
                 className="cursor-pointer hover:text-primary"
                 onClick={() => {

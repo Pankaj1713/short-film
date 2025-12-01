@@ -12,7 +12,7 @@ const FestivalSpotlights = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="px-10 py-10 md:py-28 text-white bg-black">
+    <div className="px-4 text-white bg-black">
       <h2 className="text-3xl md:text-5xl mb-6 font-bebas uppercase">
         Festival Spotlight
       </h2>

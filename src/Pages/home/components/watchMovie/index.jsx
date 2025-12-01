@@ -37,7 +37,7 @@ const WatchMovies = () => {
         </motion.div>
 
         {/* Content */}
-        <div className="relative z-10 h-full flex flex-col justify-center px-10 md:px-20">
+        <div className="relative z-10 h-full flex flex-col justify-center px-4 md:px-20">
           {/* Movie Title Logo or Text */}
           <h1 className="text-4xl md:text-6xl font-extrabold font-bebas leading-tight drop-shadow-lg">
             {movie?.project?.title}

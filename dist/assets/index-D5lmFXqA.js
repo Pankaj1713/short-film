@@ -1,1 +1,0 @@
-import{j as o}from"./index-CvsBWLJA.js";import{P as r}from"./index-B9K4Pnn0.js";import"./moment-BLMuvzoS.js";import"./utils-790y2pPo.js";import"./index-BT1ivI6C.js";const p=()=>o.jsx("div",{children:o.jsx(r,{showbtn:!0})});export{p as default};

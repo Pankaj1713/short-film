@@ -15,7 +15,7 @@ const EditorsChoice = () => {
   }
 
   return (
-    <div className="bg-black text-white px-10 py-10 md:py-28">
+    <div className="bg-black text-white px-4 py-10 md:py-28">
       <div className="flex items-center space-x-4 mb-6">
         <h2 className="text-3xl md:text-5xl font-bold font-bebas">
           EDITOR’S CHOICE
