@@ -63,7 +63,7 @@ const BrowseByGenre = () => {
   if (genre?.length === 0 && genreMovies?.length === 0) return null;
 
   return (
-    <div className="bg-black text-white px-4 py-10 md:py-28 rounded-2xl">
+    <div className="bg-black text-white px-4 rounded-2xl">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-3xl md:text-5xl font-bold font-bebas tracking-wide">
