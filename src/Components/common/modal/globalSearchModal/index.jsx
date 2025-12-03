@@ -34,17 +34,6 @@ const GlobalSearchModal = ({ isOpen, onClose }) => {
     onClose();
   };
 
-  // const handleInputChange = (e) => {
-  //   const term = e.target.value;
-  //   setSearchTerm(term);
-
-  //   // Update URL with search query
-  //   navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
-
-  //   if (term.trim()) {
-  //     dispatch(addSearchHistory(term));
-  //   }
-  // };
 
   const handleInputChange = (e) => {
     const term = e.target.value;

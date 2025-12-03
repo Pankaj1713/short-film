@@ -104,12 +104,6 @@ const PrivateHeader = () => {
     setShowSearchInput(true);
   };
 
-  // const handleInputChange = (e) => {
-  //   const term = e.target.value;
-  //   setSearchTerm(term);
-  //   navigate(`/search?q=${encodeURIComponent(term)}`, { replace: true });
-  // };
-
   const handleInputChange = (e) => {
     const term = e.target.value;
     setSearchTerm(term);
@@ -241,10 +235,6 @@ const PrivateHeader = () => {
             </AnimatePresence>
           </div>
 
-          {/* <FaBell
-            className="cursor-pointer hover:text-primary"
-            onClick={() => navigate(ROUTES.NOTIFICATION)}
-          /> */}
           <div
             className="relative cursor-pointer"
             onClick={() => navigate(ROUTES.NOTIFICATION)}
@@ -320,10 +310,10 @@ const PrivateHeader = () => {
             />
           ) : (
             <div className="flex items-center gap-4">
-              <FaSearch
+              {/* <FaSearch
                 className="cursor-pointer hover:text-primary"
                 onClick={() => setOpenSearchModal(true)}
-              />
+              /> */}
               <FaBars
                 size={22}
                 onClick={toggleMenu}
