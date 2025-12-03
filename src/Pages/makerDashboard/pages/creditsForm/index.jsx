@@ -470,7 +470,7 @@ const CreditsForm = () => {
   );
 
   return (
-    <div className="bg-secondary px-4 py-10 md:py-20 text-white">
+    <div className="bg-secondary px-4 py-10 md:pt-20 md:pb-4 text-white">
       <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
         Credits
       </div>

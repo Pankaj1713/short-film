@@ -36,7 +36,7 @@ export default function SponsoredFilms() {
   return (
     <>
       {movies?.length > 0 && (
-        <div className="bg-black text-white px-4 py-10 md:py-28">
+        <div className="bg-black text-white px-4 py-10 md:py-14">
           <div className="flex items-center space-x-4 mb-6">
             <h2 className="text-3xl md:text-5xl font-bold font-bebas">
               Promoted Films

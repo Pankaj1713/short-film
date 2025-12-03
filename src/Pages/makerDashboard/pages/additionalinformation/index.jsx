@@ -163,7 +163,7 @@ const AdditionalInformation = () => {
   // Don't render the form if no data is available
   if (!data || !data.project) {
     return (
-      <div className="bg-secondary px-4 py-10 md:py-20 text-white min-h-screen flex items-center justify-center">
+      <div className="bg-secondary px-4 py-10 md:pt-20 md:pb-4 text-white min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-4">No Project Data Found</h2>
           <p className="text-gray-300 mb-6">Please go back and try again.</p>
@@ -176,7 +176,7 @@ const AdditionalInformation = () => {
   }
 
   return (
-    <div className="bg-secondary px-4 py-10 md:py-20 text-white">
+    <div className="bg-secondary px-4 py-10 md:pt-20 md:pb-4 text-white">
       <div className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
         Additional Information
       </div>

@@ -6,7 +6,7 @@ import { ROUTES } from "../../../../router/routes";
 const LatestHits = () => {
   const navigate = useNavigate();
   return (
-    <div className="px-4 md:px-10 flex flex-col md:flex-row items-center w-full gap-6">
+    <div className="px-4 md:py-10 flex flex-col md:flex-row items-center w-full gap-6">
       {/* Left Section */}
       <div className="w-full md:w-1/2 flex flex-col gap-6 text-center md:text-left">
         <div className="text-white">

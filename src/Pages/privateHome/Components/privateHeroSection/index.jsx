@@ -136,24 +136,28 @@ const PrivateHeroSection = () => {
             <span>{formatDuration(item.project.duration)}</span>
           )}
           {/* Stars */}
-          <span className="flex items-center gap-1">
-            {[...Array(5)]?.map((_, i) => {
-              console.log({ item });
-              const ratingRaw = item?.project?.rating ?? 0;
-              const rating =
-                typeof ratingRaw === "string" || typeof ratingRaw === "number"
-                  ? Number(ratingRaw) / 2
-                  : 0;
+          {item?.project?.rating && (
+            <span className="flex items-center gap-1">
+              {[...Array(5)]?.map((_, i) => {
+                const ratingRaw = item?.project?.rating ?? 0;
+                const rating =
+                  typeof ratingRaw === "string" || typeof ratingRaw === "number"
+                    ? Number(ratingRaw) / 2
+                    : 0;
 
-              if (i + 1 <= Math.floor(rating)) {
-                return <FaStar key={i} className="text-primary" />;
-              } else if (i + 1 === Math.floor(rating) + 1 && rating % 1 !== 0) {
-                return <FaStarHalfAlt key={i} className="text-primary" />;
-              } else {
-                return <FaStar key={i} className="text-gray-500" />;
-              }
-            })}
-          </span>
+                if (i + 1 <= Math.floor(rating)) {
+                  return <FaStar key={i} className="text-primary" />;
+                } else if (
+                  i + 1 === Math.floor(rating) + 1 &&
+                  rating % 1 !== 0
+                ) {
+                  return <FaStarHalfAlt key={i} className="text-primary" />;
+                } else {
+                  return <FaStar key={i} className="text-gray-500" />;
+                }
+              })}
+            </span>
+          )}
         </div>
         <p className="mt-4 max-w-lg line-clamp-5 leading-relaxed">
           {item.project?.synopsis || ""}

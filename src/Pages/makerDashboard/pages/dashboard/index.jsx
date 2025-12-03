@@ -242,7 +242,7 @@ const Dashboard = () => {
             </div>
           )}
 
-          <div className="py-10 bg-black text-white">
+          <div className="py-10 md:py-14 bg-black text-white">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
               Most viewed films
             </h2>
@@ -318,7 +318,7 @@ const Dashboard = () => {
 
           <PublishedMovies uploadsData={uploadsData} isLoading={isLoading} />
 
-          <div className="py-10 bg-black text-white">
+          <div className="py-10 md:py-14 bg-black text-white">
             <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
               Least viewed films
             </h2>
@@ -393,7 +393,7 @@ const Dashboard = () => {
           </div>
 
           {draftData?.length > 0 && (
-            <div className="py-10 bg-black text-white">
+            <div className="bg-black text-white">
               <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
                 draft films
               </h2>

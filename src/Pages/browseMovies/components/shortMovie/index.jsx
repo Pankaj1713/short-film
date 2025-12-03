@@ -76,7 +76,7 @@ const ShortMovie = forwardRef(({ selectedMovie, forceBTS }, ref) => {
   };
 
   return (
-    <div ref={ref} className="bg-black text-white px-4 py-6 md:px-10">
+    <div ref={ref} className="bg-black text-white px-4 pb-2">
       <div className="mb-4">
         <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-bebas">
           About the Film

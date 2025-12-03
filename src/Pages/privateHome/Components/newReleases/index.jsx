@@ -34,7 +34,7 @@ export default function NewReleases() {
   }
 
   return (
-    <div className="px-4 bg-black text-white">
+    <div className="px-4 bg-black text-white pt-10 md:pt-14">
       <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
         NEW RELEASES
       </h2>

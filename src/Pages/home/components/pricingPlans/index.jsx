@@ -36,7 +36,7 @@ const PricingPlans = ({ title }) => {
   }
 
   return (
-    <section className="bg-secondary min-h-screen text-white px-4 md:px-10 pt-16 md:pt-24 flex flex-col gap-y-5">
+    <section className="bg-secondary min-h-screen text-white px-4 flex flex-col gap-y-5">
       <motion.h2
         className="text-3xl md:text-4xl font-bold text-center uppercase font-bebas"
         initial={{ opacity: 0, y: 50 }}

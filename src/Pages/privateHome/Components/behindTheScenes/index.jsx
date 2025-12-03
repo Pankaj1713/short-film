@@ -20,7 +20,7 @@ export default function BehindTheScenes() {
   }
 
   return (
-    <div className="bg-black text-white px-4 py-10 md:py-28">
+    <div className="bg-black text-white px-4 py-10 md:py-14">
       <h2 className="text-3xl md:text-5xl font-bold mb-6 font-bebas">
         BEHIND THE SCENE CONTENT
       </h2>

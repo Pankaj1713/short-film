@@ -2,7 +2,7 @@ import React from "react";
 
 const NonExclusive = () => {
   return (
-    <div className="bg-secondary px-4 py-10 md:py-20 text-white">
+    <div className="bg-secondary px-4 py-10 md:pt-20 md:pb-4 text-white">
       <div className="max-w-5xl mx-auto ">
         <h2 className="text-3xl md:text-5xl uppercase font-bebas pt-10 pb-3">
           The Short Film Show – Non-Exclusive Content Submission Agreement

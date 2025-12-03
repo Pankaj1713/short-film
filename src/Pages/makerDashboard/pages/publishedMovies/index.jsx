@@ -21,7 +21,7 @@ const PublishedMovies = ({ uploadsData, isLoading }) => {
 
   return (
     <div>
-      <div className="py-10 bg-black text-white">
+      <div className="bg-black text-white">
         <div className="flex items-center justify-between mb-6">
           <div className="text-3xl md:text-5xl font-bold font-bebas">
             published films

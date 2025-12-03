@@ -18,8 +18,12 @@ const TrendingSection = () => {
       },
     })) || [];
 
+  if (!trending || trending.length === 0) {
+    return null;
+  }
+
   return (
-    <div className="px-4 py-10 md:py-28 text-white">
+    <div className="px-4 pt-10 md:pt-14 text-white">
       <h2 className="text-3xl md:text-5xl mb-6 font-bebas">Trending Now</h2>
       <div className="relative">
         <div

@@ -44,7 +44,7 @@ const ReasonsToJoin = () => {
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
       variants={containerVariants}
-      className="bg-black text-white py-12 px-4 md:px-16"
+      className="bg-black text-white py-10 px-4 md:py-14"
     >
       <motion.h2
         variants={itemVariants}
